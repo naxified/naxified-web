@@ -615,3 +615,56 @@
     max-width: 520px;
   }
 }
+
+/* ---------- Have a project in mind ---------- */
+@media (max-width: 1180px) {
+  .g .g-cta2 .pn {
+    padding: 72px 56px;
+    border-radius: 32px;
+  }
+  .g .g-cta2 .gr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .g-cta2 .nx {
+    padding-left: 0;
+    padding-top: 40px;
+    border-left: 0;
+    border-top: 1px solid rgba(191, 235, 215, 0.14);
+  }
+}
+
+@media (max-width: 1023px) {
+  :root .g-cta2 .g-h2:not(#nx) {
+    font-size: 48px;
+  }
+  .g-cta2 {
+    padding-bottom: 88px;
+  }
+}
+
+@media (max-width: 640px) {
+  .g .g-cta2 .pn {
+    padding: 48px 22px 40px;
+    border-radius: 26px;
+  }
+  :root .g-cta2 .g-h2:not(#nx) {
+    font-size: 38px;
+  }
+  .g-cta2 .sub {
+    font-size: 17px;
+  }
+  .g-cta2 .bt {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .g-cta2 .bt .btn {
+    justify-content: space-between;
+  }
+  .g-cta2 .pf {
+    align-items: flex-start;
+  }
+  .g-cta2 {
+    padding-bottom: 64px;
+  }
+}
