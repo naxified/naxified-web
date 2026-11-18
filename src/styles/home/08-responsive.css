@@ -426,3 +426,81 @@
     right: 18px;
   }
 }
+
+/* ---------- Video feedback: one card per screen width below the laptop size ---------- */
+@media (max-width: 1360px) {
+  .vf-view {
+    padding-left: 40px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .g-vfb .side {
+    align-items: flex-start;
+  }
+  .g-vfb .side .g-p {
+    text-align: left;
+  }
+  .vf-view {
+    margin-top: 44px;
+  }
+  .vf,
+  .vf.wide {
+    --card: calc(100vw - 80px);
+    width: var(--card);
+    height: 520px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .vf .tx {
+    padding: 28px 28px 26px;
+  }
+  .vf .pq {
+    font-size: 24px;
+  }
+  .vf-trk {
+    --step: calc(100vw - 80px + 24px);
+  }
+  .vf-trk.p1 { transform: translateX(calc(var(--step) * -1)); }
+  .vf-trk.p2 { transform: translateX(calc(var(--step) * -2)); }
+  .vf-trk.p3 { transform: translateX(calc(var(--step) * -3)); }
+  .vf-trk.p4 { transform: translateX(calc(var(--step) * -4)); }
+  .vf-trk.p5 { transform: translateX(calc(var(--step) * -5)); }
+  .vf-trk.p6 { transform: translateX(calc(var(--step) * -6)); }
+}
+
+@media (max-width: 640px) {
+  .vf-view {
+    padding-left: 20px;
+  }
+  .vf-trk {
+    gap: 16px;
+    --step: calc(100vw - 40px + 16px);
+  }
+  .vf,
+  .vf.wide {
+    --card: calc(100vw - 40px);
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 260px;
+    border-radius: 22px;
+  }
+  .vf .tx {
+    padding: 22px 22px 20px;
+  }
+  .vf .qm {
+    height: 30px;
+    font-size: 72px;
+  }
+  .vf .pq {
+    font-size: 20px;
+  }
+  .vf .sq {
+    font-size: 15px;
+  }
+  .vf .who {
+    margin-top: 20px;
+  }
+  #video-reviews .vf .tx .ix {
+    font-size: 36px;
+  }
+}
