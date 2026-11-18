@@ -593,3 +593,25 @@
     font-size: 20px;
   }
 }
+
+/* ---------- FAQ: the questions move under the talk-to-Habib card ---------- */
+@media (max-width: 1360px) {
+  .g-faq .wrap {
+    gap: 56px;
+  }
+  /* The accordion carries the artboard's absolute position inline; let it sit in the grid instead. */
+  .g-faq .g-acc {
+    position: static !important;
+    width: auto !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .g-faq .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .g-faq .side .ct {
+    max-width: 520px;
+  }
+}
