@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { MobileMenu } from "./MobileMenu";
 import { useStickyHeader } from "./useStickyHeader";
 import brandNaxifiedHorizontalFullcolor from "@/assets/brand/naxified-horizontal-fullcolor.svg";
 import founderHabibFace from "@/assets/home/founder/habib-face.jpg";
@@ -13,20 +14,27 @@ import { SITE } from "@/content/site";
 // scrolled state; everything inside is plain links.
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const { stuck, onDark } = useStickyHeader();
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
 
-  // Escape closes the menu, like any other disclosure.
+  // Escape closes either menu, like any other disclosure.
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !mobileOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeMenu();
+      if (event.key !== "Escape") return;
+      closeMenu();
+      if (mobileOpen) {
+        closeMobile();
+        document.getElementById("m-tg")?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen, closeMenu]);
+  }, [menuOpen, mobileOpen, closeMenu, closeMobile]);
 
-  const headerClass = stuck ? (onDark ? "g-nav stuck dk" : "g-nav stuck") : "g-nav";
+  const headerClass = [stuck ? (onDark ? "g-nav stuck dk" : "g-nav stuck") : "g-nav", mobileOpen && "m-open"].filter(Boolean).join(" ");
 
   return (
     <>
@@ -78,8 +86,21 @@ export function SiteHeader() {
               </svg>
             </span>
           </Link>
+          <button
+            id="m-tg"
+            type="button"
+            className="m-tg"
+            aria-expanded={mobileOpen}
+            aria-controls="m-nav"
+            aria-label={mobileOpen ? "Close the menu" : "Open the menu"}
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+          </button>
         </div>
       </header>
+      <MobileMenu open={mobileOpen} onClose={closeMobile} />
       {menuOpen && (
         <>
           <button type="button" className={stuck ? "g-scrim fx" : "g-scrim"} onClick={closeMenu} aria-label="Close the services menu" />
