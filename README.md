@@ -6,7 +6,7 @@ The Naxified agency website: Next.js 16, TypeScript and Tailwind v4, built from 
 
 | Page                                                                   | State                                                                                            |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Home (`/`)                                                             | Built, matches the desktop artboard                                                              |
+| Home (`/`)                                                             | Built: matches the desktop artboard, with our own tablet and phone layouts                       |
 | Services, Projects, Case Study, Reviews, About, Contact, service pages | Designed on the canvas, not built yet (links point at their future paths in `src/lib/routes.ts`) |
 
 ## Run it
