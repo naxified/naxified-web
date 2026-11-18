@@ -7,6 +7,7 @@ import { ROUTES } from "@/lib/routes";
 import { useStickyHeader } from "./useStickyHeader";
 import brandNaxifiedHorizontalFullcolor from "@/assets/brand/naxified-horizontal-fullcolor.svg";
 import founderHabibFace from "@/assets/home/founder/habib-face.jpg";
+import { SITE } from "@/content/site";
 
 // The glass header and the Services mega menu. Client side only for the open/closed menu and the
 // scrolled state; everything inside is plain links.
@@ -64,7 +65,7 @@ export function SiteHeader() {
           </nav>
         </div>
         <div className="r">
-          <a className="tl" href="tel:+14786549481" aria-label="Call or WhatsApp us at +1 478 654 9481" title="+1 478 654 9481">
+          <a className="tl" href={SITE.links.phone} aria-label="Call or WhatsApp us at +1 478 654 9481" title="+1 478 654 9481">
             <svg aria-hidden="true">
               <use href="#i-phone" />
             </svg>
@@ -209,7 +210,7 @@ export function SiteHeader() {
                 <i>30 Minute Call.</i>
               </b>
               <p>Tell Habib what you are building. You leave with a clear scope and a fixed quote.</p>
-              <a className="btn btn-forest btn-sm" href="https://cal.com/heyhabib/naxified" onClick={closeMenu} target="_blank" rel="noopener">
+              <a className="btn btn-forest btn-sm" href={SITE.links.bookCall} onClick={closeMenu} target="_blank" rel="noopener">
                 Book A Free Call
                 <span className="ic ph">
                   <Image sizes="64px" src={founderHabibFace} alt="" />

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import brandNaxifiedHorizontalReversed from "@/assets/brand/naxified-horizontal-reversed.svg";
+import { SITE } from "@/content/site";
 
 export function SiteFooter() {
   return (
@@ -24,22 +25,22 @@ export function SiteFooter() {
             <p>We design and build the brands, websites and growth systems that help businesses stand out, win trust and grow.</p>
           </div>
           <nav className="soc" aria-label="Naxified on social media">
-            <a href="https://www.linkedin.com/company/naxified" aria-label="Naxified on LinkedIn" target="_blank" rel="noopener">
+            <a href={SITE.social.linkedin} aria-label="Naxified on LinkedIn" target="_blank" rel="noopener">
               <svg className="ico" aria-hidden="true">
                 <use href="#si-linkedin" />
               </svg>
             </a>
-            <a href="https://www.instagram.com/naxified_agency/" aria-label="Naxified on Instagram" target="_blank" rel="noopener">
+            <a href={SITE.social.instagram} aria-label="Naxified on Instagram" target="_blank" rel="noopener">
               <svg className="ico" aria-hidden="true">
                 <use href="#si-instagram" />
               </svg>
             </a>
-            <a href="https://www.facebook.com/share/1BozuetwpQ/" aria-label="Naxified on Facebook" target="_blank" rel="noopener">
+            <a href={SITE.social.facebook} aria-label="Naxified on Facebook" target="_blank" rel="noopener">
               <svg className="ico" aria-hidden="true">
                 <use href="#si-facebook" />
               </svg>
             </a>
-            <a href="https://dribbble.com/Habibullah_Mahmud" aria-label="Naxified on Dribbble" target="_blank" rel="noopener">
+            <a href={SITE.social.dribbble} aria-label="Naxified on Dribbble" target="_blank" rel="noopener">
               <svg className="ico" aria-hidden="true">
                 <use href="#si-dribbble" />
               </svg>
@@ -125,7 +126,7 @@ export function SiteFooter() {
                 <Link href={ROUTES.contact}>Partnership</Link>
               </li>
               <li>
-                <a href="https://cal.com/heyhabib/naxified" target="_blank" rel="noopener">
+                <a href={SITE.links.bookCall} target="_blank" rel="noopener">
                   Book A Call
                 </a>
               </li>
@@ -140,7 +141,7 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <a href="mailto:hello@naxified.com">
+                <a href={SITE.links.email}>
                   <svg className="ico" aria-hidden="true">
                     <use href="#i-mail" />
                   </svg>
@@ -148,11 +149,7 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a
-                  href="https://wa.me/14786549481?text=Hi%20Habib%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20project."
-                  target="_blank"
-                  rel="noopener"
-                >
+                <a href={SITE.links.whatsapp} target="_blank" rel="noopener">
                   <svg className="ico" aria-hidden="true">
                     <use href="#i-message-circle" />
                   </svg>
@@ -160,7 +157,7 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href="https://www.linkedin.com/company/naxified" target="_blank" rel="noopener">
+                <a href={SITE.social.linkedin} target="_blank" rel="noopener">
                   <svg className="ico" aria-hidden="true">
                     <use href="#si-linkedin" />
                   </svg>
@@ -173,10 +170,10 @@ export function SiteFooter() {
         <div className="legal">
           <span>© 2026 Naxified LLC. All Rights Reserved.</span>
           <span>
-            <a href="https://naxified.com/privacy-policy/" target="_blank" rel="noopener">
+            <a href={SITE.links.privacy} target="_blank" rel="noopener">
               Privacy Policy
             </a>
-            <a href="https://naxified.com/terms-of-use/" target="_blank" rel="noopener">
+            <a href={SITE.links.terms} target="_blank" rel="noopener">
               Terms Of Use
             </a>
           </span>

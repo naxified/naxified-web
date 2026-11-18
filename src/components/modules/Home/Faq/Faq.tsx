@@ -3,6 +3,7 @@ import { HOME_FAQ } from "@/content/home/faq";
 import { FaqAccordion } from "./FaqAccordion";
 import founderHabibFace from "@/assets/home/founder/habib-face.jpg";
 import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
+import { SITE } from "@/content/site";
 
 // 10 FAQ: questions on the right, a talk-to-Habib card on the left.
 export function Faq() {
@@ -56,13 +57,7 @@ export function Faq() {
               Prefer To <span className="it">Talk?</span>
             </h3>
             <p>Skip the form. Message Habib on WhatsApp, or email the studio.</p>
-            <a
-              className="btn btn-glow"
-              href="https://wa.me/14786549481?text=Hi%20Habib%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20project."
-              target="_blank"
-              rel="noopener"
-              aria-label="Chat with Habib on WhatsApp (opens in a new tab)"
-            >
+            <a className="btn btn-glow" href={SITE.links.whatsapp} target="_blank" rel="noopener" aria-label="Chat with Habib on WhatsApp (opens in a new tab)">
               Chat On WhatsApp
               <span className="ic lg">
                 <Image src={toolsWhatsapp} alt="" />
@@ -70,7 +65,7 @@ export function Faq() {
             </a>
             <ul className="rows">
               <li>
-                <a href="mailto:hello@naxified.com">
+                <a href={SITE.links.email}>
                   <span className="bx">
                     <svg className="ico" aria-hidden="true">
                       <use href="#i-mail" />

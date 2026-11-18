@@ -15,6 +15,7 @@ import toolsSemrush from "@/assets/tools/semrush.svg";
 import toolsShopify from "@/assets/tools/shopify.svg";
 import toolsWebflow from "@/assets/tools/webflow.svg";
 import toolsWordpress from "@/assets/tools/wordpress.svg";
+import { SITE } from "@/content/site";
 
 // 5c How we work (dark, hub and stages)
 export function Process() {
@@ -363,7 +364,7 @@ export function Process() {
           </div>
         </div>
         <div className="hw-cta">
-          <a className="btn btn-forest" href="https://cal.com/heyhabib/naxified" target="_blank" rel="noopener">
+          <a className="btn btn-forest" href={SITE.links.bookCall} target="_blank" rel="noopener">
             Book A Discovery Call
             <span className="ic ph">
               <Image sizes="64px" src={founderHabibFace} alt="" />
