@@ -528,3 +528,35 @@
     font-size: 0.8em;
   }
 }
+
+/* ---------- How we work ---------- */
+@media (max-width: 1180px) {
+  .hw-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+  }
+  /* The connector lines are drawn for four cards in one row. */
+  .hw-lines {
+    display: none;
+  }
+  .hw-map {
+    padding-top: 300px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .g-how .g-h2 {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hw-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hw-map {
+    margin-top: 40px;
+    padding-top: 290px;
+  }
+}
