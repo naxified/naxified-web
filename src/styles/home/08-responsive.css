@@ -284,3 +284,40 @@
     font-size: 12px;
   }
 }
+
+/* ---------- Section heads (every section) ---------- */
+@media (max-width: 1023px) {
+  .hp :is(.g-h2, .s-h2) {
+    font-size: 44px !important;
+    line-height: 1.08 !important;
+  }
+  .hp h2#cta-h {
+    font-size: 48px !important;
+  }
+  .hp .g-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .hp .g-head .g-p,
+  .hp .g-head .side {
+    max-width: 620px;
+  }
+  .hp :is(.g-state, .g-svc, .g-vfb, .g-rw, .g-rvw, .g-faq) {
+    padding-top: 88px !important;
+    padding-bottom: 88px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hp :is(.g-h2, .s-h2) {
+    font-size: 34px !important;
+  }
+  .hp h2#cta-h {
+    font-size: 38px !important;
+  }
+  .hp :is(.g-state, .g-svc, .g-vfb, .g-rw, .g-rvw, .g-faq) {
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
+  }
+}
