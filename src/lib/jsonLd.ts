@@ -15,7 +15,7 @@ export function organizationJsonLd(origin: string): Thing {
     legalName: SITE.legalName,
     url: `${origin}/`,
     logo: `${origin}/brand/naxified-horizontal-fullcolor.svg`,
-    image: `${origin}/opengraph-image.png`,
+    image: `${origin}/opengraph-image.jpg`,
     description: SITE.description,
     email: SITE.email,
     telephone: SITE.phone.replace(/\s/g, ""),
