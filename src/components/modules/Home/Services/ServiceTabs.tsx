@@ -2,6 +2,7 @@
 
 import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { HOME_SERVICE_TABS } from "@/content/home/services";
+import { cycle } from "@/lib/cycle";
 
 type ServiceTabsProps = {
   // One server-rendered panel per tab, in HOME_SERVICE_TABS order.
@@ -18,7 +19,7 @@ export function ServiceTabs({ panels }: ServiceTabsProps) {
     const step = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
     event.preventDefault();
-    const next = (selected + step + count) % count;
+    const next = cycle(selected, step, count);
     setSelected(next);
     document.getElementById(`svc-tab-${next}`)?.focus();
   };

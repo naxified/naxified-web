@@ -3,6 +3,7 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import type { VideoReview } from "@/content/home/videoReviews";
+import { cycle } from "@/lib/cycle";
 
 type VideoReviewCarouselProps = {
   // Label, heading and intro, rendered on the server.
@@ -16,7 +17,7 @@ type VideoReviewCarouselProps = {
 export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCarouselProps) {
   const [position, setPosition] = useState(0);
   const count = reviews.length;
-  const move = (step: number) => setPosition((current) => (current + step + count) % count);
+  const move = (step: number) => setPosition((current) => cycle(current, step, count));
 
   return (
     <>
