@@ -1,0 +1,21 @@
+/* Responsive layer for the Home page. The canvas artboard is desktop only (1440px); these rules keep
+   that design and let it flow down to laptops (1024-1366), tablets (641-1023) and phones (<=640).
+   Breakpoints: 1360 (the 1280 content column no longer fits), 1023 (tablet), 640 (phone). */
+
+.hp.g {
+  width: 100%;
+  overflow-x: clip;
+}
+
+@media (max-width: 1360px) {
+  .hp.g .wrap {
+    width: auto;
+    margin-inline: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hp.g .wrap {
+    margin-inline: 20px;
+  }
+}
