@@ -11,7 +11,11 @@ import { StartProject } from "@/components/modules/Home/StartProject/StartProjec
 import { VideoReviews } from "@/components/modules/Home/VideoReviews/VideoReviews";
 import { IconSprite } from "@/components/shared/IconSprite/IconSprite";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
+import { JsonLd } from "@/components/shared/JsonLd/JsonLd";
+import { HOME_FAQ } from "@/content/home/faq";
 import { SITE } from "@/content/site";
+import { getEnv } from "@/env";
+import { faqJsonLd, graph, organizationJsonLd, websiteJsonLd } from "@/lib/jsonLd";
 import "@/styles/home/index.css";
 
 export const metadata: Metadata = {
@@ -23,8 +27,11 @@ export const metadata: Metadata = {
 
 // Home, section by section in the order of the "Home" artboard on the design canvas.
 export default function HomePage() {
+  const origin = getEnv().SITE_URL;
+
   return (
     <div className="hp g" id="top">
+      <JsonLd data={graph(organizationJsonLd(origin), websiteJsonLd(origin), faqJsonLd(HOME_FAQ))} />
       <a className="skip" href="#main">
         Skip to content
       </a>
