@@ -1,0 +1,9 @@
+/* Sections below the fold are not rendered until they approach the viewport. The page runs 19
+   infinite animations (marquees, pulses, flowing lines); off-screen they would still cost style
+   and paint work every frame, which phones feel most. contain-intrinsic-size keeps the scrollbar
+   steady: "auto" remembers each section's real height once it has been rendered. */
+.hp.g > main > :is(section, div):not(#about),
+.hp.g > footer.g-foot {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1200px;
+}
