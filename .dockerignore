@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+build
+coverage
+tsconfig.tsbuildinfo
+.git
+e2e
+test-results
+playwright-report
+# Secrets never go into an image layer; they arrive as runtime env.
+.env
+.env.*
+!.env.example
