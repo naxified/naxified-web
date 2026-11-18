@@ -321,3 +321,28 @@
     padding-bottom: 64px !important;
   }
 }
+
+/* ---------- About ---------- */
+@media (max-width: 1023px) {
+  .g-state .big {
+    font-size: 34px;
+  }
+  .g-state .big .pill {
+    width: 100px;
+    height: 44px;
+    vertical-align: -8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .g-state .big {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+  .g-state .big .pill {
+    width: 72px;
+    height: 32px;
+    vertical-align: -7px;
+    margin: 0 3px;
+  }
+}
