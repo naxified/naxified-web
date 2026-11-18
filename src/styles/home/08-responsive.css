@@ -560,3 +560,36 @@
     padding-top: 290px;
   }
 }
+
+/* ---------- Client reviews ---------- */
+@media (max-width: 640px) {
+  .g-rvw .rv-hd > .rv-sum.rv-sum:not(#nx) {
+    width: 100%;
+    padding-right: 16px;
+  }
+  .rv-hd > .rv-sum .sm:not(#nx) {
+    white-space: normal;
+  }
+  .rv-sum .l1 {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .rv-sum .fc img {
+    width: 30px;
+    height: 30px;
+    margin-left: -9px;
+  }
+  .rv-rows {
+    margin-top: 36px;
+  }
+  .rv-c {
+    width: 300px;
+    padding: 18px 20px 20px;
+  }
+  .rv-c blockquote {
+    font-size: 15px;
+  }
+  .rv-c.sh blockquote {
+    font-size: 20px;
+  }
+}
