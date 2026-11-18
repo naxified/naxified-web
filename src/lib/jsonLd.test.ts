@@ -1,0 +1,41 @@
+import { describe, expect, it } from "vitest";
+import { HOME_FAQ } from "@/content/home/faq";
+import { faqJsonLd, graph, organizationJsonLd, serializeJsonLd, websiteJsonLd } from "./jsonLd";
+
+const origin = "https://naxified.com";
+
+describe("serializeJsonLd", () => {
+  it("cannot close the surrounding script tag", () => {
+    const out = serializeJsonLd({ text: "</script><script>alert(1)</script>" });
+    expect(out).not.toContain("</script>");
+    expect(JSON.parse(out)).toEqual({ text: "</script><script>alert(1)</script>" });
+  });
+});
+
+describe("faqJsonLd", () => {
+  it("has one Question per FAQ item, word for word", () => {
+    const data = faqJsonLd(HOME_FAQ) as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(data.mainEntity).toHaveLength(HOME_FAQ.length);
+    expect(data.mainEntity[0]?.name).toBe(HOME_FAQ[0]?.question);
+    expect(data.mainEntity[0]?.acceptedAnswer.text).toBe(HOME_FAQ[0]?.answer);
+  });
+});
+
+describe("organizationJsonLd", () => {
+  it("lists only real profile links", () => {
+    const data = organizationJsonLd(origin) as { sameAs: string[] };
+    expect(data.sameAs.length).toBeGreaterThan(0);
+    expect(data.sameAs.every((url) => url.startsWith("https://"))).toBe(true);
+  });
+
+  it("links the website to the organisation by @id", () => {
+    const site = websiteJsonLd(origin) as { publisher: { "@id": string } };
+    expect(site.publisher["@id"]).toBe((organizationJsonLd(origin) as { "@id": string })["@id"]);
+  });
+});
+
+describe("graph", () => {
+  it("wraps things in one schema.org @graph", () => {
+    expect(graph(websiteJsonLd(origin))).toMatchObject({ "@context": "https://schema.org", "@graph": [{ "@type": "WebSite" }] });
+  });
+});
