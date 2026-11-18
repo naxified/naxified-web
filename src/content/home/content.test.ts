@@ -10,6 +10,12 @@ describe("Home content", () => {
   });
 
   it("has the five services in the order the panels are passed", () => {
-    expect(HOME_SERVICE_TABS.map((tab) => tab.name)).toEqual(["Website UI/UX Design", "Website Development", "Brand Identity Design", "SEO & AI Search", "AI Automation"]);
+    expect(HOME_SERVICE_TABS.map((tab) => tab.name)).toEqual([
+      "Website UI/UX Design",
+      "Website Development",
+      "Brand Identity Design",
+      "SEO & AI Search",
+      "AI Automation",
+    ]);
   });
 });

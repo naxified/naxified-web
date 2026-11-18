@@ -21,7 +21,15 @@ export function organizationJsonLd(origin: string): Thing {
     telephone: SITE.phone.replace(/\s/g, ""),
     founder: { "@type": "Person", name: SITE.founder },
     areaServed: SITE.areaServed.map((name) => ({ "@type": "Country", name })),
-    knowsAbout: ["Website UI/UX Design", "Website Development", "E-commerce Development", "Brand Identity Design", "SEO", "Answer Engine Optimization", "AI Automation"],
+    knowsAbout: [
+      "Website UI/UX Design",
+      "Website Development",
+      "E-commerce Development",
+      "Brand Identity Design",
+      "SEO",
+      "Answer Engine Optimization",
+      "AI Automation",
+    ],
     sameAs,
   };
 }
