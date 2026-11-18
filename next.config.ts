@@ -19,6 +19,15 @@ const nextConfig: NextConfig = {
     // AVIF first (smallest), WebP for browsers without it. Photos are the heaviest thing on the page.
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85],
+    // The design is laid out at 1440px: serve that width (and its 2x) instead of jumping to 1920/2048.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048, 2880, 3840],
+    // Mid-size cards (430-600px) would otherwise round up to the 640px device size.
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 480, 560],
+  },
+  experimental: {
+    // Most visitors to an agency site are first-time visitors from search, so the stylesheet
+    // arrives inside the HTML instead of as a render-blocking request.
+    inlineCss: true,
   },
   // Tailwind v4 runs as a Turbopack loader (there is no postcss.config).
   turbopack: {
