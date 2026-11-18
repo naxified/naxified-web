@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { About } from "@/components/modules/Home/About/About";
 import { CaseStudies } from "@/components/modules/Home/CaseStudies/CaseStudies";
 import { Faq } from "@/components/modules/Home/Faq/Faq";
@@ -10,7 +11,15 @@ import { StartProject } from "@/components/modules/Home/StartProject/StartProjec
 import { VideoReviews } from "@/components/modules/Home/VideoReviews/VideoReviews";
 import { IconSprite } from "@/components/shared/IconSprite/IconSprite";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
+import { SITE } from "@/content/site";
 import "@/styles/home/index.css";
+
+export const metadata: Metadata = {
+  title: { absolute: `${SITE.name} · Websites, Branding, SEO & AI Automation Agency` },
+  description: SITE.description,
+  alternates: { canonical: "/" },
+  openGraph: { url: "/", title: `${SITE.name} · We Design, Develop And Automate Your Growth`, description: SITE.description },
+};
 
 // Home, section by section in the order of the "Home" artboard on the design canvas.
 export default function HomePage() {
