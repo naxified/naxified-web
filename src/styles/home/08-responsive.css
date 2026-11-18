@@ -504,3 +504,27 @@
     font-size: 36px;
   }
 }
+
+/* ---------- Recent work ---------- */
+@media (max-width: 1023px) {
+  .g-rw .g-head .side {
+    align-items: flex-start;
+  }
+  .g-rw .g-head .side .g-p {
+    text-align: left;
+  }
+  .rw-rows {
+    margin-top: 44px;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The device wall keeps its proportions, a size smaller. */
+  .rw-rows .rw-d {
+    zoom: 0.62;
+  }
+  .rw-rows .rw-kw {
+    font-size: 0.8em;
+  }
+}
