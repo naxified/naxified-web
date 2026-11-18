@@ -1,0 +1,35 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- `next dev` writes its own "This is NOT the Next.js you know" block at the top of this file.
+     Leave it there and commit it. Read node_modules/next/dist/docs/ before using an API you are unsure of. -->
+
+## Commands
+
+```bash
+pnpm dev            # http://localhost:3000
+pnpm lint           # also enforces no-console and the zod import rule
+pnpm typecheck      # next typegen + tsc --noEmit
+pnpm build          # standalone output, the Dockerfile ships it
+pnpm format         # prettier --write .
+```
+
+## Project rules
+
+- **The site is built from the Naxified design canvas.** Every page matches its artboard. When the design and the code disagree, the design wins.
+- `app/` holds only `page.tsx`, `layout.tsx`, `error.tsx`, `not-found.tsx` and metadata routes (`sitemap.ts`, `robots.ts`, `manifest.ts`). Page sections live in `src/components/modules/<Page>/<Section>/`, parts shared by several pages in `src/components/shared/`.
+- **Server Components by default.** A section becomes `"use client"` only for the part that holds state (menus, tabs, carousels, accordions). Keep the client part as small as possible: the rest stays server-rendered HTML with no JavaScript.
+- **Copy lives in `src/content/`**, typed, never inline in a component. These files are what Sanity will replace, so their shape is the future schema.
+- **Images are static imports from `src/assets/`** rendered with `next/image` (hashed, immutable, AVIF/WebP). `public/` only holds files a URL must reach directly: CSS backgrounds, the favicon, `robots`-adjacent files.
+- **Styles.** Tailwind v4: no `tailwind.config.js`; brand tokens live in `@theme` in `src/app/globals.css`. New UI uses tokens (`bg-forest`, `text-slate`), no hex in components. The design's own stylesheet for a page lives in `src/styles/<page>/` (ported from the canvas and pruned to the rules the page uses). Keep its class names when editing markup, or the design breaks silently.
+- **Never `console.*`** (lint-enforced). Use `@/lib/logger`.
+- **Import zod from `@/lib/zod`** (lint-enforced).
+- **Env comes from `getEnv()` in `src/env.ts`**, never `process.env` in feature code. Nothing secret ever gets a `NEXT_PUBLIC_` prefix.
+- **Accessibility is part of done:** real `<button>` and `<a href>`, `aria-expanded` on toggles, `alt` on every content image (`alt=""` for decoration), visible focus.

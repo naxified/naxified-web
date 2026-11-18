@@ -1,0 +1,8 @@
+/* The Home design stylesheet, in the order the canvas loads it. The cascade depends on this order. */
+@import "./01-base.css";
+@import "./02-site.css";
+@import "./03-n.css";
+@import "./04-header.css";
+@import "./05-page.css";
+@import "./06-page-extra.css";
+@import "./07-accent.css";
