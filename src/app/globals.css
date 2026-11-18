@@ -1,1 +1,35 @@
 @import "tailwindcss";
+
+/* Naxified brand v7, "Evergreen, lit from within". The design canvas's Color System artboards are the source. */
+@theme {
+  --color-night: #06120e;
+  --color-forest: #0b3d2e;
+  --color-emerald: #1f7a5a;
+  --color-glow: #5fd99e;
+  --color-mint: #bfebd7;
+  --color-mist: #f2f7f4;
+  --color-ink: #0e1a16;
+  --color-slate: #4a5f57;
+  --color-white: #ffffff;
+
+  --font-sans: var(--font-instrument-sans), "Segoe UI", system-ui, Arial, sans-serif;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
