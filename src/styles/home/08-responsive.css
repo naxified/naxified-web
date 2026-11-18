@@ -705,3 +705,21 @@
     padding-bottom: 24px;
   }
 }
+
+/* ---------- Phone touch-ups ---------- */
+@media (max-width: 640px) {
+  .g-rvw .rv-hd > .rv-sum.rv-sum:not(#nx) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 22px;
+  }
+  .rv-sum .fc img:first-child {
+    margin-left: 0;
+  }
+  .g-foot .legal {
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+}
