@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Poin
 import Image from "next/image";
 import type { VideoReview } from "@/content/home/videoReviews";
 import { cycle } from "@/lib/cycle";
+import { isDrag, swipeStep } from "@/lib/drag";
 
 type VideoReviewCarouselProps = {
   // Label, heading and intro, rendered on the server.
@@ -12,11 +13,8 @@ type VideoReviewCarouselProps = {
   reviews: VideoReview[];
 };
 
-// How long each card stays before the next one slides in, and how far a drag must go to change card.
+// How long each card stays before the next one slides in.
 const AUTOPLAY_MS = 6000;
-const SWIPE_PX = 60;
-// Below this a press is a click (the video link still opens); above it, a drag.
-const DRAG_PX = 6;
 
 // The arrows sit in the section head and the track below it, so both live in this one client part.
 // The track slides by one card per click (CSS class p0..pN) and wraps at the ends.
@@ -77,7 +75,7 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
     const d = drag.current;
     if (!d || d.id !== event.pointerId) return;
     d.dx = event.clientX - d.x;
-    if (!dragging && Math.abs(d.dx) > DRAG_PX) {
+    if (!dragging && isDrag(d.dx)) {
       setDragging(true);
       view.current?.setPointerCapture(event.pointerId);
     }
@@ -88,11 +86,12 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
     if (!d || d.id !== event.pointerId) return;
     drag.current = null;
     if (track.current) track.current.style.translate = "";
-    if (Math.abs(d.dx) <= DRAG_PX) return;
+    if (!isDrag(d.dx)) return;
     // A drag is not a click: keep the video link under the pointer from opening.
     view.current?.addEventListener("click", (click) => click.preventDefault(), { capture: true, once: true });
     setDragging(false);
-    if (Math.abs(d.dx) > SWIPE_PX) move(d.dx < 0 ? 1 : -1);
+    const step = swipeStep(d.dx);
+    if (step) move(step);
   };
 
   return (
