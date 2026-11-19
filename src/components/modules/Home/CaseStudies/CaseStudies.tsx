@@ -9,7 +9,7 @@ import { WorkStagePin } from "./WorkStagePin";
 export function CaseStudies() {
   return (
     <div className="site s-embed">
-      <section className="zsec zpa ondark" id="work" aria-labelledby="wk-h">
+      <section className="zsec zpa" id="work" aria-labelledby="wk-h">
         <div className="zwrap">
           <div className="s-head">
             <div>
@@ -49,10 +49,7 @@ export function CaseStudies() {
                 ))}
               </div>
             </div>
-            <div className="nw-r hz" aria-hidden="true">
-              <span className="hz-fx">
-                <span className="gr" />
-              </span>
+            <div className="nw-r" aria-hidden="true">
               {HOME_SELECTED_WORK.map((work, i) => (
                 // --i places the screen on the wheel; the first one is lit before any scroll.
                 <div className="nw-card" key={work.name} style={{ "--i": i, "--io": i === 0 ? 1 : 0 } as CSSProperties}>

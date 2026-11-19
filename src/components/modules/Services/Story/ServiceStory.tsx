@@ -35,6 +35,10 @@ export function ServiceStory({ cards, children }: ServiceStoryProps) {
     if (!dock || !fit || !canvas || !eco) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
+    // Once the cards have landed they stay landed while the visitor scrolls back up a little (asked by the
+    // client: the diagram vanished as soon as it rose past the middle); the story only rewinds once the
+    // diagram has gone below the bottom of the screen.
+    let settled = false;
 
     const measure = () => {
       frame = 0;
@@ -62,7 +66,10 @@ export function ServiceStory({ cards, children }: ServiceStoryProps) {
       const top = canvas.getBoundingClientRect().top;
       const last = groups[groups.length - 1]?.getBoundingClientRect().bottom ?? top;
       const start = dockBottom + 8 + (top - last);
-      const q = landingProgress(top, start, start - LANDING);
+      if (settled && top > vh) settled = false;
+      let q = landingProgress(top, start, start - LANDING);
+      if (q >= 0.999) settled = true;
+      if (settled) q = 1;
       // on phones the diagram is stacked full width: the cards cross-fade instead of flying (they would have
       // to grow three times over)
       const hand = stacked ? q : Math.min(1, Math.max(0, (q - 0.94) / 0.06));
