@@ -28,6 +28,27 @@ test.describe("Services overview", () => {
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
   });
 
+  test("piles each group's services and spreads them on scroll", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/services");
+    const list = page.locator(".qlist").nth(2);
+    const piled = async () => Number(await list.evaluate((el) => el.style.getPropertyValue("--s")));
+    const scrollTo = async (offset: number) => {
+      for (let i = 0; i < 3; i++) {
+        const top = await list.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+        await page.evaluate((y) => window.scrollTo(0, y), top - offset);
+        await page.waitForTimeout(150);
+      }
+    };
+    await scrollTo(850);
+    await expect.poll(piled).toBe(1);
+    await scrollTo(150);
+    await expect.poll(piled).toBe(0);
+    // scrolling back up keeps the list laid out
+    await scrollTo(600);
+    await expect.poll(piled).toBe(0);
+  });
+
   for (const width of [390, 820, 1024]) {
     test(`does not scroll sideways at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
