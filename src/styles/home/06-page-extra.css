@@ -46,3 +46,21 @@ html{scroll-padding-top:112px}
 .hp a.skip{position:fixed;left:24px;top:-80px;z-index:200;display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;background:var(--forest);color:#fff;font:500 15px/1 var(--sans);box-shadow:0 0 0 2px var(--glow),0 18px 40px -18px rgba(6,18,14,.6);transition:top .2s}
 .hp a.skip:focus{top:20px;outline:none}
 main#main{display:block}
+
+/* Services autoplay: once the section is in view, the selected service's website preview scrolls top to bottom on its own,
+   a progress line under the tab fills, and when it is full the next service is selected and plays; 05 loops back to 01.
+   Hovering the list or the card pauses it; a click jumps to that service and the play carries on from there. */
+.n-sv7 .sl-row{position:relative}
+.n-sv7 .sl-row .n-pr{position:absolute;left:0;bottom:-1px;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,#1F7A5A,#2FA872 55%,#55CF95);pointer-events:none}
+.n-sv7.n-play .sl-row.on .n-pr{animation:n-sv-pr 6s linear forwards}
+.n-sv7.n-play .sl-row.on.n-long .n-pr{animation-duration:10.5s}
+@keyframes n-sv-pr{from{width:0}to{width:100%}}
+.n-sv7.n-play .sv-pg.fr img{animation:n-sv-scroll 9s cubic-bezier(.45,0,.55,1) .6s both}
+@keyframes n-sv-scroll{from{transform:translateY(0)}to{transform:translateY(calc(-100% + var(--vh)))}}
+.n-sv7.n-play .sv-pg.bk img{animation:n-sv-bk 9s cubic-bezier(.45,0,.55,1) .6s both}
+@keyframes n-sv-bk{from{transform:translateY(var(--off,0px))}to{transform:translateY(calc(var(--off,0px) - 36px))}}
+.n-sv7.n-play .body:hover :is(.n-pr,.sv-pg img){animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.n-sv7 .sl-row .n-pr,.n-sv7 .sv-pg img{animation:none!important}}
+
+/* ours, not on the artboard: keyboard focus in the list or the stage pauses the autoplay too, like hover (WCAG 2.2.2) */
+.n-sv7.n-play .body:has(:focus-visible) :is(.n-pr,.sv-pg img){animation-play-state:paused}

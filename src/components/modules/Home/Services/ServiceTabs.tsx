@@ -13,6 +13,9 @@ type ServiceTabsProps = {
 
 // The tab list and the stage. Only the selected panel is in the DOM, like the design.
 // Arrow keys move between tabs (WAI-ARIA tabs pattern).
+// Autoplay: once the section is in view it gets "n-play"; the CSS then scrolls the selected preview and fills the
+// progress line under its tab, and when the line is full the next service is selected (05 loops back to 01).
+// Hover or keyboard focus pauses it (CSS); with reduced motion there is no animation, so nothing advances.
 export function ServiceTabs({ panels }: ServiceTabsProps) {
   const [selected, setSelected] = useState(0);
   const [scale, setScale] = useState<number>();
@@ -28,6 +31,27 @@ export function ServiceTabs({ panels }: ServiceTabsProps) {
       if (entry) setScale(entry.contentRect.width / SHOWCASE_WIDTH);
     });
     observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // The play class sits on the server-rendered section, which the CSS keys on (.n-sv7.n-play).
+  useEffect(() => {
+    const section = stage.current?.closest<HTMLElement>(".n-sv7");
+    if (!section) return;
+    if (!("IntersectionObserver" in window)) {
+      section.classList.add("n-play");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          section.classList.add("n-play");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
@@ -51,13 +75,16 @@ export function ServiceTabs({ panels }: ServiceTabsProps) {
                 key={tab.name}
                 id={`svc-tab-${i}`}
                 type="button"
-                className={isSelected ? "sl-row on" : "sl-row"}
+                // The first two previews are long pages, so their turn lasts longer (n-long).
+                className={["sl-row", isSelected && "on", i < 2 && "n-long"].filter(Boolean).join(" ")}
                 role="tab"
                 aria-selected={isSelected}
                 aria-controls="svc-panel"
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setSelected(i)}
               >
+                {/* Fills while this service plays; when it is full the next one is selected. */}
+                <span className="n-pr" aria-hidden="true" onAnimationEnd={() => setSelected((current) => (current === i ? cycle(i, 1, count) : current))} />
                 <span className="ix" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
