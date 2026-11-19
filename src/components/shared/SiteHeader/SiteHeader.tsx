@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ROUTES } from "@/lib/routes";
 import { MobileMenu } from "./MobileMenu";
 import { useStickyHeader } from "./useStickyHeader";
@@ -16,6 +17,9 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { stuck, onDark } = useStickyHeader();
+  // The link to the page being shown is marked current (and highlighted by the design's CSS).
+  const pathname = usePathname();
+  const current = (href: string) => (pathname === href ? ("page" as const) : undefined);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const closeMobile = useCallback(() => setMobileOpen(false), []);
 
@@ -49,7 +53,7 @@ export function SiteHeader() {
             </span>
           </Link>
           <nav aria-label="Main">
-            <Link href={ROUTES.home} aria-current="page">
+            <Link href={ROUTES.home} aria-current={current(ROUTES.home)}>
               Home
             </Link>{" "}
             <button
@@ -66,10 +70,18 @@ export function SiteHeader() {
                 </svg>
               </span>
             </button>{" "}
-            <Link href={ROUTES.projects}>Projects</Link>
-            <Link href={ROUTES.reviews}>Reviews</Link>
-            <Link href={ROUTES.about}>About Us</Link>
-            <Link href={ROUTES.contact}>Contact Us</Link>
+            <Link href={ROUTES.projects} aria-current={current(ROUTES.projects)}>
+              Projects
+            </Link>
+            <Link href={ROUTES.reviews} aria-current={current(ROUTES.reviews)}>
+              Reviews
+            </Link>
+            <Link href={ROUTES.about} aria-current={current(ROUTES.about)}>
+              About Us
+            </Link>
+            <Link href={ROUTES.contact} aria-current={current(ROUTES.contact)}>
+              Contact Us
+            </Link>
           </nav>
         </div>
         <div className="r">

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MAIN_NAV, SERVICE_NAV } from "@/content/navigation";
 import { SITE } from "@/content/site";
 import { ROUTES } from "@/lib/routes";
@@ -15,6 +16,7 @@ type MobileMenuProps = {
 // A sheet under the header: main links, the services by group, and the two ways to get in touch.
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
   const panel = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -35,7 +37,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         <ul className="m-main">
           {MAIN_NAV.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} onClick={onClose} aria-current={link.href === ROUTES.home ? "page" : undefined}>
+              <Link href={link.href} onClick={onClose} aria-current={link.href === pathname ? "page" : undefined}>
                 {link.label}
               </Link>
             </li>
