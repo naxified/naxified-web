@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bandOpacity, litWord, oneWayStack, pileOffset, pinProgress, screenOpacity, stackAmount, stagePosition } from "./scrollProgress";
+import { bandOpacity, holdEase, litWindow, litWord, oneWayStack, pileOffset, pinProgress, screenOpacity, stackAmount, stagePosition } from "./scrollProgress";
 
 describe("pinProgress", () => {
   it("runs from 0 at the top of the block to 1 at its end", () => {
@@ -109,5 +109,34 @@ describe("oneWayStack", () => {
 
   it("piles up again once the track has left the viewport at the bottom", () => {
     expect(oneWayStack(1, true, 950, 900)).toEqual({ amount: 1, opened: false });
+  });
+});
+
+describe("holdEase", () => {
+  it("rests on each project for the first and last third of its turn", () => {
+    expect(holdEase(1)).toBe(1);
+    expect(holdEase(1.3)).toBe(1);
+    expect(holdEase(1.7)).toBe(2);
+  });
+
+  it("moves on through the middle third", () => {
+    expect(holdEase(1.5)).toBeCloseTo(1.5);
+    expect(holdEase(1.4)).toBeGreaterThan(1);
+    expect(holdEase(1.4)).toBeLessThan(1.5);
+  });
+
+  it("keeps the last position", () => {
+    expect(holdEase(4)).toBe(4);
+  });
+});
+
+describe("litWindow", () => {
+  it("lights three words at a time", () => {
+    expect(litWindow(5, 31)).toEqual({ from: 5, to: 7 });
+  });
+
+  it("stays inside the statement at its end", () => {
+    expect(litWindow(30, 31)).toEqual({ from: 28, to: 30 });
+    expect(litWindow(0, 2)).toEqual({ from: 0, to: 1 });
   });
 });
