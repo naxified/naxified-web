@@ -87,3 +87,14 @@
     transition: none;
   }
 }
+
+/* ---------- Video Feedback: the cards arrive as one pile and spread into the row on scroll ---------- */
+/* --s (on .vf-view) is how piled they are; the card variables are written by VideoReviewCarousel */
+.vf-view .vf {
+  position: relative;
+  transform-origin: 50% 0;
+  transform: translate(calc(var(--dx, 0px) * var(--s, 0)), calc(var(--dy, 0px) * var(--s, 0))) scale(calc(1 - (1 - var(--sc, 1)) * var(--s, 0)));
+}
+.vf-view .vf:not(.past) {
+  opacity: calc(1 - var(--hide, 0) * var(--s, 0));
+}
