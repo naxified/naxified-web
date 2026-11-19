@@ -39,7 +39,31 @@
 @media (min-width: 1181px) {
   .hp header.g-nav.stuck {
     width: min(1280px, calc(100% - 80px));
-    padding: 0 6px 0 8px;
+    /* a little taller than the artboard's 64px, as asked */
+    height: 72px;
+    padding: 0 8px 0 10px;
+  }
+  .hp header.g-nav.stuck .brand,
+  .hp header.g-nav.stuck nav,
+  .hp header.g-nav.stuck .r,
+  .hp header.g-nav.stuck .n-lk {
+    height: 58px;
+  }
+  .hp header.g-nav.stuck .brand img {
+    height: 23px;
+  }
+  .hp header.g-nav.stuck nav a,
+  .hp header.g-nav.stuck nav .dd,
+  .hp header.g-nav.stuck .r .tl,
+  .hp header.g-nav.stuck .r .btn-sm {
+    height: 48px;
+  }
+  .hp header.g-nav.stuck .r .tl {
+    width: 48px;
+  }
+  /* the services menu opens the same 12px under the taller bar */
+  .hp .g-mm.fx {
+    top: 98px;
   }
   .hp header.g-nav.stuck > div.r {
     margin-left: auto;
