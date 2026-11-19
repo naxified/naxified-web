@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { ROUTES } from "@/lib/routes";
 
 // 3 Combine them: the three combinations clients ask for most, each card with its own small moving picture
@@ -6,6 +7,8 @@ import { ROUTES } from "@/lib/routes";
 export function Combinations() {
   return (
     <section className="zsec zmi">
+      {/* the three cards arrive piled behind the last one and spread into the row on scroll */}
+      <ScrollPile list=".p-fcards" item=".p-fc" anchor="last" peek={{ x: 44, y: 34 }} />
       <div className="zwrap">
         <div className="s-head">
           <div>

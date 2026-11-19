@@ -39,10 +39,10 @@ export function Ecosystem() {
         <div className="eco-cv" style={{ width: W, height: H } as CSSProperties}>
           <svg className="eco-ln" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
             {IN_PATHS.map((d) => (
-              <path key={d} className="ln in" d={d} />
+              <path key={d} className="ln in" d={d} pathLength={100} />
             ))}
             {OUT_PATHS.map((d) => (
-              <path key={d} className="ln out" d={d} />
+              <path key={d} className="ln out" d={d} pathLength={100} />
             ))}
             {/* the lights a call sends along the curves (EcoCall) */}
             {IN_PATHS.map((d) => (
