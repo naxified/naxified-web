@@ -48,12 +48,26 @@ test.describe("Video reviews", () => {
   test("plays on its own while on screen", async ({ page }) => {
     await page.clock.install();
     await page.goto("/");
-    await page.locator(".vf-view").scrollIntoViewIfNeeded();
+    // bring the track high enough for the pile to have spread into the row
+    await scrollPast(page, ".vf-view", -120);
     await page.mouse.move(5, 890);
     const track = page.locator(".vf-trk");
     await expect(track).toHaveClass(/\bp0\b/);
     await page.clock.runFor(6500);
     await expect(track).toHaveClass(/\bp1\b/);
+  });
+
+  test("arrives as a pile and spreads into the row on scroll", async ({ page }) => {
+    await page.goto("/");
+    const view = page.locator(".vf-view");
+    const piled = async () => Number(await view.evaluate((el) => el.style.getPropertyValue("--s")));
+    await scrollPast(page, ".vf-view", -850);
+    await expect.poll(piled).toBe(1);
+    const second = page.locator(".vf").nth(1);
+    expect((await second.boundingBox())!.x).toBeLessThan(200);
+    await scrollPast(page, ".vf-view", -120);
+    await expect.poll(piled).toBe(0);
+    expect((await second.boundingBox())!.x).toBeGreaterThan(800);
   });
 
   test("changes card on a drag without opening the video", async ({ page }) => {
