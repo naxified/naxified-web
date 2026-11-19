@@ -5,12 +5,14 @@ import avatarsA4 from "@/assets/home/avatars/a4.jpg";
 import avatarsA5 from "@/assets/home/avatars/a5.jpg";
 import { SITE } from "@/content/site";
 import { ROUTES } from "@/lib/routes";
+import { HeroLight } from "./HeroLight";
 
 // 1 Hero: breadcrumb, the promise, two ways in and the review proof, on the fluted light ground.
 export function ServicesHero() {
   return (
     <section className="p-hero">
       <div className="p-dawn" aria-hidden="true" />
+      <HeroLight />
       <div className="zwrap p-center">
         <nav className="p-crumb" aria-label="Breadcrumb">
           <Link href={ROUTES.home}>Home</Link>
