@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bandOpacity, litWord, pileOffset, pinProgress, screenOpacity, stackAmount, stagePosition } from "./scrollProgress";
+import { bandOpacity, litWord, oneWayStack, pileOffset, pinProgress, screenOpacity, stackAmount, stagePosition } from "./scrollProgress";
 
 describe("pinProgress", () => {
   it("runs from 0 at the top of the block to 1 at its end", () => {
@@ -87,11 +87,27 @@ describe("stackAmount", () => {
 
 describe("pileOffset", () => {
   it("leaves the top card where it is", () => {
-    expect(pileOffset(0)).toEqual({ dy: -0, scale: 1, hidden: false });
+    expect(pileOffset(0)).toEqual({ dy: -0, scale: 1, dim: 0, hidden: false });
   });
 
   it("lifts and shrinks each card behind it, up to four deep", () => {
-    expect(pileOffset(2)).toEqual({ dy: -36, scale: 0.9, hidden: false });
-    expect(pileOffset(6)).toEqual({ dy: -72, scale: 0.8, hidden: true });
+    expect(pileOffset(2)).toEqual({ dy: -36, scale: 0.9, dim: 0.28, hidden: false });
+    expect(pileOffset(6)).toEqual({ dy: -72, scale: 0.8, dim: 0.56, hidden: true });
+  });
+});
+
+describe("oneWayStack", () => {
+  it("follows the scroll while the pile opens", () => {
+    expect(oneWayStack(0.6, false, 400, 900)).toEqual({ amount: 0.6, opened: false });
+  });
+
+  it("stays in the row after it has opened, even scrolling back up", () => {
+    const opened = oneWayStack(0, false, 150, 900);
+    expect(opened).toEqual({ amount: 0, opened: true });
+    expect(oneWayStack(0.8, opened.opened, 700, 900)).toEqual({ amount: 0, opened: true });
+  });
+
+  it("piles up again once the track has left the viewport at the bottom", () => {
+    expect(oneWayStack(1, true, 950, 900)).toEqual({ amount: 1, opened: false });
   });
 });
