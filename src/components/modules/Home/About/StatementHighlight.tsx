@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { litWord, pinProgress } from "@/lib/scrollProgress";
 
 type StatementHighlightProps = {
   // The statement in order: words, and the photo pills (rendered on the server) between them.
@@ -22,10 +23,7 @@ export function StatementHighlight({ parts }: StatementHighlightProps) {
     const measure = () => {
       frame = 0;
       const rect = section.getBoundingClientRect();
-      const travel = Math.max(1, rect.height - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, -rect.top / travel));
-      // The last tenth of the travel holds the final word before the section scrolls away.
-      setLit(Math.min(wordCount - 1, Math.floor(Math.min(0.9999, progress / 0.9) * wordCount)));
+      setLit(litWord(pinProgress(rect.top, rect.height, window.innerHeight), wordCount));
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure);
