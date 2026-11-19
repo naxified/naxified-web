@@ -9,7 +9,7 @@ import { WorkStagePin } from "./WorkStagePin";
 export function CaseStudies() {
   return (
     <div className="site s-embed">
-      <section className="zsec zpa" id="work" aria-labelledby="wk-h">
+      <section className="zsec zpa ondark" id="work" aria-labelledby="wk-h">
         <div className="zwrap">
           <div className="s-head">
             <div>
