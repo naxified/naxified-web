@@ -1,59 +1,51 @@
-import type { CSSProperties } from "react";
 import { Fragment } from "react";
 import Image from "next/image";
-import { SERVICE_TOOL_GROUPS } from "@/content/services/tools";
+import { DragMarquee } from "@/components/shared/DragMarquee/DragMarquee";
+import { SERVICE_TOOL_ROWS } from "@/content/services/tools";
 
-// Each column's loop, in seconds: different speeds, so the wall never moves in step.
-const SPEEDS = [34, 42, 30, 38];
-
-// 4 Tools: the copy on the left; on the right a wall of the tools, one column per kind of work, each running
-// slowly up or down with soft edges (asked by the client). A column pauses under the pointer, and a tool turns
-// to glass on hover. The columns are decoration; the tools are listed once for screen readers.
+// 4 Tools: the platforms we design, build, grow and automate with, so a client is never locked in. Two rows run
+// in opposite directions (asked by the client); each can be grabbed and pulled, and pauses under the pointer.
 export function ToolsGrid() {
+  const names = SERVICE_TOOL_ROWS.flat().map((tool) => tool.name);
+
   return (
-    <section className="zsec zpa tw">
-      <div className="zwrap tw-in">
-        <div className="tw-copy">
-          <span className="s-tag">
-            <i />
-            Tools
-          </span>
-          <h2 className="s-h2">
-            Built With The Tools<span className="it">You Already Use.</span>
-          </h2>
-          <p className="s-lead">We design in Figma and build on the platform that suits your team, so you are never locked in.</p>
-          <ul className="tw-keys">
-            {SERVICE_TOOL_GROUPS.map((group) => (
-              <li key={group.name}>
-                <span className="tw-dot" aria-hidden="true" />
-                <b>{group.name}</b>
-                <span>{group.tools.map((tool) => tool.name).join(", ")}</span>
-              </li>
-            ))}
-          </ul>
+    <section className="zsec zpa">
+      <div className="zwrap">
+        <div className="s-head">
+          <div>
+            <span className="s-tag">
+              <i />
+              Tools
+            </span>
+            <h2 className="s-h2">
+              Built With The Tools<span className="it">You Already Use.</span>
+            </h2>
+          </div>
+          <div className="zr">
+            <p className="s-lead">We design in Figma and build on the platform that suits your team, so you are never locked in.</p>
+          </div>
         </div>
-        <div className="tw-wall" aria-hidden="true">
-          {SERVICE_TOOL_GROUPS.map((group, c) => (
-            <div className={c % 2 ? "tw-col down" : "tw-col"} key={group.name} style={{ "--dur": `${SPEEDS[c] ?? 36}s` } as CSSProperties}>
-              <span className="tw-h">{group.name}</span>
-              <div className="tw-mask">
-                {/* the column twice over, so the loop runs on the second copy */}
-                <div className="tw-trk">
-                  {[0, 1].map((copy) => (
-                    <Fragment key={copy}>
-                      {group.tools.map((tool) => (
-                        <div className="p-tc" key={`${copy}-${tool.name}`}>
-                          <Image src={tool.logo} alt="" width={36} height={36} draggable={false} />
-                          <span>{tool.name}</span>
-                        </div>
-                      ))}
-                    </Fragment>
+      </div>
+      {/* the running rows are decoration; the same tools are listed once for screen readers */}
+      <p className="sr-only">Tools we use: {names.join(", ")}.</p>
+      <div className="p-tmq" aria-hidden="true">
+        {SERVICE_TOOL_ROWS.map((row, r) => (
+          <DragMarquee key={r} className={r % 2 ? "p-tmr r" : "p-tmr"}>
+            {/* the row twice over, so the loop runs on the second copy */}
+            <div className="trk">
+              {[0, 1].map((copy) => (
+                <Fragment key={copy}>
+                  {row.map((tool) => (
+                    <div className="p-tc" key={`${copy}-${tool.name}`}>
+                      <Image src={tool.logo} alt="" width={34} height={34} draggable={false} />
+                      <span>{tool.name}</span>
+                    </div>
                   ))}
-                </div>
-              </div>
+                </Fragment>
+              ))}
             </div>
-          ))}
-        </div>
+          </DragMarquee>
+        ))}
       </div>
     </section>
   );
