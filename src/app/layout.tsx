@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SmoothScroll } from "@/components/shared/SmoothScroll/SmoothScroll";
 import { SITE } from "@/content/site";
 import { getEnv } from "@/env";
 import { instrumentSans } from "@/lib/fonts";
@@ -26,7 +27,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={instrumentSans.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SmoothScroll />
+      </body>
     </html>
   );
 }
