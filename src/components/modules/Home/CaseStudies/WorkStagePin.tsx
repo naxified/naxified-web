@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { bandOpacity, pinProgress, screenOpacity, stagePosition } from "@/lib/scrollProgress";
 
 type WorkStagePinProps = { children: ReactNode };
 
@@ -24,20 +25,13 @@ export function WorkStagePin({ children }: WorkStagePinProps) {
 
     const measure = () => {
       frame = 0;
-      const travel = Math.max(1, root.offsetHeight - stage.offsetHeight);
-      const progress = Math.min(1, Math.max(0, -root.getBoundingClientRect().top / travel));
-      // A short hold at both ends, so the first and the last project sit still for a moment.
-      const p = Math.min(1, Math.max(0, progress * 1.12 - 0.06)) * (cards.length - 1);
+      const p = stagePosition(pinProgress(root.getBoundingClientRect().top, root.offsetHeight, stage.offsetHeight), cards.length);
       root.style.setProperty("--p", p.toFixed(4));
-      cards.forEach((card, i) => card.style.setProperty("--io", Math.max(0, 1 - Math.abs(p - i) * 1.5).toFixed(3)));
+      cards.forEach((card, i) => card.style.setProperty("--io", screenOpacity(p, i).toFixed(3)));
       const box = stage.getBoundingClientRect();
       texts.forEach((text) => {
         const r = text.getBoundingClientRect();
-        const y = (r.top + r.height / 2 - box.top) / box.height;
-        let o = 1;
-        if (y < 0.2) o = 0.12 + Math.max(0, (y - 0.04) / 0.16) * 0.88;
-        else if (y > 0.6) o = 1 - Math.min(1, (y - 0.6) / 0.16) * 0.84;
-        text.style.setProperty("--o", Math.max(0.12, Math.min(1, o)).toFixed(3));
+        text.style.setProperty("--o", bandOpacity((r.top + r.height / 2 - box.top) / box.height).toFixed(3));
       });
     };
     const schedule = () => {
