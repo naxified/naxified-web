@@ -9,7 +9,10 @@ test.describe("Services overview", () => {
     await expect(services).toHaveCount(7);
     await expect(services.first()).toHaveAttribute("href", "/services/website-ui-ux-design");
     await expect(page.locator(".p-fc")).toHaveCount(3);
-    await expect(page.locator(".p-tools > div")).toHaveCount(11);
+    // two running rows of 13 tools, each drawn twice for the loop
+    await expect(page.locator(".p-tmr")).toHaveCount(2);
+    await expect(page.locator(".p-tc")).toHaveCount(52);
+    await expect(page.getByText(/Tools we use: Figma, .*TypeScript/)).toBeAttached();
     await expect(page.getByRole("button", { name: /How much does a project cost\?/ })).toHaveAttribute("aria-expanded", "true");
   });
 
