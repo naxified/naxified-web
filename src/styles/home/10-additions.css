@@ -643,3 +643,14 @@
   color: var(--night);
   background: var(--glow);
 }
+
+/* ---------- Marquees stay full on wide screens (asked by the client: an empty end showed at 1920px) ----------
+   The hero's client logos now run three sets (Hero.tsx); each loop still moves one set. */
+.g-marq .trk {
+  animation-name: g-marq3;
+}
+@keyframes g-marq3 {
+  to {
+    transform: translateX(calc(-100% / 3));
+  }
+}

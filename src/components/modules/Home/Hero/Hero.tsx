@@ -284,6 +284,21 @@ export function Hero() {
               <Image sizes="48px" src={clientsLaupSocial} alt="" style={{ height: "30px" }} />
               <Image sizes="50px" src={clientsCrest} alt="" style={{ height: "30px" }} />
             </div>
+            <div className="set" aria-hidden="true">
+              <Image sizes="50px" src={clientsFluffyPuppy} alt="" style={{ height: "50px" }} />
+              <Image sizes="107px" src={clientsFerranti} alt="" style={{ height: "36px" }} />
+              <Image sizes="46px" src={clientsDavidsBarbershop} alt="" style={{ height: "42px" }} />
+              <Image sizes="48px" src={clientsLiDanceForce} alt="" style={{ height: "48px" }} />
+              <Image sizes="127px" src={clientsRamidara} alt="" style={{ height: "32px" }} />
+              <Image sizes="43px" src={clientsPartyRentals} alt="" style={{ height: "42px" }} />
+              <Image sizes="92px" src={clientsCmWholesale} alt="" style={{ height: "40px" }} />
+              <Image sizes="50px" src={clientsKeturahHamilton} alt="" style={{ height: "50px" }} />
+              <Image sizes="157px" src={clientsA2zEcomm} alt="" style={{ height: "24px" }} />
+              <Image sizes="38px" src={clientsAv} alt="" style={{ height: "26px" }} />
+              <Image sizes="109px" src={clientsRecoveryLounge} alt="" style={{ height: "32px" }} />
+              <Image sizes="48px" src={clientsLaupSocial} alt="" style={{ height: "30px" }} />
+              <Image sizes="50px" src={clientsCrest} alt="" style={{ height: "30px" }} />
+            </div>
           </div>
         </div>
       </div>
