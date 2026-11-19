@@ -353,3 +353,13 @@
     justify-content: space-between;
   }
 }
+
+/* ---------- Video Feedback: cards as tall as their content (asked by the client) ----------
+   The canvas cards are 580px; the longest quote needs about 475px, so the rest was an empty band above the
+   name. 490px on desktop; the tablet and phone heights in 08-responsive stay. */
+@media (min-width: 1024px) {
+  .vf,
+  .vf.wide {
+    height: 490px;
+  }
+}
