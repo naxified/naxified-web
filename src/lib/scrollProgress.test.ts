@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   bandOpacity,
+  collapseProgress,
+  landingProgress,
+  lerp,
   litWindow,
   litWord,
   oneWayStack,
@@ -150,5 +153,41 @@ describe("tabAtScroll", () => {
   it("handles an empty list or no pin", () => {
     expect(tabAtScroll(100, 1800, 0)).toBe(0);
     expect(tabAtScroll(100, 0, 5)).toBe(0);
+  });
+});
+
+describe("collapseProgress", () => {
+  it("is open until the group's bottom rises past the start", () => {
+    expect(collapseProgress(800, 560, 180)).toBe(0);
+    expect(collapseProgress(560, 560, 180)).toBe(0);
+  });
+
+  it("is a card once the bottom reaches the dock", () => {
+    expect(collapseProgress(180, 560, 180)).toBe(1);
+    expect(collapseProgress(-400, 560, 180)).toBe(1);
+  });
+
+  it("collapses in step with the scroll", () => {
+    expect(collapseProgress(370, 560, 180)).toBeCloseTo(0.5);
+  });
+
+  it("does not divide by zero", () => {
+    expect(collapseProgress(100, 180, 180)).toBe(1);
+    expect(collapseProgress(300, 180, 180)).toBe(0);
+  });
+});
+
+describe("landingProgress", () => {
+  it("eases the cards from the dock into the diagram", () => {
+    expect(landingProgress(900, 760, 260)).toBe(0);
+    expect(landingProgress(510, 760, 260)).toBeCloseTo(0.5);
+    expect(landingProgress(200, 760, 260)).toBe(1);
+  });
+});
+
+describe("lerp", () => {
+  it("moves a point part of the way", () => {
+    expect(lerp(100, 300, 0.25)).toBe(150);
+    expect(lerp(100, 300, 1)).toBe(300);
   });
 });
