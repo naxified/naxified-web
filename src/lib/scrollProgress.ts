@@ -71,3 +71,11 @@ export function litWindow(index: number, words: number, size = 3): { from: numbe
   const from = Math.max(0, Math.min(index, words - size));
   return { from, to: Math.min(words, from + size) - 1 };
 }
+
+// Services: while the tabs are pinned, which service the page scroll has reached. `pinned` is how far the
+// pinned block has been scrolled (px) over `travel` px of pin; each service gets an equal share.
+export function tabAtScroll(pinned: number, travel: number, count: number): number {
+  if (count <= 0 || travel <= 0) return 0;
+  const progress = Math.min(0.9999, Math.max(0, pinned / travel));
+  return Math.floor(progress * count);
+}

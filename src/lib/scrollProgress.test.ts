@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { bandOpacity, holdEase, litWindow, litWord, oneWayStack, pileOffset, pinProgress, screenOpacity, stackAmount, stagePosition } from "./scrollProgress";
+import {
+  bandOpacity,
+  holdEase,
+  litWindow,
+  litWord,
+  oneWayStack,
+  pileOffset,
+  pinProgress,
+  screenOpacity,
+  stackAmount,
+  stagePosition,
+  tabAtScroll,
+} from "./scrollProgress";
 
 describe("pinProgress", () => {
   it("runs from 0 at the top of the block to 1 at its end", () => {
@@ -138,5 +150,24 @@ describe("litWindow", () => {
   it("stays inside the statement at its end", () => {
     expect(litWindow(30, 31)).toEqual({ from: 28, to: 30 });
     expect(litWindow(0, 2)).toEqual({ from: 0, to: 1 });
+  });
+});
+
+describe("tabAtScroll", () => {
+  it("gives each service an equal share of the pin", () => {
+    expect(tabAtScroll(0, 1800, 5)).toBe(0);
+    expect(tabAtScroll(359, 1800, 5)).toBe(0);
+    expect(tabAtScroll(360, 1800, 5)).toBe(1);
+    expect(tabAtScroll(1500, 1800, 5)).toBe(4);
+  });
+
+  it("stays on the first and last service outside the pin", () => {
+    expect(tabAtScroll(-300, 1800, 5)).toBe(0);
+    expect(tabAtScroll(5000, 1800, 5)).toBe(4);
+  });
+
+  it("handles an empty list or no pin", () => {
+    expect(tabAtScroll(100, 1800, 0)).toBe(0);
+    expect(tabAtScroll(100, 0, 5)).toBe(0);
   });
 });
