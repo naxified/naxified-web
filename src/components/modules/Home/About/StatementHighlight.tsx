@@ -40,7 +40,9 @@ export function StatementHighlight({ parts }: StatementHighlightProps) {
     };
   }, [wordCount]);
 
-  let word = -1;
+  // Each part's word number (for a pill, the number of the word before it).
+  const wordIndex = parts.map((_, i) => parts.slice(0, i + 1).filter((part) => typeof part === "string").length - 1);
+
   return (
     <p className="big" ref={para}>
       {parts.map((part, i) => {
@@ -53,10 +55,9 @@ export function StatementHighlight({ parts }: StatementHighlightProps) {
             </Fragment>
           );
         }
-        word += 1;
         return (
           <Fragment key={i}>
-            <span className={word === lit ? "n-w on" : "n-w"}>{part}</span>
+            <span className={wordIndex[i] === lit ? "n-w on" : "n-w"}>{part}</span>
             {space}
           </Fragment>
         );
