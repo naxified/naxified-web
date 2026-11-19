@@ -72,17 +72,16 @@ describe("bandOpacity", () => {
 describe("stackAmount", () => {
   it("keeps the cards in one pile while the track is low in the viewport", () => {
     expect(stackAmount(900, 900)).toBe(1);
-    expect(stackAmount(810, 900)).toBe(1);
+    expect(stackAmount(675, 900)).toBe(1);
   });
 
-  it("spreads them into the row once the track has risen", () => {
-    expect(stackAmount(315, 900)).toBeCloseTo(0);
+  it("spreads them into the row once the track has risen to a fifth", () => {
+    expect(stackAmount(180, 900)).toBe(0);
     expect(stackAmount(-200, 900)).toBe(0);
   });
 
-  it("eases between the two", () => {
-    const half = stackAmount(562.5, 900);
-    expect(half).toBeCloseTo(0.125);
+  it("is half spread halfway", () => {
+    expect(stackAmount(427.5, 900)).toBeCloseTo(0.5);
   });
 });
 

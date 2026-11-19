@@ -34,12 +34,12 @@ export function bandOpacity(y: number): number {
   return clamp(o, 0.12, 1);
 }
 
-// Video reviews: how stacked the cards are, 1 (one pile) while the track is low in the viewport and 0 (the
-// row) once its top has risen to a third of the way down. Eased, so the cards settle softly into the row.
-// `top` is the track's top relative to the viewport.
+// Video reviews: how stacked the cards are, 1 (one pile) until the track's top has risen to three quarters of
+// the viewport and 0 (the row) once it reaches a fifth. Smoothstep, so the pile lifts off gently and the
+// cards settle softly into the row. `top` is the track's top relative to the viewport.
 export function stackAmount(top: number, viewportHeight: number): number {
-  const spread = clamp((viewportHeight * 0.9 - top) / (viewportHeight * 0.55));
-  return Math.pow(1 - spread, 3);
+  const spread = clamp((viewportHeight * 0.75 - top) / (viewportHeight * 0.55));
+  return 1 - spread * spread * (3 - 2 * spread);
 }
 
 // Where the k-th card behind the current one sits in the pile: a little higher and smaller each, so the
