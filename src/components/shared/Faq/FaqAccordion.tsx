@@ -6,7 +6,8 @@ import type { FaqItem } from "@/content/home/faq";
 type FaqAccordionProps = { items: FaqItem[] };
 
 // One answer open at a time; the first is open on load, like the design. Clicking the open
-// question closes it.
+// question closes it. Every answer stays in the page so it can slide open and shut (CSS); a closed one is
+// inert, so it is out of the tab order and hidden from screen readers.
 export function FaqAccordion({ items }: FaqAccordionProps) {
   const [open, setOpen] = useState(0);
 
@@ -21,17 +22,14 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                 <span className="qn">{String(i + 1).padStart(2, "0")}</span>
                 {item.question}
               </span>
-              <i>
-                <svg className="ico" aria-hidden="true">
-                  <use href={isOpen ? "#i-minus" : "#i-plus"} />
-                </svg>
-              </i>
+              {/* a plus whose upright bar turns away to leave a minus */}
+              <i className="pm" aria-hidden="true" />
             </button>
-            {isOpen && (
-              <p className="a" id={`faq-a-${i}`}>
-                {item.answer}
-              </p>
-            )}
+            <div className="aw" id={`faq-a-${i}`} inert={!isOpen}>
+              <div>
+                <p className="a">{item.answer}</p>
+              </div>
+            </div>
           </div>
         );
       })}
