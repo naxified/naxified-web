@@ -100,10 +100,24 @@
   gap: 14px;
   width: max-content;
   padding-right: 14px;
-  animation: rwL 60s linear infinite;
+  animation: tmL 60s linear infinite;
 }
 .p-tmr.r .trk {
-  animation: rwR 66s linear infinite;
+  animation: tmR 66s linear infinite;
+}
+/* each loop moves one copy of the row; the row holds --k copies (ToolsGrid) so wide screens never see its end */
+@keyframes tmL {
+  to {
+    transform: translateX(calc(-100% / var(--k, 2)));
+  }
+}
+@keyframes tmR {
+  from {
+    transform: translateX(calc(-100% / var(--k, 2)));
+  }
+  to {
+    transform: none;
+  }
 }
 .p-tmr:hover .trk {
   animation-play-state: paused;

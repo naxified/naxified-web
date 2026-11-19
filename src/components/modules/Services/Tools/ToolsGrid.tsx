@@ -1,7 +1,10 @@
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import { DragMarquee } from "@/components/shared/DragMarquee/DragMarquee";
 import { SERVICE_TOOL_ROWS } from "@/content/services/tools";
+
+// How many times each row repeats: one copy of a row is about 1600px, so four keep it full at 2560px.
+const COPIES = 4;
 
 // 4 Tools: the platforms we design, build, grow and automate with, so a client is never locked in. Two rows run
 // in opposite directions (asked by the client); each can be grabbed and pulled, and pauses under the pointer.
@@ -30,10 +33,10 @@ export function ToolsGrid() {
       <p className="sr-only">Tools we use: {names.join(", ")}.</p>
       <div className="p-tmq" aria-hidden="true">
         {SERVICE_TOOL_ROWS.map((row, r) => (
-          <DragMarquee key={r} className={r % 2 ? "p-tmr r" : "p-tmr"}>
-            {/* the row twice over, so the loop runs on the second copy */}
+          <DragMarquee key={r} className={r % 2 ? "p-tmr r" : "p-tmr"} style={{ "--k": String(COPIES) } as CSSProperties}>
+            {/* the row COPIES times over, so it stays full on screens up to 2560px wide while the loop runs */}
             <div className="trk">
-              {[0, 1].map((copy) => (
+              {Array.from({ length: COPIES }, (_, copy) => copy).map((copy) => (
                 <Fragment key={copy}>
                   {row.map((tool) => (
                     <div className="p-tc" key={`${copy}-${tool.name}`}>
