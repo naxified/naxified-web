@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type HTMLAttributes, type PointerEvent, type ReactNode } from "react";
+import { isDrag, wrapTime } from "@/lib/drag";
 
 type DragMarqueeProps = {
   // The marquee's own container class (its CSS animates the .trk inside it).
@@ -8,9 +9,6 @@ type DragMarqueeProps = {
   style?: CSSProperties;
   children: ReactNode;
 } & Pick<HTMLAttributes<HTMLDivElement>, "role" | "aria-label" | "aria-hidden">;
-
-// Below this a press is a click, above it a drag.
-const DRAG_PX = 6;
 
 type Drag = { id: number; x: number; dx: number; animation: Animation; start: number; pxPerMs: number; duration: number };
 
@@ -45,18 +43,18 @@ export function DragMarquee({ className, style, children, ...aria }: DragMarquee
     const d = drag.current;
     if (!d || d.id !== event.pointerId) return;
     d.dx = event.clientX - d.x;
-    if (!dragging && Math.abs(d.dx) > DRAG_PX) {
+    if (!dragging && isDrag(d.dx)) {
       setDragging(true);
       box.current?.setPointerCapture(event.pointerId);
     }
-    if (Math.abs(d.dx) > DRAG_PX) d.animation.currentTime = (((d.start + d.dx / d.pxPerMs) % d.duration) + d.duration) % d.duration;
+    if (isDrag(d.dx)) d.animation.currentTime = wrapTime(d.start + d.dx / d.pxPerMs, d.duration);
   };
 
   const endDrag = (event: PointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     if (!d || d.id !== event.pointerId) return;
     drag.current = null;
-    if (Math.abs(d.dx) <= DRAG_PX) return;
+    if (!isDrag(d.dx)) return;
     // A drag is not a click on whatever sits under the pointer.
     box.current?.addEventListener("click", (click) => click.preventDefault(), { capture: true, once: true });
     setDragging(false);
