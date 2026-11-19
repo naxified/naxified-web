@@ -113,3 +113,10 @@
     top: 27%;
   }
 }
+/* the phone and tablet stage is shorter (38% of the screen), so the wheel shrinks with the card */
+@media (max-width: 900px) {
+  .nw-card {
+    top: 10%;
+    transform-origin: calc(50% + 880px) 50%;
+  }
+}
