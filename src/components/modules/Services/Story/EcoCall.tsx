@@ -7,6 +7,8 @@ const EVERY = 3400;
 const IN = 800;
 const RING = 700;
 const OUT = 800;
+// How long the diagram takes to draw itself after the groups land, before the first call.
+const REVEAL = 2200;
 
 // The diagram's "call" (asked by the client): one at a time, a light runs from one group along its curve into
 // the hub, the hub rings once, and the light runs out to one tool, which lights up. Groups take turns and the
@@ -27,6 +29,8 @@ export function EcoCall() {
     if (!flowsIn.length || !flowsOut.length || !tools.length) return;
 
     let visible = false;
+    // when the diagram finished landing; the first call waits for it to draw itself (see the CSS reveal)
+    let landedAt = 0;
     let timer = 0;
     let call = 0;
     const flow = (path: SVGPathElement | undefined, delay: number, duration: number) =>
@@ -52,7 +56,10 @@ export function EcoCall() {
     };
 
     const ring1 = () => {
-      const ready = visible && (!story?.classList.contains("live") || eco.classList.contains("landed"));
+      const landed = !story?.classList.contains("live") || eco.classList.contains("landed");
+      if (!landed) landedAt = 0;
+      else if (!landedAt) landedAt = performance.now();
+      const ready = visible && landed && performance.now() - landedAt > REVEAL;
       if (ready) {
         const group = call % cards.length;
         // walk the tools in a spread order, so consecutive calls land in different rows
