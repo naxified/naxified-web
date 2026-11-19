@@ -54,3 +54,25 @@
     transition: none;
   }
 }
+
+/* ---------- Recent Work and Reviews: the running rows can be grabbed and pulled either way ---------- */
+:is(.rw-kw, .rw-dv, .rv-row) {
+  cursor: grab;
+  touch-action: pan-y;
+}
+:is(.rw-kw, .rw-dv, .rv-row) :is(img, a) {
+  -webkit-user-drag: none;
+}
+:is(.rw-kw, .rw-dv, .rv-row).dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+:is(.rw-kw, .rw-dv, .rv-row).dragging .trk {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.rw-kw, .rw-dv, .rv-row) {
+    cursor: auto;
+    touch-action: auto;
+  }
+}
