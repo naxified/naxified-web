@@ -98,3 +98,18 @@
 .vf-view .vf:not(.past) {
   opacity: calc(1 - var(--hide, 0) * var(--s, 0));
 }
+
+/* ---------- Selected Work: one screen at a time, like the client's reference (outcrowd.io "stages") ----------
+   The canvas wheel was small (24deg steps round a point 150% across the card), so the next blank screen swung
+   over the current one at rest. On a much larger wheel (20deg steps round a point 1460px to the right of the
+   card's centre) the screens sit a card's height plus a gap apart: at rest only the current screen shows,
+   the next one just peeks in below, and they still swing through one another while the page scrolls. */
+.nw-card {
+  transform-origin: calc(50% + 1460px) 50%;
+  transform: rotate(calc(-4deg + (var(--p) - var(--i, 0)) * 20deg));
+}
+@media (min-width: 901px) {
+  .nw-card {
+    top: 27%;
+  }
+}
