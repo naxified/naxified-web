@@ -24,9 +24,11 @@ test.describe("Services overview", () => {
     expect(graph["@graph"].map((thing: { "@type": string }) => thing["@type"])).toEqual(["BreadcrumbList", "FAQPage"]);
   });
 
-  test("marks no main link current, and Home only on Home", async ({ page }) => {
+  test("marks Services current on /services, and Home only on Home", async ({ page }) => {
     await page.goto("/services");
-    await expect(page.getByRole("navigation", { name: "Main" }).locator('[aria-current="page"]')).toHaveCount(0);
+    const current = page.getByRole("navigation", { name: "Main" }).locator('[aria-current="page"]');
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveText("Services");
     await page.goto("/");
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
   });
