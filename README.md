@@ -39,24 +39,25 @@ The `Dockerfile` builds the standalone server. In Coolify: new resource, this Gi
 
 ## Automatic redeploy (staging)
 
-Every push to `feat/home-page` builds the image on GitHub (`image` workflow) and then, in its `deploy` job,
-logs in to the VPS with a deploy-only SSH key and restarts the `naxified-web` container on the new image.
-The key's `authorized_keys` line forces one command, so it can do nothing else on the server. One-time setup:
+Every push to `feat/home-page` builds the image on GitHub (`image` workflow); its `deploy` job then logs in to
+the VPS with a deploy-only SSH key and waits for `/api/health`. On the VPS that key's `authorized_keys` line
+forces one command, `/opt/naxified-web/bin/redeploy.sh` (pull, restart `naxified-web`, check the gateway), so
+it can do nothing else on the server.
 
-1. On the VPS, make the key and allow it to run only the redeploy:
+The site goes through the gateway nginx of another project (`hatim_backend-nginx-1`). Every hatim deploy
+restores that project's own compose file and recreates the gateway, which drops anything added to it. So
+naxified never edits hatim's files: `deploy/vps/naxified-gateway.sh`, run every minute by a systemd timer and
+after each redeploy, copies naxified's server block into the running gateway when it is missing and reloads
+it, only if `nginx -t` passes (otherwise it takes the block out again). After a hatim deploy the site is back
+within a minute, and the other sites are never touched.
 
-   ```bash
-   ssh-keygen -t ed25519 -N "" -C github-deploy-naxified-web -f /root/naxified-deploy
-   echo "restrict,command=\"cd /opt/naxified-web && docker compose pull -q && docker compose up -d\" $(cat /root/naxified-deploy.pub)" >> /root/.ssh/authorized_keys
-   echo "187.127.124.251 $(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"
-   ```
-
-2. In GitHub, Settings → Secrets and variables → Actions, add `VPS_HOST` (`187.127.124.251`), `VPS_USER`
-   (`root`), `VPS_KNOWN_HOSTS` (the line the last command printed), `VPS_SSH_KEY` (the whole content of
-   `/root/naxified-deploy`) and, if SSH is not on port 22, `VPS_PORT`. Then delete the private key on the
-   VPS: `rm /root/naxified-deploy`.
-
-Until those secrets exist the job skips itself. After a redeploy it waits for `/api/health` to answer.
+One-time setup, as root on the VPS: paste `deploy/vps/install.sh` whole. It installs the guard and the
+redeploy command, starts the timer, brings the site back, and makes a new deploy key without printing it.
+Then, yourself (not through any assistant): copy `cat /root/naxified-deploy` into the `VPS_SSH_KEY` secret,
+and only after that `rm /root/naxified-deploy`. The other secrets: `VPS_HOST` (`187.127.124.251`),
+`VPS_USER` (`root`), `VPS_KNOWN_HOSTS` (the output of
+`echo "187.127.124.251 $(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"`). Edit the scripts next to
+`install.sh`, then regenerate it, so they stay the same.
 
 ## Content (Sanity)
 
