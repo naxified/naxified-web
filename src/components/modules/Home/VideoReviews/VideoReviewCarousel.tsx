@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { VideoReview } from "@/content/home/videoReviews";
 import { cycle } from "@/lib/cycle";
 import { isDrag, swipeStep } from "@/lib/drag";
+import { pileOffset, stackAmount } from "@/lib/scrollProgress";
 
 type VideoReviewCarouselProps = {
   // Label, heading and intro, rendered on the server.
@@ -18,6 +19,7 @@ const AUTOPLAY_MS = 6000;
 
 // The arrows sit in the section head and the track below it, so both live in this one client part.
 // The track slides by one card per click (CSS class p0..pN) and wraps at the ends.
+// The cards arrive as one pile on the current card and spread into the row as the page scrolls them up.
 // It also plays on its own while it is on screen (paused on hover, keyboard focus or a drag, and never
 // with reduced motion), and the cards can be dragged with a mouse or swiped on a touch screen.
 export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCarouselProps) {
@@ -46,7 +48,9 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
     let timer: number | undefined;
     const arm = () => {
       window.clearTimeout(timer);
-      if (visible && !document.hidden && !el.matches(":has(:focus-visible)")) timer = window.setTimeout(() => move(1, false), AUTOPLAY_MS);
+      if (visible && !document.hidden && !el.matches(":has(:focus-visible)"))
+        // while the cards are still piled up, wait for them to spread before moving on
+        timer = window.setTimeout(() => (el.dataset.piled === "true" ? arm() : move(1, false)), AUTOPLAY_MS);
     };
     const observer = new IntersectionObserver(([entry]) => {
       visible = Boolean(entry?.isIntersecting);
@@ -64,6 +68,45 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
       el.removeEventListener("focusout", arm);
     };
   }, [position, hovered, dragging, move]);
+
+  // The pile. --s on the track's box is how piled the cards are (1 one pile, 0 the row); each card from the
+  // current one on gets the way back to the current card (--dx) and its place in the pile (--dy, --sc,
+  // --hide). The CSS mixes them by --s. Written straight to the elements once per frame, no re-render.
+  useEffect(() => {
+    const el = view.current;
+    const trk = track.current;
+    if (!el || !trk) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cards = [...trk.children] as HTMLElement[];
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const s = reduce ? 0 : stackAmount(el.getBoundingClientRect().top, window.innerHeight);
+      el.style.setProperty("--s", s.toFixed(4));
+      el.dataset.piled = String(s > 0.01);
+      const home = cards[position]?.offsetLeft ?? 0;
+      cards.forEach((card, i) => {
+        const k = i - position;
+        const pile = pileOffset(k);
+        card.style.setProperty("--dx", k < 0 ? "0px" : `${home - card.offsetLeft}px`);
+        card.style.setProperty("--dy", k < 0 ? "0px" : `${pile.dy}px`);
+        card.style.setProperty("--sc", k < 0 ? "1" : String(pile.scale));
+        card.style.setProperty("--hide", k >= 0 && pile.hidden ? "1" : "0");
+        card.style.zIndex = String(cards.length - Math.abs(k));
+      });
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [position]);
 
   // Drag and swipe. The finger offset goes on the CSS translate property, which stacks on the
   // transform the position classes set, so the track follows the pointer from wherever it is.
