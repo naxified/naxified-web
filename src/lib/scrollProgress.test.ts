@@ -1,0 +1,70 @@
+import { describe, expect, it } from "vitest";
+import { bandOpacity, litWord, pinProgress, screenOpacity, stagePosition } from "./scrollProgress";
+
+describe("pinProgress", () => {
+  it("runs from 0 at the top of the block to 1 at its end", () => {
+    expect(pinProgress(0, 1700, 900)).toBe(0);
+    expect(pinProgress(-400, 1700, 900)).toBe(0.5);
+    expect(pinProgress(-800, 1700, 900)).toBe(1);
+  });
+
+  it("stays within 0 and 1 before and after the block", () => {
+    expect(pinProgress(300, 1700, 900)).toBe(0);
+    expect(pinProgress(-5000, 1700, 900)).toBe(1);
+  });
+
+  it("does not divide by zero when the block is no taller than the viewport", () => {
+    expect(pinProgress(-10, 900, 900)).toBe(1);
+  });
+});
+
+describe("litWord", () => {
+  it("lights the first word before any scroll", () => {
+    expect(litWord(0, 31)).toBe(0);
+  });
+
+  it("reaches the last word at nine tenths and holds it", () => {
+    expect(litWord(0.9, 31)).toBe(30);
+    expect(litWord(1, 31)).toBe(30);
+  });
+
+  it("moves through the words in order", () => {
+    expect(litWord(0.45, 31)).toBe(15);
+  });
+
+  it("handles an empty statement", () => {
+    expect(litWord(0.5, 0)).toBe(0);
+  });
+});
+
+describe("stagePosition", () => {
+  it("holds the first project for a moment, then runs to the last", () => {
+    expect(stagePosition(0, 5)).toBe(0);
+    expect(stagePosition(0.05, 5)).toBe(0);
+    expect(stagePosition(0.5, 5)).toBeCloseTo(2);
+    expect(stagePosition(0.95, 5)).toBe(4);
+  });
+});
+
+describe("screenOpacity", () => {
+  it("is full at the screen's turn and gone two thirds of a turn away", () => {
+    expect(screenOpacity(2, 2)).toBe(1);
+    expect(screenOpacity(2.5, 2)).toBeCloseTo(0.25);
+    expect(screenOpacity(3, 2)).toBe(0);
+  });
+});
+
+describe("bandOpacity", () => {
+  it("is bright in the middle band", () => {
+    expect(bandOpacity(0.2)).toBe(1);
+    expect(bandOpacity(0.4)).toBe(1);
+    expect(bandOpacity(0.6)).toBe(1);
+  });
+
+  it("fades towards the top and bottom but never disappears", () => {
+    expect(bandOpacity(0.12)).toBeCloseTo(0.56);
+    expect(bandOpacity(0)).toBe(0.12);
+    expect(bandOpacity(0.68)).toBeCloseTo(0.58);
+    expect(bandOpacity(1)).toBeCloseTo(0.16);
+  });
+});
