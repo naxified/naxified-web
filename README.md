@@ -55,13 +55,15 @@ Without it, content still refreshes within an hour.
 
 ## Where things live
 
-| Path                           | What                                                                                       |
-| ------------------------------ | ------------------------------------------------------------------------------------------ |
-| `src/app/`                     | Routes and metadata files (sitemap, robots, manifest, icons, share image)                  |
-| `src/components/modules/Home/` | One folder per Home section                                                                |
-| `src/components/shared/`       | Header, footer, icon sprite, JSON-LD                                                       |
-| `src/content/`                 | Copy and data (FAQ, reviews, services, contact details). Sanity replaces these files later |
-| `src/styles/home/`             | The Home design stylesheet, ported from the canvas                                         |
-| `src/assets/`                  | Images, imported by components and optimised by `next/image`                               |
+| Path                               | What                                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------------------------ |
+| `src/app/`                         | Routes and metadata files (sitemap, robots, manifest, icons, share image)                  |
+| `src/components/modules/Home/`     | One folder per Home section                                                                |
+| `src/components/shared/`           | Header, footer, icon sprite, JSON-LD                                                       |
+| `src/content/`                     | Copy and data (FAQ, reviews, services, contact details). Sanity replaces these files later |
+| `src/styles/home/`                 | The Home design stylesheet, ported from the canvas                                         |
+| `src/styles/home/10-additions.css` | Changes the client asked for on top of the canvas                                          |
+| `src/lib/scrollProgress.ts`        | Pinned-section scroll maths (About highlight, Selected Work stage), unit-tested            |
+| `src/assets/`                      | Images, imported by components and optimised by `next/image`                               |
 
 Project rules for people and agents are in [`AGENTS.md`](AGENTS.md).
