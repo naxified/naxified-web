@@ -41,3 +41,43 @@ test.describe("Pinned sections", () => {
     expect(Number(await page.locator(".nw-pin").evaluate((el) => el.style.getPropertyValue("--p")))).toBe(4);
   });
 });
+
+test.describe("Video reviews", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("plays on its own while on screen", async ({ page }) => {
+    await page.clock.install();
+    await page.goto("/");
+    await page.locator(".vf-view").scrollIntoViewIfNeeded();
+    await page.mouse.move(5, 890);
+    const track = page.locator(".vf-trk");
+    await expect(track).toHaveClass(/\bp0\b/);
+    await page.clock.runFor(6500);
+    await expect(track).toHaveClass(/\bp1\b/);
+  });
+
+  test("changes card on a drag without opening the video", async ({ page }) => {
+    await page.goto("/");
+    const view = page.locator(".vf-view");
+    const track = page.locator(".vf-trk");
+    // Retried until the page has hydrated and the section has rendered (it is content-visibility: auto, so
+    // its layout settles only once it is near the viewport).
+    await expect(async () => {
+      await view.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(200);
+      const box = (await view.boundingBox())!;
+      const y = box.y + 250;
+      await page.mouse.move(900, y);
+      await page.mouse.down();
+      for (let x = 900; x >= 650; x -= 25) {
+        await page.mouse.move(x, y);
+        await page.waitForTimeout(16);
+      }
+      await page.mouse.up();
+      await expect(track).not.toHaveClass(/\bp0\b/, { timeout: 1000 });
+    }).toPass({ timeout: 15000 });
+    await expect(track).toHaveClass(/\bp1\b/);
+    await expect(view).not.toHaveClass(/dragging/);
+    expect(page.url()).not.toContain("vimeo");
+  });
+});
