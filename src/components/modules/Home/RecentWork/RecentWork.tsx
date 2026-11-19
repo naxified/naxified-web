@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import Image from "next/image";
+import { DragMarquee } from "@/components/shared/DragMarquee/DragMarquee";
 import Link from "next/link";
 import { HOME_TOOLS } from "@/content/home/tools";
 import { ROUTES } from "@/lib/routes";
@@ -53,7 +54,7 @@ export function RecentWork() {
         </div>
       </div>
       <div className="rw-rows">
-        <div className="rw-kw l" aria-hidden="true">
+        <DragMarquee className="rw-kw l" aria-hidden="true">
           <div className="trk">
             <span className="k">Website Design</span>
             <i className="d" />
@@ -120,8 +121,8 @@ export function RecentWork() {
             <span className="k it">Design Systems</span>
             <i className="d" />
           </div>
-        </div>
-        <div className="rw-dv">
+        </DragMarquee>
+        <DragMarquee className="rw-dv">
           <div className="trk">
             <div className="rw-d tab" role="img" aria-label="Cayman Exquisite Excursions website on an iPad">
               <span className="ti">
@@ -1402,9 +1403,9 @@ export function RecentWork() {
               </span>
             </div>
           </div>
-        </div>
+        </DragMarquee>
         {/* The tools row: the list twice over, so the marquee loops on the second copy (rwR moves -50% to 0). */}
-        <div className="rw-kw r tools" aria-hidden="true">
+        <DragMarquee className="rw-kw r tools" aria-hidden="true">
           <div className="trk">
             {[0, 1].map((copy) =>
               HOME_TOOLS.map((tool, i) => (
@@ -1418,7 +1419,7 @@ export function RecentWork() {
               )),
             )}
           </div>
-        </div>
+        </DragMarquee>
       </div>
     </section>
   );
