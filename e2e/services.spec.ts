@@ -73,6 +73,13 @@ test.describe("Services overview", () => {
     expect((await vars()).c).toEqual([1, 1, 1]);
     await expect(page.locator(".eco-tools li")).toHaveCount(15);
     await expect(page.locator(".eco-gc")).toHaveCount(3);
+    // the tools come in only once the groups have landed, and name themselves on hover
+    await expect(page.locator(".eco")).toHaveClass(/landed/);
+    const tool = page.locator(".eco-tools li").first();
+    await expect.poll(() => tool.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    await tool.hover();
+    await expect.poll(() => tool.locator(".eco-tip").evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    await expect(tool.locator(".eco-tip")).toHaveText("Figma");
   });
 
   for (const width of [390, 820, 1024]) {
