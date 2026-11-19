@@ -344,3 +344,12 @@
   background: var(--mist);
   padding-top: 0;
 }
+
+/* the question cards spread over the full height of the side column, so the last one ends level with the
+   "Prefer To Talk?" card instead of leaving an empty band under the list (asked by the client) */
+@media (min-width: 1024px) {
+  .g-faq .g-acc {
+    bottom: 0;
+    justify-content: space-between;
+  }
+}
