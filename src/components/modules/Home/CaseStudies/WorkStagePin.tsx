@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { bandOpacity, pinProgress, screenOpacity, stagePosition } from "@/lib/scrollProgress";
+import { bandOpacity, holdEase, pinProgress, screenOpacity, stagePosition } from "@/lib/scrollProgress";
 
 type WorkStagePinProps = { children: ReactNode };
 
@@ -25,7 +25,8 @@ export function WorkStagePin({ children }: WorkStagePinProps) {
 
     const measure = () => {
       frame = 0;
-      const p = stagePosition(pinProgress(root.getBoundingClientRect().top, root.offsetHeight, stage.offsetHeight), cards.length);
+      // rests on each project and moves on in the middle of its turn, so text and screen arrive together
+      const p = holdEase(stagePosition(pinProgress(root.getBoundingClientRect().top, root.offsetHeight, stage.offsetHeight), cards.length));
       root.style.setProperty("--p", p.toFixed(4));
       cards.forEach((card, i) => card.style.setProperty("--io", screenOpacity(p, i).toFixed(3)));
       const box = stage.getBoundingClientRect();
