@@ -363,3 +363,13 @@
     height: 490px;
   }
 }
+
+/* ---------- Selected Work: the screens' panel rounds its top left corner into the heading (asked by the client) */
+.nw-r {
+  border-top-left-radius: 40px;
+}
+@media (max-width: 900px) {
+  .nw-r {
+    border-top-left-radius: 28px;
+  }
+}
