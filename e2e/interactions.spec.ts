@@ -25,7 +25,7 @@ test.describe("Pinned sections", () => {
     await expect(lit).not.toHaveText("We're");
     const wrapTop = await page.locator("#about > .wrap").evaluate((el) => el.getBoundingClientRect().top);
     expect(wrapTop).toBe(180);
-    await scrollPast(page, "#about", 900);
+    await scrollPast(page, "#about", 1800);
     await expect(lit).toHaveText("sale.");
   });
 
@@ -68,6 +68,9 @@ test.describe("Video reviews", () => {
     await scrollPast(page, ".vf-view", -120);
     await expect.poll(piled).toBe(0);
     expect((await second.boundingBox())!.x).toBeGreaterThan(800);
+    // scrolling back up leaves the row as it is
+    await scrollPast(page, ".vf-view", -600);
+    await expect.poll(piled).toBe(0);
   });
 
   test("changes card on a drag without opening the video", async ({ page }) => {
