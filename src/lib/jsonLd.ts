@@ -56,6 +56,19 @@ export function faqJsonLd(items: FaqItem[]): Thing {
   };
 }
 
+// The breadcrumb a page shows, as schema.org BreadcrumbList. Paths are site-relative ("/services").
+export function breadcrumbJsonLd(origin: string, trail: ReadonlyArray<{ name: string; path: string }>): Thing {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((step, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: step.name,
+      item: `${origin}${step.path === "/" ? "/" : step.path}`,
+    })),
+  };
+}
+
 export function graph(...things: Thing[]) {
   return { "@context": "https://schema.org", "@graph": things };
 }
