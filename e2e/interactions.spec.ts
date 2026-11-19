@@ -90,3 +90,18 @@ test.describe("Recent Work", () => {
     expect(await row.locator(".k").count()).toBe(await row.locator(".k img.tl-ic").count());
   });
 });
+
+test.describe("Services", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("starts the showcase autoplay once the section is in view", async ({ page }) => {
+    await page.goto("/");
+    const section = page.locator("#services");
+    await expect(section).not.toHaveClass(/n-play/);
+    await expect(async () => {
+      await section.scrollIntoViewIfNeeded();
+      await expect(section).toHaveClass(/n-play/, { timeout: 1000 });
+    }).toPass({ timeout: 15000 });
+  });
+
+});
