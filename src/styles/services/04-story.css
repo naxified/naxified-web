@@ -364,18 +364,44 @@
   transition:
     opacity 0.5s ease,
     transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--n, 0) * 45ms);
+  transition-delay: calc(1.4s + var(--n, 0) * 45ms);
 }
 .sv-story.live .eco:not(.landed) .eco-tools li {
   opacity: 0;
   transform: translateY(10px) scale(0.9);
   transition-delay: 0s;
 }
-.sv-story.live .eco-ln .ln.out {
-  transition: opacity 0.6s ease;
+/* Before the groups land the diagram is empty; once they have, it draws itself from left to right:
+   the curves into the hub, the hub, the curves out, then the tools one after another (asked by the client). */
+.sv-story.live .eco-ln .ln {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.45, 0, 0.55, 1);
 }
-.sv-story.live .eco:not(.landed) .eco-ln .ln.out {
+.sv-story.live .eco-ln .ln.out {
+  transition-delay: 0.85s;
+}
+.sv-story.live .eco:not(.landed) .eco-ln .ln {
+  stroke-dashoffset: 100;
+  transition-delay: 0s;
+  transition-duration: 0.3s;
+}
+.sv-story.live .eco-hub {
+  transition:
+    opacity 0.5s ease 0.5s,
+    scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s;
+}
+.sv-story.live .eco:not(.landed) .eco-hub {
   opacity: 0;
+  scale: 0.8;
+  transition-delay: 0s;
+}
+.sv-story.live .eco-cv::before {
+  transition: opacity 0.8s ease 0.4s;
+}
+.sv-story.live .eco:not(.landed) .eco-cv::before {
+  opacity: 0;
+  transition-delay: 0s;
 }
 /* hovering a tool shows its name */
 .eco-tools li {
@@ -415,4 +441,20 @@
 .eco-tools li:hover .eco-tip {
   opacity: 1;
   translate: -50% 0;
+}
+
+/* ---------- Combine Them: the three cards arrive piled behind the last one (asked by the client) ----------
+   ScrollPile sets --s on the row and --dx / --dy / --sc / --dim on each card; they spread into the row as the
+   page scrolls. Individual transform properties, so nothing of the card's own styling is overridden. */
+.p-fcards .p-fc {
+  translate: calc(var(--dx, 0px) * var(--s, 0)) calc(var(--dy, 0px) * var(--s, 0));
+  scale: calc(1 - (1 - var(--sc, 1)) * var(--s, 0));
+  filter: brightness(calc(1 - var(--dim, 0) * 0.5 * var(--s, 0)));
+}
+@media (max-width: 760px) {
+  .p-fcards .p-fc {
+    translate: none;
+    scale: none;
+    filter: none;
+  }
 }
