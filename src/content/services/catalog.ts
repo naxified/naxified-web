@@ -22,6 +22,8 @@ export type Service = {
 export type ServiceGroup = {
   number: string;
   name: string;
+  // The sprite icon (#i-...) the group's card shows when it collapses into the dock and the diagram.
+  icon: string;
   line: string;
   services: Service[];
 };
@@ -30,6 +32,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   {
     number: "01",
     name: "Design",
+    icon: "pen-tool",
     line: "How your business looks and how your website works, planned before a line of code is written.",
     services: [
       {
@@ -53,6 +56,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   {
     number: "02",
     name: "Development",
+    icon: "code-xml",
     line: "Websites and online stores built on the platform that fits how your team works.",
     services: [
       {
@@ -76,6 +80,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   {
     number: "03",
     name: "Growth",
+    icon: "search",
     line: "Getting found on Google and in AI answers, then answering every lead that comes in.",
     services: [
       {
