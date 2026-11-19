@@ -66,54 +66,155 @@
     0 24px 50px -30px rgba(11, 61, 46, calc(0.45 * var(--s, 0)));
 }
 
-/* ---------- Tools: two running rows of glassy cards (asked by the client) ----------
-   The canvas grid of 11 became every tool the site names, in two rows that run in opposite directions,
-   full width with soft edges. Hovering a card turns it to glass: frosted, lit from the top left, a Glow edge
-   and a light that sweeps across it. A row pauses under the pointer and can be dragged (DragMarquee). */
-.p-tmq {
+/* ---------- Tools: a wall of running columns beside the copy (asked by the client) ----------
+   The canvas grid of 11 became every tool the site names, one column per kind of work, each running slowly up
+   or down behind soft top and bottom edges. A column pauses under the pointer; a tool turns to glass on hover. */
+.tw-in {
+  display: grid;
+  grid-template-columns: minmax(0, 530px) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+.tw-copy .s-lead {
+  margin-top: 22px;
+}
+.tw-keys {
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(14, 26, 22, 0.08);
+}
+.tw-keys li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
+  column-gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(14, 26, 22, 0.08);
+}
+.tw-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2fa872;
+  box-shadow: 0 0 0 3px rgba(47, 168, 114, 0.18);
+  translate: 0 -1px;
+}
+.tw-keys b {
+  font: 600 15px/1.3 var(--sans);
+  color: var(--forest);
+  white-space: nowrap;
+}
+.tw-keys li > span:last-child {
+  font: 400 14px/1.45 var(--sans);
+  color: var(--slate);
+}
+.tw-wall {
   position: relative;
   display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
-  padding: 26px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-/* a soft green light behind the rows, so the glass has something to frost */
-.p-tmq::before {
+/* a soft green light behind the wall, so the glass has something to frost */
+.tw-wall::before {
   content: "";
   position: absolute;
-  inset: 0 10%;
+  inset: 8% -6%;
   z-index: -1;
   background:
-    radial-gradient(40% 70% at 25% 50%, rgba(95, 217, 158, 0.18), transparent 70%),
-    radial-gradient(40% 70% at 75% 50%, rgba(191, 235, 215, 0.45), transparent 70%);
-  filter: blur(20px);
+    radial-gradient(45% 55% at 30% 45%, rgba(95, 217, 158, 0.18), transparent 70%),
+    radial-gradient(45% 55% at 72% 60%, rgba(191, 235, 215, 0.5), transparent 70%);
+  filter: blur(24px);
   pointer-events: none;
 }
-.p-tmr {
-  overflow: hidden;
-  padding: 10px 0;
-  margin: -10px 0;
-}
-.p-tmr .trk {
+.tw-h {
   display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.tw-mask {
+  height: 520px;
+  overflow: hidden;
+  padding: 0 6px;
+  margin: 0 -6px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+}
+.tw-trk {
+  display: grid;
   gap: 14px;
-  width: max-content;
-  padding-right: 14px;
-  animation: rwL 60s linear infinite;
+  padding: 14px 0 0;
+  animation: tw-up var(--dur, 36s) linear infinite;
 }
-.p-tmr.r .trk {
-  animation: rwR 66s linear infinite;
+.tw-col.down .tw-trk {
+  animation-name: tw-down;
 }
-.p-tmr:hover .trk {
+.tw-col:hover .tw-trk {
   animation-play-state: paused;
+}
+@keyframes tw-up {
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes tw-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.tw .p-tc {
+  width: 100%;
+  height: 118px;
+}
+@media (max-width: 1100px) {
+  .tw-in {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+@media (max-width: 640px) {
+  .tw-wall {
+    gap: 8px;
+  }
+  .tw-mask {
+    height: 420px;
+  }
+  .tw-trk {
+    gap: 8px;
+  }
+  .tw .p-tc {
+    height: 92px;
+    border-radius: 16px;
+    gap: 8px;
+  }
+  .tw .p-tc img {
+    width: 28px;
+    height: 28px;
+  }
+  .tw .p-tc span {
+    font-size: 10.5px;
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tw-trk {
+    animation: none;
+  }
+  .tw-mask {
+    overflow-y: auto;
+  }
 }
 .p-tc {
   position: relative;
   overflow: hidden;
   flex: none;
-  width: 124px;
-  height: 124px;
   border-radius: 22px;
   display: grid;
   place-items: center;
@@ -173,35 +274,4 @@
   transition:
     transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
     opacity 0.2s;
-}
-@media (max-width: 640px) {
-  .p-tc {
-    width: 104px;
-    height: 104px;
-    border-radius: 18px;
-  }
-  .p-tc img {
-    width: 30px;
-    height: 30px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .p-tmr {
-    overflow-x: auto;
-  }
-  .p-tmr .trk {
-    animation: none;
-  }
-}
-/* grabbing a row, like the Home marquees */
-.p-tmr {
-  cursor: grab;
-  touch-action: pan-y;
-}
-.p-tmr.dragging {
-  cursor: grabbing;
-  user-select: none;
-}
-.p-tmr.dragging .trk {
-  animation-play-state: paused;
 }
