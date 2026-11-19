@@ -33,3 +33,18 @@ export function bandOpacity(y: number): number {
   else if (y > 0.6) o = 1 - Math.min(1, (y - 0.6) / 0.16) * 0.84;
   return clamp(o, 0.12, 1);
 }
+
+// Video reviews: how stacked the cards are, 1 (one pile) while the track is low in the viewport and 0 (the
+// row) once its top has risen to a third of the way down. Eased, so the cards settle softly into the row.
+// `top` is the track's top relative to the viewport.
+export function stackAmount(top: number, viewportHeight: number): number {
+  const spread = clamp((viewportHeight * 0.9 - top) / (viewportHeight * 0.55));
+  return Math.pow(1 - spread, 3);
+}
+
+// Where the k-th card behind the current one sits in the pile: a little higher and smaller each, so the
+// edges of the cards behind show above the top card; from the fifth on they fade out of the pile.
+export function pileOffset(k: number): { dy: number; scale: number; hidden: boolean } {
+  const depth = Math.max(0, k);
+  return { dy: -18 * Math.min(depth, 4), scale: 1 - 0.05 * Math.min(depth, 4), hidden: depth > 3 };
+}
