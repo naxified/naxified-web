@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { HOME_SERVICE_TABS } from "@/content/home/services";
 import { cycle } from "@/lib/cycle";
+import { tabAtScroll } from "@/lib/scrollProgress";
 
 const SHOWCASE_WIDTH = 880;
 
@@ -54,6 +55,41 @@ export function ServiceTabs({ panels }: ServiceTabsProps) {
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
+
+  // Page scroll moves through the services too (asked by the client), next to the autoplay. On screens where
+  // the CSS pins the tabs (.body sticky, with room after it), each service gets an equal share of the pin;
+  // crossing into a new share selects that service. Between crossings the autoplay carries on as before.
+  useEffect(() => {
+    const body = stage.current?.closest<HTMLElement>(".body");
+    const space = body?.parentElement?.querySelector<HTMLElement>(".sv-pin-space");
+    if (!body || !space) return;
+    let last = -1;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const css = getComputedStyle(body);
+      const travel = space.offsetHeight;
+      if (css.position !== "sticky" || !travel) return;
+      // how far the page has scrolled since the tabs pinned: the room after them that has gone by
+      const pinned = parseFloat(css.top) + body.offsetHeight - space.getBoundingClientRect().top;
+      const tab = tabAtScroll(pinned, travel, count);
+      if (tab !== last) {
+        if (last !== -1) setSelected(tab);
+        last = tab;
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [count]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
