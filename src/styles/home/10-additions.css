@@ -177,3 +177,61 @@
     height: 1800px;
   }
 }
+
+/* ---------- FAQ: numbered questions in one white card (asked by the client, after a reference) ----------
+   In the brand colours: a white card on the Mist ground, thin dividers, a Forest square with the plus or
+   minus, the number in Emerald. */
+.g-faq .g-acc {
+  min-height: 0;
+  border-top: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 30px 60px -40px rgba(11, 61, 46, 0.35);
+}
+.g-faq .g-q:last-child {
+  border-bottom: 0;
+}
+.g-faq .g-q button {
+  min-height: 0;
+  padding: 28px 32px;
+  font-size: 20px;
+  text-align: left;
+}
+.g-faq .g-q .qn {
+  color: var(--emerald);
+  font-variant-numeric: tabular-nums;
+}
+.g-faq .g-q button i,
+.g-faq .g-q.on button i {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--forest);
+  color: #fff;
+  box-shadow: none;
+  transition: background 0.2s;
+}
+.g-faq .g-q button:hover i {
+  background: var(--emerald);
+}
+.g-faq .g-q button:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: -4px;
+  border-radius: 16px;
+}
+.g-faq .g-q .a {
+  margin-top: -8px;
+  padding: 0 96px 28px 32px;
+}
+@media (max-width: 640px) {
+  .g-faq .g-q button {
+    padding: 22px 20px;
+    font-size: 17px;
+  }
+  .g-faq .g-q .a {
+    padding: 0 20px 22px;
+  }
+}
