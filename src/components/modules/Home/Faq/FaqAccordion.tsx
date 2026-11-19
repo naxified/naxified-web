@@ -17,7 +17,9 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
         return (
           <div key={item.question} className={isOpen ? "g-q on" : "g-q"}>
             <button type="button" aria-expanded={isOpen} aria-controls={`faq-a-${i}`} onClick={() => setOpen(isOpen ? -1 : i)}>
-              {item.question}
+              <span className="qt">
+                <span className="qn">{i + 1}.</span> {item.question}
+              </span>
               <i>
                 <svg className="ico" aria-hidden="true">
                   <use href={isOpen ? "#i-minus" : "#i-plus"} />
