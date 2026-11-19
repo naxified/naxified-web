@@ -1,0 +1,215 @@
+import type { StaticImageData } from "next/image";
+import projectAgg from "@/assets/projects/agg.jpg";
+import projectArpin from "@/assets/projects/arpin.jpg";
+import projectCanines from "@/assets/projects/canines.jpg";
+import projectCayman from "@/assets/projects/cayman.jpg";
+import projectCohen from "@/assets/projects/cohen.jpg";
+import projectCulturefit from "@/assets/projects/culturefit.jpg";
+import projectEmpowered from "@/assets/projects/empowered.jpg";
+import projectFluffy from "@/assets/projects/fluffy.jpg";
+import projectGpa from "@/assets/projects/gpa.jpg";
+import projectGrace from "@/assets/projects/grace.jpg";
+import projectNoble from "@/assets/projects/noble.jpg";
+import projectPetbeauty from "@/assets/projects/petbeauty.jpg";
+import projectPetslounge from "@/assets/projects/petslounge.jpg";
+import projectPrestige from "@/assets/projects/prestige.jpg";
+import projectScrubby from "@/assets/projects/scrubby.jpg";
+import projectSsusa from "@/assets/projects/ssusa.jpg";
+import projectWarren from "@/assets/projects/warren.jpg";
+import projectZeifmans from "@/assets/projects/zeifmans.jpg";
+import { SITE } from "@/content/site";
+import { ROUTES } from "@/lib/routes";
+
+// The projects page: every website in the portfolio, filed by industry, in the order of the
+// "Projects · Filterable Portfolio" artboard. The screen is the site's full homepage (1200px wide), which the
+// card scrolls through on hover. GPA has its own case study; the rest open the Dribbble profile for now.
+export type ProjectFolderId = "professional" | "staffing" | "healthcare" | "travel" | "pet";
+
+export type ProjectFolder = {
+  id: ProjectFolderId;
+  name: string;
+};
+
+export type Project = {
+  id: string;
+  folder: ProjectFolderId;
+  name: string;
+  // industry and place, shown above the name
+  kicker: string;
+  text: string;
+  href: string;
+  screen: StaticImageData;
+};
+
+export const PROJECT_FOLDERS: ProjectFolder[] = [
+  { id: "professional", name: "Professional Services" },
+  { id: "staffing", name: "Staffing" },
+  { id: "healthcare", name: "Healthcare" },
+  { id: "travel", name: "Travel" },
+  { id: "pet", name: "Pet Care" },
+];
+
+export const PROJECTS: Project[] = [
+  {
+    id: "gpa",
+    folder: "professional",
+    name: "GPA LLP",
+    kicker: "Accounting · Edmonton, Canada",
+    text: 'Serif italics soften a numbers business, and a real client review sits right beside "Book a consultation", where doubt shows up.',
+    href: ROUTES.caseStudy.gpa,
+    screen: projectGpa,
+  },
+  {
+    id: "agg",
+    folder: "staffing",
+    name: "AGG Legal Staffing",
+    kicker: "Legal Staffing · California And Nevada",
+    text: "Two audiences, two doors. Hiring firms and legal professionals each get their own path from the very first screen.",
+    href: SITE.social.dribbble,
+    screen: projectAgg,
+  },
+  {
+    id: "culturefit",
+    folder: "staffing",
+    name: "CultureFit Talent Partners",
+    kicker: "Recruiting · Chicago, Nationwide",
+    text: "One hand-circled word carries the promise, and two buttons split employers from candidates on the first screen.",
+    href: SITE.social.dribbble,
+    screen: projectCulturefit,
+  },
+  {
+    id: "cayman",
+    folder: "travel",
+    name: "Cayman Exquisite Excursions",
+    kicker: "Tours And Travel · Grand Cayman, Cayman Islands",
+    text: "Booking starts in the hero. Excursion, date, length and guests sit above the fold, with the refund promise right under the button.",
+    href: SITE.social.dribbble,
+    screen: projectCayman,
+  },
+  {
+    id: "grace",
+    folder: "healthcare",
+    name: "Grace Dental",
+    kicker: "Dental Practice · Framingham, Massachusetts",
+    text: "A two-part headline sets the promise, while the award, phone number and review score all sit inside the first screen.",
+    href: SITE.social.dribbble,
+    screen: projectGrace,
+  },
+  {
+    id: "zeifmans",
+    folder: "professional",
+    name: "Zeifmans",
+    kicker: "Accounting · Toronto, Canada",
+    text: "A green accent carries the promise, and the firm’s awards and client count sit in a strip right under the hero.",
+    href: SITE.social.dribbble,
+    screen: projectZeifmans,
+  },
+  {
+    id: "fluffy",
+    folder: "pet",
+    name: "Fluffy Puppy Mobile Salon",
+    kicker: "Mobile Pet Grooming · Long Island, New York",
+    text: "The van is the hero because the van is the service. Booking and the rating sit under one short promise.",
+    href: SITE.social.dribbble,
+    screen: projectFluffy,
+  },
+  {
+    id: "empowered",
+    folder: "staffing",
+    name: "Empowered Staffing",
+    kicker: "Staffing · United States",
+    text: "A hiring or job-seeking switch sits above the headline, and a named client quote sits beside the photo.",
+    href: SITE.social.dribbble,
+    screen: projectEmpowered,
+  },
+  {
+    id: "noble",
+    folder: "healthcare",
+    name: "Noble Smile",
+    kicker: "Dental Practice · Katy, Texas",
+    text: "The founding dentist is the hero image, with booking, a call button and the review score in one line under the headline.",
+    href: SITE.social.dribbble,
+    screen: projectNoble,
+  },
+  {
+    id: "prestige",
+    folder: "staffing",
+    name: "Prestige Staffing",
+    kicker: "National Staffing · United States",
+    text: "Job seekers and employers split at the search bar, so neither has to scroll through content meant for the other.",
+    href: SITE.social.dribbble,
+    screen: projectPrestige,
+  },
+  {
+    id: "warren",
+    folder: "professional",
+    name: "Warren Averett",
+    kicker: "Accounting And Advisory",
+    text: "Industries and services are split in the navigation, so every type of client finds their own way in.",
+    href: SITE.social.dribbble,
+    screen: projectWarren,
+  },
+  {
+    id: "arpin",
+    folder: "healthcare",
+    name: "Dr. Arpin Khostegyan DDS",
+    kicker: "Dental Practice",
+    text: "The doctor leads the page, with booking and insurance answers placed before the treatments.",
+    href: SITE.social.dribbble,
+    screen: projectArpin,
+  },
+  {
+    id: "ssusa",
+    folder: "staffing",
+    name: "Staffing Service USA",
+    kicker: "Staffing · Central Pennsylvania",
+    text: "Employers and job seekers each get their own button, with the history and review score in a strip below.",
+    href: SITE.social.dribbble,
+    screen: projectSsusa,
+  },
+  {
+    id: "petslounge",
+    folder: "pet",
+    name: "Pets Lounge",
+    kicker: "Pet Grooming",
+    text: "Services, prices and booking sit in one clear path for busy pet owners.",
+    href: SITE.social.dribbble,
+    screen: projectPetslounge,
+  },
+  {
+    id: "cohen",
+    folder: "professional",
+    name: "Cohen & Co",
+    kicker: "Accounting",
+    text: "A calm editorial layout gives a large firm the feel of a trusted advisor.",
+    href: SITE.social.dribbble,
+    screen: projectCohen,
+  },
+  {
+    id: "scrubby",
+    folder: "pet",
+    name: "Scrubby Dubby Doo",
+    kicker: "Mobile Pet Grooming",
+    text: "A playful voice and bright photography, with the booking button never out of reach.",
+    href: SITE.social.dribbble,
+    screen: projectScrubby,
+  },
+  {
+    id: "canines",
+    folder: "pet",
+    name: "Cleaning Canines",
+    kicker: "Mobile Pet Grooming",
+    text: "Service areas and booking are answered on the first screen, where mobile groomers lose most visitors.",
+    href: SITE.social.dribbble,
+    screen: projectCanines,
+  },
+  {
+    id: "petbeauty",
+    folder: "pet",
+    name: "Pet Beauty Mobile",
+    kicker: "Mobile Pet Grooming",
+    text: "Before and after photos do the selling, with one booking action repeated down the page.",
+    href: SITE.social.dribbble,
+    screen: projectPetbeauty,
+  },
+];
