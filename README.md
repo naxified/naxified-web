@@ -35,7 +35,23 @@ CI runs the first line plus the build on every push to `main` and every pull req
 
 ## Deploy (VPS with Coolify)
 
-The `Dockerfile` builds the standalone server. In Coolify: new resource, this GitHub repository, build pack **Dockerfile**, port **3000**, environment `SITE_URL=https://naxified.com`. The container health check calls `/api/health`. Put Cloudflare in front for the CDN.
+The `Dockerfile` builds the standalone server. In Coolify: new resource, this GitHub repository, build pack **Dockerfile**, port **3000**, environment `SITE_URL=https://naxified.com` and `SANITY_REVALIDATE_SECRET`. The container health check calls `/api/health`. Put Cloudflare in front for the CDN.
+
+## Content (Sanity)
+
+The Home page's video reviews and FAQ come from Sanity: project `bvprc5dk`, dataset `production`. The Studio is its own app in the `studio-nexified` repo (hosted at naxified.sanity.studio). Until the Home Page document lists something, the site shows the built-in content from `src/content/`.
+
+For instant updates after a publish, add a webhook in [Sanity Manage](https://www.sanity.io/manage/project/bvprc5dk/api/webhooks):
+
+| Setting    | Value                                                      |
+| ---------- | ---------------------------------------------------------- |
+| URL        | `https://naxified.com/api/revalidate`                      |
+| Dataset    | `production`                                               |
+| Trigger on | Create, Update, Delete                                     |
+| Projection | `{_type}`                                                  |
+| Secret     | the same value as `SANITY_REVALIDATE_SECRET` on the server |
+
+Without it, content still refreshes within an hour.
 
 ## Where things live
 
