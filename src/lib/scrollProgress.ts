@@ -42,9 +42,18 @@ export function stackAmount(top: number, viewportHeight: number): number {
   return 1 - spread * spread * (3 - 2 * spread);
 }
 
-// Where the k-th card behind the current one sits in the pile: a little higher and smaller each, so the
-// edges of the cards behind show above the top card; from the fifth on they fade out of the pile.
-export function pileOffset(k: number): { dy: number; scale: number; hidden: boolean } {
-  const depth = Math.max(0, k);
-  return { dy: -18 * Math.min(depth, 4), scale: 1 - 0.05 * Math.min(depth, 4), hidden: depth > 3 };
+// Where the k-th card behind the current one sits in the pile: a little higher, smaller and darker each, so
+// the edges of the cards behind read as depth above the top card; from the fifth on they fade out of the pile.
+export function pileOffset(k: number): { dy: number; scale: number; dim: number; hidden: boolean } {
+  const depth = Math.min(Math.max(0, k), 4);
+  return { dy: -18 * depth, scale: 1 - 0.05 * depth, dim: 0.14 * depth, hidden: k > 3 };
+}
+
+// The pile only opens: once the cards have spread they stay in the row while the visitor scrolls back up,
+// and pile up again only after the track has gone below the bottom of the viewport. `opened` is whether
+// they have spread since then; returns the stack amount to use and the new `opened`.
+export function oneWayStack(amount: number, opened: boolean, top: number, viewportHeight: number): { amount: number; opened: boolean } {
+  if (top > viewportHeight) return { amount, opened: false };
+  if (opened || amount <= 0.001) return { amount: 0, opened: true };
+  return { amount, opened: false };
 }
