@@ -33,6 +33,25 @@
   }
 }
 
+/* The scrolled header spans the content column (1280px, 40px gutters below that) instead of the artboard's
+   content-width pill, as the client asked: logo on the left edge of the column, menu centred, call and
+   Start A Project on the right edge. Below 1180px the menu sheet takes over (see below). */
+@media (min-width: 1181px) {
+  .hp header.g-nav.stuck {
+    width: min(1280px, calc(100% - 80px));
+    padding: 0 6px 0 8px;
+  }
+  .hp header.g-nav.stuck > div.r {
+    margin-left: auto;
+  }
+  .hp header.g-nav.stuck .n-lk nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
 @media (max-width: 1180px) {
   /* The centred desktop nav no longer fits: links move into the sheet behind the menu button. */
   .hp header.g-nav .n-lk nav {
