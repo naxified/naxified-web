@@ -1,12 +1,14 @@
 import Image from "next/image";
-import { HOME_FAQ } from "@/content/home/faq";
+import type { FaqItem } from "@/content/home/faq";
 import { FaqAccordion } from "./FaqAccordion";
 import founderHabibFace from "@/assets/home/founder/habib-face.jpg";
 import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
 import { SITE } from "@/content/site";
 
 // 10 FAQ: questions on the right, a talk-to-Habib card on the left.
-export function Faq() {
+type FaqProps = { items: FaqItem[] };
+
+export function Faq({ items }: FaqProps) {
   return (
     <section className="g-faq" id="faq">
       <div className="wrap">
@@ -82,7 +84,7 @@ export function Faq() {
             </ul>
           </div>
         </div>
-        <FaqAccordion items={HOME_FAQ} />
+        <FaqAccordion items={items} />
       </div>
     </section>
   );
