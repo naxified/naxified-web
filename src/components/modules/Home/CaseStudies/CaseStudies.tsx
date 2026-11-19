@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HOME_SELECTED_WORK } from "@/content/home/selectedWork";
-import { ROUTES } from "@/lib/routes";
 import { WorkStagePin } from "./WorkStagePin";
 
 // 6 Selected work: a split stage that pins while the page scrolls. Left: the projects roll up, the current one
@@ -24,19 +23,6 @@ export function CaseStudies() {
                   Shown In Full.
                 </span>
               </h2>
-            </div>
-            <div className="zr">
-              <p className="s-lead">
-                Accounting firms, recruiters, dental practices, travel and pet care brands. Each one designed around the visitor it has to win.
-              </p>
-              <Link className="btn btn-forest btn-sm" href={ROUTES.projects}>
-                View All Projects
-                <span className="ic">
-                  <svg aria-hidden="true">
-                    <use href="#i-arrow-up-right" />
-                  </svg>
-                </span>
-              </Link>
             </div>
           </div>
         </div>
