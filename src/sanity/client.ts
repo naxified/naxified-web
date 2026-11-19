@@ -16,8 +16,10 @@ const getClient = () => {
     projectId: SANITY_PROJECT_ID,
     dataset: SANITY_DATASET,
     apiVersion: "2026-02-01",
-    // Published content from the CDN: the dataset is public, so no token on the server or in the browser.
-    useCdn: true,
+    // The API, not the CDN: Next.js caches every read already and only asks Sanity again after a
+    // publish (webhook) or the hourly timer. The webhook fires before Sanity's CDN updates, so a
+    // CDN read at that moment would cache the old content for another hour. Public dataset: no token.
+    useCdn: false,
     perspective: "published",
   });
   return client;
