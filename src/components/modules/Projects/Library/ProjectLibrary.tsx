@@ -1,14 +1,26 @@
+import Image from "next/image";
 import { PROJECT_FOLDERS, PROJECTS } from "@/content/projects/projects";
 import { SITE } from "@/content/site";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectExplorer } from "./ProjectExplorer";
 
-// 2 The portfolio: the folders and their projects, then the band that points to the full case studies.
+// How many screens peek out of a folder.
+const PEEKS = 3;
+
+// 2 The portfolio: six folders (all projects, then one per industry), each opening onto its projects, then
+// the band that points to the full case studies.
 export function ProjectLibrary() {
-  const folders = [
-    { id: "all", name: "All Projects", count: PROJECTS.length },
-    ...PROJECT_FOLDERS.map((f) => ({ id: f.id, name: f.name, count: PROJECTS.filter((p) => p.folder === f.id).length })),
-  ];
+  const folders = [{ id: "all", name: "All Projects", line: "Every website in the portfolio" }, ...PROJECT_FOLDERS].map((folder) => {
+    const inside = PROJECTS.filter((p) => folder.id === "all" || p.folder === folder.id);
+    return {
+      id: folder.id,
+      name: folder.name,
+      line: folder.line,
+      count: inside.length,
+      // small (about 200px wide) and on screen with the folders, so they load at once rather than pop in
+      peeks: inside.slice(0, PEEKS).map((p) => <Image key={p.id} src={p.screen} alt="" sizes="(max-width: 640px) 50vw, 200px" loading="eager" />),
+    };
+  });
 
   return (
     <section className="zsec zpa pj" id="projects" aria-labelledby="pj-h">

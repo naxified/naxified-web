@@ -1,139 +1,300 @@
-/* The portfolio as a file system (asked by the client, in place of the artboard's filter tabs): a Mist window
-   with the industry folders down the side and a White pane holding the open folder's projects, six to a page.
-   The project cards, the glass label and the band are the artboard's own rules (hp/site/site.css). */
+/* The portfolio as a file system (asked by the client, in place of the artboard's filter tabs): six glass
+   folders, three to a row, the first screens of their projects peeking out. A click bursts the folder open and
+   its projects spring out from the middle into a grid, six to a page. The project cards, the glass label and
+   the band are the artboard's own rules (hp/site/site.css). */
 .pj.zsec {
   padding-top: 40px;
 }
-
-/* ---------- the window ---------- */
 .pj-x {
-  display: grid;
-  grid-template-columns: 264px minmax(0, 1fr);
-  gap: 10px;
-  padding: 10px;
-  border-radius: 32px;
-  background: var(--mist);
-  box-shadow: inset 0 0 0 1px rgba(14, 26, 22, 0.06);
   scroll-margin-top: 112px;
+}
+.pj-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
 /* ---------- the folders ---------- */
-.pj-side {
-  position: sticky;
-  top: 112px;
-  align-self: start;
-  padding: 20px 6px 12px;
-}
-.pj-sh {
-  margin: 0 0 12px;
-  padding: 0 12px;
-  font: 600 12px/1 var(--sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--emerald);
-}
-.pj-fl {
+.pj-folders {
   display: grid;
-  gap: 4px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px 32px;
+  padding-top: 48px;
 }
-.pj-f {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.pj-fw {
+  animation: pj-fold-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--k, 0) * 70ms);
+}
+@keyframes pj-fold-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+}
+.pj-fd {
+  position: relative;
+  display: block;
   width: 100%;
-  min-height: 52px;
-  padding: 10px 12px;
+  aspect-ratio: 4 / 3;
+  padding: 0;
   border: 0;
-  border-radius: 16px;
-  background: transparent;
-  font: 500 15px/1.2 var(--sans);
-  color: var(--forest);
+  background: none;
+  font: inherit;
+  color: inherit;
   text-align: left;
   cursor: pointer;
+  perspective: 1200px;
+  filter: drop-shadow(0 26px 34px rgba(11, 61, 46, 0.16));
   transition:
-    background 0.25s ease,
-    box-shadow 0.25s ease;
+    opacity 0.35s ease,
+    transform 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
 }
-.pj-f:hover {
-  background: rgba(255, 255, 255, 0.6);
+.pj-fd:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 8px;
+  border-radius: 22px;
 }
-.pj-f.on {
+/* the back, with its tab */
+.pj-fd .bk {
+  position: absolute;
+  inset: 0;
+  -webkit-clip-path: url(#pj-back);
+  clip-path: url(#pj-back);
+  background: linear-gradient(180deg, #d9ece2 0%, #c4e2d2 100%);
+}
+/* the screens, like sheets of paper standing in the folder */
+.pj-fd .pp {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: -6%;
+  height: 72%;
+}
+.pj-fd .sh {
+  --rest: none;
+  --lift: translateY(-10%);
+  --fly: translateY(-120%);
+  position: absolute;
+  top: 0;
+  width: 54%;
+  height: 100%;
+  padding: 5px;
+  border-radius: 12px;
   background: #fff;
-  box-shadow:
-    0 0 0 1px rgba(14, 26, 22, 0.06),
-    0 12px 26px -20px rgba(11, 61, 46, 0.5);
+  box-shadow: 0 12px 26px -14px rgba(6, 18, 14, 0.4);
+  overflow: hidden;
+  transform: var(--rest);
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.pj-f .nm {
-  flex: 1;
+.pj-fd .sh img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
 }
-.pj-f .ct {
-  display: grid;
-  place-items: center;
-  min-width: 28px;
-  height: 24px;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: rgba(11, 61, 46, 0.07);
-  font: 600 12px/1 var(--sans);
+.pj-fd .s0 {
+  --rest: translate(-6%, 12%) rotate(-7deg);
+  --lift: translate(-14%, 2%) rotate(-12deg);
+  --fly: translate(-70%, -110%) rotate(-28deg);
+  left: 0;
+  z-index: 1;
+}
+.pj-fd .s1 {
+  --rest: translateY(2%);
+  --lift: translateY(-12%);
+  --fly: translateY(-150%);
+  left: 23%;
+  z-index: 3;
+}
+.pj-fd .s2 {
+  --rest: translate(6%, 10%) rotate(6deg);
+  --lift: translate(14%, 0) rotate(11deg);
+  --fly: translate(70%, -110%) rotate(26deg);
+  right: 0;
+  z-index: 2;
+}
+.pj-fd .sh:only-child {
+  --rest: translateY(2%);
+  --lift: translateY(-12%);
+  --fly: translateY(-150%);
+  left: 23%;
+  right: auto;
+}
+.pj-fd:hover .sh {
+  transform: var(--lift);
+}
+/* the glass front */
+.pj-fd .fr {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  height: 60%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 6% 7%;
+  -webkit-clip-path: url(#pj-front);
+  clip-path: url(#pj-front);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.82) 62%, rgba(255, 255, 255, 0.92) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  backdrop-filter: blur(14px) saturate(1.25);
+  transform-origin: 50% 100%;
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pj-fd:hover .fr {
+  transform: rotateX(-12deg);
+}
+.pj-fd .fr .tx {
+  min-width: 0;
+}
+.pj-fd .fr .nm {
+  display: block;
+  font: 500 26px/1.1 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+.pj-fd .fr .ln {
+  display: block;
+  margin-top: 6px;
+  font: 400 14px/1.4 var(--sans);
   color: var(--slate);
+}
+.pj-fd .fr .ct {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px 0 16px;
+  border-radius: 999px;
+  background: var(--forest);
+  font: 500 13px/1 var(--sans);
+  color: #fff;
+  transition: background 0.3s ease;
+}
+.pj-fd .fr .ct svg {
+  width: 14px;
+  height: 14px;
+  color: var(--glow);
+  transition: transform 0.3s ease;
+}
+.pj-fd:hover .fr .ct svg {
+  transform: rotate(45deg);
+}
+
+/* ---------- the burst: the flap drops, the screens fly up, a ring of light, the folder pops ---------- */
+.pj-fd .burst {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  z-index: 5;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  background:
+    radial-gradient(closest-side, rgba(95, 217, 158, 0) 46%, rgba(47, 168, 114, 0.75) 62%, rgba(95, 217, 158, 0.45) 76%, rgba(95, 217, 158, 0) 100%),
+    radial-gradient(closest-side, rgba(191, 235, 215, 0.9), rgba(191, 235, 215, 0) 45%);
+}
+.pj-fd.boom .burst {
+  animation: pj-burst 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes pj-burst {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.4);
+  }
+}
+.pj-fd.boom .fr {
+  animation: pj-flap 0.5s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+@keyframes pj-flap {
+  to {
+    opacity: 0;
+    transform: rotateX(-82deg);
+  }
+}
+.pj-fd.boom .sh {
+  animation: pj-fly 0.6s cubic-bezier(0.3, 0, 0.2, 1) forwards;
+}
+@keyframes pj-fly {
+  to {
+    opacity: 0;
+    transform: var(--fly) scale(1.25);
+  }
+}
+.pj-fd.boom .bk {
+  animation: pj-pop 0.62s ease forwards;
+}
+@keyframes pj-pop {
+  35% {
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+.pj-folders.booming .pj-fd:not(.boom) {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* ---------- the open folder ---------- */
+.pj-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.pj-bar .pj-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mist);
+  font: 500 14px/1 var(--sans);
+  color: var(--forest);
+  cursor: pointer;
   transition:
     background 0.25s ease,
     color 0.25s ease;
 }
-.pj-f.on .ct {
+.pj-bar .pj-back svg {
+  width: 16px;
+  height: 16px;
+}
+.pj-bar .pj-back:hover {
   background: var(--forest);
   color: #fff;
 }
-.pj-fi {
-  flex: none;
-  width: 28px;
-  height: 22px;
-}
-.pj-fi .bk {
-  fill: #a8dcc3;
-  transition: fill 0.25s ease;
-}
-.pj-fi .fr {
-  fill: #cfeedd;
-  transition: fill 0.25s ease;
-}
-.pj-f.on .pj-fi .bk,
-.pj-path .pj-fi .bk {
-  fill: var(--emerald);
-}
-.pj-f.on .pj-fi .fr,
-.pj-path .pj-fi .fr {
-  fill: var(--glow);
-}
-
-/* ---------- the open folder ---------- */
-.pj-main {
-  min-width: 0;
-  padding: 18px 18px 22px;
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(14, 26, 22, 0.05);
-}
-.pj-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 18px;
-  padding: 2px 6px 16px;
-  border-bottom: 1px solid var(--line);
-}
 .pj-path {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 8px;
   margin: 0;
   font: 500 15px/1.2 var(--sans);
   color: var(--slate);
-}
-.pj-path .pj-fi {
-  width: 22px;
-  height: 17px;
 }
 .pj-path i {
   font-style: normal;
@@ -151,7 +312,7 @@
 .pj-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -159,15 +320,16 @@
 .pj-it[hidden] {
   display: none;
 }
-/* the cards of a new page or folder come in one after another */
+/* the projects spring out of the middle of the grid, each towards its own place */
 .pj-it {
-  animation: pj-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--k, 0) * 60ms);
+  animation: pj-out 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--k, 0) * 45ms);
 }
-@keyframes pj-in {
+@keyframes pj-out {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    filter: blur(8px);
+    transform: translate(calc(var(--fx, 0) * 100%), calc(var(--fy, 0) * 100%)) scale(0.35);
   }
 }
 
@@ -388,8 +550,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pj-it {
+  .pj-it,
+  .pj-fw {
     animation: none;
+  }
+  .pj-fd .sh,
+  .pj-fd .fr {
+    transition: none;
   }
   .pj-c .qvp img {
     transition: none;
