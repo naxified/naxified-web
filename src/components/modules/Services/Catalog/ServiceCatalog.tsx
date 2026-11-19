@@ -1,11 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { SERVICE_GROUPS } from "@/content/services/catalog";
 
 // 2 The catalog: three groups, the group's number and promise on the left, its services as rows on the right.
+// Only the pile on scroll is client code (ScrollPile); the rows are server-rendered links.
 export function ServiceCatalog() {
   return (
     <section className="zsec zpa" aria-label="All services">
+      {/* each group's services arrive as one pile and spread into the list on scroll */}
+      <ScrollPile list=".qlist" item=".p-row" />
       <div className="zwrap">
         {SERVICE_GROUPS.map((group) => (
           <div className="p-grp qv23" key={group.number}>
