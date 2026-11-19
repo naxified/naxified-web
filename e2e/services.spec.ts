@@ -52,6 +52,29 @@ test.describe("Services overview", () => {
     await expect.poll(piled).toBe(0);
   });
 
+  test("collapses each group into a dock card and lands the cards in the diagram", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/services");
+    const story = page.locator(".sv-story");
+    await expect(story).toHaveClass(/live/);
+    const vars = () =>
+      page.evaluate(() => ({
+        c: [...document.querySelectorAll<HTMLElement>(".p-grp")].map((g) => Number(g.style.getPropertyValue("--c"))),
+        land: Number(document.querySelector<HTMLElement>(".sv-story")!.style.getPropertyValue("--land")),
+      }));
+    // walk down so every step is measured
+    const canvasTop = await page.locator(".eco-cv").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    for (let y = 0; y <= canvasTop - 150; y += 200) {
+      await page.evaluate((top) => window.scrollTo(0, top), y);
+      await page.waitForTimeout(40);
+    }
+    await page.evaluate((top) => window.scrollTo(0, top), canvasTop - 150);
+    await expect.poll(async () => (await vars()).land).toBe(1);
+    expect((await vars()).c).toEqual([1, 1, 1]);
+    await expect(page.locator(".eco-tools li")).toHaveCount(15);
+    await expect(page.locator(".eco-gc")).toHaveCount(3);
+  });
+
   for (const width of [390, 820, 1024]) {
     test(`does not scroll sideways at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
