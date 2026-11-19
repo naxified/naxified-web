@@ -75,7 +75,7 @@ const DIAGRAM_TOOL_NAMES = [
   "Semrush",
   "Search Console",
   "Google Analytics",
-  "HubSpot",
+  "HighLevel",
   "n8n",
   "Zapier",
   "ChatGPT",
