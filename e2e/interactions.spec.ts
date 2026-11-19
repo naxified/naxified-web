@@ -133,3 +133,31 @@ test.describe("Header", () => {
     expect(Math.round(box.height)).toBe(72);
   });
 });
+
+test.describe("Marquee rows", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("follow a drag and pause while held", async ({ page }) => {
+    await page.goto("/");
+    const row = page.locator(".rv-row.l");
+    const offset = () => row.locator(".trk").evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+    await expect(async () => {
+      await row.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(200);
+      const box = (await row.boundingBox())!;
+      const y = box.y + box.height / 2;
+      await page.mouse.move(900, y);
+      await page.mouse.down();
+      const before = await offset();
+      for (let x = 900; x >= 700; x -= 20) {
+        await page.mouse.move(x, y);
+        await page.waitForTimeout(16);
+      }
+      await expect(row).toHaveClass(/dragging/, { timeout: 500 });
+      const moved = (await offset()) - before;
+      await page.mouse.up();
+      expect(moved).toBeLessThan(-150);
+    }).toPass({ timeout: 15000 });
+    await expect(row).not.toHaveClass(/dragging/);
+  });
+});
