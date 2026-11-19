@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { HOME_FAQ } from "./faq";
 import { HOME_SELECTED_WORK } from "./selectedWork";
 import { HOME_SERVICE_TABS } from "./services";
+import { HOME_TOOLS } from "./tools";
 
 // The components key their lists by these fields, so duplicates would break React reconciliation.
 describe("Home content", () => {
@@ -26,4 +27,9 @@ describe("Home content", () => {
     expect(HOME_SELECTED_WORK.every((work) => work.href.startsWith("/"))).toBe(true);
   });
 
+  it("has unique tools, TypeScript among them, each with a logo", () => {
+    expect(new Set(HOME_TOOLS.map((tool) => tool.name)).size).toBe(HOME_TOOLS.length);
+    expect(HOME_TOOLS.map((tool) => tool.name)).toContain("TypeScript");
+    expect(HOME_TOOLS.every((tool) => Boolean(tool.logo))).toBe(true);
+  });
 });
