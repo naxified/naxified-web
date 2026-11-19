@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ScrollReveal } from "@/components/shared/ScrollReveal/ScrollReveal";
 import { SmoothScroll } from "@/components/shared/SmoothScroll/SmoothScroll";
 import { SITE } from "@/content/site";
 import { getEnv } from "@/env";
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <SmoothScroll />
+        <ScrollReveal />
       </body>
     </html>
   );
