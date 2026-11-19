@@ -32,7 +32,7 @@ export default async function HomePage() {
   const [faq, videoReviews] = await Promise.all([getHomeFaq(), getHomeVideoReviews()]);
 
   return (
-    <div className="hp g" id="top">
+    <div className="hp g hm" id="top">
       <JsonLd data={graph(organizationJsonLd(origin), websiteJsonLd(origin), faqJsonLd(faq))} />
       <a className="skip" href="#main">
         Skip to content

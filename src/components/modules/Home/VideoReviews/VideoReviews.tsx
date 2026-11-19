@@ -1,21 +1,12 @@
 import type { VideoReview } from "@/content/home/videoReviews";
 import { VideoReviewCarousel } from "./VideoReviewCarousel";
 
-// 4 Video feedback: real clients on camera, on the Ink ground with the Horizon light.
+// 4 Video feedback: real clients on camera. On the Mist ground (asked by the client: no dark sections on Home).
 type VideoReviewsProps = { reviews: VideoReview[] };
 
 export function VideoReviews({ reviews }: VideoReviewsProps) {
   return (
-    <section className="g-vfb ondark hz dp" id="video-reviews">
-      <span className="hz-fx" aria-hidden="true">
-        <span className="beam">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="gr" />
-        <span className="ln" />
-      </span>
+    <section className="g-vfb" id="video-reviews">
       <VideoReviewCarousel
         heading={
           <div>

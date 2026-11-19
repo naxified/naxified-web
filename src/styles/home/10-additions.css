@@ -319,24 +319,9 @@
   }
 }
 
-/* ---------- Selected Work: the heading sits on the stage's Night ground (asked by the client) ----------
-   On the canvas it was a white band, which read as a separate section above the dark stage. Now heading and
-   stage are one dark section, the heading set like Video Feedback's: white with the gradient second line
-   and the Glow label. */
-#work.zsec {
-  background: var(--night);
-}
-#work .s-h2 {
-  color: #fff;
-}
-/* the gradient second line comes from the design's own .ondark rule, which the section now carries */
-#work .s-tag {
-  color: var(--mint);
-  background: rgba(95, 217, 158, 0.08);
-  box-shadow:
-    inset 0 0 0 1px rgba(95, 217, 158, 0.26),
-    0 0 28px -8px rgba(95, 217, 158, 0.6);
-}
+/* ---------- Selected Work: heading and stage are one section (asked by the client) ----------
+   On the canvas the heading was a separate band above the stage. Heading and stage now share the section's
+   Mist ground (see "Home in two grounds" below), with the design's light label and heading. */
 /* the label and heading stand alone, centred over the stage (asked by the client) */
 #work .s-head {
   display: flex;
@@ -456,4 +441,160 @@
   .nw-r {
     border-top-left-radius: 28px;
   }
+}
+
+/* ---------- Home in two grounds, like the services page (asked by the client) ----------
+   No dark sections after the hero, About and Services: the rest alternate White and Mist, as on /services.
+   Video Feedback Mist, Recent Work White, How We Work Mist, Reviews White, Selected Work Mist, FAQ White,
+   Start A Project Mist. Cards take the other of the two colours from their section. `.hm` is the Home page
+   wrapper, so the shared FAQ keeps its Mist ground on /services. The footer stays dark. */
+.hm .g-vfb:not(#nx),
+.hm .g-how:not(#nx),
+.hm .s-embed,
+.hm #work.zsec {
+  background: var(--mist) !important;
+  color: var(--ink);
+}
+.hm .g-rvw:not(#nx),
+.hm .g-faq:not(#nx) {
+  background: #fff !important;
+}
+.hm .g-rvw .rv-c,
+.hm .g-rvw .rv-c .rt {
+  background: var(--mist);
+}
+.hm .g-faq .g-q {
+  background: var(--mist);
+}
+.hm .g-faq .g-q.on {
+  background: #e9f2ed;
+}
+
+/* Video Feedback: the arrows in Forest on the light ground */
+.hm .vf-ar button {
+  color: var(--forest);
+  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.2);
+}
+.hm .vf-ar button:hover {
+  color: #fff;
+  background: var(--forest);
+  box-shadow: inset 0 0 0 1px var(--forest);
+}
+/* the cards behind fade rather than darken, so the pile stays light */
+.hm .vf-view .vf {
+  filter: none;
+  opacity: calc(1 - var(--dim, 0) * var(--s, 0) * 0.6);
+}
+.hm .vf {
+  box-shadow:
+    0 0 0 1px rgba(14, 26, 22, 0.06),
+    0 30px 60px -36px rgba(11, 61, 46, 0.45);
+}
+
+/* How We Work: label, rings, lines and tag in the light colours; the first three stage cards White, the last
+   one keeps its Glow highlight */
+.hm .g-how::before {
+  background: radial-gradient(42% 36% at 50% 34%, rgba(95, 217, 158, 0.22), rgba(191, 235, 215, 0.12) 52%, rgba(242, 247, 244, 0) 76%);
+}
+:root .hm .g-how .pill:not(#nx) {
+  background: #fff;
+  border: 1px solid rgba(31, 122, 90, 0.18);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 2px rgba(14, 26, 22, 0.04),
+    0 8px 22px -12px rgba(31, 122, 90, 0.5);
+  color: var(--emerald);
+}
+.hm .hw-rings circle {
+  stroke: rgba(31, 122, 90, 0.12);
+}
+.hm .hw-rings circle.d {
+  stroke: rgba(31, 122, 90, 0.18);
+}
+.hm .hw-lines .b {
+  stroke: rgba(31, 122, 90, 0.22);
+}
+.hm .hw-lines .e {
+  fill: #fff;
+}
+.hm .hw-tag {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 0 0 1px rgba(31, 122, 90, 0.16),
+    0 10px 24px -16px rgba(11, 61, 46, 0.4);
+  color: var(--forest);
+}
+.hm .hw-card:is(.c1, .c2, .c3) {
+  --bg: #fff;
+  --fg: var(--forest);
+  --kc: var(--emerald);
+  --tx: rgba(14, 26, 22, 0.68);
+  --li: var(--ink);
+  --ac: var(--emerald);
+  --ln: rgba(11, 61, 46, 0.1);
+  --sib: var(--mist);
+  --sid: rgba(31, 122, 90, 0.16);
+  --sic: var(--emerald);
+  --nm: rgba(14, 26, 22, 0.6);
+  --rg: rgba(31, 122, 90, 0.55);
+  --bd: rgba(14, 26, 22, 0.07);
+  --n1: rgba(31, 122, 90, 0.9);
+  --n2: rgba(31, 122, 90, 0.16);
+  box-shadow:
+    inset 0 0 0 1px var(--bd),
+    0 30px 60px -40px rgba(11, 61, 46, 0.45);
+}
+.hm .hw-card.c4 {
+  box-shadow:
+    inset 0 0 0 1px var(--bd),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 30px 60px -36px rgba(11, 61, 46, 0.45),
+    0 0 60px -22px rgba(95, 217, 158, 0.6);
+}
+.hm .hw-card:is(.c1, .c2, .c3) .tl-i {
+  box-shadow:
+    0 0 0 1px rgba(14, 26, 22, 0.08),
+    0 8px 18px -10px rgba(11, 61, 46, 0.35);
+}
+.hm .hw-cta p {
+  color: rgba(14, 26, 22, 0.6);
+}
+
+/* Selected Work: the projects on the Mist ground in the light heading colours, the screens on a White panel */
+.hm .nw-stage {
+  color: var(--ink);
+}
+.hm .nw-l {
+  background: transparent;
+}
+.hm .nw-cat {
+  color: var(--forest);
+}
+.hm .nw-nm {
+  background-image: linear-gradient(92deg, #1f7a5a 0%, #2fa872 52%, #55cf95 100%);
+}
+.hm .nw-p {
+  color: rgba(14, 26, 22, 0.6);
+}
+.hm .nw-p b {
+  color: var(--forest);
+}
+.hm .nw-go {
+  color: var(--emerald);
+}
+.hm .nw-go:hover {
+  color: var(--forest);
+}
+.hm .nw-r {
+  background:
+    radial-gradient(70% 60% at 100% 100%, rgba(95, 217, 158, 0.16), rgba(95, 217, 158, 0) 70%),
+    #fff;
+}
+.hm .nw-card {
+  box-shadow:
+    inset 0 0 0 1.5px rgba(95, 217, 158, 0.16),
+    0 50px 80px -44px rgba(11, 61, 46, 0.55);
+}
+.hm .nw-scr {
+  background: #e6efe9;
 }

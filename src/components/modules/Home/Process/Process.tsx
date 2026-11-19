@@ -17,13 +17,10 @@ import toolsWebflow from "@/assets/tools/webflow.svg";
 import toolsWordpress from "@/assets/tools/wordpress.svg";
 import { SITE } from "@/content/site";
 
-// 5c How we work (dark, hub and stages)
+// 5c How we work (hub and stages), on the Mist ground (asked by the client: no dark sections on Home)
 export function Process() {
   return (
-    <section className="g-how ondark hz" id="process">
-      <span className="hz-fx" aria-hidden="true">
-        <span className="gr" />
-      </span>
+    <section className="g-how" id="process">
       <div className="wrap">
         <div className="hd">
           <span className="pill">
