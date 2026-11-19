@@ -180,3 +180,27 @@ test.describe("Marquee rows", () => {
     await expect(row).not.toHaveClass(/dragging/);
   });
 });
+
+test.describe("Services scroll", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("pins the tabs and moves through the services with the page scroll", async ({ page }) => {
+    await page.goto("/");
+    const body = page.locator("#services .body");
+    const selected = page.locator('#services [role="tab"][aria-selected="true"] .nm');
+    // the pin starts when the room after the tabs reaches the bottom of the pinned block (113px + 746px)
+    const pinnedAt = async (d: number) => {
+      for (let i = 0; i < 3; i++) {
+        const top = await page.evaluate(() => document.querySelector(".sv-pin-space")!.getBoundingClientRect().top + window.scrollY);
+        await page.evaluate((y) => window.scrollTo(0, y), top - 859 + d);
+        await page.waitForTimeout(150);
+      }
+    };
+    await page.mouse.move(5, 890);
+    await pinnedAt(800);
+    expect(await body.evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(113);
+    await expect(selected).toHaveText("Brand Identity Design");
+    await pinnedAt(1500);
+    await expect(selected).toHaveText("AI Automation");
+  });
+});
