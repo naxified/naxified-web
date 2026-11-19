@@ -1,0 +1,770 @@
+/* Responsive layer for the Home page. The canvas artboard is desktop only (1440px); these rules keep
+   that design and let it flow down to laptops (1024-1366), tablets (641-1023) and phones (<=640).
+   Breakpoints: 1360 (the 1280 content column no longer fits), 1023 (tablet), 640 (phone). */
+
+.hp.g {
+  width: 100%;
+  /* clip, not the artboard's hidden: it cuts the same edges but is no scroll container, so the pinned
+     About statement and Selected Work stage (position: sticky) can hold still against the page. */
+  overflow: clip;
+}
+
+@media (max-width: 1360px) {
+  .hp.g .wrap {
+    width: auto;
+    margin-inline: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hp.g .wrap {
+    margin-inline: 20px;
+  }
+}
+
+/* ---------- Header: the menu button and the phone/tablet sheet ---------- */
+.hp header.g-nav .m-tg {
+  display: none;
+}
+
+@media (max-width: 1360px) {
+  .hp header.g-nav:not(.stuck) {
+    padding: 0 40px;
+  }
+}
+
+/* The scrolled header spans the content column (1280px, 40px gutters below that) instead of the artboard's
+   content-width pill, as the client asked: logo on the left edge of the column, menu centred, call and
+   Start A Project on the right edge. Below 1180px the menu sheet takes over (see below). */
+@media (min-width: 1181px) {
+  .hp header.g-nav.stuck {
+    width: min(1280px, calc(100% - 80px));
+    /* a little taller than the artboard's 64px, as asked */
+    height: 72px;
+    padding: 0 8px 0 10px;
+  }
+  .hp header.g-nav.stuck .brand,
+  .hp header.g-nav.stuck nav,
+  .hp header.g-nav.stuck .r,
+  .hp header.g-nav.stuck .n-lk {
+    height: 58px;
+  }
+  .hp header.g-nav.stuck .brand img {
+    height: 23px;
+  }
+  .hp header.g-nav.stuck nav a,
+  .hp header.g-nav.stuck nav .dd,
+  .hp header.g-nav.stuck .r .tl,
+  .hp header.g-nav.stuck .r .btn-sm {
+    height: 48px;
+  }
+  .hp header.g-nav.stuck .r .tl {
+    width: 48px;
+  }
+  /* the services menu opens the same 12px under the taller bar */
+  .hp .g-mm.fx {
+    top: 98px;
+  }
+  .hp header.g-nav.stuck > div.r {
+    margin-left: auto;
+  }
+  .hp header.g-nav.stuck .n-lk nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 1180px) {
+  /* The centred desktop nav no longer fits: links move into the sheet behind the menu button. */
+  .hp header.g-nav .n-lk nav {
+    display: none;
+  }
+  .hp header.g-nav.stuck {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    transform: none;
+    padding: 0 6px 0 4px;
+  }
+  .hp header.g-nav.stuck > div.r {
+    margin-left: auto;
+  }
+  .hp header.g-nav .m-tg {
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-forest);
+    cursor: pointer;
+  }
+  .hp header.g-nav .m-tg span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform 0.25s var(--ease-brand);
+  }
+  .hp header.g-nav .m-tg[aria-expanded="true"] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .hp header.g-nav .m-tg[aria-expanded="true"] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+  .hp header.g-nav.stuck .m-tg {
+    width: 44px;
+    height: 44px;
+  }
+  .hp header.g-nav.stuck.dk .m-tg {
+    background: var(--color-glow);
+  }
+  .hp header.g-nav.stuck.dk .m-tg span {
+    background: var(--color-night);
+  }
+  /* While the sheet is open the bar is solid, so the sheet reads as part of it. */
+  .hp header.g-nav.m-open,
+  .hp header.g-nav.m-open.stuck {
+    background: #fff;
+    box-shadow: 0 1px 0 rgba(11, 61, 46, 0.08);
+  }
+
+  .hp .m-nav {
+    position: fixed;
+    inset: 80px 0 0;
+    z-index: 49;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 24px 40px 40px;
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .hp header.g-nav.stuck ~ .m-nav {
+    inset-block-start: 84px;
+  }
+  .hp .m-nav ul {
+    list-style: none;
+  }
+  .hp .m-nav .m-main a {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(11, 61, 46, 0.1);
+    font: 600 24px/1.2 var(--sans);
+    letter-spacing: -0.02em;
+    color: var(--color-forest);
+  }
+  .hp .m-nav .m-main a[aria-current="page"] {
+    color: var(--color-emerald);
+  }
+  .hp .m-nav .m-h {
+    margin-top: 24px;
+    font: 500 12px/1 var(--sans);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-emerald);
+  }
+  .hp .m-nav .m-svc {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 24px;
+    margin-top: 16px;
+  }
+  .hp .m-nav .m-gt {
+    display: block;
+    margin-bottom: 6px;
+    font: 500 13px/1.4 var(--sans);
+    color: var(--color-slate);
+  }
+  .hp .m-nav .m-svc a {
+    display: block;
+    padding: 7px 0;
+    font: 500 16px/1.35 var(--sans);
+    color: var(--color-ink);
+  }
+  .hp .m-nav .m-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+  }
+  .hp .m-nav .m-tel {
+    font: 500 15px/1 var(--sans);
+    color: var(--color-slate);
+  }
+}
+
+@media (max-width: 640px) {
+  .hp header.g-nav:not(.stuck) {
+    height: 68px;
+    padding: 0 16px 0 20px;
+  }
+  .hp header.g-nav:not(.stuck) .n-lk,
+  .hp header.g-nav:not(.stuck) .r {
+    height: 68px;
+  }
+  .hp header.g-nav .brand span {
+    display: none;
+  }
+  .hp header.g-nav .r .btn-sm {
+    display: none;
+  }
+  .hp header.g-nav.stuck {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    height: 60px;
+  }
+  .hp header.g-nav.stuck .brand {
+    padding: 0 12px 0 14px;
+  }
+  .hp .m-nav {
+    inset-block-start: 68px;
+    padding: 16px 20px 32px;
+  }
+  .hp header.g-nav.stuck ~ .m-nav {
+    inset-block-start: 76px;
+  }
+  .hp .m-nav .m-svc {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .hp .m-nav .m-main a {
+    font-size: 22px;
+  }
+  .hp .m-nav .m-cta .btn {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ---------- Hero ---------- */
+@media (max-width: 1360px) {
+  .g-hero.n-hero .in.n-hi {
+    width: auto;
+    margin: 0 40px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .g-hero.n-hero .in.n-hi.n-h5 {
+    height: auto;
+    padding: 150px 0 72px;
+  }
+  .g-hero.n-hero .n-h5 h1 {
+    font-size: clamp(40px, 7.2vw, 60px) !important;
+    white-space: normal;
+  }
+  .g-hero.n-hero .n-h5 .g-lead {
+    font-size: 18px;
+  }
+  .n-pf {
+    flex-wrap: wrap;
+    gap: 22px 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .g-hero.n-hero .in.n-hi {
+    margin: 0 20px;
+  }
+  .g-hero.n-hero .in.n-hi.n-h5 {
+    padding: 112px 0 56px;
+  }
+  .g-hero.n-hero .n-h5 h1 {
+    font-size: 40px !important;
+    line-height: 1.06 !important;
+    margin-top: 24px;
+  }
+  .g-hero.n-hero .n-h5 h1 br {
+    display: none;
+  }
+  .g-hero.n-hero .n-h5 h1 .n-ac {
+    display: block;
+  }
+  .g-hero.n-hero .n-h5 .g-lead {
+    font-size: 16.5px;
+    margin-top: 20px;
+  }
+  .n-bdg {
+    height: auto;
+    min-height: 40px;
+    padding: 6px 8px;
+  }
+  .n-bdg .tx {
+    margin: 0 8px 0 10px;
+    font-size: 12.5px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+  .n-bdg .fl img {
+    width: 22px;
+    height: 22px;
+    margin-left: -9px;
+  }
+  .g-hero.n-hero .n-h5 .acts {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 28px;
+  }
+  .g-hero.n-hero .n-h5 .acts .btn {
+    justify-content: space-between;
+  }
+  .n-pf {
+    margin-top: 36px;
+  }
+  .n-pf .sep {
+    display: none;
+  }
+  .n-pl {
+    gap: 14px;
+  }
+  .g-hero.n-hero .g-trust .lb {
+    font-size: 12px;
+  }
+}
+
+/* ---------- Section heads (every section) ---------- */
+@media (max-width: 1023px) {
+  .hp :is(.g-h2, .s-h2) {
+    font-size: 44px !important;
+    line-height: 1.08 !important;
+  }
+  .hp h2#cta-h {
+    font-size: 48px !important;
+  }
+  .hp .g-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .hp .g-head .g-p,
+  .hp .g-head .side {
+    max-width: 620px;
+  }
+  .hp :is(.g-state, .g-svc, .g-vfb, .g-rw, .g-rvw, .g-faq) {
+    padding-top: 88px !important;
+    padding-bottom: 88px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hp :is(.g-h2, .s-h2) {
+    font-size: 34px !important;
+  }
+  .hp h2#cta-h {
+    font-size: 38px !important;
+  }
+  .hp :is(.g-state, .g-svc, .g-vfb, .g-rw, .g-rvw, .g-faq) {
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
+  }
+}
+
+/* ---------- About ---------- */
+@media (max-width: 1023px) {
+  .g-state .big {
+    font-size: 34px;
+  }
+  .g-state .big .pill {
+    width: 100px;
+    height: 44px;
+    vertical-align: -8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .g-state .big {
+    font-size: 24px;
+    line-height: 1.4;
+  }
+  .g-state .big .pill {
+    width: 72px;
+    height: 32px;
+    vertical-align: -7px;
+    margin: 0 3px;
+  }
+}
+
+/* ---------- Services: tabs on top, the showcase scaled to the stage ---------- */
+:root .g-svc.n-sv7 .sl-stage .sv-show {
+  zoom: var(--sv-scale, 0.8909);
+}
+
+@media (max-width: 1180px) {
+  :root .g-svc.n-sv7 .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 40px;
+  }
+  :root .g-svc.n-sv7 .g-stage.sl-stage {
+    display: block;
+    height: auto;
+  }
+  :root .g-svc.n-sv7 .sl-col {
+    height: auto;
+  }
+  :root .g-svc.n-sv7 .sl-row {
+    flex: none;
+    padding: 20px 0;
+  }
+  :root .g-svc.n-sv7 .sl-row .nm {
+    font-size: 22px;
+  }
+  :root .g-svc.n-sv7 .sl-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root .g-svc.n-sv7 .sl-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root .g-svc.n-sv7 .sl-row {
+    grid-template-columns: 34px minmax(0, 1fr) 36px;
+    padding: 16px 0;
+  }
+  :root .g-svc.n-sv7 .sl-row .nm {
+    font-size: 18px;
+  }
+  :root .g-svc.n-sv7 .sl-row .pl {
+    width: 36px;
+    height: 36px;
+  }
+  /* On a phone the scaled composition is too small to read its caption card, so the card drops
+     below the picture at full size (the inverse zoom cancels the composition's scale). */
+  :root .g-svc.n-sv7 .sl-stage .sv-show {
+    height: auto;
+    padding-top: 640px;
+    border-radius: 28px;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-show::after {
+    display: none;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card {
+    position: relative;
+    zoom: calc(1 / var(--sv-scale, 1));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 22px 20px 20px;
+    border-radius: 0 0 18px 18px;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card :is(.edge, .edge-m, .edge-r) {
+    display: none;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card > div:nth-of-type(2) {
+    padding-top: 18px;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card .num {
+    font-size: 40px;
+  }
+  .g .sv-card .go {
+    top: 22px;
+    right: 18px;
+  }
+}
+
+/* ---------- Video feedback: one card per screen width below the laptop size ---------- */
+@media (max-width: 1360px) {
+  .vf-view {
+    padding-left: 40px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .g-vfb .side {
+    align-items: flex-start;
+  }
+  .g-vfb .side .g-p {
+    text-align: left;
+  }
+  .vf-view {
+    margin-top: 44px;
+  }
+  .vf,
+  .vf.wide {
+    --card: calc(100vw - 80px);
+    width: var(--card);
+    height: 520px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .vf .tx {
+    padding: 28px 28px 26px;
+  }
+  .vf .pq {
+    font-size: 24px;
+  }
+  .vf-trk {
+    --step: calc(100vw - 80px + 24px);
+  }
+  .vf-trk.p1 { transform: translateX(calc(var(--step) * -1)); }
+  .vf-trk.p2 { transform: translateX(calc(var(--step) * -2)); }
+  .vf-trk.p3 { transform: translateX(calc(var(--step) * -3)); }
+  .vf-trk.p4 { transform: translateX(calc(var(--step) * -4)); }
+  .vf-trk.p5 { transform: translateX(calc(var(--step) * -5)); }
+  .vf-trk.p6 { transform: translateX(calc(var(--step) * -6)); }
+}
+
+@media (max-width: 640px) {
+  .vf-view {
+    padding-left: 20px;
+  }
+  .vf-trk {
+    gap: 16px;
+    --step: calc(100vw - 40px + 16px);
+  }
+  .vf,
+  .vf.wide {
+    --card: calc(100vw - 40px);
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 260px;
+    border-radius: 22px;
+  }
+  .vf .tx {
+    padding: 22px 22px 20px;
+  }
+  .vf .qm {
+    height: 30px;
+    font-size: 72px;
+  }
+  .vf .pq {
+    font-size: 20px;
+  }
+  .vf .sq {
+    font-size: 15px;
+  }
+  .vf .who {
+    margin-top: 20px;
+  }
+  #video-reviews .vf .tx .ix {
+    font-size: 36px;
+  }
+}
+
+/* ---------- Recent work ---------- */
+@media (max-width: 1023px) {
+  .g-rw .g-head .side {
+    align-items: flex-start;
+  }
+  .g-rw .g-head .side .g-p {
+    text-align: left;
+  }
+  .rw-rows {
+    margin-top: 44px;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The device wall keeps its proportions, a size smaller. */
+  .rw-rows .rw-d {
+    zoom: 0.62;
+  }
+  .rw-rows .rw-kw {
+    font-size: 0.8em;
+  }
+}
+
+/* ---------- How we work ---------- */
+@media (max-width: 1180px) {
+  .hw-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+  }
+  /* The connector lines are drawn for four cards in one row. */
+  .hw-lines {
+    display: none;
+  }
+  .hw-map {
+    padding-top: 300px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .g-how .g-h2 {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hw-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hw-map {
+    margin-top: 40px;
+    padding-top: 290px;
+  }
+}
+
+/* ---------- Client reviews ---------- */
+@media (max-width: 640px) {
+  .g-rvw .rv-hd > .rv-sum.rv-sum:not(#nx) {
+    width: 100%;
+    padding-right: 16px;
+  }
+  .rv-hd > .rv-sum .sm:not(#nx) {
+    white-space: normal;
+  }
+  .rv-sum .l1 {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .rv-sum .fc img {
+    width: 30px;
+    height: 30px;
+    margin-left: -9px;
+  }
+  .rv-rows {
+    margin-top: 36px;
+  }
+  .rv-c {
+    width: 300px;
+    padding: 18px 20px 20px;
+  }
+  .rv-c blockquote {
+    font-size: 15px;
+  }
+  .rv-c.sh blockquote {
+    font-size: 20px;
+  }
+}
+
+/* ---------- FAQ: the questions move under the talk-to-Habib card ---------- */
+@media (max-width: 1360px) {
+  .g-faq .wrap {
+    gap: 56px;
+  }
+  /* The accordion carries the artboard's absolute position inline; let it sit in the grid instead. */
+  .g-faq .g-acc {
+    position: static !important;
+    width: auto !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .g-faq .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .g-faq .side .ct {
+    max-width: 520px;
+  }
+}
+
+/* ---------- Have a project in mind ---------- */
+@media (max-width: 1180px) {
+  .g .g-cta2 .pn {
+    padding: 72px 56px;
+    border-radius: 32px;
+  }
+  .g .g-cta2 .gr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .g-cta2 .nx {
+    padding-left: 0;
+    padding-top: 40px;
+    border-left: 0;
+    border-top: 1px solid rgba(191, 235, 215, 0.14);
+  }
+}
+
+@media (max-width: 1023px) {
+  :root .g-cta2 .g-h2:not(#nx) {
+    font-size: 48px;
+  }
+  .g-cta2 {
+    padding-bottom: 88px;
+  }
+}
+
+@media (max-width: 640px) {
+  .g .g-cta2 .pn {
+    padding: 48px 22px 40px;
+    border-radius: 26px;
+  }
+  :root .g-cta2 .g-h2:not(#nx) {
+    font-size: 38px;
+  }
+  .g-cta2 .sub {
+    font-size: 17px;
+  }
+  .g-cta2 .bt {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .g-cta2 .bt .btn {
+    justify-content: space-between;
+  }
+  .g-cta2 .pf {
+    align-items: flex-start;
+  }
+  .g-cta2 {
+    padding-bottom: 64px;
+  }
+}
+
+/* ---------- Footer ---------- */
+@media (max-width: 1180px) {
+  .g-foot .lk {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 32px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .g-foot .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding-top: 72px;
+  }
+  .g-foot .wm {
+    width: calc(100% - 80px);
+    margin-top: 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .g-foot .top .bd p {
+    font-size: 16px;
+  }
+  .g-foot .lk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+    padding-top: 44px;
+  }
+  .g-foot .wm {
+    width: calc(100% - 40px);
+    margin-top: 40px;
+    padding-bottom: 24px;
+  }
+}
+
+/* ---------- Phone touch-ups ---------- */
+@media (max-width: 640px) {
+  .g-rvw .rv-hd > .rv-sum.rv-sum:not(#nx) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 22px;
+  }
+  .rv-sum .fc img:first-child {
+    margin-left: 0;
+  }
+  .g-foot .legal {
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+}

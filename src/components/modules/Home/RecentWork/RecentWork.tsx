@@ -1,5 +1,8 @@
+import { Fragment } from "react";
 import Image from "next/image";
+import { DragMarquee } from "@/components/shared/DragMarquee/DragMarquee";
 import Link from "next/link";
+import { HOME_TOOLS } from "@/content/home/tools";
 import { ROUTES } from "@/lib/routes";
 import workAggM from "@/assets/home/work/agg-m.jpg";
 import workArpinT from "@/assets/home/work/arpin-t.jpg";
@@ -51,7 +54,7 @@ export function RecentWork() {
         </div>
       </div>
       <div className="rw-rows">
-        <div className="rw-kw l" aria-hidden="true">
+        <DragMarquee className="rw-kw l" aria-hidden="true">
           <div className="trk">
             <span className="k">Website Design</span>
             <i className="d" />
@@ -118,8 +121,8 @@ export function RecentWork() {
             <span className="k it">Design Systems</span>
             <i className="d" />
           </div>
-        </div>
-        <div className="rw-dv">
+        </DragMarquee>
+        <DragMarquee className="rw-dv">
           <div className="trk">
             <div className="rw-d tab" role="img" aria-label="Cayman Exquisite Excursions website on an iPad">
               <span className="ti">
@@ -1400,75 +1403,23 @@ export function RecentWork() {
               </span>
             </div>
           </div>
-        </div>
-        <div className="rw-kw r" aria-hidden="true">
+        </DragMarquee>
+        {/* The tools row: the list twice over, so the marquee loops on the second copy (rwR moves -50% to 0). */}
+        <DragMarquee className="rw-kw r tools" aria-hidden="true">
           <div className="trk">
-            <span className="k">WordPress</span>
-            <i className="d" />
-            <span className="k it">Webflow</span>
-            <i className="d" />
-            <span className="k">Shopify</span>
-            <i className="d" />
-            <span className="k it">Framer</span>
-            <i className="d" />
-            <span className="k">Wix</span>
-            <i className="d" />
-            <span className="k it">Next.js</span>
-            <i className="d" />
-            <span className="k">Figma</span>
-            <i className="d" />
-            <span className="k it">GoHighLevel</span>
-            <i className="d" />
-            <span className="k">WordPress</span>
-            <i className="d" />
-            <span className="k it">Webflow</span>
-            <i className="d" />
-            <span className="k">Shopify</span>
-            <i className="d" />
-            <span className="k it">Framer</span>
-            <i className="d" />
-            <span className="k">Wix</span>
-            <i className="d" />
-            <span className="k it">Next.js</span>
-            <i className="d" />
-            <span className="k">Figma</span>
-            <i className="d" />
-            <span className="k it">GoHighLevel</span>
-            <i className="d" />
-            <span className="k">WordPress</span>
-            <i className="d" />
-            <span className="k it">Webflow</span>
-            <i className="d" />
-            <span className="k">Shopify</span>
-            <i className="d" />
-            <span className="k it">Framer</span>
-            <i className="d" />
-            <span className="k">Wix</span>
-            <i className="d" />
-            <span className="k it">Next.js</span>
-            <i className="d" />
-            <span className="k">Figma</span>
-            <i className="d" />
-            <span className="k it">GoHighLevel</span>
-            <i className="d" />
-            <span className="k">WordPress</span>
-            <i className="d" />
-            <span className="k it">Webflow</span>
-            <i className="d" />
-            <span className="k">Shopify</span>
-            <i className="d" />
-            <span className="k it">Framer</span>
-            <i className="d" />
-            <span className="k">Wix</span>
-            <i className="d" />
-            <span className="k it">Next.js</span>
-            <i className="d" />
-            <span className="k">Figma</span>
-            <i className="d" />
-            <span className="k it">GoHighLevel</span>
-            <i className="d" />
+            {[0, 1].map((copy) =>
+              HOME_TOOLS.map((tool, i) => (
+                <Fragment key={`${copy}-${tool.name}`}>
+                  <span className={i % 2 ? "k it" : "k"}>
+                    <Image className="tl-ic" src={tool.logo} alt="" width={26} height={26} draggable={false} />
+                    {tool.name}
+                  </span>
+                  <i className="d" />
+                </Fragment>
+              )),
+            )}
           </div>
-        </div>
+        </DragMarquee>
       </div>
     </section>
   );

@@ -1,0 +1,193 @@
+import { describe, expect, it } from "vitest";
+import {
+  bandOpacity,
+  collapseProgress,
+  landingProgress,
+  lerp,
+  litWindow,
+  litWord,
+  oneWayStack,
+  pileOffset,
+  pinProgress,
+  screenOpacity,
+  stackAmount,
+  stagePosition,
+  tabAtScroll,
+} from "./scrollProgress";
+
+describe("pinProgress", () => {
+  it("runs from 0 at the top of the block to 1 at its end", () => {
+    expect(pinProgress(0, 1700, 900)).toBe(0);
+    expect(pinProgress(-400, 1700, 900)).toBe(0.5);
+    expect(pinProgress(-800, 1700, 900)).toBe(1);
+  });
+
+  it("stays within 0 and 1 before and after the block", () => {
+    expect(pinProgress(300, 1700, 900)).toBe(0);
+    expect(pinProgress(-5000, 1700, 900)).toBe(1);
+  });
+
+  it("does not divide by zero when the block is no taller than the viewport", () => {
+    expect(pinProgress(-10, 900, 900)).toBe(1);
+  });
+});
+
+describe("litWord", () => {
+  it("lights the first word before any scroll", () => {
+    expect(litWord(0, 31)).toBe(0);
+  });
+
+  it("reaches the last word at nine tenths and holds it", () => {
+    expect(litWord(0.9, 31)).toBe(30);
+    expect(litWord(1, 31)).toBe(30);
+  });
+
+  it("moves through the words in order", () => {
+    expect(litWord(0.45, 31)).toBe(15);
+  });
+
+  it("handles an empty statement", () => {
+    expect(litWord(0.5, 0)).toBe(0);
+  });
+});
+
+describe("stagePosition", () => {
+  it("holds the first project for a moment, then runs to the last", () => {
+    expect(stagePosition(0, 5)).toBe(0);
+    expect(stagePosition(0.05, 5)).toBe(0);
+    expect(stagePosition(0.5, 5)).toBeCloseTo(2);
+    expect(stagePosition(0.95, 5)).toBe(4);
+  });
+});
+
+describe("screenOpacity", () => {
+  it("is full at the screen's turn and gone two thirds of a turn away", () => {
+    expect(screenOpacity(2, 2)).toBe(1);
+    expect(screenOpacity(2.5, 2)).toBeCloseTo(0.25);
+    expect(screenOpacity(3, 2)).toBe(0);
+  });
+});
+
+describe("bandOpacity", () => {
+  it("is bright in the middle band", () => {
+    expect(bandOpacity(0.2)).toBe(1);
+    expect(bandOpacity(0.4)).toBe(1);
+    expect(bandOpacity(0.6)).toBe(1);
+  });
+
+  it("fades towards the top and bottom but never disappears", () => {
+    expect(bandOpacity(0.12)).toBeCloseTo(0.56);
+    expect(bandOpacity(0)).toBe(0.12);
+    expect(bandOpacity(0.68)).toBeCloseTo(0.58);
+    expect(bandOpacity(1)).toBeCloseTo(0.16);
+  });
+});
+
+describe("stackAmount", () => {
+  it("keeps the cards in one pile while the track is low in the viewport", () => {
+    expect(stackAmount(900, 900)).toBe(1);
+    expect(stackAmount(675, 900)).toBe(1);
+  });
+
+  it("spreads them into the row once the track has risen to a fifth", () => {
+    expect(stackAmount(180, 900)).toBe(0);
+    expect(stackAmount(-200, 900)).toBe(0);
+  });
+
+  it("is half spread halfway", () => {
+    expect(stackAmount(427.5, 900)).toBeCloseTo(0.5);
+  });
+});
+
+describe("pileOffset", () => {
+  it("leaves the top card where it is", () => {
+    expect(pileOffset(0)).toEqual({ dy: -0, scale: 1, dim: 0, hidden: false });
+  });
+
+  it("lifts and shrinks each card behind it, up to four deep", () => {
+    expect(pileOffset(2)).toEqual({ dy: -36, scale: 0.9, dim: 0.28, hidden: false });
+    expect(pileOffset(6)).toEqual({ dy: -72, scale: 0.8, dim: 0.56, hidden: true });
+  });
+});
+
+describe("oneWayStack", () => {
+  it("follows the scroll while the pile opens", () => {
+    expect(oneWayStack(0.6, false, 400, 900)).toEqual({ amount: 0.6, opened: false });
+  });
+
+  it("stays in the row after it has opened, even scrolling back up", () => {
+    const opened = oneWayStack(0, false, 150, 900);
+    expect(opened).toEqual({ amount: 0, opened: true });
+    expect(oneWayStack(0.8, opened.opened, 700, 900)).toEqual({ amount: 0, opened: true });
+  });
+
+  it("piles up again once the track has left the viewport at the bottom", () => {
+    expect(oneWayStack(1, true, 950, 900)).toEqual({ amount: 1, opened: false });
+  });
+});
+
+describe("litWindow", () => {
+  it("lights three words at a time", () => {
+    expect(litWindow(5, 31)).toEqual({ from: 5, to: 7 });
+  });
+
+  it("stays inside the statement at its end", () => {
+    expect(litWindow(30, 31)).toEqual({ from: 28, to: 30 });
+    expect(litWindow(0, 2)).toEqual({ from: 0, to: 1 });
+  });
+});
+
+describe("tabAtScroll", () => {
+  it("gives each service an equal share of the pin", () => {
+    expect(tabAtScroll(0, 1800, 5)).toBe(0);
+    expect(tabAtScroll(359, 1800, 5)).toBe(0);
+    expect(tabAtScroll(360, 1800, 5)).toBe(1);
+    expect(tabAtScroll(1500, 1800, 5)).toBe(4);
+  });
+
+  it("stays on the first and last service outside the pin", () => {
+    expect(tabAtScroll(-300, 1800, 5)).toBe(0);
+    expect(tabAtScroll(5000, 1800, 5)).toBe(4);
+  });
+
+  it("handles an empty list or no pin", () => {
+    expect(tabAtScroll(100, 1800, 0)).toBe(0);
+    expect(tabAtScroll(100, 0, 5)).toBe(0);
+  });
+});
+
+describe("collapseProgress", () => {
+  it("is open until the group's bottom rises past the start", () => {
+    expect(collapseProgress(800, 560, 180)).toBe(0);
+    expect(collapseProgress(560, 560, 180)).toBe(0);
+  });
+
+  it("is a card once the bottom reaches the dock", () => {
+    expect(collapseProgress(180, 560, 180)).toBe(1);
+    expect(collapseProgress(-400, 560, 180)).toBe(1);
+  });
+
+  it("collapses in step with the scroll", () => {
+    expect(collapseProgress(370, 560, 180)).toBeCloseTo(0.5);
+  });
+
+  it("does not divide by zero", () => {
+    expect(collapseProgress(100, 180, 180)).toBe(1);
+    expect(collapseProgress(300, 180, 180)).toBe(0);
+  });
+});
+
+describe("landingProgress", () => {
+  it("eases the cards from the dock into the diagram", () => {
+    expect(landingProgress(900, 760, 260)).toBe(0);
+    expect(landingProgress(510, 760, 260)).toBeCloseTo(0.5);
+    expect(landingProgress(200, 760, 260)).toBe(1);
+  });
+});
+
+describe("lerp", () => {
+  it("moves a point part of the way", () => {
+    expect(lerp(100, 300, 0.25)).toBe(150);
+    expect(lerp(100, 300, 1)).toBe(300);
+  });
+});

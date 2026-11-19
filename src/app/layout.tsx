@@ -1,16 +1,36 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { SmoothScroll } from "@/components/shared/SmoothScroll/SmoothScroll";
+import { SITE } from "@/content/site";
+import { getEnv } from "@/env";
 import { instrumentSans } from "@/lib/fonts";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Naxified",
-  description: "Design, development and growth agency.",
+export function generateMetadata(): Metadata {
+  return {
+    // Relative URLs below (canonical, Open Graph image) resolve against the public origin.
+    metadataBase: new URL(getEnv().SITE_URL),
+    title: { default: `${SITE.name} · Design, Development & Growth Agency`, template: `%s · ${SITE.name}` },
+    description: SITE.description,
+    applicationName: SITE.name,
+    authors: [{ name: SITE.legalName }],
+    formatDetection: { telephone: false, email: false, address: false },
+    openGraph: { type: "website", siteName: SITE.name, locale: "en_US" },
+    twitter: { card: "summary_large_image" },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: "#0b3d2e",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={instrumentSans.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SmoothScroll />
+      </body>
     </html>
   );
 }

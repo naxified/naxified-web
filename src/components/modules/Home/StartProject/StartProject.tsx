@@ -5,6 +5,7 @@ import avatarsA4 from "@/assets/home/avatars/a4.jpg";
 import avatarsA5 from "@/assets/home/avatars/a5.jpg";
 import founderHabibFace from "@/assets/home/founder/habib-face.jpg";
 import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
+import { SITE } from "@/content/site";
 
 // 11 Closing CTA: contained Forest panel; heading, buttons and proof left, What Happens Next card right, contact strip below
 export function StartProject() {
@@ -30,13 +31,7 @@ export function StartProject() {
                 Let&apos;s build a business people <b>recognize</b>, <b>trust</b> and <b>choose</b>.
               </p>
               <div className="bt">
-                <a
-                  className="btn btn-glow"
-                  href="https://cal.com/heyhabib/naxified"
-                  aria-label="Book a free 30 minute call with Habib"
-                  target="_blank"
-                  rel="noopener"
-                >
+                <a className="btn btn-glow" href={SITE.links.bookCall} aria-label="Book a free 30 minute call with Habib" target="_blank" rel="noopener">
                   Book A Free Call
                   <span className="ic ph">
                     <Image sizes="64px" src={founderHabibFace} alt="" />
@@ -44,7 +39,7 @@ export function StartProject() {
                 </a>{" "}
                 <a
                   className="btn btn-ghost"
-                  href="https://wa.me/14786549481?text=Hi%20Habib%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20project."
+                  href={SITE.links.whatsapp}
                   target="_blank"
                   rel="noopener"
                   aria-label="Chat with Habib on WhatsApp (opens in a new tab)"

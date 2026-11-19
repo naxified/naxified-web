@@ -1,0 +1,375 @@
+/* Additions the client asked for on top of the canvas artboard. They load last, after the responsive layer,
+   and carry their own breakpoints. Keep the artboard's own rules in 01-07 untouched. */
+
+/* ---------- Recent Work: the tools row shows each tool's logo before its name ---------- */
+.rw-kw.tools .k {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.rw-kw.tools .tl-ic {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .rw-kw.tools .k {
+    gap: 8px;
+  }
+  .rw-kw.tools .tl-ic {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ---------- Video Feedback: the cards play on their own and can be dragged or swiped ---------- */
+.vf-view {
+  cursor: grab;
+  /* vertical page scrolling stays native; sideways moves are the carousel's */
+  touch-action: pan-y;
+}
+.vf-view a,
+.vf-view img {
+  -webkit-user-drag: none;
+}
+.vf-view.dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+/* the drag offset (translate) eases back after a release; the slide itself keeps the artboard's timing */
+.vf-trk {
+  transition:
+    transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.vf-view.dragging .vf-trk {
+  transition: none;
+}
+.vf-view.dragging a {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vf-trk {
+    transition: none;
+  }
+}
+
+/* ---------- Recent Work and Reviews: the running rows can be grabbed and pulled either way ---------- */
+:is(.rw-kw, .rw-dv, .rv-row) {
+  cursor: grab;
+  touch-action: pan-y;
+}
+:is(.rw-kw, .rw-dv, .rv-row) :is(img, a) {
+  -webkit-user-drag: none;
+}
+:is(.rw-kw, .rw-dv, .rv-row).dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+:is(.rw-kw, .rw-dv, .rv-row).dragging .trk {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.rw-kw, .rw-dv, .rv-row) {
+    cursor: auto;
+    touch-action: auto;
+  }
+}
+
+/* ---------- Selected Work: with reduced motion the screens cross-fade in place instead of swinging ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .nw-card {
+    transform: rotate(-4deg);
+  }
+  .nw-scr img,
+  .nw-fx {
+    transition: none;
+  }
+}
+
+/* ---------- Video Feedback: the cards arrive as one pile and spread into the row on scroll ---------- */
+/* --s (on .vf-view) is how piled they are; the card variables are written by VideoReviewCarousel */
+.vf-view .vf {
+  position: relative;
+  transform-origin: 50% 0;
+  transform: translate(calc(var(--dx, 0px) * var(--s, 0)), calc(var(--dy, 0px) * var(--s, 0))) scale(calc(1 - (1 - var(--sc, 1)) * var(--s, 0)));
+}
+.vf-view .vf:not(.past) {
+  opacity: calc(1 - var(--hide, 0) * var(--s, 0));
+}
+/* the cards behind darken with depth, so the pile reads as a stack rather than a jumble of edges */
+.vf-view .vf {
+  filter: brightness(calc(1 - var(--dim, 0) * var(--s, 0)));
+}
+
+/* ---------- Selected Work: one screen at a time, like the client's reference (outcrowd.io "stages") ----------
+   The canvas wheel was small (24deg steps round a point 150% across the card), so the next blank screen swung
+   over the current one at rest. The wheel's centre now sits 2.15 card widths to the right of the card's centre
+   (265% across it) with 20deg steps: neighbouring screens are always a card's height plus a gap apart, at any
+   screen width, so at rest only the current screen shows and the next one just peeks in. */
+.nw-card {
+  transform-origin: 265% 50%;
+  transform: rotate(calc(-4deg + (var(--p) - var(--i, 0)) * 20deg));
+}
+@media (min-width: 901px) {
+  .nw-card {
+    top: 27%;
+  }
+}
+@media (max-width: 900px) {
+  .nw-card {
+    top: 10%;
+  }
+}
+
+/* The stage in the brand colours (asked by the client): Night behind the projects, Ink with the emerald
+   light of the other dark sections behind the screens, a Night device with a faint glow edge. */
+.nw-l {
+  background: var(--night);
+}
+/* the screens' side takes the Horizon light of the "Prefer To Talk?" card (asked by the client): Ink with two
+   slanted Glow and Mint bands rising from the bottom right. The rules are the canvas's own .hz ones, aimed at
+   .nw-r; isolation keeps the light layer above the panel's ground and under the screens. */
+.nw-r {
+  isolation: isolate;
+}
+:root .nw-r.hz{background:#0E1A16 !important}
+:root .nw-r.hz .hz-fx>:not(.gr):not(.nx-gr){display:none !important}
+:root .nw-r.hz .hz-fx .gr{opacity:.06 !important;mix-blend-mode:overlay}
+:root .nw-r.hz .hz-fx::before{content:"";position:absolute;aspect-ratio:2.61176;background:linear-gradient(to bottom,rgba(31,122,90,0.0003) 0.00%,rgba(31,122,90,0.0012) 4.17%,rgba(31,122,90,0.0038) 8.33%,rgba(31,122,90,0.0109) 12.50%,rgba(31,122,90,0.0279) 16.67%,rgba(31,122,90,0.0642) 20.83%,rgba(31,122,90,0.1322) 25.00%,rgba(31,122,90,0.2436) 29.17%,rgba(31,122,90,0.4017) 33.33%,rgba(31,122,90,0.5926) 37.50%,rgba(31,122,90,0.7823) 41.67%,rgba(31,122,90,0.9242) 45.83%,rgba(31,122,90,0.9770) 50.00%,rgba(31,122,90,0.9242) 54.17%,rgba(31,122,90,0.7823) 58.33%,rgba(31,122,90,0.5926) 62.50%,rgba(31,122,90,0.4017) 66.67%,rgba(31,122,90,0.2436) 70.83%,rgba(31,122,90,0.1322) 75.00%,rgba(31,122,90,0.0642) 79.17%,rgba(31,122,90,0.0279) 83.33%,rgba(31,122,90,0.0109) 87.50%,rgba(31,122,90,0.0038) 91.67%,rgba(31,122,90,0.0012) 95.83%,rgba(31,122,90,0.0003) 100.00%);-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0.0003) 0.00%,rgba(0,0,0,0.0012) 4.17%,rgba(0,0,0,0.0039) 8.33%,rgba(0,0,0,0.0111) 12.50%,rgba(0,0,0,0.0286) 16.67%,rgba(0,0,0,0.0657) 20.83%,rgba(0,0,0,0.1353) 25.00%,rgba(0,0,0,0.2494) 29.17%,rgba(0,0,0,0.4111) 33.33%,rgba(0,0,0,0.6065) 37.50%,rgba(0,0,0,0.8007) 41.67%,rgba(0,0,0,0.9460) 45.83%,rgba(0,0,0,1.0000) 50.00%,rgba(0,0,0,0.9460) 54.17%,rgba(0,0,0,0.8007) 58.33%,rgba(0,0,0,0.6065) 62.50%,rgba(0,0,0,0.4111) 66.67%,rgba(0,0,0,0.2494) 70.83%,rgba(0,0,0,0.1353) 75.00%,rgba(0,0,0,0.0657) 79.17%,rgba(0,0,0,0.0286) 83.33%,rgba(0,0,0,0.0111) 87.50%,rgba(0,0,0,0.0039) 91.67%,rgba(0,0,0,0.0012) 95.83%,rgba(0,0,0,0.0003) 100.00%);mask-image:linear-gradient(to right,rgba(0,0,0,0.0003) 0.00%,rgba(0,0,0,0.0012) 4.17%,rgba(0,0,0,0.0039) 8.33%,rgba(0,0,0,0.0111) 12.50%,rgba(0,0,0,0.0286) 16.67%,rgba(0,0,0,0.0657) 20.83%,rgba(0,0,0,0.1353) 25.00%,rgba(0,0,0,0.2494) 29.17%,rgba(0,0,0,0.4111) 33.33%,rgba(0,0,0,0.6065) 37.50%,rgba(0,0,0,0.8007) 41.67%,rgba(0,0,0,0.9460) 45.83%,rgba(0,0,0,1.0000) 50.00%,rgba(0,0,0,0.9460) 54.17%,rgba(0,0,0,0.8007) 58.33%,rgba(0,0,0,0.6065) 62.50%,rgba(0,0,0,0.4111) 66.67%,rgba(0,0,0,0.2494) 70.83%,rgba(0,0,0,0.1353) 75.00%,rgba(0,0,0,0.0657) 79.17%,rgba(0,0,0,0.0286) 83.33%,rgba(0,0,0,0.0111) 87.50%,rgba(0,0,0,0.0039) 91.67%,rgba(0,0,0,0.0012) 95.83%,rgba(0,0,0,0.0003) 100.00%);pointer-events:none;height:136.000%;width:auto;top:24.800%;right:0;left:auto;bottom:auto;transform:translateX(39.048%) rotate(-0.63rad)}
+:root .nw-r.hz .hz-fx::after{content:"";position:absolute;aspect-ratio:3.31579;background:linear-gradient(to bottom,rgba(191,235,215,0.0001) 0.00%,rgba(191,235,215,0.0004) 4.17%,rgba(191,235,215,0.0014) 8.33%,rgba(191,235,215,0.0041) 12.50%,rgba(191,235,215,0.0105) 16.67%,rgba(191,235,215,0.0242) 20.83%,rgba(191,235,215,0.0498) 25.00%,rgba(191,235,215,0.0918) 29.17%,rgba(191,235,215,0.1513) 33.33%,rgba(191,235,215,0.2232) 37.50%,rgba(191,235,215,0.2947) 41.67%,rgba(191,235,215,0.3481) 45.83%,rgba(191,235,215,0.3680) 50.00%,rgba(191,235,215,0.3481) 54.17%,rgba(191,235,215,0.2947) 58.33%,rgba(191,235,215,0.2232) 62.50%,rgba(191,235,215,0.1513) 66.67%,rgba(191,235,215,0.0918) 70.83%,rgba(191,235,215,0.0498) 75.00%,rgba(191,235,215,0.0242) 79.17%,rgba(191,235,215,0.0105) 83.33%,rgba(191,235,215,0.0041) 87.50%,rgba(191,235,215,0.0014) 91.67%,rgba(191,235,215,0.0004) 95.83%,rgba(191,235,215,0.0001) 100.00%);-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0.0003) 0.00%,rgba(0,0,0,0.0012) 4.17%,rgba(0,0,0,0.0039) 8.33%,rgba(0,0,0,0.0111) 12.50%,rgba(0,0,0,0.0286) 16.67%,rgba(0,0,0,0.0657) 20.83%,rgba(0,0,0,0.1353) 25.00%,rgba(0,0,0,0.2494) 29.17%,rgba(0,0,0,0.4111) 33.33%,rgba(0,0,0,0.6065) 37.50%,rgba(0,0,0,0.8007) 41.67%,rgba(0,0,0,0.9460) 45.83%,rgba(0,0,0,1.0000) 50.00%,rgba(0,0,0,0.9460) 54.17%,rgba(0,0,0,0.8007) 58.33%,rgba(0,0,0,0.6065) 62.50%,rgba(0,0,0,0.4111) 66.67%,rgba(0,0,0,0.2494) 70.83%,rgba(0,0,0,0.1353) 75.00%,rgba(0,0,0,0.0657) 79.17%,rgba(0,0,0,0.0286) 83.33%,rgba(0,0,0,0.0111) 87.50%,rgba(0,0,0,0.0039) 91.67%,rgba(0,0,0,0.0012) 95.83%,rgba(0,0,0,0.0003) 100.00%);mask-image:linear-gradient(to right,rgba(0,0,0,0.0003) 0.00%,rgba(0,0,0,0.0012) 4.17%,rgba(0,0,0,0.0039) 8.33%,rgba(0,0,0,0.0111) 12.50%,rgba(0,0,0,0.0286) 16.67%,rgba(0,0,0,0.0657) 20.83%,rgba(0,0,0,0.1353) 25.00%,rgba(0,0,0,0.2494) 29.17%,rgba(0,0,0,0.4111) 33.33%,rgba(0,0,0,0.6065) 37.50%,rgba(0,0,0,0.8007) 41.67%,rgba(0,0,0,0.9460) 45.83%,rgba(0,0,0,1.0000) 50.00%,rgba(0,0,0,0.9460) 54.17%,rgba(0,0,0,0.8007) 58.33%,rgba(0,0,0,0.6065) 62.50%,rgba(0,0,0,0.4111) 66.67%,rgba(0,0,0,0.2494) 70.83%,rgba(0,0,0,0.1353) 75.00%,rgba(0,0,0,0.0657) 79.17%,rgba(0,0,0,0.0286) 83.33%,rgba(0,0,0,0.0111) 87.50%,rgba(0,0,0,0.0039) 91.67%,rgba(0,0,0,0.0012) 95.83%,rgba(0,0,0,0.0003) 100.00%);pointer-events:none;height:60.800%;width:auto;top:63.100%;right:0;left:auto;bottom:auto;transform:translateX(29.216%) rotate(-0.662rad)}
+
+.nw-card {
+  background: var(--night);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(95, 217, 158, 0.16),
+    0 50px 80px -40px rgba(0, 0, 0, 0.8);
+}
+.nw-scr {
+  background: #13261f;
+}
+/* project names read like the dark headings (Video Feedback): the first line white, the name in the Glow
+   to Mint gradient (asked by the client) */
+.nw-cat {
+  color: #fff;
+}
+.nw-nm {
+  color: var(--glow);
+  background-image: linear-gradient(92deg, #5fd99e 0%, #8be6ba 55%, #bfebd7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nw-p {
+  color: rgba(242, 247, 244, 0.6);
+}
+
+/* ---------- About: the highlight walks through the statement (asked by the client) ----------
+   Three words are lit at a time. The statement pins in the middle of the screen rather than near the top, so
+   the white space is shared above and below it, and it pins for 2200px (the canvas: 1700px). */
+.g-state:not(#nx) {
+  min-height: 2200px;
+}
+.g-state > .wrap {
+  top: max(120px, calc(50vh - 190px));
+}
+
+/* ---------- Services: the page scroll moves through the services (asked by the client) ----------
+   On screens tall enough for the whole tab list and showcase (746px) under the header, the two pin in the
+   middle of the screen for 1800px of scroll, 360px per service; ServiceTabs selects the service the scroll
+   has reached. The autoplay keeps running between. Shorter or narrower screens keep the plain autoplay. */
+.sv-pin-space {
+  display: none;
+}
+@media (min-width: 1181px) and (min-height: 860px) {
+  .g-svc .body {
+    position: sticky;
+    top: max(96px, calc(50vh - 337px));
+  }
+  .sv-pin-space {
+    display: block;
+    height: 1800px;
+  }
+}
+
+/* ---------- FAQ (asked by the client, after a reference, then refined) ----------
+   Each question is its own white card on the Mist ground, with its number in a small Mint badge and a round
+   plus/minus button. The open card lifts a little, takes a Glow edge and a Forest button. */
+.g-faq .g-acc {
+  min-height: 0;
+  border-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.g-faq .g-q {
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 12px 30px -24px rgba(11, 61, 46, 0.35);
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+.g-faq .g-q:hover {
+  box-shadow:
+    0 0 0 1px rgba(31, 122, 90, 0.22),
+    0 16px 34px -24px rgba(11, 61, 46, 0.45);
+}
+.g-faq .g-q.on {
+  box-shadow:
+    0 0 0 1.5px rgba(95, 217, 158, 0.7),
+    0 24px 50px -30px rgba(31, 122, 90, 0.55);
+}
+.g-faq .g-q button {
+  min-height: 0;
+  padding: 22px 22px 22px 24px;
+  gap: 18px;
+  font-size: 19px;
+  text-align: left;
+}
+.g-faq .g-q .qt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.g-faq .g-q .qn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--mint);
+  color: var(--forest);
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.g-faq .g-q.on .qn {
+  background: var(--forest);
+  color: var(--glow);
+}
+.g-faq .g-q button i,
+.g-faq .g-q.on button i {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--mist);
+  color: var(--forest);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.g-faq .g-q.on button i {
+  background: var(--forest);
+  color: #fff;
+  box-shadow: none;
+}
+.g-faq .g-q button:hover i {
+  background: var(--forest);
+  color: #fff;
+}
+.g-faq .g-q button:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 2px;
+  border-radius: 20px;
+}
+.g-faq .g-q .a {
+  margin-top: -6px;
+  padding: 0 80px 24px 78px;
+}
+@media (max-width: 640px) {
+  .g-faq .g-q button {
+    padding: 18px 16px;
+    font-size: 16px;
+  }
+  .g-faq .g-q .qt {
+    gap: 12px;
+  }
+  .g-faq .g-q .qn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .g-faq .g-q .a {
+    padding: 0 18px 20px 60px;
+  }
+}
+
+/* ---------- Selected Work: the heading sits on the stage's Night ground (asked by the client) ----------
+   On the canvas it was a white band, which read as a separate section above the dark stage. Now heading and
+   stage are one dark section, the heading set like Video Feedback's: white with the gradient second line
+   and the Glow label. */
+#work.zsec {
+  background: var(--night);
+}
+#work .s-h2 {
+  color: #fff;
+}
+/* the gradient second line comes from the design's own .ondark rule, which the section now carries */
+#work .s-tag {
+  color: var(--mint);
+  background: rgba(95, 217, 158, 0.08);
+  box-shadow:
+    inset 0 0 0 1px rgba(95, 217, 158, 0.26),
+    0 0 28px -8px rgba(95, 217, 158, 0.6);
+}
+/* the label and heading stand alone, centred over the stage (asked by the client) */
+#work .s-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+
+
+/* ---------- Gaps between the last sections (asked by the client) ----------
+   The stage ends the Selected Work section, so no empty band under it; the FAQ follows straight on (no rule
+   along its top), and the Start A Project card sits on the FAQ's Mist ground rather than a separate white
+   band, with one even gap between them. */
+#work.zsec {
+  padding-bottom: 0;
+}
+.g-faq:not(#nx) {
+  border-top: 0;
+  padding-bottom: 96px;
+}
+.g-cta2:not(#nx) {
+  background: var(--mist);
+  padding-top: 0;
+}
+
+/* the question cards spread over the full height of the side column, so the last one ends level with the
+   "Prefer To Talk?" card instead of leaving an empty band under the list (asked by the client) */
+@media (min-width: 1024px) {
+  .g-faq .g-acc {
+    bottom: 0;
+    justify-content: space-between;
+  }
+}
+
+/* ---------- Video Feedback: cards as tall as their content (asked by the client) ----------
+   The canvas cards are 580px; the longest quote needs about 475px, so the rest was an empty band above the
+   name. 490px on desktop; the tablet and phone heights in 08-responsive stay. */
+@media (min-width: 1024px) {
+  .vf,
+  .vf.wide {
+    height: 490px;
+  }
+}
+
+/* ---------- Selected Work: the screens' panel rounds its top left corner into the heading (asked by the client) */
+.nw-r {
+  border-top-left-radius: 40px;
+}
+@media (max-width: 900px) {
+  .nw-r {
+    border-top-left-radius: 28px;
+  }
+}

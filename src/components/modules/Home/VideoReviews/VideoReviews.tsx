@@ -1,8 +1,10 @@
-import { HOME_VIDEO_REVIEWS } from "@/content/home/videoReviews";
+import type { VideoReview } from "@/content/home/videoReviews";
 import { VideoReviewCarousel } from "./VideoReviewCarousel";
 
 // 4 Video feedback: real clients on camera, on the Ink ground with the Horizon light.
-export function VideoReviews() {
+type VideoReviewsProps = { reviews: VideoReview[] };
+
+export function VideoReviews({ reviews }: VideoReviewsProps) {
   return (
     <section className="g-vfb ondark hz dp" id="video-reviews">
       <span className="hz-fx" aria-hidden="true">
@@ -29,7 +31,7 @@ export function VideoReviews() {
           </div>
         }
         intro={<p className="g-p">Real clients on camera, in their own words. Press play to hear what working with Naxified is really like.</p>}
-        reviews={HOME_VIDEO_REVIEWS}
+        reviews={reviews}
       />
     </section>
   );

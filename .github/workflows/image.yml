@@ -1,0 +1,89 @@
+name: image
+
+# Builds the production image on GitHub, not on the VPS: the VPS runs several other products and a
+# Next.js build would take both of its CPUs for minutes. The VPS only pulls the finished image.
+on:
+  push:
+    branches: [main, feat/home-page]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          # :main / :feat-home-page follow their branch, :sha-xxxxxxx pins one build for rollbacks.
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix=sha-
+            type=raw,value=latest,enable={{is_default_branch}}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # Redeploys the staging site once the feat/home-page image is pushed, so nobody has to run a command on
+  # the VPS. The SSH key in VPS_SSH_KEY is a deploy-only key: on the VPS its authorized_keys line forces one
+  # command (pull the naxified-web image and restart that container), so it cannot open a shell or touch the
+  # other products. VPS_KNOWN_HOSTS pins the server's host key. Until the four VPS_* secrets exist in the
+  # repository settings this job skips itself and the build stays green.
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/feat/home-page'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+      VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+      # optional; 22 when not set
+      VPS_PORT: ${{ secrets.VPS_PORT }}
+      SITE_URL: https://naxified.softech.agency
+    steps:
+      - name: Skip until the deploy secrets are set
+        if: env.VPS_SSH_KEY == '' || env.VPS_HOST == '' || env.VPS_USER == '' || env.VPS_KNOWN_HOSTS == ''
+        run: echo "::notice::Deploy secrets are not set yet; skipping the VPS redeploy."
+      - name: Redeploy on the VPS
+        if: env.VPS_SSH_KEY != '' && env.VPS_HOST != '' && env.VPS_USER != '' && env.VPS_KNOWN_HOSTS != ''
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # the forced command on the VPS ignores what is asked here and always runs the redeploy
+          ssh -i ~/.ssh/deploy -p "${VPS_PORT:-22}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$VPS_USER@$VPS_HOST" redeploy
+          rm -f ~/.ssh/deploy
+      - name: Check the site is healthy
+        if: env.VPS_SSH_KEY != '' && env.VPS_HOST != '' && env.VPS_USER != '' && env.VPS_KNOWN_HOSTS != ''
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS "$SITE_URL/api/health"; then exit 0; fi
+            sleep 6
+          done
+          echo "::error::$SITE_URL/api/health did not answer after the redeploy"
+          exit 1

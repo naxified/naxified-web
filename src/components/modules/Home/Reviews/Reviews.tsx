@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import { DragMarquee } from "@/components/shared/DragMarquee/DragMarquee";
 import reviewersAhmedKhalaf from "@/assets/home/reviewers/ahmed-khalaf.png";
 import reviewersAnamariasavin from "@/assets/home/reviewers/anamariasavin.png";
 import reviewersDwaynedwilliams from "@/assets/home/reviewers/dwaynedwilliams.png";
@@ -57,7 +58,7 @@ export function Reviews() {
         </div>
       </div>
       <div className="rv-rows">
-        <div className="rv-row l" style={{ "--k": "2" } as CSSProperties}>
+        <DragMarquee className="rv-row l" style={{ "--k": "2" } as CSSProperties}>
           <div className="trk">
             <figure className="rv-c">
               <div className="tp">
@@ -362,8 +363,8 @@ export function Reviews() {
               </figcaption>
             </figure>
           </div>
-        </div>
-        <div className="rv-row r" style={{ "--k": "2" } as CSSProperties}>
+        </DragMarquee>
+        <DragMarquee className="rv-row r" style={{ "--k": "2" } as CSSProperties}>
           <div className="trk">
             <figure className="rv-c">
               <div className="tp">
@@ -582,7 +583,7 @@ export function Reviews() {
               </figcaption>
             </figure>
           </div>
-        </div>
+        </DragMarquee>
       </div>
     </section>
   );

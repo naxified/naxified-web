@@ -27,6 +27,7 @@ import flagsGb from "@/assets/flags/gb.svg";
 import flagsIe from "@/assets/flags/ie.svg";
 import flagsUs from "@/assets/flags/us.svg";
 import heroSkyMeadow from "@/assets/home/hero/sky-meadow.jpg";
+import { SITE } from "@/content/site";
 
 // 1 Hero: light landscape, centred headline, trust strip
 export function Hero() {
@@ -158,7 +159,7 @@ export function Hero() {
                 <ellipse rx="3.4" ry="1.4" fill="currentColor" transform="translate(7.5 2.5) rotate(-62) translate(2.4 0)" />
               </svg>
             </a>{" "}
-            <a className="n-plt dr" href="https://dribbble.com/Habibullah_Mahmud" target="_blank" rel="noopener" aria-label="Naxified on Dribbble">
+            <a className="n-plt dr" href={SITE.social.dribbble} target="_blank" rel="noopener" aria-label="Naxified on Dribbble">
               <svg className="lr" viewBox="0 0 16 40" aria-hidden="true">
                 <path d="M12.5 37Q0.5 25 7.5 2.5" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
                 <ellipse rx="4.1" ry="1.55" fill="currentColor" transform="translate(9.89 33.97) rotate(-162.2) translate(3.7 0)" />

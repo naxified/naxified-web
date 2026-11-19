@@ -163,7 +163,7 @@ html.still .hp *{animation-play-state:paused!important}
 .g-hero.n-hero.n-h5s .bg .n-sky{position:absolute;left:0;top:0;width:100%;height:1110px;overflow:hidden;pointer-events:none;
   -webkit-mask-image:linear-gradient(180deg,#000 0,#000 330px,transparent 480px);mask-image:linear-gradient(180deg,#000 0,#000 330px,transparent 480px)}
 .n-sky>div{position:absolute;left:0;top:0;width:400%;height:100%;display:flex;animation:n-drift 420s linear infinite;will-change:transform}
-.n-sky i{flex:0 0 25%;height:100%;background:url(/images/home/sky-meadow.jpg) 50% 0/cover no-repeat;filter:saturate(.95) hue-rotate(6deg) brightness(1.05)}
+.n-sky i{flex:0 0 25%;height:100%;background:url(/images/home/sky-meadow.jpg) 50% 0/cover no-repeat;background-image:image-set(url(/images/home/sky-meadow.avif) type("image/avif"),url(/images/home/sky-meadow.webp) type("image/webp"),url(/images/home/sky-meadow.jpg) type("image/jpeg"));filter:saturate(.95) hue-rotate(6deg) brightness(1.05)}
 .n-sky i:nth-child(even){transform:scaleX(-1)}
 @keyframes n-drift{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.n-sky>div{animation:none}}

@@ -1,0 +1,207 @@
+/* Additions the client asked for on top of the services artboard. Loaded last. */
+
+/* ---------- Hero: the fluted ground answers the pointer ----------
+   A soft Glow spot follows the pointer (HeroLight eases it into --mx / --my), the flutes under it brighten,
+   and the whole fluted layer drifts a few pixels the other way. Hidden until the pointer is over the hero. */
+.p-hero {
+  isolation: isolate;
+}
+.p-hero .p-dawn::before {
+  /* a little wider than the hero, so the drift never shows an edge */
+  left: -40px;
+  right: -40px;
+  transform: translate3d(calc((var(--mx, 0.5) - 0.5) * -56px), calc((var(--my, 0.35) - 0.35) * -18px), 0);
+  will-change: transform;
+}
+.p-hero .p-light {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 780px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(
+    640px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.35) * 100%),
+    rgba(95, 217, 158, 0.45),
+    rgba(95, 217, 158, 0.14) 45%,
+    rgba(95, 217, 158, 0) 70%
+  );
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+}
+/* the flutes catch the light: the same fluting again, only around the pointer */
+.p-hero .p-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--nx-flute), var(--nx-flute);
+  -webkit-mask-image: radial-gradient(460px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.35) * 100%), #000, transparent 70%);
+  mask-image: radial-gradient(460px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.35) * 100%), #000, transparent 70%);
+}
+.p-hero.lit .p-light {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-hero .p-dawn::before {
+    transform: none;
+  }
+}
+
+/* ---------- Catalog: each group's services arrive as one pile (asked by the client) ----------
+   ScrollPile sets --s on the list and --dy / --sc / --dim / --hide on each row. While piled, every row is a
+   white card (so the one in front hides the ones behind); laid out, it is the artboard's plain row again. */
+.p-grp.qv23 .qlist .p-row {
+  transform-origin: 50% 100%;
+  transform: translateY(calc(var(--dy, 0px) * var(--s, 0))) scale(calc(1 - (1 - var(--sc, 1)) * var(--s, 0)));
+  filter: brightness(calc(1 - var(--dim, 0) * var(--s, 0)));
+  opacity: calc(1 - var(--hide, 0) * var(--s, 0));
+  /* solid white for most of the pile, so the card in front fully hides the ones behind */
+  background: rgba(255, 255, 255, min(1, calc(var(--s, 0) * 4)));
+  /* card corners and no divider only while piled; laid out, the artboard's straight divider lines */
+  border-radius: calc(min(1, calc(var(--s, 0) * 4)) * 28px);
+  border-bottom-color: rgba(14, 26, 22, calc(0.1 * (1 - min(1, calc(var(--s, 0) * 4)))));
+  box-shadow:
+    0 0 0 1px rgba(11, 61, 46, calc(0.08 * var(--s, 0))),
+    0 24px 50px -30px rgba(11, 61, 46, calc(0.45 * var(--s, 0)));
+}
+
+/* ---------- Tools: two running rows of glassy cards (asked by the client) ----------
+   The canvas grid of 11 became every tool the site names, in two rows that run in opposite directions,
+   full width with soft edges. Hovering a card turns it to glass: frosted, lit from the top left, a Glow edge
+   and a light that sweeps across it. A row pauses under the pointer and can be dragged (DragMarquee). */
+.p-tmq {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 26px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+/* a soft green light behind the rows, so the glass has something to frost */
+.p-tmq::before {
+  content: "";
+  position: absolute;
+  inset: 0 10%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 70% at 25% 50%, rgba(95, 217, 158, 0.18), transparent 70%),
+    radial-gradient(40% 70% at 75% 50%, rgba(191, 235, 215, 0.45), transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+.p-tmr {
+  overflow: hidden;
+  padding: 10px 0;
+  margin: -10px 0;
+}
+.p-tmr .trk {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  padding-right: 14px;
+  animation: rwL 60s linear infinite;
+}
+.p-tmr.r .trk {
+  animation: rwR 66s linear infinite;
+}
+.p-tmr:hover .trk {
+  animation-play-state: paused;
+}
+.p-tc {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  width: 124px;
+  height: 124px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 10px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(14, 26, 22, 0.08);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 0.45s,
+    box-shadow 0.45s;
+}
+.p-tc img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.p-tc span {
+  font: 500 12.5px/1.2 var(--sans);
+  color: var(--slate);
+  text-align: center;
+  white-space: nowrap;
+}
+/* the sweep of light, parked off the card until hover */
+.p-tc::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 45%;
+  transform: translateX(0) rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.p-tc:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.72), rgba(191, 235, 215, 0.38) 60%, rgba(95, 217, 158, 0.22));
+  -webkit-backdrop-filter: blur(14px) saturate(1.7);
+  backdrop-filter: blur(14px) saturate(1.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 0 1px rgba(95, 217, 158, 0.55),
+    0 0 0 4px rgba(95, 217, 158, 0.12),
+    0 22px 40px -22px rgba(11, 61, 46, 0.5);
+}
+.p-tc:hover img {
+  transform: scale(1.12);
+}
+.p-tc:hover span {
+  color: var(--forest);
+}
+.p-tc:hover::after {
+  opacity: 1;
+  transform: translateX(420%) rotate(18deg);
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.2s;
+}
+@media (max-width: 640px) {
+  .p-tc {
+    width: 104px;
+    height: 104px;
+    border-radius: 18px;
+  }
+  .p-tc img {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-tmr {
+    overflow-x: auto;
+  }
+  .p-tmr .trk {
+    animation: none;
+  }
+}
+/* grabbing a row, like the Home marquees */
+.p-tmr {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.p-tmr.dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+.p-tmr.dragging .trk {
+  animation-play-state: paused;
+}

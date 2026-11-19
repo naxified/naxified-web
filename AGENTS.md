@@ -19,6 +19,8 @@ pnpm lint           # also enforces no-console and the zod import rule
 pnpm typecheck      # next typegen + tsc --noEmit
 pnpm build          # standalone output, the Dockerfile ships it
 pnpm format         # prettier --write .
+pnpm test           # vitest, pure logic only
+pnpm test:e2e       # playwright against a running build (E2E_BASE_URL, default :3200)
 ```
 
 ## Project rules
@@ -26,10 +28,17 @@ pnpm format         # prettier --write .
 - **The site is built from the Naxified design canvas.** Every page matches its artboard. When the design and the code disagree, the design wins.
 - `app/` holds only `page.tsx`, `layout.tsx`, `error.tsx`, `not-found.tsx` and metadata routes (`sitemap.ts`, `robots.ts`, `manifest.ts`). Page sections live in `src/components/modules/<Page>/<Section>/`, parts shared by several pages in `src/components/shared/`.
 - **Server Components by default.** A section becomes `"use client"` only for the part that holds state (menus, tabs, carousels, accordions). Keep the client part as small as possible: the rest stays server-rendered HTML with no JavaScript.
-- **Copy lives in `src/content/`**, typed, never inline in a component. These files are what Sanity will replace, so their shape is the future schema.
-- **Images are static imports from `src/assets/`** rendered with `next/image` (hashed, immutable, AVIF/WebP). `public/` only holds files a URL must reach directly: CSS backgrounds, the favicon, `robots`-adjacent files.
+- **Data that repeats or that editors will change lives in `src/content/`** (FAQ, reviews, video reviews, service tabs, contact details in `site.ts`), typed. These files are what Sanity will replace, so their shape is the future schema. One-off section copy stays in the section's markup until it moves to Sanity.
+- **Sanity is the CMS** (project `bvprc5dk`, dataset `production`, Studio in the separate `studio-nexified` repo). Read it only through `sanityFetch` in `src/sanity/client.ts` (tagged, cached, never throws) and map documents in `src/sanity/mappers.ts`, dropping anything incomplete. Every loader falls back to the matching `src/content/` data, so the site renders even with an empty dataset. Publishing calls `/api/revalidate` through the Sanity webhook.
+- **Contact details and profile links come from `SITE` in `src/content/site.ts`**, never a hard-coded phone number or URL.
+- **Images are static imports from `src/assets/`** rendered with `next/image` (hashed, immutable, AVIF/WebP), always with a `sizes` that matches the rendered width, or the browser downloads the 2x of the original file. `public/` only holds files a URL must reach directly: CSS backgrounds and logos linked from structured data.
+- **Pages built so far: Home (`/`) and the services overview (`/services`).** Each page loads the Home stylesheet first (header, footer, FAQ, tokens, the client's site-wide changes) and then its own `src/styles/<page>/` (the canvas rules its own sections use, minus what Home already has, plus its responsive layer).
+- **The Home artboard is desktop only (1440px); the smaller layouts are ours.** They live in `src/styles/home/08-responsive.css` at 1360 (fluid column), 1180 (menu sheet, stacked showcase), 1023 (tablet) and 640 (phone). Never change how 1440 looks from there: check it against the artboard after any edit. `e2e/responsive.spec.ts` fails on any sideways scroll.
+- **Client changes on top of the artboard live in `src/styles/home/10-additions.css`** (tool logos, draggable rows, video autoplay, reduced-motion fallbacks), loaded last. The one exception is the scrolled header (content-column width, 72px), which sits in `08-responsive.css` because it shares the header breakpoints. Record every deliberate difference from the canvas there with a comment saying the client asked for it.
+- **Scroll and drag maths is pure and tested** in `src/lib/scrollProgress.ts` and `src/lib/drag.ts`. Components only measure the DOM and write the results; keep new arithmetic there. `.hp` uses `overflow: clip`, never `hidden`, or the pinned (sticky) sections stop pinning.
 - **Styles.** Tailwind v4: no `tailwind.config.js`; brand tokens live in `@theme` in `src/app/globals.css`. New UI uses tokens (`bg-forest`, `text-slate`), no hex in components. The design's own stylesheet for a page lives in `src/styles/<page>/` (ported from the canvas and pruned to the rules the page uses). Keep its class names when editing markup, or the design breaks silently.
 - **Never `console.*`** (lint-enforced). Use `@/lib/logger`.
 - **Import zod from `@/lib/zod`** (lint-enforced).
 - **Env comes from `getEnv()` in `src/env.ts`**, never `process.env` in feature code. Nothing secret ever gets a `NEXT_PUBLIC_` prefix.
+- **Structured data mirrors the page.** JSON-LD is built in `src/lib/jsonLd.ts` from the same content the page renders; never mark up something the visitor cannot see.
 - **Accessibility is part of done:** real `<button>` and `<a href>`, `aria-expanded` on toggles, `alt` on every content image (`alt=""` for decoration), visible focus.

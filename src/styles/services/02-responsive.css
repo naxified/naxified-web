@@ -1,0 +1,49 @@
+/* Responsive layer for the services overview. The artboard is desktop only (1440px). Its stylesheet does carry
+   tablet and phone rules for the catalog, but later desktop rules override them, so they are restated here,
+   after it. Never change how 1440 looks from here. */
+
+/* ---------- Catalog: the group's side note goes above its services ---------- */
+@media (max-width: 1100px) {
+  .p-grp.qv23 {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .p-grp.qv23 .qside {
+    position: relative;
+    top: auto;
+  }
+  .p-grp.qv23 .p-row {
+    grid-template-columns: 220px minmax(0, 1fr) auto;
+    gap: 24px;
+  }
+  .p-grp.qv23 .p-row .qth {
+    height: 160px;
+  }
+}
+
+/* ---------- Phone: each service stacks, picture first; the whole row is the link ---------- */
+@media (max-width: 640px) {
+  .p-grp.qv23 {
+    padding: 56px 0;
+  }
+  .p-grp.qv23 .qside .qnb {
+    font-size: 88px !important;
+  }
+  .p-grp.qv23 .qside h3 {
+    font-size: 36px;
+  }
+  .p-grp.qv23 .p-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 24px 0;
+  }
+  .p-grp.qv23 .p-row .qth {
+    height: 200px;
+  }
+  .p-grp.qv23 .p-row h4 {
+    font-size: 26px;
+  }
+  .p-grp.qv23 .p-row .qac {
+    display: none;
+  }
+}

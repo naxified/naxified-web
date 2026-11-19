@@ -1,0 +1,8 @@
+[Unit]
+Description=Keep the shared gateway nginx serving naxified-web
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/naxified-web/bin/naxified-gateway.sh
