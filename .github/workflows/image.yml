@@ -76,8 +76,18 @@ jobs:
           chmod 600 ~/.ssh/deploy
           printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
           # the forced command on the VPS ignores what is asked here and always runs the redeploy
-          ssh -i ~/.ssh/deploy -p "${VPS_PORT:-22}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$VPS_USER@$VPS_HOST" redeploy
+          # a pull from the registry can fail for a moment (a blob fetch dropped); try up to three times
+          ok=0
+          for attempt in 1 2 3; do
+            if ssh -i ~/.ssh/deploy -p "${VPS_PORT:-22}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$VPS_USER@$VPS_HOST" redeploy; then
+              ok=1
+              break
+            fi
+            echo "::warning::Redeploy attempt $attempt failed; retrying"
+            sleep $((attempt * 15))
+          done
           rm -f ~/.ssh/deploy
+          [ "$ok" = 1 ]
       - name: Check the site is healthy
         if: env.VPS_SSH_KEY != '' && env.VPS_HOST != '' && env.VPS_USER != '' && env.VPS_KNOWN_HOSTS != ''
         run: |
