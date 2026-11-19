@@ -84,6 +84,8 @@
   display: block;
   transform-origin: 0 0;
   opacity: calc(var(--c, 0) * (1 - var(--land, 0)));
+  /* the hand-over to the diagram's own cards blurs one into the other, so no sharp double shows */
+  filter: blur(calc(var(--land, 0) * 8px));
   will-change: transform, opacity;
 }
 .dk-card .gc {
@@ -150,6 +152,7 @@
 }
 .sv-story.live .eco-gc {
   opacity: var(--land, 1);
+  filter: blur(calc((1 - var(--land, 1)) * 8px));
 }
 .eco-hub {
   position: absolute;
