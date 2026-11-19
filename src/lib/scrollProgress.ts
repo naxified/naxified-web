@@ -71,3 +71,22 @@ export function tabAtScroll(pinned: number, travel: number, count: number): numb
   const progress = Math.min(0.9999, Math.max(0, pinned / travel));
   return Math.floor(progress * count);
 }
+
+// Services story: how far a group has collapsed into its dock card, 0 (open) to 1 (a card). It starts when the
+// group's bottom rises past `start` (px from the top of the viewport) and ends when it reaches `end`.
+export function collapseProgress(bottom: number, start: number, end: number): number {
+  if (start <= end) return bottom <= end ? 1 : 0;
+  return clamp((start - bottom) / (start - end));
+}
+
+// Services story: the dock cards' journey down into the diagram, 0 (in the dock) to 1 (in place), smoothstep
+// eased. It starts when the diagram's top rises past `start` and ends at `end` (px from the viewport top).
+export function landingProgress(diagramTop: number, start: number, end: number): number {
+  const t = collapseProgress(diagramTop, start, end);
+  return t * t * (3 - 2 * t);
+}
+
+// Where a card sits on its way from `from` to `to`, `t` of the way (0..1).
+export function lerp(from: number, to: number, t: number): number {
+  return from + (to - from) * t;
+}
