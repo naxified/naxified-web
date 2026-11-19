@@ -347,6 +347,72 @@
 }
 
 
+/* ---------- FAQ: answers slide open and shut (asked by the client) ----------
+   Each answer sits in a one-row grid that grows from 0fr to 1fr; the number tile, pinned to the card's top and
+   bottom, stretches with it. The plus is two bars: the upright one turns flat to leave a minus. */
+.g-faq .g-q .aw {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    margin 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.g-faq .g-q.on .aw {
+  grid-template-rows: 1fr;
+  margin-top: -10px;
+}
+.g-faq .g-q .aw > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.g-faq .g-q .aw .a {
+  margin-top: 0;
+  opacity: 0;
+  translate: 0 -6px;
+  transition:
+    opacity 0.3s ease,
+    translate 0.4s ease;
+}
+.g-faq .g-q.on .aw .a {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.12s;
+}
+.g-faq .g-q .qn,
+.g-faq .g-q {
+  transition-duration: 0.45s;
+}
+.g-faq .g-q button i.pm {
+  position: relative;
+}
+.g-faq .g-q .pm::before,
+.g-faq .g-q .pm::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  margin: -1px 0 0 -9px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: rotate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.g-faq .g-q .pm::after {
+  rotate: 90deg;
+}
+.g-faq .g-q.on .pm::after {
+  rotate: 180deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-faq .g-q .aw,
+  .g-faq .g-q .aw .a,
+  .g-faq .g-q .pm::before,
+  .g-faq .g-q .pm::after {
+    transition: none;
+  }
+}
+
 /* ---------- Gaps between the last sections (asked by the client) ----------
    The stage ends the Selected Work section, so no empty band under it; the FAQ follows straight on (no rule
    along its top), and the Start A Project card sits on the FAQ's Mist ground rather than a separate white
