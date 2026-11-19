@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048, 2880, 3840],
     // Mid-size cards (430-600px) would otherwise round up to the 640px device size.
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 480, 560],
+    // Images uploaded in the Sanity Studio (project bvprc5dk).
+    remotePatterns: [new URL("https://cdn.sanity.io/images/bvprc5dk/**")],
   },
   experimental: {
     // Most visitors to an agency site are first-time visitors from search, so the stylesheet
