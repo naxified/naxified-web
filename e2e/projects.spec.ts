@@ -1,4 +1,13 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+// Opens a folder by its name and waits for the burst to hand over to its projects.
+async function openFolder(page: Page, name: string) {
+  await page
+    .getByRole("list", { name: "Project folders" })
+    .getByRole("button", { name: new RegExp(`^${name}`) })
+    .click();
+  await expect(page.getByRole("button", { name: "All Folders" })).toBeVisible();
+}
 
 test.describe("Projects", () => {
   test.beforeEach(async ({ page }) => {
@@ -10,7 +19,16 @@ test.describe("Projects", () => {
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Projects" })).toHaveAttribute("aria-current", "page");
   });
 
-  test("shows six projects a page and turns the pages", async ({ page }) => {
+  test("shows six folders, three to a row", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const folders = page.locator(".pj-fd");
+    await expect(folders).toHaveCount(6);
+    const tops = await folders.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(2);
+  });
+
+  test("opens All Projects six at a time and turns the pages", async ({ page }) => {
+    await openFolder(page, "All Projects");
     const shown = page.locator(".pj-it:not([hidden])");
     await expect(shown).toHaveCount(6);
     await expect(shown.first()).toContainText("GPA LLP");
@@ -25,20 +43,23 @@ test.describe("Projects", () => {
     await expect(page.getByRole("button", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
   });
 
-  test("opens a folder on its first page and shows only its projects", async ({ page }) => {
-    await page.getByRole("button", { name: "Page 3" }).click();
-    const healthcare = page.getByRole("group", { name: "Project folders" }).getByRole("button", { name: /Healthcare/ });
-    await healthcare.click();
-    await expect(healthcare).toHaveAttribute("aria-pressed", "true");
+  test("opens a folder with only its projects and goes back to the folders", async ({ page }) => {
+    await openFolder(page, "Healthcare");
+    await expect(page.getByRole("button", { name: "All Folders" })).toBeFocused();
     await expect(page.locator(".pj-it:not([hidden])")).toHaveCount(3);
     await expect(page.locator(".pj-path")).toContainText("Healthcare");
     // one page only, so no page buttons
     await expect(page.getByRole("navigation", { name: "Project pages" })).toHaveCount(0);
+    await page.getByRole("button", { name: "All Folders" }).click();
+    await expect(page.locator(".pj-fd")).toHaveCount(6);
+    await expect(page.getByRole("button", { name: /^Healthcare/ })).toBeFocused();
   });
 
   test("does not scroll sideways on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+    await openFolder(page, "Pet Care");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
   });
 });
