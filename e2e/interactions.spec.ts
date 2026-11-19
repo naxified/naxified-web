@@ -86,6 +86,9 @@ test.describe("Video reviews", () => {
       await page.waitForTimeout(200);
       const box = (await view.boundingBox())!;
       const y = box.y + 250;
+      // the sections above may still be settling their height: drag only once the cards are on screen,
+      // or the press lands off the page and starts a text selection instead
+      expect(y).toBeLessThan(page.viewportSize()!.height);
       await page.mouse.move(900, y);
       await page.mouse.down();
       for (let x = 900; x >= 650; x -= 25) {
