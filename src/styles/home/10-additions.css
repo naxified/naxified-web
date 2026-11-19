@@ -297,21 +297,15 @@
 
 /* ---------- Selected Work: the heading sits on the stage's Night ground (asked by the client) ----------
    On the canvas it was a white band, which read as a separate section above the dark stage. Now heading and
-   stage are one dark section, the heading set like Video Feedback's: white with the gradient second line,
-   the Glow label, muted lead, and a white button. */
+   stage are one dark section, the heading set like Video Feedback's: white with the gradient second line
+   and the Glow label. */
 #work.zsec {
   background: var(--night);
 }
 #work .s-h2 {
   color: #fff;
 }
-#work .s-h2 .it {
-  color: var(--glow);
-  background-image: linear-gradient(92deg, #5fd99e 0%, #8be6ba 55%, #bfebd7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+/* the gradient second line comes from the design's own .ondark rule, which the section now carries */
 #work .s-tag {
   color: var(--mint);
   background: rgba(95, 217, 158, 0.08);
@@ -319,13 +313,13 @@
     inset 0 0 0 1px rgba(95, 217, 158, 0.26),
     0 0 28px -8px rgba(95, 217, 158, 0.6);
 }
-#work .s-lead {
-  color: rgba(255, 255, 255, 0.64);
-}
-#work .zr .btn-forest {
-  color: var(--forest);
-  background: #fff;
-  box-shadow: 0 18px 40px -18px rgba(95, 217, 158, 0.6);
+/* the label and heading stand alone, centred over the stage (asked by the client) */
+#work .s-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
 }
 
 
