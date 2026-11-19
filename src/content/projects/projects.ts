@@ -28,6 +28,8 @@ export type ProjectFolderId = "professional" | "staffing" | "healthcare" | "trav
 export type ProjectFolder = {
   id: ProjectFolderId;
   name: string;
+  // what the folder holds, on its front
+  line: string;
 };
 
 export type Project = {
@@ -42,11 +44,11 @@ export type Project = {
 };
 
 export const PROJECT_FOLDERS: ProjectFolder[] = [
-  { id: "professional", name: "Professional Services" },
-  { id: "staffing", name: "Staffing" },
-  { id: "healthcare", name: "Healthcare" },
-  { id: "travel", name: "Travel" },
-  { id: "pet", name: "Pet Care" },
+  { id: "professional", name: "Professional Services", line: "Accounting and advisory firms" },
+  { id: "staffing", name: "Staffing", line: "Recruiting and staffing agencies" },
+  { id: "healthcare", name: "Healthcare", line: "Dental practices" },
+  { id: "travel", name: "Travel", line: "Tours and excursions" },
+  { id: "pet", name: "Pet Care", line: "Mobile grooming and pet care" },
 ];
 
 export const PROJECTS: Project[] = [
