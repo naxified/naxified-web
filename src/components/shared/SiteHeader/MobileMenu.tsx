@@ -30,7 +30,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
   if (!open) return null;
 
   return (
-    <div className="m-nav" id="m-nav" ref={panel}>
+    <div className="m-nav" id="m-nav" ref={panel} data-lenis-prevent>
       <nav aria-label="Mobile">
         <ul className="m-main">
           {MAIN_NAV.map((link) => (
