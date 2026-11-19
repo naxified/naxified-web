@@ -35,7 +35,7 @@ export function ProjectLibrary() {
             <ProjectCard key={p.id} project={p} />
           ))}
         />
-        <div className="p-band dkx hz" data-reveal>
+        <div className="p-band dkx hz">
           <span className="hz-fx" aria-hidden="true">
             <span className="gr" />
           </span>

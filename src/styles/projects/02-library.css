@@ -199,20 +199,21 @@
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, -50%) scale(0);
-  background:
-    radial-gradient(closest-side, rgba(95, 217, 158, 0) 46%, rgba(47, 168, 114, 0.75) 62%, rgba(95, 217, 158, 0.45) 76%, rgba(95, 217, 158, 0) 100%),
-    radial-gradient(closest-side, rgba(191, 235, 215, 0.9), rgba(191, 235, 215, 0) 45%);
+  /* a soft ripple in the brand's light heading gradient (Glow to Mint), kept pale (asked by the client) */
+  background: linear-gradient(92deg, #5fd99e 0%, #8be6ba 55%, #bfebd7 100%);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 50%, #000 64%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(closest-side, transparent 50%, #000 64%, #000 70%, transparent 100%);
 }
 .pj-fd.boom .burst {
   animation: pj-burst 0.62s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 @keyframes pj-burst {
   from {
-    opacity: 1;
+    opacity: 0.38;
     transform: translate(-50%, -50%) scale(0.2);
   }
   45% {
-    opacity: 1;
+    opacity: 0.3;
   }
   to {
     opacity: 0;
@@ -543,6 +544,13 @@
   font: 400 17px/1.6 var(--sans);
   color: #b9ccc3;
   max-width: 560px;
+}
+/* The label sits on the solid Ink band, so it needs no frosted glass. Its backdrop blur (from .s-tag.dk) made
+   Chrome on Windows paint it out of place, larger and over the text (reported by the client). The band also
+   stays put rather than rising into view, so nothing in it moves. */
+.pj .p-band .s-tag {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .pj .p-band .qacts {
   display: flex;
