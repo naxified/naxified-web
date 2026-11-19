@@ -37,6 +37,27 @@ CI runs the first line plus the build on every push to `main` and every pull req
 
 The `Dockerfile` builds the standalone server. In Coolify: new resource, this GitHub repository, build pack **Dockerfile**, port **3000**, environment `SITE_URL=https://naxified.com` and `SANITY_REVALIDATE_SECRET`. The container health check calls `/api/health`. Put Cloudflare in front for the CDN.
 
+## Automatic redeploy (staging)
+
+Every push to `feat/home-page` builds the image on GitHub (`image` workflow) and then, in its `deploy` job,
+logs in to the VPS with a deploy-only SSH key and restarts the `naxified-web` container on the new image.
+The key's `authorized_keys` line forces one command, so it can do nothing else on the server. One-time setup:
+
+1. On the VPS, make the key and allow it to run only the redeploy:
+
+   ```bash
+   ssh-keygen -t ed25519 -N "" -C github-deploy-naxified-web -f /root/naxified-deploy
+   echo "restrict,command=\"cd /opt/naxified-web && docker compose pull -q && docker compose up -d\" $(cat /root/naxified-deploy.pub)" >> /root/.ssh/authorized_keys
+   echo "187.127.124.251 $(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"
+   ```
+
+2. In GitHub, Settings → Secrets and variables → Actions, add `VPS_HOST` (`187.127.124.251`), `VPS_USER`
+   (`root`), `VPS_KNOWN_HOSTS` (the line the last command printed), `VPS_SSH_KEY` (the whole content of
+   `/root/naxified-deploy`) and, if SSH is not on port 22, `VPS_PORT`. Then delete the private key on the
+   VPS: `rm /root/naxified-deploy`.
+
+Until those secrets exist the job skips itself. After a redeploy it waits for `/api/health` to answer.
+
 ## Content (Sanity)
 
 The Home page's video reviews and FAQ come from Sanity: project `bvprc5dk`, dataset `production`. The Studio is its own app in the `studio-nexified` repo (hosted at naxified.sanity.studio). Until the Home Page document lists something, the site shows the built-in content from `src/content/`.
