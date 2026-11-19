@@ -62,3 +62,28 @@ export const SERVICE_TOOL_ROWS: ServiceTool[][] = [
     { name: "WhatsApp", logo: toolsWhatsapp },
   ],
 ];
+
+// The tools the services diagram shows, three to a row (asked by the client): a few from each kind of work.
+const DIAGRAM_TOOL_NAMES = [
+  "Figma",
+  "Webflow",
+  "WordPress",
+  "Shopify",
+  "Next.js",
+  "React",
+  "Framer",
+  "Semrush",
+  "Search Console",
+  "Google Analytics",
+  "HubSpot",
+  "n8n",
+  "Zapier",
+  "ChatGPT",
+  "Claude",
+];
+
+export const SERVICE_DIAGRAM_TOOLS: ServiceTool[] = DIAGRAM_TOOL_NAMES.map((name) => {
+  const tool = SERVICE_TOOL_ROWS.flat().find((t) => t.name === name);
+  if (!tool) throw new Error(`No logo for the diagram tool "${name}"`);
+  return tool;
+});
