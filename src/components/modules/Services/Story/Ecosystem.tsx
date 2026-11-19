@@ -59,7 +59,7 @@ export function Ecosystem() {
           <div className="eco-hub" style={{ left: HUB.x, top: HUB.y, width: HUB.r * 2, height: HUB.r * 2 } as CSSProperties}>
             <span className="eco-ring" aria-hidden="true" />
             <span className="eco-ring r2" aria-hidden="true" />
-            <Image src={brandNaxifiedSymbolGlow} alt="Naxified" width={70} height={55} />
+            <Image src={brandNaxifiedSymbolGlow} alt="Naxified" width={76} height={60} />
           </div>
 
           <ul className="eco-tools" style={{ left: GRID_LEFT, top: gridTop, width: COLS * TILE + (COLS - 1) * GAP } as CSSProperties}>
