@@ -58,14 +58,6 @@ export function oneWayStack(amount: number, opened: boolean, top: number, viewpo
   return { amount, opened: false };
 }
 
-// Selected Work: the stage rests on each project for most of its share of the scroll and moves on to the next
-// in the middle third, so whenever a project's text sits in the middle band its screen is at rest beside it.
-export function holdEase(position: number): number {
-  const k = Math.floor(position);
-  const t = Math.min(1, Math.max(0, (position - k - 1 / 3) * 3));
-  return k + t * t * (3 - 2 * t);
-}
-
 // About statement: the lit words, a few at a time, moving one word per step.
 export function litWindow(index: number, words: number, size = 3): { from: number; to: number } {
   const from = Math.max(0, Math.min(index, words - size));
