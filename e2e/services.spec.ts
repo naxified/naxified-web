@@ -1,0 +1,39 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("Services overview", () => {
+  test("renders the hero, the seven services and the shared sections", async ({ page }) => {
+    await page.goto("/services");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Brand, Website And Growth,");
+    await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    const services = page.locator(".p-row");
+    await expect(services).toHaveCount(7);
+    await expect(services.first()).toHaveAttribute("href", "/services/website-ui-ux-design");
+    await expect(page.locator(".p-fc")).toHaveCount(3);
+    await expect(page.locator(".p-tools > div")).toHaveCount(11);
+    await expect(page.getByRole("button", { name: /How much does a project cost\?/ })).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("ships its title, canonical and breadcrumb structured data", async ({ page }) => {
+    await page.goto("/services");
+    await expect(page).toHaveTitle("Services · Naxified");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/services$/);
+    const graph = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
+    expect(graph["@graph"].map((thing: { "@type": string }) => thing["@type"])).toEqual(["BreadcrumbList", "FAQPage"]);
+  });
+
+  test("marks no main link current, and Home only on Home", async ({ page }) => {
+    await page.goto("/services");
+    await expect(page.getByRole("navigation", { name: "Main" }).locator('[aria-current="page"]')).toHaveCount(0);
+    await page.goto("/");
+    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  });
+
+  for (const width of [390, 820, 1024]) {
+    test(`does not scroll sideways at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/services");
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBe(0);
+    });
+  }
+});
