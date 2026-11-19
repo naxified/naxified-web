@@ -5,7 +5,7 @@ import Image from "next/image";
 import type { VideoReview } from "@/content/home/videoReviews";
 import { cycle } from "@/lib/cycle";
 import { isDrag, swipeStep } from "@/lib/drag";
-import { pileOffset, stackAmount } from "@/lib/scrollProgress";
+import { oneWayStack, pileOffset, stackAmount } from "@/lib/scrollProgress";
 
 type VideoReviewCarouselProps = {
   // Label, heading and intro, rendered on the server.
@@ -29,6 +29,8 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
   const view = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: number; x: number; dx: number } | null>(null);
+  // Whether the pile has opened into the row; it stays open while the visitor scrolls back up (oneWayStack).
+  const opened = useRef(false);
   // Moves the visitor makes are announced to screen readers; the autoplay's are not.
   const [announce, setAnnounce] = useState(false);
   const count = reviews.length;
@@ -81,7 +83,10 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
     let frame = 0;
     const measure = () => {
       frame = 0;
-      const s = reduce ? 0 : stackAmount(el.getBoundingClientRect().top, window.innerHeight);
+      const top = el.getBoundingClientRect().top;
+      const stack = oneWayStack(reduce ? 0 : stackAmount(top, window.innerHeight), opened.current, top, window.innerHeight);
+      opened.current = stack.opened;
+      const s = stack.amount;
       el.style.setProperty("--s", s.toFixed(4));
       el.dataset.piled = String(s > 0.01);
       const home = cards[position]?.offsetLeft ?? 0;
@@ -91,6 +96,7 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
         card.style.setProperty("--dx", k < 0 ? "0px" : `${home - card.offsetLeft}px`);
         card.style.setProperty("--dy", k < 0 ? "0px" : `${pile.dy}px`);
         card.style.setProperty("--sc", k < 0 ? "1" : String(pile.scale));
+        card.style.setProperty("--dim", k < 0 ? "0" : String(pile.dim));
         card.style.setProperty("--hide", k >= 0 && pile.hidden ? "1" : "0");
         card.style.zIndex = String(cards.length - Math.abs(k));
       });
