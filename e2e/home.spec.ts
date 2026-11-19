@@ -12,13 +12,27 @@ test.describe("Home", () => {
   });
 
   test("opens the Services menu and closes it with Escape", async ({ page }) => {
-    const toggle = page.getByRole("button", { name: "Services", exact: true });
-    await toggle.click();
+    const toggle = page.getByRole("button", { name: "Show the services menu" });
+    await toggle.focus();
+    await page.keyboard.press("Enter");
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator("#g-mm")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("#g-mm")).toHaveCount(0);
+  });
+
+  test("opens the Services menu on hover and goes to the services page on click", async ({ page }) => {
+    const link = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Services", exact: true });
+    await link.hover();
+    await expect(page.locator("#g-mm")).toBeVisible();
+    // the pointer can move down into the menu without it closing
+    await page.locator("#g-mm").hover();
+    await expect(page.locator("#g-mm")).toBeVisible();
+    await page.mouse.move(700, 800);
+    await expect(page.locator("#g-mm")).toHaveCount(0);
+    await link.click();
+    await expect(page).toHaveURL(/\/services$/);
   });
 
   test("switches service tabs by click and arrow key", async ({ page }) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -11,8 +11,13 @@ import brandNaxifiedHorizontalFullcolor from "@/assets/brand/naxified-horizontal
 import founderHabibFace from "@/assets/home/founder/habib-face.jpg";
 import { SITE } from "@/content/site";
 
+// How long the Services menu waits before closing once the mouse has left it, so the pointer can cross the
+// gap between the link and the menu.
+const HOVER_CLOSE_MS = 160;
+
 // The glass header and the Services mega menu. Client side only for the open/closed menu and the
-// scrolled state; everything inside is plain links.
+// scrolled state; everything inside is plain links. "Services" is a link to the services page; the menu
+// opens when a mouse rests on it (asked by the client) or from the arrow button beside it (keyboard, touch).
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -21,6 +26,18 @@ export function SiteHeader() {
   const pathname = usePathname();
   const current = (href: string) => (pathname === href ? ("page" as const) : undefined);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const hoverTimer = useRef(0);
+  const hoverOpen = useCallback((event: ReactPointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    window.clearTimeout(hoverTimer.current);
+    setMenuOpen(true);
+  }, []);
+  const hoverClose = useCallback((event: ReactPointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => setMenuOpen(false), HOVER_CLOSE_MS);
+  }, []);
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
   const closeMobile = useCallback(() => setMobileOpen(false), []);
 
   // Escape closes either menu, like any other disclosure.
@@ -56,20 +73,24 @@ export function SiteHeader() {
             <Link href={ROUTES.home} aria-current={current(ROUTES.home)}>
               Home
             </Link>{" "}
-            <button
-              type="button"
-              className={menuOpen ? "dd on" : "dd"}
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-expanded={menuOpen}
-              aria-controls="g-mm"
-            >
-              Services
-              <span className="ci">
+            <span className={menuOpen ? "dd on" : "dd"} onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
+              <Link href={ROUTES.services} aria-current={current(ROUTES.services)} onClick={closeMenu}>
+                Services
+              </Link>
+              <button
+                type="button"
+                className="ci"
+                // a mouse has already opened the menu by hovering, so its click keeps it open; keyboard and touch toggle
+                onClick={(event) => setMenuOpen((open) => (event.nativeEvent as PointerEvent).pointerType === "mouse" || !open)}
+                aria-expanded={menuOpen}
+                aria-controls="g-mm"
+                aria-label="Show the services menu"
+              >
                 <svg aria-hidden="true">
                   <use href="#i-arrow-down" />
                 </svg>
-              </span>
-            </button>{" "}
+              </button>
+            </span>{" "}
             <Link href={ROUTES.projects} aria-current={current(ROUTES.projects)}>
               Projects
             </Link>
@@ -116,7 +137,7 @@ export function SiteHeader() {
       {menuOpen && (
         <>
           <button type="button" className={stuck ? "g-scrim fx" : "g-scrim"} onClick={closeMenu} aria-label="Close the services menu" />
-          <div className={stuck ? "g-mm fx" : "g-mm"} id="g-mm">
+          <div className={stuck ? "g-mm fx" : "g-mm"} id="g-mm" onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
             <div className="ls">
               <div className="grp">
                 <span className="gh">

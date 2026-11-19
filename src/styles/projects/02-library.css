@@ -1,0 +1,397 @@
+/* The portfolio as a file system (asked by the client, in place of the artboard's filter tabs): a Mist window
+   with the industry folders down the side and a White pane holding the open folder's projects, six to a page.
+   The project cards, the glass label and the band are the artboard's own rules (hp/site/site.css). */
+.pj.zsec {
+  padding-top: 40px;
+}
+
+/* ---------- the window ---------- */
+.pj-x {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-radius: 32px;
+  background: var(--mist);
+  box-shadow: inset 0 0 0 1px rgba(14, 26, 22, 0.06);
+  scroll-margin-top: 112px;
+}
+
+/* ---------- the folders ---------- */
+.pj-side {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  padding: 20px 6px 12px;
+}
+.pj-sh {
+  margin: 0 0 12px;
+  padding: 0 12px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.pj-fl {
+  display: grid;
+  gap: 4px;
+}
+.pj-f {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  font: 500 15px/1.2 var(--sans);
+  color: var(--forest);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.pj-f:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.pj-f.on {
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(14, 26, 22, 0.06),
+    0 12px 26px -20px rgba(11, 61, 46, 0.5);
+}
+.pj-f .nm {
+  flex: 1;
+}
+.pj-f .ct {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(11, 61, 46, 0.07);
+  font: 600 12px/1 var(--sans);
+  color: var(--slate);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+.pj-f.on .ct {
+  background: var(--forest);
+  color: #fff;
+}
+.pj-fi {
+  flex: none;
+  width: 28px;
+  height: 22px;
+}
+.pj-fi .bk {
+  fill: #a8dcc3;
+  transition: fill 0.25s ease;
+}
+.pj-fi .fr {
+  fill: #cfeedd;
+  transition: fill 0.25s ease;
+}
+.pj-f.on .pj-fi .bk,
+.pj-path .pj-fi .bk {
+  fill: var(--emerald);
+}
+.pj-f.on .pj-fi .fr,
+.pj-path .pj-fi .fr {
+  fill: var(--glow);
+}
+
+/* ---------- the open folder ---------- */
+.pj-main {
+  min-width: 0;
+  padding: 18px 18px 22px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(14, 26, 22, 0.05);
+}
+.pj-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+  padding: 2px 6px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.pj-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 500 15px/1.2 var(--sans);
+  color: var(--slate);
+}
+.pj-path .pj-fi {
+  width: 22px;
+  height: 17px;
+}
+.pj-path i {
+  font-style: normal;
+  color: rgba(11, 61, 46, 0.3);
+}
+.pj-path b {
+  font-weight: 500;
+  color: var(--forest);
+}
+.pj-meta {
+  margin: 0;
+  font: 500 13px/1.2 var(--sans);
+  color: var(--slate);
+}
+.pj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pj-it[hidden] {
+  display: none;
+}
+/* the cards of a new page or folder come in one after another */
+.pj-it {
+  animation: pj-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--k, 0) * 60ms);
+}
+@keyframes pj-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ---------- a project card (the artboard's .p-pc, sized for three across) ---------- */
+.pj-c {
+  --vh: 300px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px 8px 20px;
+  border-radius: 24px;
+  background: var(--mist);
+  box-shadow: inset 0 0 0 1px rgba(14, 26, 22, 0.06);
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.35s;
+}
+.pj-c:hover {
+  box-shadow: inset 0 0 0 1px var(--emerald);
+}
+.pj-c .qvp {
+  position: relative;
+  display: block;
+  height: var(--vh);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #dde8e2;
+  box-shadow: 0 1px 2px rgba(14, 26, 22, 0.06);
+}
+.pj-c .qvp img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  transition: transform 5.5s cubic-bezier(0.45, 0, 0.55, 1);
+}
+.pj-c:hover .qvp img {
+  transform: translateY(calc(-100% + var(--vh)));
+}
+.pj-c .p-lab {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pj-c:hover .p-lab {
+  opacity: 1;
+}
+.pj-c .qmt {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 10px 0;
+}
+.pj-c .qk {
+  display: block;
+  font: 600 11px/1.35 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.pj-c h3 {
+  margin: 8px 0 0;
+  font: 500 22px/1.15 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+.pj-c p {
+  margin: 10px 10px 0;
+  font: 400 14.5px/1.55 var(--sans);
+  color: var(--slate);
+}
+.pj-c .qgo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.12);
+  color: var(--forest);
+  transition: all 0.35s;
+}
+.pj-c .qgo svg {
+  width: 15px;
+  height: 15px;
+}
+.pj-c:hover .qgo {
+  background: var(--forest);
+  color: var(--glow);
+  transform: rotate(45deg);
+}
+.s-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(11, 61, 46, 0.06),
+    0 10px 24px -14px rgba(6, 18, 14, 0.5);
+  font: 500 12.5px/1 var(--sans);
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+/* ---------- pages ---------- */
+.pj-pg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.pj-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mist);
+  font: 500 14px/1 var(--sans);
+  color: var(--forest);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+.pj-st svg {
+  width: 16px;
+  height: 16px;
+}
+.pj-st:hover:not(:disabled) {
+  background: var(--forest);
+  color: #fff;
+}
+.pj-st:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pj-nums {
+  display: flex;
+  gap: 6px;
+}
+.pj-nums button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font: 500 15px/1 var(--sans);
+  color: var(--slate);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+.pj-nums button:hover {
+  background: var(--mist);
+  color: var(--forest);
+}
+.pj-nums button.on {
+  background: var(--forest);
+  color: #fff;
+}
+
+/* ---------- the band under the window ---------- */
+.pj .p-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  align-items: center;
+  margin-top: 72px;
+  padding: 56px 64px;
+  border-radius: 40px;
+  background: var(--forest);
+  color: #fff;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(191, 235, 215, 0.2),
+    inset 0 0 0 1px rgba(95, 217, 158, 0.15);
+}
+.pj .p-band h3 {
+  margin: 20px 0 0;
+  font: 500 44px/1.05 var(--sans);
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.pj .p-band h3 .it {
+  color: var(--glow);
+}
+.pj .p-band p {
+  margin: 14px 0 0;
+  font: 400 17px/1.6 var(--sans);
+  color: #b9ccc3;
+  max-width: 560px;
+}
+.pj .p-band .qacts {
+  display: flex;
+  gap: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-it {
+    animation: none;
+  }
+  .pj-c .qvp img {
+    transition: none;
+  }
+}

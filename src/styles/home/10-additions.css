@@ -614,3 +614,43 @@
 .hm .nw-scr {
   background: #e6efe9;
 }
+
+/* ---------- Header: "Services" is a link, the menu opens on hover (asked by the client) ----------
+   The pill (.dd) now holds the link to the services page and the round arrow button that opens the menu for
+   keyboard and touch. The link takes the pill's look, so it draws no pill of its own; on /services the whole
+   pill is the current page. */
+.hp header.g-nav nav .dd > a:not(#nx) {
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+.hp header.g-nav nav .dd > a::after {
+  display: none;
+}
+.g-nav .dd button.ci {
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.hp header.g-nav nav .dd:has(> a[aria-current="page"]):not(#nx) {
+  color: #fff;
+  background: var(--forest);
+}
+.hp header.g-nav.stuck.dk nav .dd:has(> a[aria-current="page"]):not(#nx) {
+  color: var(--night);
+  background: var(--glow);
+}
+
+/* ---------- Marquees stay full on wide screens (asked by the client: an empty end showed at 1920px) ----------
+   The hero's client logos now run three sets (Hero.tsx); each loop still moves one set. */
+.g-marq .trk {
+  animation-name: g-marq3;
+}
+@keyframes g-marq3 {
+  to {
+    transform: translateX(calc(-100% / 3));
+  }
+}
