@@ -1,0 +1,24 @@
+/* Additions the client asked for on top of the canvas artboard. They load last, after the responsive layer,
+   and carry their own breakpoints. Keep the artboard's own rules in 01-07 untouched. */
+
+/* ---------- Recent Work: the tools row shows each tool's logo before its name ---------- */
+.rw-kw.tools .k {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.rw-kw.tools .tl-ic {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .rw-kw.tools .k {
+    gap: 8px;
+  }
+  .rw-kw.tools .tl-ic {
+    width: 20px;
+    height: 20px;
+  }
+}
