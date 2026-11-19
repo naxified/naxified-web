@@ -278,3 +278,19 @@
   box-shadow: 0 18px 40px -18px rgba(95, 217, 158, 0.6);
 }
 
+
+/* ---------- Gaps between the last sections (asked by the client) ----------
+   The stage ends the Selected Work section, so no empty band under it; the FAQ follows straight on (no rule
+   along its top), and the Start A Project card sits on the FAQ's Mist ground rather than a separate white
+   band, with one even gap between them. */
+#work.zsec {
+  padding-bottom: 0;
+}
+.g-faq:not(#nx) {
+  border-top: 0;
+  padding-bottom: 96px;
+}
+.g-cta2:not(#nx) {
+  background: var(--mist);
+  padding-top: 0;
+}
