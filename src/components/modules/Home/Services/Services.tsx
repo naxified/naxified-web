@@ -32,6 +32,8 @@ export function Services() {
         <ServiceTabs
           panels={[<UiUxPanel key="ux" />, <DevelopmentPanel key="dev" />, <BrandPanel key="brand" />, <SeoPanel key="seo" />, <AutomationPanel key="auto" />]}
         />
+        {/* The room the tabs stay pinned through while the page scroll moves from service to service (CSS). */}
+        <div className="sv-pin-space" aria-hidden="true" />
       </div>
     </section>
   );
