@@ -145,3 +145,9 @@
 .nw-p {
   color: rgba(242, 247, 244, 0.6);
 }
+
+/* ---------- About: the highlight walks through the statement more slowly (asked by the client) ----------
+   The canvas pinned the statement for 1700px, about 23px of scroll per word. 2800px gives about 55px. */
+.g-state:not(#nx) {
+  min-height: 2800px;
+}
