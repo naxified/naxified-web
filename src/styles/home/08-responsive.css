@@ -4,7 +4,9 @@
 
 .hp.g {
   width: 100%;
-  overflow-x: clip;
+  /* clip, not the artboard's hidden: it cuts the same edges but is no scroll container, so the pinned
+     About statement and Selected Work stage (position: sticky) can hold still against the page. */
+  overflow: clip;
 }
 
 @media (max-width: 1360px) {
