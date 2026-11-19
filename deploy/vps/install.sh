@@ -113,5 +113,10 @@ echo "restrict,command=\"/opt/naxified-web/bin/redeploy.sh\" $(cat /root/naxifie
 echo; echo "== check"
 systemctl is-active naxified-gateway.timer
 grep -c github-deploy-naxified-web /root/.ssh/authorized_keys
-curl -fsS --resolve naxified.softech.agency:443:127.0.0.1 https://naxified.softech.agency/api/health; echo
+# right after a reload nginx can answer a few more requests with the old config, so give it a moment
+for i in 1 2 3 4 5 6; do
+  curl -fsS --resolve naxified.softech.agency:443:127.0.0.1 https://naxified.softech.agency/api/health && break
+  sleep 3
+done
+echo
 echo "Done. Now copy the new private key (cat /root/naxified-deploy) into the VPS_SSH_KEY secret yourself, then rm /root/naxified-deploy."
