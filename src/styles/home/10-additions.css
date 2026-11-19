@@ -118,3 +118,30 @@
     top: 10%;
   }
 }
+
+/* The stage in the brand colours (asked by the client): Night behind the projects, Ink with the emerald
+   light of the other dark sections behind the screens, a Night device with a faint glow edge. */
+.nw-l {
+  background: var(--night);
+}
+.nw-r {
+  background:
+    radial-gradient(900px 520px at 85% 110%, rgba(31, 122, 90, 0.45), transparent 65%),
+    radial-gradient(420px 260px at 90% 100%, rgba(191, 235, 215, 0.12), transparent 70%),
+    var(--ink);
+}
+.nw-card {
+  background: var(--night);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(95, 217, 158, 0.16),
+    0 50px 80px -40px rgba(0, 0, 0, 0.8);
+}
+.nw-scr {
+  background: #13261f;
+}
+.nw-cat {
+  color: rgba(191, 235, 215, 0.5);
+}
+.nw-p {
+  color: rgba(242, 247, 244, 0.6);
+}
