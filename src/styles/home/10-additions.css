@@ -159,3 +159,21 @@
 .g-state > .wrap {
   top: max(120px, calc(50vh - 190px));
 }
+
+/* ---------- Services: the page scroll moves through the services (asked by the client) ----------
+   On screens tall enough for the whole tab list and showcase (746px) under the header, the two pin in the
+   middle of the screen for 1800px of scroll, 360px per service; ServiceTabs selects the service the scroll
+   has reached. The autoplay keeps running between. Shorter or narrower screens keep the plain autoplay. */
+.sv-pin-space {
+  display: none;
+}
+@media (min-width: 1181px) and (min-height: 860px) {
+  .g-svc .body {
+    position: sticky;
+    top: max(96px, calc(50vh - 337px));
+  }
+  .sv-pin-space {
+    display: block;
+    height: 1800px;
+  }
+}
