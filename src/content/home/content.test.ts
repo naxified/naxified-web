@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { HOME_FAQ } from "./faq";
+import { HOME_SELECTED_WORK } from "./selectedWork";
 import { HOME_SERVICE_TABS } from "./services";
 
 // The components key their lists by these fields, so duplicates would break React reconciliation.
@@ -18,4 +19,11 @@ describe("Home content", () => {
       "AI Automation",
     ]);
   });
+
+  it("has five Selected Work projects with unique names and a link each", () => {
+    expect(HOME_SELECTED_WORK).toHaveLength(5);
+    expect(new Set(HOME_SELECTED_WORK.map((work) => work.name)).size).toBe(HOME_SELECTED_WORK.length);
+    expect(HOME_SELECTED_WORK.every((work) => work.href.startsWith("/"))).toBe(true);
+  });
+
 });
