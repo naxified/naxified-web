@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bandOpacity, litWord, pinProgress, screenOpacity, stagePosition } from "./scrollProgress";
+import { bandOpacity, litWord, pileOffset, pinProgress, screenOpacity, stackAmount, stagePosition } from "./scrollProgress";
 
 describe("pinProgress", () => {
   it("runs from 0 at the top of the block to 1 at its end", () => {
@@ -66,5 +66,33 @@ describe("bandOpacity", () => {
     expect(bandOpacity(0)).toBe(0.12);
     expect(bandOpacity(0.68)).toBeCloseTo(0.58);
     expect(bandOpacity(1)).toBeCloseTo(0.16);
+  });
+});
+
+describe("stackAmount", () => {
+  it("keeps the cards in one pile while the track is low in the viewport", () => {
+    expect(stackAmount(900, 900)).toBe(1);
+    expect(stackAmount(810, 900)).toBe(1);
+  });
+
+  it("spreads them into the row once the track has risen", () => {
+    expect(stackAmount(315, 900)).toBeCloseTo(0);
+    expect(stackAmount(-200, 900)).toBe(0);
+  });
+
+  it("eases between the two", () => {
+    const half = stackAmount(562.5, 900);
+    expect(half).toBeCloseTo(0.125);
+  });
+});
+
+describe("pileOffset", () => {
+  it("leaves the top card where it is", () => {
+    expect(pileOffset(0)).toEqual({ dy: -0, scale: 1, hidden: false });
+  });
+
+  it("lifts and shrinks each card behind it, up to four deep", () => {
+    expect(pileOffset(2)).toEqual({ dy: -36, scale: 0.9, hidden: false });
+    expect(pileOffset(6)).toEqual({ dy: -72, scale: 0.8, hidden: true });
   });
 });
