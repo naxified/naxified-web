@@ -187,61 +187,111 @@
   }
 }
 
-/* ---------- FAQ: numbered questions in one white card (asked by the client, after a reference) ----------
-   In the brand colours: a white card on the Mist ground, thin dividers, a Forest square with the plus or
-   minus, the number in Emerald. */
+/* ---------- FAQ (asked by the client, after a reference, then refined) ----------
+   Each question is its own white card on the Mist ground, with its number in a small Mint badge and a round
+   plus/minus button. The open card lifts a little, takes a Glow edge and a Forest button. */
 .g-faq .g-acc {
   min-height: 0;
   border-top: 0;
-  overflow: hidden;
-  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.g-faq .g-q {
+  border: 0;
+  border-radius: 20px;
   background: #fff;
   box-shadow:
     0 0 0 1px var(--line),
-    0 30px 60px -40px rgba(11, 61, 46, 0.35);
+    0 12px 30px -24px rgba(11, 61, 46, 0.35);
+  transition:
+    box-shadow 0.3s,
+    transform 0.3s;
 }
-.g-faq .g-q:last-child {
-  border-bottom: 0;
+.g-faq .g-q:hover {
+  box-shadow:
+    0 0 0 1px rgba(31, 122, 90, 0.22),
+    0 16px 34px -24px rgba(11, 61, 46, 0.45);
+}
+.g-faq .g-q.on {
+  box-shadow:
+    0 0 0 1.5px rgba(95, 217, 158, 0.7),
+    0 24px 50px -30px rgba(31, 122, 90, 0.55);
 }
 .g-faq .g-q button {
   min-height: 0;
-  padding: 28px 32px;
-  font-size: 20px;
+  padding: 22px 22px 22px 24px;
+  gap: 18px;
+  font-size: 19px;
   text-align: left;
 }
+.g-faq .g-q .qt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
 .g-faq .g-q .qn {
-  color: var(--emerald);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--mint);
+  color: var(--forest);
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
+}
+.g-faq .g-q.on .qn {
+  background: var(--forest);
+  color: var(--glow);
 }
 .g-faq .g-q button i,
 .g-faq .g-q.on button i {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--mist);
+  color: var(--forest);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.g-faq .g-q.on button i {
   background: var(--forest);
   color: #fff;
   box-shadow: none;
-  transition: background 0.2s;
 }
 .g-faq .g-q button:hover i {
-  background: var(--emerald);
+  background: var(--forest);
+  color: #fff;
 }
 .g-faq .g-q button:focus-visible {
   outline: 2px solid var(--emerald);
-  outline-offset: -4px;
-  border-radius: 16px;
+  outline-offset: 2px;
+  border-radius: 20px;
 }
 .g-faq .g-q .a {
-  margin-top: -8px;
-  padding: 0 96px 28px 32px;
+  margin-top: -6px;
+  padding: 0 80px 24px 78px;
 }
 @media (max-width: 640px) {
   .g-faq .g-q button {
-    padding: 22px 20px;
-    font-size: 17px;
+    padding: 18px 16px;
+    font-size: 16px;
+  }
+  .g-faq .g-q .qt {
+    gap: 12px;
+  }
+  .g-faq .g-q .qn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
   }
   .g-faq .g-q .a {
-    padding: 0 20px 22px;
+    padding: 0 18px 20px 60px;
   }
 }
 
