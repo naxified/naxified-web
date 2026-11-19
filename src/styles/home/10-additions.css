@@ -150,8 +150,12 @@
   color: rgba(242, 247, 244, 0.6);
 }
 
-/* ---------- About: the highlight walks through the statement more slowly (asked by the client) ----------
-   The canvas pinned the statement for 1700px, about 23px of scroll per word. 2800px gives about 55px. */
+/* ---------- About: the highlight walks through the statement (asked by the client) ----------
+   Three words are lit at a time. The statement pins in the middle of the screen rather than near the top, so
+   the white space is shared above and below it, and it pins for 2200px (the canvas: 1700px). */
 .g-state:not(#nx) {
-  min-height: 2800px;
+  min-height: 2200px;
+}
+.g-state > .wrap {
+  top: max(120px, calc(50vh - 190px));
 }
