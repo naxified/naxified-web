@@ -22,3 +22,35 @@
     height: 20px;
   }
 }
+
+/* ---------- Video Feedback: the cards play on their own and can be dragged or swiped ---------- */
+.vf-view {
+  cursor: grab;
+  /* vertical page scrolling stays native; sideways moves are the carousel's */
+  touch-action: pan-y;
+}
+.vf-view a,
+.vf-view img {
+  -webkit-user-drag: none;
+}
+.vf-view.dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+/* the drag offset (translate) eases back after a release; the slide itself keeps the artboard's timing */
+.vf-trk {
+  transition:
+    transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.vf-view.dragging .vf-trk {
+  transition: none;
+}
+.vf-view.dragging a {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vf-trk {
+    transition: none;
+  }
+}
