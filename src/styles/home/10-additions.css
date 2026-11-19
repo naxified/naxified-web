@@ -470,6 +470,22 @@
   background: #e9f2ed;
 }
 
+/* the FAQ above is White now, so the Start A Project panel needs Mist above it as well as below, or the Mist
+   would begin right at the panel's top edge (asked by the client) */
+.hm .g-cta2:not(#nx) {
+  padding-top: 128px;
+}
+@media (max-width: 1023px) {
+  .hm .g-cta2:not(#nx) {
+    padding-top: 88px;
+  }
+}
+@media (max-width: 640px) {
+  .hm .g-cta2:not(#nx) {
+    padding-top: 64px;
+  }
+}
+
 /* Video Feedback: the arrows in Forest on the light ground */
 .hm .vf-ar button {
   color: var(--forest);
