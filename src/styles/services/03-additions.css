@@ -58,7 +58,9 @@
   opacity: calc(1 - var(--hide, 0) * var(--s, 0));
   /* solid white for most of the pile, so the card in front fully hides the ones behind */
   background: rgba(255, 255, 255, min(1, calc(var(--s, 0) * 4)));
-  border-radius: 28px;
+  /* card corners and no divider only while piled; laid out, the artboard's straight divider lines */
+  border-radius: calc(min(1, calc(var(--s, 0) * 4)) * 28px);
+  border-bottom-color: rgba(14, 26, 22, calc(0.1 * (1 - min(1, calc(var(--s, 0) * 4)))));
   box-shadow:
     0 0 0 1px rgba(11, 61, 46, calc(0.08 * var(--s, 0))),
     0 24px 50px -30px rgba(11, 61, 46, calc(0.45 * var(--s, 0)));
