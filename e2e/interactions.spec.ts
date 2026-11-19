@@ -81,3 +81,12 @@ test.describe("Video reviews", () => {
     expect(page.url()).not.toContain("vimeo");
   });
 });
+
+test.describe("Recent Work", () => {
+  test("names the tools with their logos, TypeScript among them", async ({ page }) => {
+    await page.goto("/");
+    const row = page.locator(".rw-kw.tools");
+    await expect(row.locator(".k", { hasText: "TypeScript" }).first()).toBeAttached();
+    expect(await row.locator(".k").count()).toBe(await row.locator(".k img.tl-ic").count());
+  });
+});
