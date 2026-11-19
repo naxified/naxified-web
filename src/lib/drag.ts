@@ -22,3 +22,15 @@ export function wrapTime(time: number, duration: number): number {
   if (duration <= 0) return 0;
   return ((time % duration) + duration) % duration;
 }
+
+// Wheel scrolling inside a self-scrolling preview: the new point on the preview's animation clock for a wheel
+// move of `deltaY` pixels, where the animation travels `travelPx` over `durationMs` after `delayMs`. Returns
+// null when the preview is already at that end, so the page can scroll on instead.
+export function wheelTime(currentMs: number, deltaY: number, travelPx: number, durationMs: number, delayMs: number): number | null {
+  if (travelPx <= 0 || durationMs <= 0) return null;
+  const start = delayMs;
+  const end = delayMs + durationMs;
+  const now = Math.min(end, Math.max(start, currentMs));
+  if ((deltaY > 0 && now >= end) || (deltaY < 0 && now <= start)) return null;
+  return Math.min(end, Math.max(start, now + (deltaY * durationMs) / travelPx));
+}
