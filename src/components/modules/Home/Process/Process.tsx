@@ -106,10 +106,7 @@ export function Process() {
                 </span>
               </div>
               <div className="ttl">
-                <span className="kk">
-                  <i />
-                  Strategy
-                </span>
+                <span className="kk">Strategy</span>
                 <h3>Discover</h3>
               </div>
               <p className="d">Understand your business, your audience and your competitors before we plan a single page.</p>
@@ -174,10 +171,7 @@ export function Process() {
                 </span>
               </div>
               <div className="ttl">
-                <span className="kk">
-                  <i />
-                  Experience
-                </span>
+                <span className="kk">Experience</span>
                 <h3>Design</h3>
               </div>
               <p className="d">Design every key page around what your visitors need, so they trust you and take the next step.</p>
@@ -238,10 +232,7 @@ export function Process() {
                 </span>
               </div>
               <div className="ttl">
-                <span className="kk">
-                  <i />
-                  Development + SEO
-                </span>
+                <span className="kk">Development + SEO</span>
                 <h3>Build &amp; Optimize</h3>
               </div>
               <p className="d">Build a fast, responsive website with technical SEO and tracking in place from day one.</p>
@@ -306,10 +297,7 @@ export function Process() {
                 </span>
               </div>
               <div className="ttl">
-                <span className="kk live">
-                  <i />
-                  Always On
-                </span>
+                <span className="kk">Always On</span>
                 <h3>Automate &amp; Grow</h3>
               </div>
               <p className="d">Connect your website to AI systems that capture every lead, follow up on time and keep your pipeline moving.</p>
