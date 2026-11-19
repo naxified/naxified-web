@@ -117,3 +117,19 @@ test.describe("Services", () => {
     await expect(page.getByRole("tab", { name: /Website Development/ })).toHaveAttribute("aria-selected", "true");
   });
 });
+
+test.describe("Header", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("spans the content column once the page has scrolled", async ({ page }) => {
+    await page.goto("/");
+    await page.mouse.wheel(0, 1600);
+    const header = page.locator("header.g-nav");
+    await expect(header).toHaveClass(/stuck/);
+    // the pill eases in (scale .98 to 1), so read its size once it has landed
+    await expect.poll(async () => Math.round((await header.boundingBox())!.width)).toBe(1280);
+    const box = (await header.boundingBox())!;
+    expect(Math.round(box.x)).toBe(80);
+    expect(Math.round(box.height)).toBe(72);
+  });
+});
