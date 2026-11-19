@@ -101,11 +101,11 @@
 
 /* ---------- Selected Work: one screen at a time, like the client's reference (outcrowd.io "stages") ----------
    The canvas wheel was small (24deg steps round a point 150% across the card), so the next blank screen swung
-   over the current one at rest. On a much larger wheel (20deg steps round a point 1460px to the right of the
-   card's centre) the screens sit a card's height plus a gap apart: at rest only the current screen shows,
-   the next one just peeks in below, and they still swing through one another while the page scrolls. */
+   over the current one at rest. The wheel's centre now sits 2.15 card widths to the right of the card's centre
+   (265% across it) with 20deg steps: neighbouring screens are always a card's height plus a gap apart, at any
+   screen width, so at rest only the current screen shows and the next one just peeks in. */
 .nw-card {
-  transform-origin: calc(50% + 1460px) 50%;
+  transform-origin: 265% 50%;
   transform: rotate(calc(-4deg + (var(--p) - var(--i, 0)) * 20deg));
 }
 @media (min-width: 901px) {
@@ -113,10 +113,8 @@
     top: 27%;
   }
 }
-/* the phone and tablet stage is shorter (38% of the screen), so the wheel shrinks with the card */
 @media (max-width: 900px) {
   .nw-card {
     top: 10%;
-    transform-origin: calc(50% + 880px) 50%;
   }
 }
