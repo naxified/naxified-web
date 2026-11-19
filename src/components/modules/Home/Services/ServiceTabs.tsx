@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { HOME_SERVICE_TABS } from "@/content/home/services";
 import { cycle } from "@/lib/cycle";
-import { wheelTime } from "@/lib/drag";
 
 const SHOWCASE_WIDTH = 880;
 
@@ -54,30 +53,6 @@ export function ServiceTabs({ panels }: ServiceTabsProps) {
     );
     observer.observe(section);
     return () => observer.disconnect();
-  }, []);
-
-  // The website previews scroll themselves (CSS); a mouse wheel over the stage scrolls them too (asked by the
-  // client). The wheel moves the preview's own animation clock, so autoplay carries on from there once the
-  // pointer leaves (hover pauses it). At either end of a preview the page scrolls on as usual.
-  useEffect(() => {
-    const el = stage.current;
-    if (!el) return;
-    const onWheel = (event: WheelEvent) => {
-      const img = el.querySelector<HTMLElement>(".sv-pg.fr img");
-      const frame = img?.closest<HTMLElement>(".sv-pg");
-      const animation = img?.getAnimations()[0];
-      const timing = animation?.effect?.getComputedTiming();
-      if (!img || !frame || !animation || !timing) return;
-      const travel = img.offsetHeight - parseFloat(getComputedStyle(frame).getPropertyValue("--vh"));
-      const time = wheelTime(Number(animation.currentTime ?? 0), event.deltaY, travel, Number(timing.duration), Number(timing.delay ?? 0));
-      if (time === null) return;
-      event.preventDefault();
-      // keep the page's smooth scroll from also taking this wheel move
-      event.stopPropagation();
-      animation.currentTime = time;
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
   }, []);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
