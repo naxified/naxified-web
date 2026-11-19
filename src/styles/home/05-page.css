@@ -63,6 +63,26 @@ body{margin:0;background:#F2F7F4}
 .g-hero .bg .wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(248,251,249,.42) 22%,rgba(242,247,244,.2) 44%,rgba(242,247,244,0) 60%)}
 .g-hero .bg .halo{position:absolute;left:50%;top:140px;width:1120px;height:560px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.6),rgba(255,255,255,.26) 55%,rgba(255,255,255,0));filter:blur(10px)}
 .g-hero .bg .fade{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(180deg,rgba(242,247,244,0) 0%,rgba(242,247,244,.55) 34%,rgba(242,247,244,.92) 60%,#F2F7F4 78%,#fff 100%)}
+/* Living sky: the sky of the hero photo drifts slowly to the left; tiles alternate normal and mirrored so the loop has no seam, and a mask keeps the hills still */
+.g-hero .bg .n-sky{position:absolute;left:0;top:0;width:100%;height:1110px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 450px,rgba(0,0,0,0) 590px);mask-image:linear-gradient(180deg,#000 0,#000 450px,rgba(0,0,0,0) 590px)}
+.g-hero .bg .n-sky>div{position:absolute;left:0;top:0;width:400%;height:100%;display:flex;animation:n-sky-drift 220s linear infinite;will-change:transform}
+.g-hero .bg .n-sky i{flex:0 0 25%;height:100%;background:url(/images/home/sky-meadow.jpg) 50% 0/cover no-repeat;background-image:image-set(url(/images/home/sky-meadow.avif) type("image/avif"),url(/images/home/sky-meadow.webp) type("image/webp"),url(/images/home/sky-meadow.jpg) type("image/jpeg"));filter:saturate(.95) hue-rotate(6deg) brightness(1.05)}
+.g-hero .bg .n-sky i:nth-child(even){transform:scaleX(-1)}
+@keyframes n-sky-drift{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.g-hero .bg .n-sky>div{animation:none}}
+/* Fixed banner: the photo, drifting sky and top wash hold still while the page scrolls; the hero text, the misty fade and the logo strip rise over them, and clip-path keeps the fixed layers inside the hero */
+.g-hero .bg{clip-path:inset(0)}
+.g-hero .bg>img,.g-hero .bg .n-sky{position:fixed}
+.g-hero .bg .wash{position:fixed;inset:auto;left:0;top:0;width:100%;height:1200px}
+/* no seam where the hero meets the next section: the mist runs a few px past the edge into pure white */
+.g-hero .bg .fade:not(#nx){bottom:-4px;height:340px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.6) 34%,rgba(255,255,255,.94) 60%,#fff 78%,#fff 100%)}
+/* Scroll blur: the fixed banner goes soft and misty as the page scrolls, from sharp at the top to fully blurred after ~700px */
+@supports (animation-timeline:scroll()){
+.g-hero .bg .wash{animation:n-hero-blur linear both;animation-timeline:scroll(root block);animation-range:0 980px}
+@keyframes n-hero-blur{from{-webkit-backdrop-filter:blur(0px) saturate(1) brightness(1);backdrop-filter:blur(0px) saturate(1) brightness(1);background-color:rgba(255,255,255,0)}40%{background-color:rgba(255,255,255,.45)}to{-webkit-backdrop-filter:blur(36px) saturate(.5) brightness(1.2);backdrop-filter:blur(36px) saturate(.5) brightness(1.2);background-color:rgba(255,255,255,.88)}}
+.g-hero .in.n-hi{animation:n-hero-txt linear both;animation-timeline:scroll(root block);animation-range:0 980px}
+@keyframes n-hero-txt{from{filter:blur(0px);opacity:1}to{filter:blur(28px);opacity:.15}}
+}
 .g-hero .bg .grainy{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 .g-nav{position:absolute;top:0;left:0;right:0;height:84px;z-index:10;display:flex;align-items:center;padding:0 80px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.26));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(11,61,46,.09)}
