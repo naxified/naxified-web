@@ -143,8 +143,17 @@
 .nw-scr {
   background: #13261f;
 }
+/* project names read like the dark headings (Video Feedback): the first line white, the name in the Glow
+   to Mint gradient (asked by the client) */
 .nw-cat {
-  color: rgba(191, 235, 215, 0.5);
+  color: #fff;
+}
+.nw-nm {
+  color: var(--glow);
+  background-image: linear-gradient(92deg, #5fd99e 0%, #8be6ba 55%, #bfebd7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .nw-p {
   color: rgba(242, 247, 244, 0.6);
