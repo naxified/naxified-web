@@ -544,6 +544,13 @@
   color: #b9ccc3;
   max-width: 560px;
 }
+/* The label sits on the solid Ink band, so it needs no frosted glass. Its backdrop blur (from .s-tag.dk) made
+   Chrome on Windows paint it out of place, larger and over the text (reported by the client). The band also
+   stays put rather than rising into view, so nothing in it moves. */
+.pj .p-band .s-tag {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 .pj .p-band .qacts {
   display: flex;
   gap: 10px;
