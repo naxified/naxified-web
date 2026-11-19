@@ -94,3 +94,15 @@ main#main{display:block}
 .nw-card{left:7%;top:16%;width:112%}
 }
 
+/* Footer wordmark light pass: the big NAXIFIED LLC mark is drawn as a thin
+   dim outline, and every 4 seconds a band of mint light sweeps across it from right to left: a blurred bloom under a sharp bright line. */
+.g-foot .wm.nxw{position:relative}
+.g-foot .wm.nxw svg.nxw-row{display:block;width:100%;height:auto;overflow:visible}
+.g-foot .wm.nxw .nxw-row:not(.base){position:absolute;left:0;top:0;-webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 50%,transparent 65%);mask-image:linear-gradient(100deg,transparent 35%,#000 50%,transparent 65%);-webkit-mask-size:200% 100%;mask-size:200% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:nxw-pass 4s cubic-bezier(.65,0,.35,1) infinite}
+.g-foot .wm.nxw .nxw-row :is(path,text){fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.g-foot .wm.nxw .base :is(path,text){stroke:rgba(95,217,158,.3);stroke-width:1.5px}
+.g-foot .wm.nxw .bloom{opacity:.6;filter:blur(9px)}
+.g-foot .wm.nxw .bloom :is(path,text){stroke:#5FD99E;stroke-width:2.6px}
+.g-foot .wm.nxw .sheen :is(path,text){stroke:#CFF5E3;stroke-width:1.6px}
+@keyframes nxw-pass{0%{-webkit-mask-position:120% 0;mask-position:120% 0}75%,100%{-webkit-mask-position:-20% 0;mask-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.g-foot .wm.nxw .nxw-row:not(.base){display:none}}
