@@ -21,9 +21,9 @@ test.describe("Projects", () => {
 
   test("shows six folders, three to a row", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    const folders = page.locator(".pj-fd");
-    await expect(folders).toHaveCount(6);
-    const tops = await folders.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+    await expect(page.locator(".pj-fd")).toHaveCount(6);
+    // layout positions, not on-screen ones: the folders rise into place one after another
+    const tops = await page.locator(".pj-fw").evaluateAll((els) => els.map((el) => (el as HTMLElement).offsetTop));
     expect(new Set(tops).size).toBe(2);
   });
 
