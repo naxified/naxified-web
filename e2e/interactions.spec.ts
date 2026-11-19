@@ -178,3 +178,27 @@ test.describe("Marquee rows", () => {
     await expect(row).not.toHaveClass(/dragging/);
   });
 });
+
+test.describe("Service previews", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("scroll with the mouse wheel and hand the wheel back to the page at the end", async ({ page }) => {
+    await page.goto("/");
+    const stage = page.locator("#services .sl-stage");
+    const offset = () => page.locator(".sv-pg.fr img").evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42);
+    await expect(async () => {
+      await scrollPast(page, "#services .sl-stage", -150);
+      await expect(page.locator("#services")).toHaveClass(/n-play/, { timeout: 1000 });
+    }).toPass({ timeout: 15000 });
+    const box = (await stage.boundingBox())!;
+    await page.mouse.move(box.x + 200, box.y + 250);
+    await page.waitForTimeout(300);
+    const before = await offset();
+    const pageY = await page.evaluate(() => window.scrollY);
+    await page.mouse.wheel(0, 200);
+    await expect.poll(offset).toBeLessThan(before - 100);
+    expect(await page.evaluate(() => window.scrollY)).toBe(pageY);
+    for (let i = 0; i < 10; i++) await page.mouse.wheel(0, 300);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(pageY + 200);
+  });
+});
