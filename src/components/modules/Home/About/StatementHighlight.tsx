@@ -1,16 +1,16 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { litWord, pinProgress } from "@/lib/scrollProgress";
+import { litWindow, litWord, pinProgress } from "@/lib/scrollProgress";
 
 type StatementHighlightProps = {
   // The statement in order: words, and the photo pills (rendered on the server) between them.
   parts: ReadonlyArray<string | ReactNode>;
 };
 
-// The About statement pins while the page scrolls past it (CSS: the section is 1700px tall and its
-// content is sticky); here the heading gradient moves from word to word with the scroll, line by line.
-// After the last word the page scrolls on. The first word is lit before any scroll, as on the artboard.
+// The About statement pins while the page scrolls past it (CSS: the section is 2200px tall and its
+// content is sticky); here the heading gradient moves through it a few words at a time with the scroll.
+// After the last word the page scrolls on. The first words are lit before any scroll.
 export function StatementHighlight({ parts }: StatementHighlightProps) {
   const para = useRef<HTMLParagraphElement>(null);
   const [lit, setLit] = useState(0);
@@ -38,6 +38,10 @@ export function StatementHighlight({ parts }: StatementHighlightProps) {
     };
   }, [wordCount]);
 
+  // A few words are lit at a time (asked by the client), moving on one word per step.
+  const lit3 = litWindow(lit, wordCount);
+  const isLit = (word: number) => word >= lit3.from && word <= lit3.to;
+
   // Each part's word number (for a pill, the number of the word before it).
   const wordIndex = parts.map((_, i) => parts.slice(0, i + 1).filter((part) => typeof part === "string").length - 1);
 
@@ -55,7 +59,7 @@ export function StatementHighlight({ parts }: StatementHighlightProps) {
         }
         return (
           <Fragment key={i}>
-            <span className={wordIndex[i] === lit ? "n-w on" : "n-w"}>{part}</span>
+            <span className={isLit(wordIndex[i] ?? -1) ? "n-w on" : "n-w"}>{part}</span>
             {space}
           </Fragment>
         );
