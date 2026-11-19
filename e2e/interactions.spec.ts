@@ -17,16 +17,18 @@ const scrollPast = async (page: Page, selector: string, offset: number) => {
 test.describe("Pinned sections", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("pins the About statement and moves the highlight through it", async ({ page }) => {
+  test("pins the About statement and moves the highlight through it, three words at a time", async ({ page }) => {
     await page.goto("/");
     const lit = page.locator("#about .n-w.on");
-    await expect(lit).toHaveText("We're");
+    await expect(lit).toHaveText(["We're", "a", "design,"]);
     await scrollPast(page, "#about", 400);
-    await expect(lit).not.toHaveText("We're");
+    await expect(lit).toHaveCount(3);
+    await expect(lit.first()).not.toHaveText("We're");
+    // pinned mid-screen: 50vh - 190px on a 900px window
     const wrapTop = await page.locator("#about > .wrap").evaluate((el) => el.getBoundingClientRect().top);
-    expect(wrapTop).toBe(180);
-    await scrollPast(page, "#about", 1800);
-    await expect(lit).toHaveText("sale.");
+    expect(wrapTop).toBe(260);
+    await scrollPast(page, "#about", 1300);
+    await expect(lit).toHaveText(["the", "final", "sale."]);
   });
 
   test("holds the Selected Work stage and walks through the projects", async ({ page }) => {
