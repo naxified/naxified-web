@@ -31,7 +31,8 @@ export function ServiceStory({ cards, children }: ServiceStoryProps) {
     const canvas = story.querySelector<HTMLElement>(".eco-cv");
     const landed = [...story.querySelectorAll<HTMLElement>(".eco-gc")];
     const dock = story.querySelector<HTMLElement>(".dk");
-    if (!dock || !fit || !canvas) return;
+    const eco = story.querySelector<HTMLElement>(".eco");
+    if (!dock || !fit || !canvas || !eco) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
 
@@ -40,7 +41,10 @@ export function ServiceStory({ cards, children }: ServiceStoryProps) {
       // the diagram is drawn at 1280px wide; scale it to the column (phones stack it instead, in CSS)
       const stacked = getComputedStyle(canvas).position === "static";
       fit.style.setProperty("--eco-k", stacked ? "1" : String(Math.min(1, fit.clientWidth / DESIGN_WIDTH)));
-      if (reduce) return;
+      if (reduce) {
+        eco.classList.add("landed");
+        return;
+      }
 
       const vh = window.innerHeight;
       const dockBottom = dock.getBoundingClientRect().bottom;
@@ -74,6 +78,8 @@ export function ServiceStory({ cards, children }: ServiceStoryProps) {
         card.style.transform = `translate(${lerp(0, to.left - from.left, q)}px, ${lerp(0, to.top - from.top, q)}px) scale(${scale})`;
       });
       story.style.setProperty("--land", hand.toFixed(3));
+      // the tools and the calls wait for the groups (EcoCall and the CSS key on this)
+      eco.classList.toggle("landed", hand >= 0.999);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure);
