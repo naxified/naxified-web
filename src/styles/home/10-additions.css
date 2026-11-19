@@ -76,3 +76,14 @@
     touch-action: auto;
   }
 }
+
+/* ---------- Selected Work: with reduced motion the screens cross-fade in place instead of swinging ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .nw-card {
+    transform: rotate(-4deg);
+  }
+  .nw-scr img,
+  .nw-fx {
+    transition: none;
+  }
+}
