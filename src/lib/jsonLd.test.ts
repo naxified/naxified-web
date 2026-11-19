@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { HOME_FAQ } from "@/content/home/faq";
-import { faqJsonLd, graph, organizationJsonLd, serializeJsonLd, websiteJsonLd } from "./jsonLd";
+import { breadcrumbJsonLd, faqJsonLd, graph, organizationJsonLd, serializeJsonLd, websiteJsonLd } from "./jsonLd";
 
 const origin = "https://naxified.com";
 
@@ -31,6 +31,19 @@ describe("organizationJsonLd", () => {
   it("links the website to the organisation by @id", () => {
     const site = websiteJsonLd(origin) as { publisher: { "@id": string } };
     expect(site.publisher["@id"]).toBe((organizationJsonLd(origin) as { "@id": string })["@id"]);
+  });
+});
+
+describe("breadcrumbJsonLd", () => {
+  it("numbers the steps from one and makes their URLs absolute", () => {
+    const crumbs = breadcrumbJsonLd("https://naxified.com", [
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+    ]);
+    expect(crumbs["itemListElement"]).toEqual([
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://naxified.com/" },
+      { "@type": "ListItem", position: 2, name: "Services", item: "https://naxified.com/services" },
+    ]);
   });
 });
 
