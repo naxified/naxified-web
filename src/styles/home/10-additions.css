@@ -98,6 +98,10 @@
 .vf-view .vf:not(.past) {
   opacity: calc(1 - var(--hide, 0) * var(--s, 0));
 }
+/* the cards behind darken with depth, so the pile reads as a stack rather than a jumble of edges */
+.vf-view .vf {
+  filter: brightness(calc(1 - var(--dim, 0) * var(--s, 0)));
+}
 
 /* ---------- Selected Work: one screen at a time, like the client's reference (outcrowd.io "stages") ----------
    The canvas wheel was small (24deg steps round a point 150% across the card), so the next blank screen swung
