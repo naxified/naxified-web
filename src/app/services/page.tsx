@@ -9,8 +9,10 @@ import { JsonLd } from "@/components/shared/JsonLd/JsonLd";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader/SiteHeader";
 import { getEnv } from "@/env";
-import { breadcrumbJsonLd, faqJsonLd, graph } from "@/lib/jsonLd";
+import { SERVICE_GROUPS } from "@/content/services/catalog";
+import { breadcrumbJsonLd, faqJsonLd, graph, itemListJsonLd } from "@/lib/jsonLd";
 import { ROUTES } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 import { getHomeFaq } from "@/sanity/home";
 import "@/styles/home/index.css";
 import "@/styles/services/index.css";
@@ -18,12 +20,7 @@ import "@/styles/services/index.css";
 const description =
   "Seven services across design, development and growth: UI/UX design, brand identity, website and e-commerce development, SEO, answer engine optimization and AI automation.";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description,
-  alternates: { canonical: ROUTES.services },
-  openGraph: { url: ROUTES.services, title: "Naxified · Services", description },
-};
+export const metadata: Metadata = pageMetadata({ title: "Services", description, path: ROUTES.services });
 
 // Services overview, section by section in the order of the "Services · Overview" artboard on the design canvas.
 export default async function ServicesPage() {
@@ -39,6 +36,10 @@ export default async function ServicesPage() {
             { name: "Home", path: ROUTES.home },
             { name: "Services", path: ROUTES.services },
           ]),
+          itemListJsonLd(
+            "Naxified Services",
+            SERVICE_GROUPS.flatMap((group) => group.services.map((service) => ({ type: "Service", name: service.name, description: service.line }))),
+          ),
           faqJsonLd(faq),
         )}
       />

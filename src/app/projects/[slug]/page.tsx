@@ -11,8 +11,9 @@ import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader/SiteHeader";
 import { CASE_STUDIES, getCaseStudy } from "@/content/projects/caseStudies";
 import { getEnv } from "@/env";
-import { breadcrumbJsonLd, graph } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, caseStudyJsonLd, graph } from "@/lib/jsonLd";
 import { ROUTES } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 import "@/styles/home/index.css";
 import "@/styles/case-study/index.css";
 
@@ -27,13 +28,7 @@ export async function generateMetadata(props: PageProps<"/projects/[slug]">): Pr
   const { slug } = await props.params;
   const study = getCaseStudy(slug);
   if (!study) return {};
-  const path = `${ROUTES.projects}/${study.slug}`;
-  return {
-    title: `${study.name} Case Study`,
-    description: study.description,
-    alternates: { canonical: path },
-    openGraph: { url: path, title: `Naxified · ${study.name} Case Study`, description: study.description },
-  };
+  return pageMetadata({ title: `${study.name} Case Study`, description: study.description, path: `${ROUTES.projects}/${study.slug}` });
 }
 
 // A case study, from the "Case Study · GPA LLP" artboard on the design canvas, section by section.
@@ -52,6 +47,14 @@ export default async function CaseStudyPage(props: PageProps<"/projects/[slug]">
             { name: "Projects", path: ROUTES.projects },
             { name: study.name, path: `${ROUTES.projects}/${study.slug}` },
           ]),
+          caseStudyJsonLd(origin, {
+            name: study.name,
+            description: study.description,
+            path: `${ROUTES.projects}/${study.slug}`,
+            image: study.scene.src,
+            industry: study.facts.find((fact) => fact.label === "Industry")?.value ?? "",
+            location: study.facts.find((fact) => fact.label === "Location")?.value ?? "",
+          }),
         )}
       />
       <a className="skip" href="#main">
