@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import gpaHero from "@/assets/case-studies/gpa/hero.jpg";
+import gpaHeroBackdrop from "@/assets/case-studies/gpa/hero-backdrop.jpg";
 import gpaPhone from "@/assets/case-studies/gpa/phone.jpg";
 import gpaSceneFramed from "@/assets/case-studies/gpa/scene-framed.jpg";
 import gpaSceneIso from "@/assets/case-studies/gpa/scene-iso.jpg";
@@ -54,6 +55,8 @@ export type CaseStudy = {
     // the screenshot's width and how much of its top the review window shows, in px
     screenWidth: number;
     viewHeight: number;
+    // the screenshot with every word, button and card taken out (inpainted), the photo the cursor starts from
+    backdrop: StaticImageData;
     // the first screen, piece by piece, as the cursor builds it from a blank artboard (the first is the backdrop)
     layers: CaseLayer[];
     marks: CaseMark[];
@@ -98,6 +101,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       screenAlt: "The GPA LLP homepage hero, with three design decisions highlighted",
       screenWidth: 1600,
       viewHeight: 900,
+      backdrop: gpaHeroBackdrop,
       layers: [
         { name: "Hero Photo", rect: { x: 0, y: 0, w: 1600, h: 900 } },
         { name: "Top Bar", rect: { x: 108, y: 6, w: 1384, h: 40 } },
