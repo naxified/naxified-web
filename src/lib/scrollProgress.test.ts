@@ -7,6 +7,7 @@ import {
   lerp,
   litWindow,
   litWord,
+  missionStory,
   oneWayStack,
   pileOffset,
   pinProgress,
@@ -14,6 +15,7 @@ import {
   stackAmount,
   stagePosition,
   stickyProgress,
+  storyProgress,
   tabAtScroll,
 } from "./scrollProgress";
 
@@ -211,5 +213,33 @@ describe("growScale", () => {
   });
   it("eases out: most of the growth comes early", () => {
     expect(growScale(0.5, 0.6)).toBeCloseTo(0.6 + 0.4 * 0.875);
+  });
+});
+
+describe("storyProgress", () => {
+  it("starts a lead before the block pins and ends when its bottom meets the viewport's", () => {
+    // block 3000 tall, viewport 1000, lead 0.6: from top 600 to top -2000
+    expect(storyProgress(800, 3000, 1000, 0.6)).toBe(0);
+    expect(storyProgress(600, 3000, 1000, 0.6)).toBe(0);
+    expect(storyProgress(-700, 3000, 1000, 0.6)).toBeCloseTo(0.5);
+    expect(storyProgress(-2000, 3000, 1000, 0.6)).toBe(1);
+    expect(storyProgress(-2600, 3000, 1000, 0.6)).toBe(1);
+  });
+});
+
+describe("missionStory", () => {
+  it("brings the pieces together over the first stretch, easing in and out", () => {
+    expect(missionStory(0).assembled).toBe(0);
+    expect(missionStory(0.175).assembled).toBeCloseTo(0.5);
+    expect(missionStory(0.05).assembled).toBeLessThan(0.15);
+    expect(missionStory(0.35).assembled).toBe(1);
+    expect(missionStory(0.9).assembled).toBe(1);
+  });
+
+  it("shows the mission first, then the vision in its place", () => {
+    expect(missionStory(0.3).vision).toBe(false);
+    expect(missionStory(0.59).vision).toBe(false);
+    expect(missionStory(0.6).vision).toBe(true);
+    expect(missionStory(1).vision).toBe(true);
   });
 });

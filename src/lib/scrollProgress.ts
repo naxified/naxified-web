@@ -103,3 +103,19 @@ export function growScale(progress: number, from: number): number {
   const eased = 1 - (1 - clamp(progress)) ** 3;
   return from + (1 - from) * eased;
 }
+
+// About mission story: how far the page has come through it, starting `lead` of a viewport before the block
+// pins (so the pieces are already on their way as it scrolls in) and ending when its bottom meets the bottom
+// of the viewport. `top` is the block's top relative to the viewport.
+export function storyProgress(top: number, blockHeight: number, viewportHeight: number, lead: number): number {
+  const start = viewportHeight * lead;
+  return clamp((start - top) / Math.max(1, blockHeight - viewportHeight + start));
+}
+
+// About mission story: how far the photo's pieces have come together into the mark (0 scattered, 1 whole,
+// over the first 35% of the story, easing in and out), and whether the vision has taken the mission's place
+// (from 60% on).
+export function missionStory(progress: number): { assembled: number; vision: boolean } {
+  const t = clamp(progress / 0.35);
+  return { assembled: t * t * (3 - 2 * t), vision: progress >= 0.6 };
+}
