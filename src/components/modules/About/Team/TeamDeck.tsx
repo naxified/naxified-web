@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { dealPose, deckPosition, pinProgress } from "@/lib/scrollProgress";
+import { pinProgress, stackPose, stackPosition } from "@/lib/scrollProgress";
 
-// The team as a deck of cards (asked by the client, like a hand of cards being dealt): the stretch pins, and as
-// the page scrolls each portrait flies in and lands on the pile, a little turned, pushing the ones under it
-// back. Each frame writes every card's pose; the counter shows whose card is on top. Without JavaScript, or
-// with reduced motion, the portraits stand in their two columns.
+// The team as a stack of cards (asked by the client, after a sketch): the stretch pins with the whole team
+// stacked, each card cascading back and to the right of the one in front, and as the page scrolls the front
+// card slides away, one after another, bringing the next to the front. Each frame writes every card's pose;
+// the counter shows whose card is in front. Without JavaScript, or with reduced motion, the portraits stand
+// in their two columns.
 export function TeamDeck({ count, names, children }: { count: number; names: string[]; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -19,23 +20,26 @@ export function TeamDeck({ count, names, children }: { count: number; names: str
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     deck.classList.add("live");
-    // each card lands on top of the ones dealt before it, whichever column it sits in without the deck
+    // the first card in front, the rest behind it in order, whichever column each sits in without the stack
     cards.forEach((card, i) => {
-      card.style.zIndex = String(i + 1);
+      card.style.zIndex = String(cards.length - i);
     });
     let frame = 0;
     let top = -1;
     const measure = () => {
       frame = 0;
       const box = deck.getBoundingClientRect();
-      const position = deckPosition(pinProgress(box.top, box.height, window.innerHeight), cards.length);
+      const position = stackPosition(pinProgress(box.top, box.height, window.innerHeight), cards.length);
+      const spread = window.innerWidth <= 640 ? 0.45 : 1;
       cards.forEach((card, i) => {
-        const pose = dealPose(position, i, window.innerHeight);
+        const pose = stackPose(position, i, spread);
         card.style.transform = `translate(${pose.x.toFixed(1)}px, ${pose.y.toFixed(1)}px) rotate(${pose.rotate.toFixed(2)}deg) scale(${pose.scale.toFixed(4)})`;
         card.style.setProperty("--dim", pose.dim.toFixed(3));
-        card.style.visibility = pose.shown ? "visible" : "hidden";
+        card.style.opacity = pose.opacity.toFixed(3);
+        // out of sight but still in the list for screen readers
+        card.style.pointerEvents = pose.opacity > 0.5 ? "" : "none";
       });
-      const onTop = Math.min(cards.length, Math.max(1, Math.round(position)));
+      const onTop = Math.min(cards.length, Math.floor(position + 0.5) + 1);
       if (onTop !== top) {
         top = onTop;
         if (number) number.textContent = String(onTop).padStart(2, "0");
@@ -55,7 +59,8 @@ export function TeamDeck({ count, names, children }: { count: number; names: str
       deck.classList.remove("live");
       for (const card of cards) {
         card.style.removeProperty("transform");
-        card.style.removeProperty("visibility");
+        card.style.removeProperty("pointer-events");
+        card.style.removeProperty("opacity");
         card.style.removeProperty("--dim");
         card.style.removeProperty("z-index");
       }

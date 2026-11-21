@@ -38,9 +38,9 @@ function Member({ member, number, delay }: { member: TeamMember; number: number;
   );
 }
 
-// 5 Our team: the heading sticks on the left while the portraits are dealt onto a pile one by one as the page
-// scrolls (TeamDeck, asked by the client). Without JavaScript they run down two offset columns (odd numbers
-// left, even right), each card rising in as it scrolls into view.
+// 5 Our team: the heading sticks on the left beside the whole team as a stack of cards, the front card
+// sliding away one after another as the page scrolls (TeamDeck, asked by the client). Without JavaScript the
+// portraits run down two offset columns (odd numbers left, even right), each rising in as it scrolls into view.
 export function Team() {
   const columns = [0, 1].map((column) => TEAM.map((member, i) => ({ member, number: i + 1 })).filter((_, i) => i % 2 === column));
   return (

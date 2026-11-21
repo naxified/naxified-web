@@ -5,6 +5,7 @@ import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { MISSION, PROMISES, VISION, type Statement } from "@/content/about/mission";
 import { MarkTilt } from "./MarkTilt";
 import { MissionStory } from "./MissionStory";
+import { PromiseLine } from "./PromiseLine";
 import { SITE } from "@/content/site";
 
 // One statement, word by word: each word rises in after the one before (--i) once its row scrolls into view.
@@ -114,22 +115,22 @@ export function Mission() {
             </span>
           </a>
         </div>
-        <div className="xm-pr">
+        <PromiseLine>
           {PROMISES.map((promise, i) => (
-            <div key={promise.title}>
+            <div className="xm-pi" key={promise.title}>
+              <span className="nd" aria-hidden="true">
+                <svg>
+                  <use href={`#i-${promise.icon}`} />
+                </svg>
+              </span>
               <span className="pn" aria-hidden="true">
-                <span className="ic">
-                  <svg>
-                    <use href={`#i-${promise.icon}`} />
-                  </svg>
-                </span>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3>{promise.title}</h3>
               <p>{promise.text}</p>
             </div>
           ))}
-        </div>
+        </PromiseLine>
       </div>
       <RevealOnView items=".xm-row" margin="-12%" />
     </section>

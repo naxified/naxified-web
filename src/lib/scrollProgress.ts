@@ -128,30 +128,30 @@ export function readProgress(top: number, height: number, viewportHeight: number
   return clamp((start - top) / Math.max(1, start - end));
 }
 
-// About team deck: which card is arriving, from 1 (the first card already down) to `count` (all dealt), with
-// the last tenth of the scroll holding the full deck.
-export function deckPosition(progress: number, count: number): number {
-  return 1 + clamp(progress / 0.9) * Math.max(0, count - 1);
+// About team stack: how many cards have slid off the top of the stack, from 0 (the whole team stacked) to
+// count - 1 (only the last card left), with the last tenth of the scroll holding the last card.
+export function stackPosition(progress: number, count: number): number {
+  return clamp(progress / 0.9) * Math.max(0, count - 1);
 }
 
-// The resting tilt of each card in the deck (degrees), so the pile looks dealt by hand, not stacked by machine.
-const TILT = [-2.5, 3, -1.5, 2.5, -3, 1.5, -2, 3.5, -1];
+// About team stack: where card `index` sits at stack position `position`. Cards still in the stack cascade
+// back and to the right of the top one (a little smaller and darker each, the fifth and beyond hidden behind);
+// the top card slides off to the left, turning and fading, as the next one moves up into its place. `spread`
+// narrows the cascade on a small screen.
+export function stackPose(position: number, index: number, spread = 1) {
+  const depth = index - position;
+  if (depth < 0) {
+    const gone = clamp(-depth);
+    return { x: -560 * gone, y: 40 * gone, rotate: -10 * gone, scale: 1, dim: 0, opacity: 1 - gone };
+  }
+  const d = Math.min(depth, 4);
+  return { x: 34 * spread * d, y: d === 0 ? 0 : -26 * spread * d, rotate: 0, scale: 1 - 0.05 * d, dim: 0.08 * d, opacity: depth > 4 ? 0 : 1 };
+}
 
-// About team deck: where card `index` sits at deck position `position`. A card flies in from below and to the
-// side, turning, and lands on the pile at its own tilt (arrive 0 to 1, easing out); each card dealt on top of it
-// pushes it a little back (up, smaller, darker), up to four deep. `viewportHeight` sets how far below it starts.
-export function dealPose(position: number, index: number, viewportHeight: number) {
-  const arrive = clamp(position - index);
-  const eased = 1 - (1 - arrive) ** 3;
-  const depth = clamp(position - index - 1, 0, 4);
-  const side = index % 2 === 0 ? -1 : 1;
-  const tilt = TILT[index % TILT.length] ?? 0;
-  return {
-    x: side * 220 * (1 - eased) + tilt * 3,
-    y: viewportHeight * 0.95 * (1 - eased) - 16 * depth,
-    rotate: tilt + side * 16 * (1 - eased),
-    scale: 1 - 0.04 * depth,
-    dim: 0.13 * depth,
-    shown: arrive > 0,
-  };
+// About promises: how far along the line the light has run (0 to 1) and how many of `count` promises it has
+// reached, each one lit once the light gets to its own point on the line (the first at the start).
+export function lineProgress(progress: number, count: number): { fill: number; lit: number } {
+  const fill = clamp(progress);
+  const step = count > 1 ? 1 / (count - 1) : 1;
+  return { fill, lit: progress <= 0 ? 0 : Math.min(count, Math.floor(fill / step + 1e-9) + 1) };
 }

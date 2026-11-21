@@ -179,7 +179,7 @@
   }
 }
 
-/* the team deck under the heading on a tablet or phone; its cards narrow with the screen */
+/* the team stack under the heading on a tablet or phone; its cards narrow with the screen */
 @media (max-width: 1100px) {
   .ab .xt-dk.live .xt-r {
     --ch: min(520px, calc(100svh - 210px), calc((100vw - 48px) / 0.64));
@@ -193,6 +193,38 @@
     font-size: 30px;
   }
   .ab .xt-dk.live .xt-r {
-    --ch: min(470px, calc(100svh - 200px), calc((100vw - 64px) / 0.64));
+    --ch: min(470px, calc(100svh - 200px), calc((100vw - 100px) / 0.64));
+    translate: -31px 23px;
+  }
+}
+
+/* the promise line stands upright beside the promises once they no longer fit in one row */
+@media (max-width: 1023px) {
+  .ab .xm-pr:not(#nx) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+  .ab .xm-tk {
+    left: 23px;
+    right: auto;
+    top: 104px;
+    bottom: 152px;
+    width: 2px;
+    height: auto;
+  }
+  .ab .xm-tk i {
+    transform-origin: top;
+    transform: scaleY(var(--fill));
+  }
+  .ab .xm-pi {
+    padding-left: 76px;
+  }
+  .ab .xm-pi .nd {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .ab .xm-pi .pn {
+    margin-top: 0;
   }
 }
