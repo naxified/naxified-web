@@ -41,9 +41,8 @@ function rectOf(el: HTMLElement): Rect {
 // the logo), clicks each piece of text in and types it (the top bar, the eyebrow, the headline, the intro), and
 // draws each shape and fills it (the menu, the buttons, the review card), its label naming what it adds. Then
 // the artboard gives way to the finished page, the decision boxes pop in, and the decisions light up in turn
-// (01, 02, 03, again) with a progress line on each card, the cursor clicking each one. The visitor's own hover
-// or focus takes over at once (everything is finished, the cursor steps aside) and the review waits while
-// they look. It starts only once most of the window is on screen, pauses when the visitor scrolls away, and
+// (01, 02, 03, again) with a progress line on each card, the cursor clicking each one. The visitor's own mouse
+// or focus takes over (see below) and the review waits while they look. It starts only once most of the window is on screen, pauses when the visitor scrolls away, and
 // does not run at all with reduced motion, where the finished page shows.
 export function DecisionPlayer({ count }: { count: number }) {
   const anchor = useRef<HTMLSpanElement>(null);
@@ -253,29 +252,50 @@ export function DecisionPlayer({ count }: { count: number }) {
     );
     seen.observe(screen);
 
-    // the visitor's pointer or keyboard takes over: everything is finished and the cursor steps aside
-    const hold = () => {
+    // The visitor takes over only when they really move the mouse over the stage: when the page scrolls under
+    // a resting mouse the browser reports the pointer entering, and that must not stop or finish the build
+    // (reported by the client: it was done before they arrived). Moving over the screen pauses the cursor;
+    // moving over the decision cards, or focusing one, finishes the build so their boxes can light up.
+    const list = section.querySelector<HTMLElement>(".gd-ls");
+    const last = { x: Number.NaN, y: Number.NaN };
+    const hold = (finish: boolean) => {
       held = true;
       stop();
-      finishAll();
+      if (finish) finishAll();
       section.classList.add("hold");
     };
     const release = () => {
+      if (!held) return;
       held = false;
       section.classList.remove("hold");
       resume(RESUME_MS);
     };
-    stage.addEventListener("pointerenter", hold);
+    const onMove = (event: PointerEvent) => {
+      const moved = event.clientX !== last.x || event.clientY !== last.y;
+      last.x = event.clientX;
+      last.y = event.clientY;
+      if (!moved || event.pointerType !== "mouse") return;
+      const overList = Boolean(list && event.target instanceof Node && list.contains(event.target));
+      if (!held || (overList && !built())) hold(overList);
+    };
+    const track = (event: PointerEvent) => {
+      last.x = event.clientX;
+      last.y = event.clientY;
+    };
+    const onFocus = () => hold(true);
+    stage.addEventListener("pointermove", onMove);
+    window.addEventListener("pointermove", track, { passive: true });
     stage.addEventListener("pointerleave", release);
-    stage.addEventListener("focusin", hold);
+    stage.addEventListener("focusin", onFocus);
     stage.addEventListener("focusout", release);
 
     return () => {
       seen.disconnect();
       stop();
-      stage.removeEventListener("pointerenter", hold);
+      stage.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointermove", track);
       stage.removeEventListener("pointerleave", release);
-      stage.removeEventListener("focusin", hold);
+      stage.removeEventListener("focusin", onFocus);
       stage.removeEventListener("focusout", release);
       section.classList.remove("auto", "built", "hold");
       objects.forEach((object) => object.classList.remove("in", "typing"));
