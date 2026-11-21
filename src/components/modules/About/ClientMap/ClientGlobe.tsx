@@ -65,7 +65,8 @@ export function ClientGlobe() {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const w = box.clientWidth;
       const h = box.clientHeight;
-      size = { w, h, r: Math.min(w, h) / 2 - 24, dpr };
+      // nothing to draw while the section has no size yet (off screen, its layout skipped)
+      size = { w, h, r: Math.max(0, Math.min(w, h) / 2 - 24), dpr };
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
     };
@@ -76,6 +77,7 @@ export function ClientGlobe() {
       const { w, h, r, dpr } = size;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
+      if (r <= 0) return;
       const cx = w / 2;
       const cy = h / 2;
       // the globe's body: a faint glow inside a thin rim
