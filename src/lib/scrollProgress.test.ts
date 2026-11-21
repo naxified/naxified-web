@@ -4,7 +4,7 @@ import {
   collapseProgress,
   dealProgress,
   dealt,
-  fanPose,
+  deckPose,
   growScale,
   landingProgress,
   lerp,
@@ -281,12 +281,16 @@ describe("dealt", () => {
   });
 });
 
-describe("fanPose", () => {
-  it("keeps the middle card upright and spreads the others to both sides", () => {
-    expect(fanPose(4, 9)).toEqual({ x: 0, y: 0, rotate: 0 });
-    expect(fanPose(0, 9)).toEqual({ x: -184, y: 36, rotate: -24 });
-    expect(fanPose(8, 9)).toEqual({ x: 184, y: 36, rotate: 24 });
-    expect(fanPose(8, 9, 0.5).x).toBe(92);
+describe("deckPose", () => {
+  it("squares the deck up, each card behind a little higher and smaller", () => {
+    expect(deckPose(0)).toEqual({ y: 0, scale: 1, opacity: 1 });
+    expect(deckPose(2)).toEqual({ y: -24, scale: 0.92, opacity: 1 });
+    expect(deckPose(4).y).toBe(-48);
+  });
+
+  it("hides the cards deep in the deck and treats a dealt card as the top one", () => {
+    expect(deckPose(6).opacity).toBe(0);
+    expect(deckPose(-0.5)).toEqual({ y: 0, scale: 1, opacity: 1 });
   });
 });
 

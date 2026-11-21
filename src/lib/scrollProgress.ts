@@ -128,7 +128,7 @@ export function readProgress(top: number, height: number, viewportHeight: number
   return clamp((start - top) / Math.max(1, start - end));
 }
 
-// About team fan: how far the team has been dealt from the fan into the grid, 0 while the grid's top is still
+// About team deck: how far the team has been dealt from the deck into its columns, 0 while the grid's top is still
 // below the middle of the viewport and 1 once its bottom has come up to 95% of it.
 export function dealProgress(gridTop: number, gridHeight: number, viewportHeight: number): number {
   const start = viewportHeight * 0.55;
@@ -136,19 +136,20 @@ export function dealProgress(gridTop: number, gridHeight: number, viewportHeight
   return clamp((start - gridTop) / Math.max(1, start - end));
 }
 
-// About team fan: how far card `index` has travelled from the fan to its place in the grid (0 to 1, easing out),
-// the cards leaving the fan one after another as `progress` runs from 0 to 1.
+// About team deck: how far card `index` has travelled from the deck to its place (0 to 1, easing out),
+// the cards leaving the deck one after another as `progress` runs from 0 to 1.
 export function dealt(progress: number, index: number, count: number): number {
   const t = clamp(progress * count - index);
   return 1 - (1 - t) ** 3;
 }
 
-// About team fan: where card `index` sits in the fan, relative to the fan's centre: spread out to both sides,
-// each turned a little further and sitting a little lower towards the edges, like a hand of cards. `spread`
-// narrows the fan on a small screen.
-export function fanPose(index: number, count: number, spread = 1): { x: number; y: number; rotate: number } {
-  const offset = index - (count - 1) / 2;
-  return { x: offset * 46 * spread, y: Math.abs(offset) * 9, rotate: offset * 6 };
+// About team deck: where a card waiting in the deck sits, relative to the deck's place, `depth` cards from the
+// top (0 for the top card, which is the next to be dealt). The deck is squared up like a pack of cards: each
+// card a little higher and smaller than the one in front, so their top edges show, and from the fifth down they
+// hide behind.
+export function deckPose(depth: number): { y: number; scale: number; opacity: number } {
+  const d = Math.max(0, depth);
+  return { y: d === 0 ? 0 : -12 * Math.min(d, 4), scale: 1 - 0.04 * Math.min(d, 4), opacity: d > 5 ? 0 : 1 };
 }
 
 // About promises: how far the light has run along the line, 0 while the line is 85% down the viewport and 1 once
