@@ -85,6 +85,23 @@ test.describe("About", () => {
     expect(Math.abs((await pinY()) - high)).toBeGreaterThan(20);
   });
 
+  test("brings the photo together inside the mark, then puts the vision in the mission's place", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const story = page.locator(".xm-sty");
+    await expect(story).toHaveClass(/live/);
+    const top = await story.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    const assembled = () => story.evaluate((el) => Number(el.style.getPropertyValue("--a")));
+    // pinned at its start: the pieces have come together, the mission is on show
+    await page.evaluate((y) => window.scrollTo({ top: y + 400, behavior: "instant" }), top);
+    await expect.poll(assembled).toBe(1);
+    await expect(page.locator(".xm-row.m")).toHaveClass(/cur/);
+    await expect(page.locator(".xm-row.v")).not.toHaveClass(/cur/);
+    // further down: the vision takes its place
+    await page.evaluate((y) => window.scrollTo({ top: y + 1500, behavior: "instant" }), top);
+    await expect(page.locator(".xm-row.v")).toHaveClass(/cur/);
+    await expect(page.locator(".xm-row.m")).not.toHaveClass(/cur/);
+  });
+
   test("does not scroll sideways on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
