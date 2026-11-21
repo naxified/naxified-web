@@ -26,33 +26,41 @@ test.describe("About", () => {
     await expect(page.locator(".p-hero .p-acts")).toHaveCount(0);
   });
 
+  test("loads without a script error, keeping every section on the page", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.reload();
+    await page.waitForTimeout(2000);
+    expect(errors).toEqual([]);
+    await expect(page.getByRole("list", { name: "Naxified team" }).getByRole("listitem")).toHaveCount(9);
+  });
+
   test("lists the nine team members in order", async ({ page }) => {
     const members = page.getByRole("list", { name: "Naxified team" }).getByRole("listitem");
     await expect(members).toHaveCount(9);
-    await expect(members.first()).toContainText("Habibullah Mahmud");
+    await expect(page.locator('.xt-tm .m[data-n="1"]')).toContainText("Habibullah Mahmud");
     await expect(page.locator(".xt-tm .no").filter({ hasText: "09" })).toHaveCount(9);
   });
 
-  test("stacks the team and slides the front card away, one at a time, as the page scrolls", async ({ page }) => {
+  test("deals the team from a fan into the grid, one card at a time, as the page scrolls", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    const deck = page.locator(".xt-dk");
-    await expect(deck).toHaveClass(/live/);
-    await settle(deck, "start");
-    const top = await deck.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-    const gone = () =>
-      page.locator(".xt-dk .m").evaluateAll((cards) => cards.filter((card) => Number(card.style.opacity) === 0 && Number(card.dataset.n) < 6).length);
-    const counter = page.locator(".xt-ct b");
-    // pinned at its start: the first card in front, none gone
-    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
-    await expect(counter).toHaveText("01");
-    await expect.poll(gone).toBe(0);
-    // further down, the front cards have slid away
-    await page.evaluate((y) => window.scrollTo({ top: y + 1300, behavior: "instant" }), top);
-    await expect(counter).toHaveText("04");
-    await expect.poll(gone).toBe(3);
-    // at the end only the last card is left in front
-    await page.evaluate((y) => window.scrollTo({ top: y + 3700, behavior: "instant" }), top);
-    await expect(counter).toHaveText("09");
+    const grid = page.locator(".xt-r");
+    await expect(grid).toHaveClass(/live/);
+    await settle(grid, "start");
+    const top = await grid.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    const placed = () =>
+      page.locator(".xt-r .m").evaluateAll((cards) => cards.filter((card) => card.style.transform.startsWith("translate(0px, 0px) rotate(0deg)")).length);
+    // the grid's top just past the middle of the screen: all nine still in the fan
+    await page.evaluate((y) => window.scrollTo({ top: y - 500, behavior: "instant" }), top);
+    await expect.poll(placed).toBe(0);
+    // further down, the first cards have settled into their places
+    await page.evaluate((y) => window.scrollTo({ top: y + 900, behavior: "instant" }), top);
+    await expect.poll(placed).toBeGreaterThanOrEqual(3);
+    await expect.poll(placed).toBeLessThan(9);
+    // with the grid's bottom on screen, the whole team stands in it together
+    const height = await grid.evaluate((el) => (el as HTMLElement).offsetHeight);
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + height - 800);
+    await expect.poll(placed).toBe(9);
   });
 
   test("lights the statement's words as it is read, and brings the mission words in", async ({ page }) => {

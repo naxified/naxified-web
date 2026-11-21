@@ -128,24 +128,33 @@ export function readProgress(top: number, height: number, viewportHeight: number
   return clamp((start - top) / Math.max(1, start - end));
 }
 
-// About team stack: how many cards have slid off the top of the stack, from 0 (the whole team stacked) to
-// count - 1 (only the last card left), with the last tenth of the scroll holding the last card.
-export function stackPosition(progress: number, count: number): number {
-  return clamp(progress / 0.9) * Math.max(0, count - 1);
+// About team fan: how far the team has been dealt from the fan into the grid, 0 while the grid's top is still
+// below the middle of the viewport and 1 once its bottom has come up to 95% of it.
+export function dealProgress(gridTop: number, gridHeight: number, viewportHeight: number): number {
+  const start = viewportHeight * 0.55;
+  const end = viewportHeight * 0.95 - gridHeight;
+  return clamp((start - gridTop) / Math.max(1, start - end));
 }
 
-// About team stack: where card `index` sits at stack position `position`. Cards still in the stack cascade
-// back and to the right of the top one (a little smaller and darker each, the fifth and beyond hidden behind);
-// the top card slides off to the left, turning and fading, as the next one moves up into its place. `spread`
-// narrows the cascade on a small screen.
-export function stackPose(position: number, index: number, spread = 1) {
-  const depth = index - position;
-  if (depth < 0) {
-    const gone = clamp(-depth);
-    return { x: -560 * gone, y: 40 * gone, rotate: -10 * gone, scale: 1, dim: 0, opacity: 1 - gone };
-  }
-  const d = Math.min(depth, 4);
-  return { x: 34 * spread * d, y: d === 0 ? 0 : -26 * spread * d, rotate: 0, scale: 1 - 0.05 * d, dim: 0.08 * d, opacity: depth > 4 ? 0 : 1 };
+// About team fan: how far card `index` has travelled from the fan to its place in the grid (0 to 1, easing out),
+// the cards leaving the fan one after another as `progress` runs from 0 to 1.
+export function dealt(progress: number, index: number, count: number): number {
+  const t = clamp(progress * count - index);
+  return 1 - (1 - t) ** 3;
+}
+
+// About team fan: where card `index` sits in the fan, relative to the fan's centre: spread out to both sides,
+// each turned a little further and sitting a little lower towards the edges, like a hand of cards. `spread`
+// narrows the fan on a small screen.
+export function fanPose(index: number, count: number, spread = 1): { x: number; y: number; rotate: number } {
+  const offset = index - (count - 1) / 2;
+  return { x: offset * 46 * spread, y: Math.abs(offset) * 9, rotate: offset * 6 };
+}
+
+// About promises: how far the light has run along the line, 0 while the line is 85% down the viewport and 1 once
+// it has risen to 45% of it (for an upright line, once its bottom has).
+export function lineScroll(top: number, height: number, viewportHeight: number): number {
+  return clamp((viewportHeight * 0.85 - top) / Math.max(1, viewportHeight * 0.4 + height));
 }
 
 // About promises: how far along the line the light has run (0 to 1) and how many of `count` promises it has

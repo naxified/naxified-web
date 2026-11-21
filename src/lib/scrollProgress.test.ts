@@ -2,11 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
   bandOpacity,
   collapseProgress,
+  dealProgress,
+  dealt,
+  fanPose,
   growScale,
   landingProgress,
   lerp,
   litWindow,
   lineProgress,
+  lineScroll,
   litWord,
   missionStory,
   oneWayStack,
@@ -15,8 +19,6 @@ import {
   readProgress,
   screenOpacity,
   stackAmount,
-  stackPose,
-  stackPosition,
   stagePosition,
   stickyProgress,
   storyProgress,
@@ -259,39 +261,40 @@ describe("readProgress", () => {
   });
 });
 
-describe("stackPosition", () => {
-  it("slides the cards off one by one, holding the last card at the end", () => {
-    expect(stackPosition(0, 9)).toBe(0);
-    expect(stackPosition(0.45, 9)).toBeCloseTo(4);
-    expect(stackPosition(0.9, 9)).toBe(8);
-    expect(stackPosition(1, 9)).toBe(8);
+describe("dealProgress", () => {
+  it("deals the team as the grid comes up the screen", () => {
+    // viewport 1000, grid 1600 tall: from top 550 to top -650
+    expect(dealProgress(700, 1600, 1000)).toBe(0);
+    expect(dealProgress(550, 1600, 1000)).toBe(0);
+    expect(dealProgress(-50, 1600, 1000)).toBeCloseTo(0.5);
+    expect(dealProgress(-650, 1600, 1000)).toBe(1);
   });
 });
 
-describe("stackPose", () => {
-  it("puts the top card flat at the front and cascades the rest back and to the right", () => {
-    expect(stackPose(0, 0)).toEqual({ x: 0, y: 0, rotate: 0, scale: 1, dim: 0, opacity: 1 });
-    const second = stackPose(0, 1);
-    expect(second.x).toBe(34);
-    expect(second.y).toBe(-26);
-    expect(second.scale).toBeCloseTo(0.95);
+describe("dealt", () => {
+  it("sends the cards out of the fan one after another", () => {
+    expect(dealt(0, 0, 9)).toBe(0);
+    expect(dealt(1 / 9, 0, 9)).toBeCloseTo(1);
+    expect(dealt(1 / 9, 1, 9)).toBeCloseTo(0);
+    expect(dealt(1.5 / 9, 1, 9)).toBeCloseTo(0.875);
+    expect(dealt(1, 8, 9)).toBe(1);
   });
+});
 
-  it("hides the cards more than four deep", () => {
-    expect(stackPose(0, 5).opacity).toBe(0);
-    expect(stackPose(0, 4).opacity).toBe(1);
+describe("fanPose", () => {
+  it("keeps the middle card upright and spreads the others to both sides", () => {
+    expect(fanPose(4, 9)).toEqual({ x: 0, y: 0, rotate: 0 });
+    expect(fanPose(0, 9)).toEqual({ x: -184, y: 36, rotate: -24 });
+    expect(fanPose(8, 9)).toEqual({ x: 184, y: 36, rotate: 24 });
+    expect(fanPose(8, 9, 0.5).x).toBe(92);
   });
+});
 
-  it("narrows the cascade by the spread", () => {
-    expect(stackPose(0, 2, 0.5).x).toBe(34);
-  });
-
-  it("slides the top card off to the left as the next moves up", () => {
-    const leaving = stackPose(0.5, 0);
-    expect(leaving.x).toBe(-280);
-    expect(leaving.opacity).toBe(0.5);
-    expect(stackPose(1, 0).opacity).toBe(0);
-    expect(stackPose(0.5, 1).x).toBe(17);
+describe("lineScroll", () => {
+  it("fills the line while it rises from 85% to 45% of the viewport", () => {
+    expect(lineScroll(900, 2, 1000)).toBe(0);
+    expect(lineScroll(650, 0, 1000)).toBeCloseTo(0.5);
+    expect(lineScroll(450, 0, 1000)).toBe(1);
   });
 });
 
