@@ -1,0 +1,159 @@
+/* The artboard is desktop only (1440px); the smaller layouts are ours, at the Home breakpoints: 1360 (fluid
+   column), 1180 (side-by-side blocks stack), 1023 (tablet) and 640 (phone). 1440 is untouched. */
+
+@media (max-width: 1360px) {
+  .ab .ax-w {
+    width: auto;
+    margin-inline: 40px;
+  }
+}
+
+@media (max-width: 1180px) {
+  /* who we are: the label over the statement */
+  .ab .xa-who .gr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .ab .xa-who .st {
+    font-size: 38px;
+  }
+  .ab .xa-who dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+  /* services: the three groups one under another */
+  .ab .ax-sv .sh {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .ab .ax-sv .sc {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+  .ab .ax-sv .sc + .sc {
+    border-left: 0;
+    border-top: 1px solid rgba(11, 61, 46, 0.09);
+  }
+  .ab .ax-hd,
+  .ab .ax-sv .ind {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  /* why, map and reviews: the head over the content */
+  .ab .xa-why .gr,
+  .ab .xa-mp .bd {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .ab :is(.xa-mp .hd, .xa-rv .hd):not(#nx) {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .ab .xa-mp .hd > p:not(#nx) {
+    justify-self: start;
+    text-align: left !important;
+    margin: 0 !important;
+  }
+  .ab .xa-rv .wl {
+    columns: 2;
+  }
+  /* team: the heading over the cards (the artboard stacks at 1100; at 1180 the cards are already too narrow) */
+  .ab .xt-tm .xt-gr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .ab .xt-tm .xt-l {
+    position: static;
+  }
+  .ab .xt-tm .xt-c + .xt-c {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ab :is(.xa-h2, .ax-hd .g-h2, .xm h2):not(#nx) {
+    font-size: 44px !important;
+    line-height: 1.08 !important;
+  }
+  .ab :is(.xa-who, .ax-sv, .xa-why, .xa-mp, .xa-rv, .xt-tm):not(#nx) {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+  .ab .xm:not(#nx) {
+    padding-top: 88px;
+  }
+  .ab .xa-who .st {
+    font-size: 32px;
+  }
+  .ab .xa-who dd {
+    font-size: 64px;
+  }
+  .ab .xa-reel figure {
+    width: 420px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ab .ax-w {
+    margin-inline: 20px;
+  }
+  .ab :is(.xa-h2, .ax-hd .g-h2, .xm h2):not(#nx) {
+    font-size: 34px !important;
+  }
+  .ab :is(.xa-who, .ax-sv, .xa-why, .xa-mp, .xa-rv, .xt-tm):not(#nx) {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .ab .xm:not(#nx) {
+    padding-top: 64px;
+  }
+  .ab .xa-who .st {
+    font-size: 25px;
+  }
+  .ab .xa-who dd {
+    font-size: 48px;
+  }
+  .ab .xm-st {
+    font-size: 27px;
+  }
+  .ab .xm-ph {
+    height: 240px;
+  }
+  .ab .xm-pr,
+  .ab .xa-why ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab .ax-sv .sc {
+    padding: 28px 22px 24px;
+  }
+  .ab .ax-sv .sc h3 {
+    font-size: 26px;
+  }
+  .ab .xa-rv .wl {
+    columns: 1;
+  }
+  .ab .xa-rv .sm {
+    flex-wrap: wrap;
+  }
+  .ab .xa-mp .cl b {
+    font-size: 18px;
+  }
+  .ab .xa-reel figure {
+    width: 300px;
+    height: 200px;
+  }
+  /* the studio's label sits to the left of its pin, inside the map */
+  .ab .xa-pn .hl {
+    left: auto;
+    right: 22px;
+  }
+  /* the team cards' names and roles may wrap on a narrow card */
+  .ab .xt-tm .m h3,
+  .ab .xt-tm .m p {
+    white-space: normal;
+  }
+}

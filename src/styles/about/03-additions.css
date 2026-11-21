@@ -1,0 +1,21 @@
+/* Changes on top of the About artboard. */
+
+/* the reel runs straight under the banner, which on the artboard sat at the foot of the same section: it
+   carries on the banner's white foot instead of opening a Mist band between them */
+.ab .p-hero:not(#nx) {
+  padding-bottom: 40px;
+}
+.ab .xa-reel {
+  margin-top: 0;
+  padding-top: 24px;
+  background: #fff;
+}
+
+/* the client logos run three sets over (ClientLogos), so each loop moves a third: Home's hero rule */
+
+/* the closing panel on the artboard's white ground, 24px under the reviews, as on the canvas (Home puts it on
+   Mist under the FAQ) */
+.ab .g-cta2:not(#nx) {
+  background: #fff;
+  padding-top: 24px;
+}
