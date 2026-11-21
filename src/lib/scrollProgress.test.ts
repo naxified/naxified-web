@@ -14,8 +14,6 @@ import {
   pileOffset,
   pinProgress,
   readProgress,
-  slidePose,
-  slidePosition,
   screenOpacity,
   stackAmount,
   stagePosition,
@@ -257,28 +255,6 @@ describe("readProgress", () => {
     expect(readProgress(475, 300, 1000)).toBeCloseTo(0.5);
     expect(readProgress(100, 300, 1000)).toBe(1);
     expect(readProgress(-500, 300, 1000)).toBe(1);
-  });
-});
-
-describe("slidePosition", () => {
-  it("moves through the team, holding the last card at the end", () => {
-    expect(slidePosition(0, 9)).toBe(0);
-    expect(slidePosition(0.45, 9)).toBeCloseTo(4);
-    expect(slidePosition(0.9, 9)).toBe(8);
-    expect(slidePosition(1, 9)).toBe(8);
-  });
-});
-
-describe("slidePose", () => {
-  it("draws the middle card full size and clear", () => {
-    expect(slidePose(0)).toEqual({ scale: 1, fade: 0, z: 100 });
-  });
-
-  it("shrinks and fades its neighbours, the farther ones behind", () => {
-    expect(slidePose(1)).toEqual({ scale: 0.78, fade: 0.5, z: 90 });
-    expect(slidePose(-2).fade).toBe(1);
-    expect(slidePose(3).scale).toBeCloseTo(0.78);
-    expect(slidePose(3).z).toBeLessThan(slidePose(1).z);
   });
 });
 

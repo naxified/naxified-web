@@ -9,7 +9,7 @@ import teamSharmin from "@/assets/about/team/sharmin.webp";
 import teamTamim from "@/assets/about/team/tamim.webp";
 import teamTazul from "@/assets/about/team/tazul.webp";
 
-// The team on the About page, numbered in the order the slider shows them.
+// The team on the About page, numbered in reading order (left column 01, 03, 05..., right column 02, 04...).
 export type TeamMember = {
   name: string;
   role: string;

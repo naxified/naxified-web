@@ -128,20 +128,6 @@ export function readProgress(top: number, height: number, viewportHeight: number
   return clamp((start - top) / Math.max(1, start - end));
 }
 
-// About team slider: which card is in the middle, from 0 (the first) to count - 1 (the last), as the pinned
-// stretch scrolls, the last tenth holding the last card.
-export function slidePosition(progress: number, count: number): number {
-  return clamp(progress / 0.9) * Math.max(0, count - 1);
-}
-
-// About team slider: how a card `offset` places from the middle one is drawn (offset 0 is the middle card):
-// the middle card full size and clear, its neighbours smaller and faded (`fade`, 0 to 1, full two places away),
-// the nearer cards above the farther ones.
-export function slidePose(offset: number): { scale: number; fade: number; z: number } {
-  const d = Math.abs(offset);
-  return { scale: 1 - 0.22 * Math.min(d, 1), fade: Math.min(d, 2) / 2, z: Math.round(100 - d * 10) };
-}
-
 // About promises: how far the light has run along the line, 0 while the line is 85% down the viewport and 1 once
 // it has risen to 45% of it (for an upright line, once its bottom has).
 export function lineScroll(top: number, height: number, viewportHeight: number): number {
