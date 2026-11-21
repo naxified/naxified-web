@@ -269,8 +269,8 @@
     grid-template-columns: 340px minmax(0, 1fr);
     gap: 40px;
   }
-  .ab .xp-n b {
-    font-size: 150px;
+  .ab .xp-n {
+    font-size: 76px;
   }
   .ab .xp-h {
     font-size: 22px;
@@ -287,7 +287,7 @@
     display: none;
   }
   .ab .xp-rl.live .xp-tr {
-    --cw: min(340px, calc((100svh - 420px) * 0.7));
+    --ph: min(520px, calc(100svh - 420px));
   }
 }
 @media (max-width: 640px) {

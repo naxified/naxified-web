@@ -3,10 +3,10 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { pinProgress, reelProgress } from "@/lib/scrollProgress";
 
-// The reel's motion: pins the stretch and, as the page scrolls, slides the screens in from the right and then
-// past one after another; each screen scrolls through its homepage while it is in front, the one in front is
-// clear and the rest dimmed, and the big number and the project's name follow it. Each frame writes the screens'
-// offsets and marks the one in front (.on). Not on a phone or with reduced motion, where the list simply shows.
+// The reel's motion: pins the stretch and, as the page scrolls, shows the projects one at a time: each screen
+// slides in from the right, scrolls through its homepage while it is in front and slides away to the left as the
+// next comes in, and the category and the project's name follow it. Each frame writes the screens' offsets and
+// marks the one in front (.on). Not on a phone or with reduced motion, where the list simply shows.
 export function ReelMotion({ count, children }: { count: number; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -25,19 +25,17 @@ export function ReelMotion({ count, children }: { count: number; children: React
       frame = 0;
       const box = reel.getBoundingClientRect();
       const { enter, position } = reelProgress(pinProgress(box.top, box.height, window.innerHeight), count);
-      const step = (cards[0]?.offsetWidth ?? 0) + 28;
-      // the screens start beyond the right edge and come in, then the row runs left one step per project, the one
-      // in front at the start of the track
-      const offset = (1 - enter) * window.innerWidth * 0.6 - position * step;
-      reel.style.setProperty("--enter", enter.toFixed(4));
+      // one project at a time: the one in front sits in place, the next waits to the right and the one before has
+      // slid away to the left, both faded out; the first slides in from the right as the stretch pins
+      const step = (cards[0]?.offsetWidth ?? 0) * 0.45;
+      const arrive = (1 - enter) * window.innerWidth * 0.5;
       cards.forEach((card, i) => {
         const d = i - position;
-        card.style.transform = `translateX(${(offset + i * step).toFixed(1)}px)`;
-        card.style.setProperty("--dim", Math.min(1, Math.abs(d)).toFixed(3));
-        // the one in front clear, those to come dimmed, those gone by fading out as they slide away
-        card.style.opacity = (d < 0 ? Math.max(0, 1 + d * 1.4) : 1 - Math.min(1, d) * 0.45).toFixed(3);
-        // the page inside scrolls while its screen is in front: from its top as it arrives to further down as it
-        // leaves
+        card.style.transform = `translateX(${(arrive + d * step).toFixed(1)}px) scale(${(1 - Math.min(1, Math.abs(d)) * 0.06).toFixed(4)})`;
+        card.style.opacity = (Math.max(0, 1 - Math.abs(d) * 1.8) * (0.2 + 0.8 * enter)).toFixed(3);
+        // only the one in front takes clicks; the rest stay in the list for screen readers
+        card.style.pointerEvents = Math.abs(d) < 0.5 ? "" : "none";
+        // the page inside scrolls down while its screen is in front
         card.style.setProperty("--scroll", Math.min(1, Math.max(0, 0.5 - d * 0.5)).toFixed(4));
       });
       const now = Math.round(position);
@@ -59,7 +57,7 @@ export function ReelMotion({ count, children }: { count: number; children: React
       reel.classList.remove("live");
       for (const card of cards) {
         card.style.removeProperty("transform");
-        card.style.removeProperty("--dim");
+        card.style.removeProperty("pointer-events");
         card.style.removeProperty("--scroll");
         card.style.removeProperty("opacity");
       }

@@ -664,8 +664,8 @@
   letter-spacing: -0.032em;
   color: #9fb2aa;
   transition:
-    color 0.4s ease,
-    translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    color 0.7s ease,
+    translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .xr-h .tl {
   display: flex;
@@ -684,9 +684,9 @@
   opacity: 0.55;
   filter: grayscale(1);
   transition:
-    opacity 0.4s ease,
-    filter 0.4s ease,
-    translate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.7s ease,
+    filter 0.7s ease,
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .xr-h .tl img {
   width: 22px;
@@ -701,9 +701,9 @@
   box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.16);
   color: var(--forest);
   transition:
-    background 0.4s ease,
-    color 0.4s ease,
-    rotate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    background 0.6s ease,
+    color 0.6s ease,
+    rotate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .xr-h .ar svg {
   width: 20px;
@@ -722,16 +722,16 @@
   filter: none;
 }
 .xr-r.on .xr-h .tl span:nth-child(2) {
-  transition-delay: 0.04s;
+  transition-delay: 0.06s;
 }
 .xr-r.on .xr-h .tl span:nth-child(3) {
-  transition-delay: 0.08s;
-}
-.xr-r.on .xr-h .tl span:nth-child(4) {
   transition-delay: 0.12s;
 }
+.xr-r.on .xr-h .tl span:nth-child(4) {
+  transition-delay: 0.18s;
+}
 .xr-r.on .xr-h .tl span:nth-child(5) {
-  transition-delay: 0.16s;
+  transition-delay: 0.24s;
 }
 .xr-r.on .xr-h .ar {
   background: var(--forest);
@@ -741,7 +741,7 @@
 .xr-p {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: grid-template-rows 1.1s cubic-bezier(0.65, 0, 0.25, 1);
 }
 .xr-r.on .xr-p {
   grid-template-rows: 1fr;
@@ -763,8 +763,8 @@
   opacity: 0;
   scale: 0.96;
   transition:
-    opacity 0.5s ease,
-    scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.8s ease 0.15s,
+    scale 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s;
 }
 .xr-im img {
   width: 100%;
@@ -776,8 +776,8 @@
   opacity: 0;
   translate: 0 16px;
   transition:
-    opacity 0.5s ease 0.1s,
-    translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s;
+    opacity 0.8s ease 0.3s,
+    translate 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s;
 }
 .xr-r.on .xr-im,
 .xr-r.on .xr-tx {
@@ -860,11 +860,11 @@
   }
 }
 
-/* Selected projects (asked by the client, after Outcrowd's about page, with a project number in place of the
-   year), on the white ground: a line about the work and a big number beside the projects' screens. ReelMotion
+/* Recent work, four projects (asked by the client, after Outcrowd's about page, with the kind of business in place of
+   the year), on the white ground: a line about the work and the project's category in large type beside its screen. ReelMotion
    adds .live: the stretch pins, the screens come in from the right and run past one after another, each
    scrolling through its own homepage (--scroll), the one in front clear (.on) and the rest dimmed (--dim), while
-   the number and the project's name follow it. Without it the projects stand in a list. */
+   the category and the project's name follow it. Without it the projects stand in a list. */
 .xp {
   background: #fff;
   padding: 128px 0;
@@ -963,7 +963,7 @@
   padding: 0;
 }
 .xp-rl.live {
-  height: calc(100vh + 9 * 55vh);
+  height: calc(100vh + 5 * 60vh);
 }
 .xp-rl.live .xp-pin {
   position: sticky;
@@ -999,11 +999,17 @@
 .xp-n {
   display: grid;
   overflow: hidden;
+  /* room for the first letter's curve, which the tight letter-spacing pulls past the box */
+  padding-left: 0.08em;
+  margin-left: -0.08em;
+  font-size: 84px;
 }
 .xp-n b {
   grid-area: 1 / 1;
-  font: 600 200px/0.82 var(--sans);
-  letter-spacing: -0.06em;
+  font: 600 1em/1 var(--sans);
+  letter-spacing: -0.045em;
+  padding-left: 0.04em;
+  white-space: nowrap;
   background: linear-gradient(100deg, #b9c9c2 0%, #0b3d2e 55%, #1f7a5a 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1018,11 +1024,6 @@
 .xp-n b.on {
   opacity: 1;
   translate: 0 0;
-}
-.xp-nm small {
-  margin-bottom: 18px;
-  font: 500 18px/1 var(--sans);
-  color: #8aa198;
 }
 .xp-rl.live .xp-cp {
   display: grid;
@@ -1055,28 +1056,23 @@
   color: var(--forest);
 }
 .xp-rl.live .xp-tr {
-  --cw: min(400px, calc((100svh - 240px) * 0.7));
+  --ph: min(560px, calc(100svh - 300px));
   display: block;
   position: relative;
-  height: calc(var(--cw) / 0.75 + 44px);
+  height: calc(var(--ph) + 44px);
 }
 .xp-rl.live .xp-c {
-  --dim: 0;
   --scroll: 0;
   position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--cw);
-  will-change: transform;
+  inset: 0 0 auto;
+  will-change: transform, opacity;
 }
-.xp-rl.live .xp-sc {
-  scale: calc(1 - var(--dim) * 0.08);
-  transition:
-    opacity 0.3s ease,
-    scale 0.3s ease;
+.xp-rl.live .xp-pg {
+  aspect-ratio: auto;
+  height: var(--ph);
 }
 .xp-rl.live .xp-pg img {
-  translate: 0 calc(var(--scroll) * (-100% + var(--cw) / 0.75 - 16px) * 0.5);
+  translate: 0 calc(var(--scroll) * (var(--ph) - 100%) * 0.35);
 }
 .xp-rl.live .xp-ln {
   display: none;
