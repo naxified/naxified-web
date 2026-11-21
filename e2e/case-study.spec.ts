@@ -48,7 +48,7 @@ test.describe("Case study", () => {
   });
 
   test("builds the first screen from a blank artboard, then plays the decisions on its own", async ({ page }) => {
-    test.setTimeout(60000);
+    test.setTimeout(90000);
     await page.goto("/projects/gpa-llp");
     const section = page.locator(".gd");
     await page.mouse.move(2, 2);
@@ -58,10 +58,13 @@ test.describe("Case study", () => {
     await expect(page.locator(".gd-cur")).toBeVisible();
     await expect(section).not.toHaveClass(/built/);
     // it adds the pieces one after another, saying what it adds
-    await expect(page.locator(".gd-cur b")).toHaveText("Hero Photo");
+    // the photo is carried in as a file first, then everything else goes on top, from the top down
+    await expect(page.locator(".gd-cur .chip")).toHaveText("hero-photo.jpg");
+    await expect(page.locator(".gd-ly").first()).toHaveClass(/\bin\b/, { timeout: 5000 });
+    await expect(page.locator(".gd-cur b")).toHaveText("Logo", { timeout: 15000 });
     await expect(page.locator(".gd-cur b")).toHaveText("Headline", { timeout: 15000 });
     const pieces = await page.locator(".gd-ly").count();
-    await expect(page.locator(".gd-ly.in")).toHaveCount(pieces, { timeout: 20000 });
+    await expect(page.locator(".gd-ly.in")).toHaveCount(pieces, { timeout: 30000 });
     await expect(section).toHaveClass(/built/);
     await expect(page.locator(".gd-b.in")).toHaveCount(await page.locator(".gd-b").count(), { timeout: 5000 });
     await expect(section).toHaveAttribute("data-on", "1", { timeout: 6000 });
