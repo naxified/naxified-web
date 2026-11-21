@@ -103,6 +103,24 @@ export function caseStudyJsonLd(
   };
 }
 
+// The About page: Naxified and the team the page shows, each person with the role on their card.
+export function aboutPageJsonLd(origin: string, path: string, team: ReadonlyArray<{ name: string; role: string }>): Thing {
+  return {
+    "@type": "AboutPage",
+    "@id": `${origin}${path}#page`,
+    url: `${origin}${path}`,
+    name: `About ${SITE.name}`,
+    about: { "@id": `${origin}/#organization` },
+    mainEntity: {
+      "@id": `${origin}/#organization`,
+      "@type": "ProfessionalService",
+      name: SITE.name,
+      foundingDate: "2020",
+      employee: team.map((person) => ({ "@type": "Person", name: person.name, jobTitle: person.role })),
+    },
+  };
+}
+
 export function graph(...things: Thing[]) {
   return { "@context": "https://schema.org", "@graph": things };
 }

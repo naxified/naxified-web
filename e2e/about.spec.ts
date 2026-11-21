@@ -1,0 +1,39 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("About", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/about");
+  });
+
+  test("shows the banner, marks About current and lists every section", async ({ page }) => {
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("The Digital Partner Behind");
+    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About Us" })).toHaveAttribute("aria-current", "page");
+    for (const id of ["about", "mission", "team", "services", "clients", "reviews", "start"]) {
+      await expect(page.locator(`#${id}`)).toBeAttached();
+    }
+    await expect(page.getByRole("link", { name: "See Our Work" }).first()).toHaveAttribute("href", "/projects");
+  });
+
+  test("lists the nine team members in order", async ({ page }) => {
+    const members = page.getByRole("list", { name: "Naxified team" }).getByRole("listitem");
+    await expect(members).toHaveCount(9);
+    await expect(members.first()).toContainText("Habibullah Mahmud");
+    await expect(page.locator(".xt-tm .no").filter({ hasText: "09" })).toHaveCount(9);
+  });
+
+  test("brings the team cards and the mission words in as they scroll into view", async ({ page }) => {
+    const card = page.locator(".xt-tm .m").last();
+    await expect(page.locator("#team")).toHaveClass(/js/);
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toHaveClass(/\bin\b/);
+    const row = page.locator("#mission .xm-row").first();
+    await row.scrollIntoViewIfNeeded();
+    await expect(row).toHaveClass(/\bin\b/);
+  });
+
+  test("does not scroll sideways on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+  });
+});

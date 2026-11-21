@@ -1,0 +1,56 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+type RevealOnViewProps = {
+  // the parts of the enclosing section that get "in" as each scrolls into view
+  items: string;
+  // how far above the bottom of the screen each part must reach, as a CSS margin ("-12%")
+  margin?: string;
+};
+
+// The design's own reveal for a section that animates its parts in a way of its own (the About mission words,
+// the team cards): it marks the enclosing section "js", so the CSS can hide the parts, and gives each part "in"
+// once it scrolls into view. A part the page has already scrolled past gets "in" too: a jump (a link to #team,
+// or the sections above settling their height) can carry a part past the screen between two frames, and it
+// must never stay hidden. Without JavaScript the section never gets "js", so everything simply shows.
+export function RevealOnView({ items, margin = "-8%" }: RevealOnViewProps) {
+  const anchor = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const section = anchor.current?.closest("section");
+    if (!section || !("IntersectionObserver" in window)) return;
+    section.classList.add("js");
+    const parts = [...section.querySelectorAll<HTMLElement>(items)];
+    const show = (part: Element) => {
+      part.classList.add("in");
+      observer.unobserve(part);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) show(entry.target);
+      },
+      { rootMargin: `0px 0px ${margin} 0px` },
+    );
+    parts.forEach((part) => observer.observe(part));
+
+    let frame = 0;
+    const catchUp = () => {
+      frame = 0;
+      for (const part of parts) {
+        if (!part.classList.contains("in") && part.getBoundingClientRect().top < window.innerHeight) show(part);
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(catchUp);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [items, margin]);
+
+  return <span ref={anchor} hidden />;
+}
