@@ -1,0 +1,57 @@
+/* Changes on top of the case study artboard. */
+
+/* The facts are a description list (term and value) rather than spans in divs, as many columns as there are
+   facts: the artboard's fifth, the year, is left out until the client gives it. They sit in the banner, under
+   the review proof, across the full column. */
+.p-facts {
+  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+  justify-self: stretch;
+  width: 100%;
+  margin-bottom: 0;
+}
+/* the framed site, now in its own section under the banner */
+.cs-shot.zsec {
+  padding-top: 24px;
+}
+.cs-shot .p-wide {
+  margin-top: 0;
+}
+.p-facts dt {
+  display: block;
+  font: 600 11.5px/1 var(--sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.p-facts dd {
+  display: block;
+  margin: 12px 0 0;
+  font: 500 18px/1.35 var(--sans);
+  color: var(--forest);
+}
+
+/* The dark labels sit on solid dark grounds, so they need no frosted glass; inside a block that rises into
+   view, the blur made Chrome on Windows paint them out of place (as on the Projects band). */
+.cs .s-tag.dk {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The banner has no buttons or review proof (asked by the client), so it gets more room above and below, and
+   stays a little taller than the Projects banner, as the client asked. */
+.cs .p-hero:not(#nx) {
+  padding-top: 196px;
+  padding-bottom: 150px;
+}
+.cs .p-hero .p-facts {
+  margin-top: 72px;
+}
+@media (max-width: 760px) {
+  .cs .p-hero:not(#nx) {
+    padding-top: 140px;
+    padding-bottom: 96px;
+  }
+  .cs .p-hero .p-facts {
+    margin-top: 48px;
+  }
+}
