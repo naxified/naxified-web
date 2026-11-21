@@ -224,3 +224,110 @@
     0 0 0 3px var(--forest),
     0 0 18px rgba(255, 255, 255, 0.8);
 }
+
+/* Mission and vision as one story (asked by the client; the artboard had the two statements around a wide
+   photo): the photo is cut into the four pieces of the Naxified mark beside the statements. With JavaScript
+   (.live) the stretch pins, the pieces fly together as it scrolls in (--a, 0 to 1), and the vision takes the
+   mission's place (.cur on the statement on show). Without it, or with reduced motion, the two statements
+   stand one above the other beside the whole mark. */
+.xm:not(#nx) {
+  overflow: clip;
+}
+.xm-sg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  align-items: center;
+  gap: 72px;
+  padding: 88px 0;
+}
+.xm-sg .xm-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 0;
+}
+.xm-sg .xm-row + .xm-row {
+  margin-top: 64px;
+}
+.xm-sg .xm-st {
+  font-size: 46px;
+  line-height: 1.14;
+}
+.xm-mk {
+  --a: 1;
+  --p: 0.5;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 98.41 / 76.9;
+}
+.xm-pc {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: var(--clip);
+  opacity: calc(0.15 + 0.85 * var(--a));
+  transform: translate(calc(var(--dx) * (1 - var(--a))), calc(var(--dy) * (1 - var(--a)))) rotate(calc(var(--turn) * (1 - var(--a))));
+  will-change: transform, opacity;
+}
+.xm-pc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  scale: 1.14;
+  translate: 0 calc((var(--p) - 0.5) * -8%);
+}
+
+.xm-sty.live {
+  height: 300vh;
+}
+.xm-sty.live .xm-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: 72px;
+}
+.xm-sty.live .xm-sg {
+  padding: 0;
+}
+.xm-sty.live .xm-tx {
+  display: grid;
+}
+.xm-sty.live .xm-row {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+/* the statement on show; the other waits below (the vision) or has gone up (the mission) */
+.xm-sty.live .xm-row .xm-lb {
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 0.45s ease,
+    translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.xm-sty.live .xm-row.m .xm-lb {
+  translate: 0 -14px;
+}
+.xm-sty.live .xm-row.cur .xm-lb {
+  opacity: 1;
+  translate: 0 0;
+}
+.xm.js .xm-sty.live .xm-row .xm-st .w {
+  opacity: 0;
+  transform: translateY(0.4em);
+  transition:
+    opacity 0.35s ease calc(var(--i) * 12ms),
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 12ms);
+}
+.xm.js .xm-sty.live .xm-row.m .xm-st .w {
+  transform: translateY(-0.4em);
+}
+.xm.js .xm-sty.live .xm-row.cur .xm-st .w {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(180ms + var(--i) * 40ms),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(180ms + var(--i) * 40ms);
+}

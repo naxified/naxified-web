@@ -106,9 +106,6 @@
   .ab .xm-st {
     font-size: 27px;
   }
-  .ab .xm-ph {
-    height: 240px;
-  }
   .ab .xm-pr,
   .ab .xa-why ol {
     grid-template-columns: minmax(0, 1fr);
@@ -139,5 +136,45 @@
   .ab .xt-tm .m h3,
   .ab .xt-tm .m p {
     white-space: normal;
+  }
+}
+
+/* the mission story: the mark narrows, then sits above the statement, both fitting the pinned screen */
+@media (max-width: 1180px) {
+  .ab .xm-sg {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    gap: 48px;
+  }
+  .ab .xm-sg .xm-st {
+    font-size: 38px;
+  }
+}
+@media (max-width: 1023px) {
+  .ab .xm-sg {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding: 64px 0;
+  }
+  .ab .xm-mk {
+    order: -1;
+    width: min(100%, 440px, 34svh * 1.28);
+    justify-self: center;
+  }
+  .ab .xm-sg .xm-st {
+    font-size: 32px;
+  }
+}
+@media (max-width: 640px) {
+  .ab .xm-sg {
+    gap: 28px;
+  }
+  .ab .xm-mk {
+    width: min(100%, 30svh * 1.28);
+  }
+  .ab .xm-sg .xm-st {
+    font-size: 25px;
+  }
+  .ab .xm-sg .xm-row {
+    gap: 14px;
   }
 }
