@@ -141,3 +141,13 @@ export function lineProgress(progress: number, count: number): { fill: number; l
   const step = count > 1 ? 1 / (count - 1) : 1;
   return { fill, lit: progress <= 0 ? 0 : Math.min(count, Math.floor(fill / step + 1e-9) + 1) };
 }
+
+// About project reel: how far the screens have come in from the right (0 to 1, over the first eighth of the
+// pinned stretch), and which project is in front, from 0 to count - 1, over the rest, the last tenth holding the
+// last one.
+export function reelProgress(progress: number, count: number): { enter: number; position: number } {
+  const p = clamp(progress);
+  const enter = clamp(p / 0.12);
+  const eased = 1 - (1 - enter) ** 3;
+  return { enter: eased, position: clamp((p - 0.12) / 0.78) * Math.max(0, count - 1) };
+}

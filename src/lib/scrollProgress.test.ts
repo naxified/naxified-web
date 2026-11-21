@@ -14,6 +14,7 @@ import {
   pileOffset,
   pinProgress,
   readProgress,
+  reelProgress,
   screenOpacity,
   stackAmount,
   stagePosition,
@@ -276,5 +277,19 @@ describe("lineProgress", () => {
     expect(lineProgress(0.34, 4).lit).toBe(2);
     expect(lineProgress(0.7, 4).lit).toBe(3);
     expect(lineProgress(1, 4)).toEqual({ fill: 1, lit: 4 });
+  });
+});
+
+describe("reelProgress", () => {
+  it("brings the screens in first, with the first project in front", () => {
+    expect(reelProgress(0, 8)).toEqual({ enter: 0, position: 0 });
+    expect(reelProgress(0.06, 8).enter).toBeCloseTo(0.875);
+    expect(reelProgress(0.12, 8)).toEqual({ enter: 1, position: 0 });
+  });
+
+  it("then moves through the projects, holding the last one at the end", () => {
+    expect(reelProgress(0.51, 8).position).toBeCloseTo(3.5);
+    expect(reelProgress(0.9, 8).position).toBe(7);
+    expect(reelProgress(1, 8).position).toBe(7);
   });
 });
