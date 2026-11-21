@@ -67,6 +67,23 @@ test.describe("About", () => {
     await expect(heads.nth(2)).toHaveAttribute("aria-expanded", "true");
   });
 
+  test("runs the selected projects past as the page scrolls, numbering the one in front", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const reel = page.locator(".xp-rl");
+    await expect(reel).toHaveClass(/live/);
+    await settle(reel, "start");
+    const top = await reel.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    const travel = await reel.evaluate((el) => (el as HTMLElement).offsetHeight - window.innerHeight);
+    const front = () => page.locator(".xp-n b.on");
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + travel * 0.15);
+    await expect(front()).toHaveText("01");
+    await expect(page.locator(".xp-cp > div.on")).toContainText("GPA LLP");
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + travel * 0.9);
+    await expect(front()).toHaveText("08");
+    // every project in the reel links to its case study
+    await expect(page.getByRole("list", { name: "Selected projects" }).getByRole("listitem")).toHaveCount(8);
+  });
+
   test("lights the statement's words as it is read, and brings the mission words in", async ({ page }) => {
     const words = page.locator(".xa-rd .w");
     await expect(page.locator(".xa-rd")).toHaveClass(/live/);
