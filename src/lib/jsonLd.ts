@@ -121,6 +121,26 @@ export function aboutPageJsonLd(origin: string, path: string, team: ReadonlyArra
   };
 }
 
+// The Contact page: the ways to reach Naxified the page shows, and its offices with their addresses.
+export function contactPageJsonLd(origin: string, path: string, offices: ReadonlyArray<{ city: string; address: string }>): Thing {
+  return {
+    "@type": "ContactPage",
+    "@id": `${origin}${path}#page`,
+    url: `${origin}${path}`,
+    name: `Contact ${SITE.name}`,
+    about: { "@id": `${origin}/#organization` },
+    mainEntity: {
+      "@id": `${origin}/#organization`,
+      "@type": "ProfessionalService",
+      name: SITE.name,
+      email: SITE.email,
+      telephone: SITE.phone,
+      contactPoint: { "@type": "ContactPoint", contactType: "sales", email: SITE.email, telephone: SITE.phone, availableLanguage: ["English", "Bengali"] },
+      location: offices.map((office) => ({ "@type": "Place", name: office.city, address: office.address })),
+    },
+  };
+}
+
 export function graph(...things: Thing[]) {
   return { "@context": "https://schema.org", "@graph": things };
 }

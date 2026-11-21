@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { HOME_FAQ } from "@/content/home/faq";
-import { breadcrumbJsonLd, faqJsonLd, graph, organizationJsonLd, serializeJsonLd, websiteJsonLd } from "./jsonLd";
+import { breadcrumbJsonLd, contactPageJsonLd, faqJsonLd, graph, organizationJsonLd, serializeJsonLd, websiteJsonLd } from "./jsonLd";
 
 const origin = "https://naxified.com";
 
@@ -50,5 +50,16 @@ describe("breadcrumbJsonLd", () => {
 describe("graph", () => {
   it("wraps things in one schema.org @graph", () => {
     expect(graph(websiteJsonLd(origin))).toMatchObject({ "@context": "https://schema.org", "@graph": [{ "@type": "WebSite" }] });
+  });
+});
+
+describe("contactPageJsonLd", () => {
+  it("marks up the contact page with the studio's email, phone and offices", () => {
+    const page = contactPageJsonLd(origin, "/contact", [{ city: "Decatur", address: "3136 Pheasant Dr., Decatur, GA, USA" }]) as Record<string, unknown>;
+    expect(page["@type"]).toBe("ContactPage");
+    expect(page.url).toBe("https://naxified.com/contact");
+    const org = page.mainEntity as Record<string, unknown>;
+    expect(org.email).toBe("hello@naxified.com");
+    expect(org.location).toEqual([{ "@type": "Place", name: "Decatur", address: "3136 Pheasant Dr., Decatur, GA, USA" }]);
   });
 });
