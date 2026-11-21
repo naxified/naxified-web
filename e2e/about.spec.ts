@@ -55,9 +55,12 @@ test.describe("About", () => {
     await expect(heads).toHaveCount(3);
     await expect(heads.nth(0)).toHaveAttribute("aria-expanded", "true");
     await expect(heads.nth(1)).toHaveAttribute("aria-expanded", "false");
-    // the pointer on the second row opens it and closes the first
+    // the page scrolling under a still mouse opens nothing; the mouse resting on the second row opens it and
+    // closes the first
     await settle(heads.nth(1));
-    await heads.nth(1).hover();
+    const box = (await heads.nth(1).boundingBox())!;
+    await page.mouse.move(box.x + 200, box.y + box.height / 2);
+    await page.mouse.move(box.x + 220, box.y + box.height / 2);
     await expect(heads.nth(1)).toHaveAttribute("aria-expanded", "true");
     await expect(heads.nth(0)).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("#xr-p1").getByRole("link", { name: /Website Development/ })).toBeVisible();
@@ -67,7 +70,7 @@ test.describe("About", () => {
     await expect(heads.nth(2)).toHaveAttribute("aria-expanded", "true");
   });
 
-  test("runs the selected projects past as the page scrolls, numbering the one in front", async ({ page }) => {
+  test("shows the recent work one project at a time as the page scrolls, naming each one's category", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const reel = page.locator(".xp-rl");
     await expect(reel).toHaveClass(/live/);
@@ -76,12 +79,14 @@ test.describe("About", () => {
     const travel = await reel.evaluate((el) => (el as HTMLElement).offsetHeight - window.innerHeight);
     const front = () => page.locator(".xp-n b.on");
     await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + travel * 0.15);
-    await expect(front()).toHaveText("01");
+    await expect(front()).toHaveText("Accounting");
     await expect(page.locator(".xp-cp > div.on")).toContainText("GPA LLP");
     await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + travel * 0.9);
-    await expect(front()).toHaveText("08");
+    await expect(front()).toHaveText("Pet Care");
+    // one project at a time
+    await expect.poll(() => page.locator(".xp-c").evaluateAll((cards) => cards.filter((card) => Number(card.style.opacity) > 0.5).length)).toBe(1);
     // every project in the reel links to its case study
-    await expect(page.getByRole("list", { name: "Selected projects" }).getByRole("listitem")).toHaveCount(8);
+    await expect(page.getByRole("list", { name: "Recent work" }).getByRole("listitem")).toHaveCount(4);
   });
 
   test("lights the statement's words as it is read, and brings the mission words in", async ({ page }) => {
