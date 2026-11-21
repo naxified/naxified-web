@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { CaseStudy } from "@/content/projects/caseStudies";
+import { boxOnStage, cropInBox } from "@/lib/crop";
 import { DecisionPlayer } from "./DecisionPlayer";
 
 // The screenshot is drawn at the review window's width; every crop inside a box is the same picture at the
@@ -49,6 +50,19 @@ export function DesignDecisions({ study }: { study: CaseStudy }) {
             <div className="gd-base">
               <Image src={decisions.screen} alt={decisions.screenAlt} sizes={SCREEN_SIZES} />
             </div>
+            {/* the blank artboard the cursor builds the first screen on, piece by piece (DecisionPlayer) */}
+            <span className="gd-board" aria-hidden="true">
+              {decisions.layers.map((layer, i) => (
+                <span
+                  key={layer.name}
+                  className={i === 0 ? "gd-ly bg" : "gd-ly"}
+                  data-name={layer.name}
+                  style={boxOnStage(layer.rect, decisions.screenWidth, decisions.viewHeight)}
+                >
+                  <Image src={decisions.screen} alt="" sizes={SCREEN_SIZES} style={{ ...cropInBox(layer.rect, decisions.screenWidth), height: "auto" }} />
+                </span>
+              ))}
+            </span>
             {decisions.marks.map((mark, i) => (
               <span key={i} className="gd-b" data-k={mark.decision} aria-hidden="true" style={{ ...mark.box, "--m": i } as CSSProperties}>
                 <span className="gd-w">
@@ -65,6 +79,14 @@ export function DesignDecisions({ study }: { study: CaseStudy }) {
                 <span className="gd-sz">{mark.size}</span>
               </span>
             ))}
+            {/* the cursor that draws the boxes and the box it drags out (DecisionPlayer moves both) */}
+            <span className="gd-drag" aria-hidden="true" />
+            <span className="gd-cur" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 2.5 20 10.4l-7 1.9-2.9 6.9Z" />
+              </svg>
+              <b>Naxified</b>
+            </span>
           </div>
           <div className="gd-ls">
             {decisions.items.map((item, i) => (
