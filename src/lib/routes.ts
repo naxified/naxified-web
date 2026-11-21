@@ -1,4 +1,4 @@
-// Every page the site links to, in one place. Home, Services and Projects are built; the rest
+// Every page the site links to, in one place. Home, Services, About and Projects are built; the rest
 // follow the design canvas's "Naxified Website" artboards and will land at these paths.
 export const ROUTES = {
   home: "/",

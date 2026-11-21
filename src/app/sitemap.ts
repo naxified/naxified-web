@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${origin}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${origin}${ROUTES.services}`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${origin}${ROUTES.projects}`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${origin}${ROUTES.about}`, changeFrequency: "monthly", priority: 0.7 },
     ...CASE_STUDIES.map((study) => ({ url: `${origin}${ROUTES.projects}/${study.slug}`, changeFrequency: "yearly" as const, priority: 0.7 })),
   ];
 }
