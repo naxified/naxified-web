@@ -109,6 +109,12 @@
   opacity: 1;
   scale: 1;
 }
+/* text being typed: shown at once, cut back to what has been typed so far */
+.gd-ly.typing {
+  opacity: 1;
+  scale: 1;
+  transition: none;
+}
 .gd-ly img {
   position: absolute;
   max-width: none;
@@ -159,6 +165,40 @@
   font: 600 13px/1 var(--sans);
   color: var(--forest);
   white-space: nowrap;
+}
+/* the file the cursor carries in, for an image */
+.gd-cur .chip {
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  display: none;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px 0 8px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(14, 26, 22, 0.08),
+    0 14px 30px -12px rgba(0, 0, 0, 0.55);
+  font: 600 12.5px/1 var(--sans);
+  font-style: normal;
+  color: var(--forest);
+  white-space: nowrap;
+  rotate: -3deg;
+}
+.gd-cur .chip::before {
+  content: "";
+  width: 16px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(160deg, #bfebd7 0%, #5fd99e 55%, #1f7a5a 100%);
+}
+.gd-cur.carry .chip {
+  display: inline-flex;
+}
+.gd-cur.carry b {
+  display: none;
 }
 /* the box being dragged out */
 .gd-drag {

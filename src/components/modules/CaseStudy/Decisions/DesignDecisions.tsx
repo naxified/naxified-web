@@ -54,9 +54,11 @@ export function DesignDecisions({ study }: { study: CaseStudy }) {
             <span className="gd-board" aria-hidden="true">
               {decisions.layers.map((layer, i) => (
                 <span
-                  key={layer.name}
+                  key={i}
                   className={i === 0 ? "gd-ly bg" : "gd-ly"}
                   data-name={layer.name}
+                  data-kind={layer.kind}
+                  data-file={layer.file}
                   style={boxOnStage(layer.rect, decisions.screenWidth, decisions.viewHeight)}
                 >
                   {/* the backdrop is the photo alone; every other piece is that part of the finished screen */}
@@ -92,6 +94,8 @@ export function DesignDecisions({ study }: { study: CaseStudy }) {
                 <path d="M4 2.5 20 10.4l-7 1.9-2.9 6.9Z" />
               </svg>
               <b>Naxified</b>
+              {/* the file it carries in, for an image */}
+              <i className="chip" />
             </span>
           </div>
           <div className="gd-ls">

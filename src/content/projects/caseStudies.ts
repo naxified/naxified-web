@@ -29,8 +29,10 @@ export type CaseMark = {
 
 export type CaseDecision = { where: string; title: string; text: string };
 
-// One piece of the first screen, in px on the screenshot, in the order the cursor adds it to the blank artboard.
-export type CaseLayer = { name: string; rect: PxRect };
+// One object on the first screen, in px on the screenshot, in the order the cursor adds it to the blank
+// artboard: top to bottom, as a designer builds a screen. An image is carried in as a file and dropped (file
+// names it), text is clicked in and typed, a shape (button, menu, card) is drawn and filled.
+export type CaseLayer = { name: string; kind: "image" | "text" | "shape"; file?: string; rect: PxRect };
 
 export type CaseStudy = {
   slug: string;
@@ -103,16 +105,25 @@ export const CASE_STUDIES: CaseStudy[] = [
       viewHeight: 900,
       backdrop: gpaHeroBackdrop,
       layers: [
-        { name: "Hero Photo", rect: { x: 0, y: 0, w: 1600, h: 900 } },
-        { name: "Top Bar", rect: { x: 108, y: 6, w: 1384, h: 40 } },
-        { name: "Logo", rect: { x: 108, y: 76, w: 180, h: 66 } },
-        { name: "Menu", rect: { x: 338, y: 78, w: 788, h: 66 } },
-        { name: "Booking Button", rect: { x: 1180, y: 78, w: 306, h: 66 } },
-        { name: "Eyebrow", rect: { x: 108, y: 290, w: 375, h: 34 } },
-        { name: "Headline", rect: { x: 106, y: 343, w: 762, h: 237 } },
-        { name: "Intro", rect: { x: 108, y: 595, w: 600, h: 98 } },
-        { name: "Buttons", rect: { x: 108, y: 726, w: 512, h: 76 } },
-        { name: "Client Review", rect: { x: 1120, y: 580, w: 368, h: 286 } },
+        { name: "Background Photo", kind: "image", file: "hero-photo.jpg", rect: { x: 0, y: 0, w: 1600, h: 900 } },
+        { name: "Location", kind: "text", rect: { x: 114, y: 10, w: 260, h: 30 } },
+        { name: "Phone", kind: "text", rect: { x: 394, y: 10, w: 134, h: 30 } },
+        { name: "Email", kind: "text", rect: { x: 547, y: 10, w: 120, h: 30 } },
+        { name: "Membership", kind: "text", rect: { x: 1064, y: 10, w: 256, h: 30 } },
+        { name: "Client Portal", kind: "text", rect: { x: 1331, y: 10, w: 157, h: 30 } },
+        { name: "Divider", kind: "text", rect: { x: 108, y: 46, w: 1384, h: 6 } },
+        { name: "Logo", kind: "image", file: "gpa-logo.svg", rect: { x: 110, y: 78, w: 176, h: 68 } },
+        { name: "Menu", kind: "shape", rect: { x: 338, y: 78, w: 788, h: 66 } },
+        { name: "Phone Button", kind: "shape", rect: { x: 1182, y: 78, w: 68, h: 66 } },
+        { name: "Booking Button", kind: "shape", rect: { x: 1250, y: 78, w: 238, h: 66 } },
+        { name: "Eyebrow", kind: "text", rect: { x: 112, y: 290, w: 370, h: 36 } },
+        { name: "Headline", kind: "text", rect: { x: 110, y: 344, w: 746, h: 106 } },
+        { name: "Headline, Line 2", kind: "text", rect: { x: 110, y: 450, w: 498, h: 130 } },
+        { name: "Intro", kind: "text", rect: { x: 110, y: 594, w: 598, h: 102 } },
+        { name: "Client Review", kind: "shape", rect: { x: 1121, y: 580, w: 368, h: 288 } },
+        { name: "Booking Button", kind: "shape", rect: { x: 112, y: 728, w: 234, h: 74 } },
+        { name: "Arrow Button", kind: "shape", rect: { x: 343, y: 728, w: 74, h: 74 } },
+        { name: "Explore Button", kind: "shape", rect: { x: 422, y: 728, w: 200, h: 74 } },
       ],
       marks: [
         {
