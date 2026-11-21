@@ -1,17 +1,14 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { TEAM, type TeamMember } from "@/content/about/team";
 import { ROUTES } from "@/lib/routes";
 import { TeamDeck } from "./TeamDeck";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const NAMES = TEAM.map((member) => member.name);
 
-function Member({ member, number, delay }: { member: TeamMember; number: number; delay: number }) {
+function Member({ member, number }: { member: TeamMember; number: number }) {
   return (
-    <div className="m" role="listitem" data-n={number} style={{ "--d": `${delay}ms` } as CSSProperties}>
+    <div className="m" role="listitem" data-n={number}>
       <div className="in">
         <Image
           src={member.photo}
@@ -38,9 +35,10 @@ function Member({ member, number, delay }: { member: TeamMember; number: number;
   );
 }
 
-// 5 Our team: the heading sticks on the left beside the whole team as a stack of cards, the front card
-// sliding away one after another as the page scrolls (TeamDeck, asked by the client). Without JavaScript the
-// portraits run down two offset columns (odd numbers left, even right), each rising in as it scrolls into view.
+// 5 Our team: the heading sticks on the left while the portraits fill two offset columns on the right (odd
+// numbers left, even right). With JavaScript the team starts as a hand of cards fanned out over the columns and
+// is dealt into them one card at a time as the page scrolls (TeamDeck, asked by the client), until every member
+// stands in place together.
 export function Team() {
   const columns = [0, 1].map((column) => TEAM.map((member, i) => ({ member, number: i + 1 })).filter((_, i) => i % 2 === column));
   return (
@@ -67,12 +65,12 @@ export function Team() {
               </span>
             </Link>
           </div>
-          <TeamDeck count={TEAM.length} names={NAMES}>
+          <TeamDeck>
             <div className="xt-r" role="list" aria-label="Naxified team">
               {columns.map((column, c) => (
                 <div className="xt-c" key={c}>
-                  {column.map(({ member, number }, i) => (
-                    <Member key={member.name} member={member} number={number} delay={(i % 2) * 120} />
+                  {column.map(({ member, number }) => (
+                    <Member key={member.name} member={member} number={number} />
                   ))}
                 </div>
               ))}
@@ -80,7 +78,6 @@ export function Team() {
           </TeamDeck>
         </div>
       </div>
-      <RevealOnView items=".m" />
     </section>
   );
 }

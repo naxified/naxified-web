@@ -1,50 +1,45 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { pinProgress, stackPose, stackPosition } from "@/lib/scrollProgress";
+import { dealProgress, dealt, fanPose, lerp } from "@/lib/scrollProgress";
 
-// The team as a stack of cards (asked by the client, after a sketch): the stretch pins with the whole team
-// stacked, each card cascading back and to the right of the one in front, and as the page scrolls the front
-// card slides away, one after another, bringing the next to the front. Each frame writes every card's pose;
-// the counter shows whose card is in front. Without JavaScript, or with reduced motion, the portraits stand
-// in their two columns.
-export function TeamDeck({ count, names, children }: { count: number; names: string[]; children: ReactNode }) {
+// The team dealt from a fan into its two columns (asked by the client, after a card collection): the whole team
+// starts as a hand of cards fanned out over the columns, the fan stays in view as the page scrolls, and the cards
+// leave it one after another to settle into their places, until every member stands in place together. Each
+// frame writes every card's offset from its place. Without JavaScript, or with reduced motion, the columns
+// simply show.
+export function TeamDeck({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const deck = root.current;
-    const cards = deck ? [...deck.querySelectorAll<HTMLElement>(".m")].sort((a, b) => Number(a.dataset.n) - Number(b.dataset.n)) : [];
-    const number = deck?.querySelector<HTMLElement>(".xt-ct b");
-    const name = deck?.querySelector<HTMLElement>(".xt-ct span");
-    if (!deck || cards.length === 0) return;
+    const grid = root.current?.querySelector<HTMLElement>(".xt-r");
+    // dealt in the team's order, whichever column each card sits in
+    const cards = grid ? [...grid.querySelectorAll<HTMLElement>(".m")].sort((a, b) => Number(a.dataset.n) - Number(b.dataset.n)) : [];
+    if (!grid || cards.length === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    deck.classList.add("live");
-    // the first card in front, the rest behind it in order, whichever column each sits in without the stack
-    cards.forEach((card, i) => {
-      card.style.zIndex = String(cards.length - i);
-    });
+    grid.classList.add("live");
     let frame = 0;
-    let top = -1;
     const measure = () => {
       frame = 0;
-      const box = deck.getBoundingClientRect();
-      const position = stackPosition(pinProgress(box.top, box.height, window.innerHeight), cards.length);
-      const spread = window.innerWidth <= 640 ? 0.45 : 1;
+      const box = grid.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = dealProgress(box.top, box.height, vh);
+      const height = cards[0]?.offsetHeight ?? 0;
+      // the fan: centred across the columns, held near the middle of the screen while the grid scrolls by, but
+      // never above the grid's top or below its bottom
+      const fanX = box.width / 2;
+      const fanY = Math.min(Math.max(vh * 0.5 - box.top, height / 2 + 20), box.height - height / 2);
+      const spread = window.innerWidth <= 640 ? 0.35 : window.innerWidth <= 1023 ? 0.6 : 1;
       cards.forEach((card, i) => {
-        const pose = stackPose(position, i, spread);
-        card.style.transform = `translate(${pose.x.toFixed(1)}px, ${pose.y.toFixed(1)}px) rotate(${pose.rotate.toFixed(2)}deg) scale(${pose.scale.toFixed(4)})`;
-        card.style.setProperty("--dim", pose.dim.toFixed(3));
-        card.style.opacity = pose.opacity.toFixed(3);
-        // out of sight but still in the list for screen readers
-        card.style.pointerEvents = pose.opacity > 0.5 ? "" : "none";
+        const t = dealt(progress, i, cards.length);
+        const fan = fanPose(i, cards.length, spread);
+        const fromX = fanX + fan.x - (card.offsetLeft + card.offsetWidth / 2);
+        const fromY = fanY + fan.y - (card.offsetTop + card.offsetHeight / 2);
+        card.style.transform = `translate(${lerp(fromX, 0, t).toFixed(1)}px, ${lerp(fromY, 0, t).toFixed(1)}px) rotate(${lerp(fan.rotate, 0, t).toFixed(2)}deg)`;
+        // the middle of the fan in front; a card on its way above the fan; settled cards under it
+        card.style.zIndex = String(t >= 1 ? 1 : t > 0 ? 30 : 20 - Math.abs(i - (cards.length - 1) / 2) * 2);
       });
-      const onTop = Math.min(cards.length, Math.floor(position + 0.5) + 1);
-      if (onTop !== top) {
-        top = onTop;
-        if (number) number.textContent = String(onTop).padStart(2, "0");
-        if (name) name.textContent = names[onTop - 1] ?? "";
-      }
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -56,27 +51,13 @@ export function TeamDeck({ count, names, children }: { count: number; names: str
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
-      deck.classList.remove("live");
+      grid.classList.remove("live");
       for (const card of cards) {
         card.style.removeProperty("transform");
-        card.style.removeProperty("pointer-events");
-        card.style.removeProperty("opacity");
-        card.style.removeProperty("--dim");
         card.style.removeProperty("z-index");
       }
     };
-  }, [names]);
+  }, []);
 
-  return (
-    <div className="xt-dk" ref={root}>
-      <div className="xt-pin">
-        {children}
-        <div className="xt-ct" aria-hidden="true">
-          <b>01</b>
-          <small>/{String(count).padStart(2, "0")}</small>
-          <span>{names[0]}</span>
-        </div>
-      </div>
-    </div>
-  );
+  return <div ref={root}>{children}</div>;
 }

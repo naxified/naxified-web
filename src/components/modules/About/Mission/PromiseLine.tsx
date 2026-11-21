@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { lineProgress, readProgress } from "@/lib/scrollProgress";
+import { lineProgress, lineScroll } from "@/lib/scrollProgress";
 
 // The four promises on a line that fills as it is read (asked by the client): a light runs along the line as
 // the page scrolls, and each promise lights up when it reaches its point. Without JavaScript, or with reduced
@@ -12,15 +12,17 @@ export function PromiseLine({ children }: { children: ReactNode }) {
   useEffect(() => {
     const line = root.current;
     const items = line ? [...line.querySelectorAll<HTMLElement>(".xm-pi")] : [];
-    if (!line || items.length === 0) return;
+    const track = line?.querySelector<HTMLElement>(".xm-tk");
+    if (!line || !track || items.length === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     line.classList.add("live");
     let frame = 0;
     const measure = () => {
       frame = 0;
-      const box = line.getBoundingClientRect();
-      const { fill, lit } = lineProgress(readProgress(box.top, box.height, window.innerHeight), items.length);
+      // the line's own place on screen, so it is full before the section scrolls away
+      const box = track.getBoundingClientRect();
+      const { fill, lit } = lineProgress(lineScroll(box.top, box.height, window.innerHeight), items.length);
       line.style.setProperty("--fill", fill.toFixed(4));
       items.forEach((item, i) => item.classList.toggle("on", i < lit));
     };
