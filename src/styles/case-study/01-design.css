@@ -1,0 +1,1041 @@
+/* Ported from the design canvas (SiteCaseGPA artboard, Naxified Brand Guideline v5), pruned to the rules the
+   case study uses, minus what the Home stylesheet already has. Keep class names in sync with the markup in
+   src/components/modules/CaseStudy. */
+
+/* from hp/site/g.css */
+
+.g .btn-white:has(.ic) {
+  padding: 0 8px 0 26px;
+}
+[class*="crumb"] a {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  margin-top: -6px !important;
+  margin-bottom: -6px !important;
+}
+:root .s-hz {
+  background: #0e1a16 !important;
+}
+.s-hz .hz-fx > :not(.gr):not(.nx-gr) {
+  display: none !important;
+}
+.s-hz .hz-fx .gr {
+  opacity: 0.06 !important;
+  mix-blend-mode: overlay;
+}
+.s-hz .hz-fx::before {
+  content: "";
+  position: absolute;
+  aspect-ratio: 2.61176;
+  background: linear-gradient(
+    to bottom,
+    rgba(31, 122, 90, 0.0003) 0%,
+    rgba(31, 122, 90, 0.0012) 4.17%,
+    rgba(31, 122, 90, 0.0038) 8.33%,
+    rgba(31, 122, 90, 0.0109) 12.5%,
+    rgba(31, 122, 90, 0.0279) 16.67%,
+    rgba(31, 122, 90, 0.0642) 20.83%,
+    rgba(31, 122, 90, 0.1322) 25%,
+    rgba(31, 122, 90, 0.2436) 29.17%,
+    rgba(31, 122, 90, 0.4017) 33.33%,
+    rgba(31, 122, 90, 0.5926) 37.5%,
+    rgba(31, 122, 90, 0.7823) 41.67%,
+    rgba(31, 122, 90, 0.9242) 45.83%,
+    rgba(31, 122, 90, 0.977) 50%,
+    rgba(31, 122, 90, 0.9242) 54.17%,
+    rgba(31, 122, 90, 0.7823) 58.33%,
+    rgba(31, 122, 90, 0.5926) 62.5%,
+    rgba(31, 122, 90, 0.4017) 66.67%,
+    rgba(31, 122, 90, 0.2436) 70.83%,
+    rgba(31, 122, 90, 0.1322) 75%,
+    rgba(31, 122, 90, 0.0642) 79.17%,
+    rgba(31, 122, 90, 0.0279) 83.33%,
+    rgba(31, 122, 90, 0.0109) 87.5%,
+    rgba(31, 122, 90, 0.0038) 91.67%,
+    rgba(31, 122, 90, 0.0012) 95.83%,
+    rgba(31, 122, 90, 0.0003) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.0003) 0%,
+    rgba(0, 0, 0, 0.0012) 4.17%,
+    rgba(0, 0, 0, 0.0039) 8.33%,
+    rgba(0, 0, 0, 0.0111) 12.5%,
+    rgba(0, 0, 0, 0.0286) 16.67%,
+    rgba(0, 0, 0, 0.0657) 20.83%,
+    rgba(0, 0, 0, 0.1353) 25%,
+    rgba(0, 0, 0, 0.2494) 29.17%,
+    rgba(0, 0, 0, 0.4111) 33.33%,
+    rgba(0, 0, 0, 0.6065) 37.5%,
+    rgba(0, 0, 0, 0.8007) 41.67%,
+    rgba(0, 0, 0, 0.946) 45.83%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.946) 54.17%,
+    rgba(0, 0, 0, 0.8007) 58.33%,
+    rgba(0, 0, 0, 0.6065) 62.5%,
+    rgba(0, 0, 0, 0.4111) 66.67%,
+    rgba(0, 0, 0, 0.2494) 70.83%,
+    rgba(0, 0, 0, 0.1353) 75%,
+    rgba(0, 0, 0, 0.0657) 79.17%,
+    rgba(0, 0, 0, 0.0286) 83.33%,
+    rgba(0, 0, 0, 0.0111) 87.5%,
+    rgba(0, 0, 0, 0.0039) 91.67%,
+    rgba(0, 0, 0, 0.0012) 95.83%,
+    rgba(0, 0, 0, 0.0003) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.0003) 0%,
+    rgba(0, 0, 0, 0.0012) 4.17%,
+    rgba(0, 0, 0, 0.0039) 8.33%,
+    rgba(0, 0, 0, 0.0111) 12.5%,
+    rgba(0, 0, 0, 0.0286) 16.67%,
+    rgba(0, 0, 0, 0.0657) 20.83%,
+    rgba(0, 0, 0, 0.1353) 25%,
+    rgba(0, 0, 0, 0.2494) 29.17%,
+    rgba(0, 0, 0, 0.4111) 33.33%,
+    rgba(0, 0, 0, 0.6065) 37.5%,
+    rgba(0, 0, 0, 0.8007) 41.67%,
+    rgba(0, 0, 0, 0.946) 45.83%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.946) 54.17%,
+    rgba(0, 0, 0, 0.8007) 58.33%,
+    rgba(0, 0, 0, 0.6065) 62.5%,
+    rgba(0, 0, 0, 0.4111) 66.67%,
+    rgba(0, 0, 0, 0.2494) 70.83%,
+    rgba(0, 0, 0, 0.1353) 75%,
+    rgba(0, 0, 0, 0.0657) 79.17%,
+    rgba(0, 0, 0, 0.0286) 83.33%,
+    rgba(0, 0, 0, 0.0111) 87.5%,
+    rgba(0, 0, 0, 0.0039) 91.67%,
+    rgba(0, 0, 0, 0.0012) 95.83%,
+    rgba(0, 0, 0, 0.0003) 100%
+  );
+  pointer-events: none;
+  height: 136%;
+  width: auto;
+  top: 24.8%;
+  right: 0;
+  left: auto;
+  bottom: auto;
+  transform: translateX(39.048%) rotate(-0.63rad);
+}
+.s-hz .hz-fx::after {
+  content: "";
+  position: absolute;
+  aspect-ratio: 3.31579;
+  background: linear-gradient(
+    to bottom,
+    rgba(191, 235, 215, 0.0001) 0%,
+    rgba(191, 235, 215, 0.0004) 4.17%,
+    rgba(191, 235, 215, 0.0014) 8.33%,
+    rgba(191, 235, 215, 0.0041) 12.5%,
+    rgba(191, 235, 215, 0.0105) 16.67%,
+    rgba(191, 235, 215, 0.0242) 20.83%,
+    rgba(191, 235, 215, 0.0498) 25%,
+    rgba(191, 235, 215, 0.0918) 29.17%,
+    rgba(191, 235, 215, 0.1513) 33.33%,
+    rgba(191, 235, 215, 0.2232) 37.5%,
+    rgba(191, 235, 215, 0.2947) 41.67%,
+    rgba(191, 235, 215, 0.3481) 45.83%,
+    rgba(191, 235, 215, 0.368) 50%,
+    rgba(191, 235, 215, 0.3481) 54.17%,
+    rgba(191, 235, 215, 0.2947) 58.33%,
+    rgba(191, 235, 215, 0.2232) 62.5%,
+    rgba(191, 235, 215, 0.1513) 66.67%,
+    rgba(191, 235, 215, 0.0918) 70.83%,
+    rgba(191, 235, 215, 0.0498) 75%,
+    rgba(191, 235, 215, 0.0242) 79.17%,
+    rgba(191, 235, 215, 0.0105) 83.33%,
+    rgba(191, 235, 215, 0.0041) 87.5%,
+    rgba(191, 235, 215, 0.0014) 91.67%,
+    rgba(191, 235, 215, 0.0004) 95.83%,
+    rgba(191, 235, 215, 0.0001) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.0003) 0%,
+    rgba(0, 0, 0, 0.0012) 4.17%,
+    rgba(0, 0, 0, 0.0039) 8.33%,
+    rgba(0, 0, 0, 0.0111) 12.5%,
+    rgba(0, 0, 0, 0.0286) 16.67%,
+    rgba(0, 0, 0, 0.0657) 20.83%,
+    rgba(0, 0, 0, 0.1353) 25%,
+    rgba(0, 0, 0, 0.2494) 29.17%,
+    rgba(0, 0, 0, 0.4111) 33.33%,
+    rgba(0, 0, 0, 0.6065) 37.5%,
+    rgba(0, 0, 0, 0.8007) 41.67%,
+    rgba(0, 0, 0, 0.946) 45.83%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.946) 54.17%,
+    rgba(0, 0, 0, 0.8007) 58.33%,
+    rgba(0, 0, 0, 0.6065) 62.5%,
+    rgba(0, 0, 0, 0.4111) 66.67%,
+    rgba(0, 0, 0, 0.2494) 70.83%,
+    rgba(0, 0, 0, 0.1353) 75%,
+    rgba(0, 0, 0, 0.0657) 79.17%,
+    rgba(0, 0, 0, 0.0286) 83.33%,
+    rgba(0, 0, 0, 0.0111) 87.5%,
+    rgba(0, 0, 0, 0.0039) 91.67%,
+    rgba(0, 0, 0, 0.0012) 95.83%,
+    rgba(0, 0, 0, 0.0003) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.0003) 0%,
+    rgba(0, 0, 0, 0.0012) 4.17%,
+    rgba(0, 0, 0, 0.0039) 8.33%,
+    rgba(0, 0, 0, 0.0111) 12.5%,
+    rgba(0, 0, 0, 0.0286) 16.67%,
+    rgba(0, 0, 0, 0.0657) 20.83%,
+    rgba(0, 0, 0, 0.1353) 25%,
+    rgba(0, 0, 0, 0.2494) 29.17%,
+    rgba(0, 0, 0, 0.4111) 33.33%,
+    rgba(0, 0, 0, 0.6065) 37.5%,
+    rgba(0, 0, 0, 0.8007) 41.67%,
+    rgba(0, 0, 0, 0.946) 45.83%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.946) 54.17%,
+    rgba(0, 0, 0, 0.8007) 58.33%,
+    rgba(0, 0, 0, 0.6065) 62.5%,
+    rgba(0, 0, 0, 0.4111) 66.67%,
+    rgba(0, 0, 0, 0.2494) 70.83%,
+    rgba(0, 0, 0, 0.1353) 75%,
+    rgba(0, 0, 0, 0.0657) 79.17%,
+    rgba(0, 0, 0, 0.0286) 83.33%,
+    rgba(0, 0, 0, 0.0111) 87.5%,
+    rgba(0, 0, 0, 0.0039) 91.67%,
+    rgba(0, 0, 0, 0.0012) 95.83%,
+    rgba(0, 0, 0, 0.0003) 100%
+  );
+  pointer-events: none;
+  height: 60.8%;
+  width: auto;
+  top: 63.1%;
+  right: 0;
+  left: auto;
+  bottom: auto;
+  transform: translateX(29.216%) rotate(-0.662rad);
+}
+.s-hz .hz-fx::before {
+  width: 355.2%;
+  height: auto;
+  left: -116.5%;
+  right: auto;
+  top: auto;
+  bottom: 0;
+  transform: translateY(44.706%) rotate(-0.63rad);
+}
+.s-hz .hz-fx::after {
+  width: 201.6%;
+  height: auto;
+  left: -42.7%;
+  right: auto;
+  top: auto;
+  bottom: 0;
+  transform: translateY(39.309%) rotate(-0.662rad);
+}
+/* from hp/site/site.css */
+.site main {
+  display: block;
+}
+.site .zsec.zmi {
+  background: var(--mist);
+}
+.dkx .s-h2 {
+  color: #fff;
+}
+.dkx .s-h2 .it {
+  color: var(--glow);
+  text-shadow: 0 0 40px rgba(95, 217, 158, 0.35);
+}
+.dkx .s-lead {
+  color: #b9ccc3;
+}
+.p-hero {
+  position: relative;
+  padding: 168px 0 112px;
+  background: var(--mist);
+  overflow: hidden;
+  isolation: isolate;
+}
+.p-hero .p-dawn {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(56% 60% at 92% -10%, rgba(191, 235, 215, 0.95), rgba(191, 235, 215, 0) 70%),
+    radial-gradient(40% 50% at 0% 0%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #f2f7f4, #f5faf7 70%, #fff);
+}
+.p-crumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 13px/1 var(--sans);
+  color: var(--slate);
+}
+.p-crumb a {
+  color: var(--slate);
+  text-decoration: none;
+}
+.p-crumb a:hover {
+  color: var(--forest);
+}
+.p-crumb i {
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--emerald);
+  opacity: 0.6;
+}
+.p-crumb b {
+  font-weight: 500;
+  color: var(--forest);
+}
+.p-h1 {
+  margin: 26px 0 0;
+  font: 500 84px/0.99 var(--sans);
+  letter-spacing: -0.04em;
+  color: var(--forest);
+  text-wrap: balance;
+}
+.p-h1 .it {
+  display: block;
+  color: var(--emerald);
+  font-size: 1.06em;
+  margin-top: 2px;
+}
+.p-hero .s-lead {
+  margin-top: 26px;
+  max-width: 600px;
+}
+.p-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 540px;
+  gap: 72px;
+  align-items: center;
+}
+.p-dk {
+  position: relative;
+  padding: 128px 0;
+  color: #fff;
+  overflow: hidden;
+}
+.p-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  align-items: center;
+  padding: 56px 64px;
+  border-radius: 40px;
+  background: var(--forest);
+  color: #fff;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(191, 235, 215, 0.2),
+    inset 0 0 0 1px rgba(95, 217, 158, 0.15);
+}
+.p-band h3 {
+  margin: 20px 0 0;
+  font: 500 44px/1.05 var(--sans);
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.p-band h3 .it {
+  color: var(--glow);
+}
+.p-band p {
+  margin: 14px 0 0;
+  font: 400 17px/1.6 var(--sans);
+  color: #b9ccc3;
+  max-width: 560px;
+}
+.p-band .qacts {
+  display: flex;
+  gap: 10px;
+}
+.p-facts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 64px;
+  border-top: 1px solid rgba(14, 26, 22, 0.12);
+}
+.p-facts > div {
+  padding: 22px 24px 0 0;
+}
+.p-facts span {
+  display: block;
+  font: 600 11.5px/1 var(--sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.p-facts b {
+  display: block;
+  margin-top: 12px;
+  font: 500 18px/1.35 var(--sans);
+  color: var(--forest);
+}
+.p-wide {
+  position: relative;
+  margin-top: 72px;
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow: 0 60px 100px -60px rgba(6, 18, 14, 0.6);
+}
+.p-wide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.p-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+.p-two h3 {
+  margin: 20px 0 0;
+  font: 500 36px/1.1 var(--sans);
+  letter-spacing: -0.025em;
+  color: var(--forest);
+}
+.p-two p {
+  margin: 16px 0 0;
+  font: 400 18px/1.65 var(--sans);
+  color: var(--slate);
+}
+.p-need {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #fff6e0;
+  box-shadow: inset 0 0 0 1px #f2d18a;
+  font: 500 13px/1.3 var(--sans);
+  color: #6b4e10;
+}
+.gd-st {
+  position: relative;
+  isolation: isolate;
+  margin-top: 56px;
+  padding: 26px 40px 48px;
+  border-radius: 40px;
+  background: #0e1a16;
+  box-shadow:
+    inset 0 1px 0 rgba(191, 235, 215, 0.12),
+    0 50px 90px -70px rgba(6, 18, 14, 0.55);
+}
+:root .gd-st.hz .hz-fx::before {
+  height: 96% !important;
+  top: 58% !important;
+}
+:root .gd-st.hz .hz-fx::after {
+  height: 42% !important;
+  top: 86% !important;
+}
+.gd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  margin-bottom: 22px;
+  font: 500 13px/1 var(--sans);
+  color: rgba(255, 255, 255, 0.78);
+}
+.gd-fn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gd-fn em {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.3);
+  margin: 0 2px;
+}
+.gd-fn i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+}
+.gd-rs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gd-rs b {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-weight: 600;
+}
+.gd-sc {
+  position: relative;
+  aspect-ratio: 16/9;
+}
+.gd-base {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1b2a30;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 40px 80px -40px rgba(0, 0, 0, 0.7);
+}
+.gd-base img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: brightness(0.36) saturate(0.7);
+}
+.gd-b {
+  position: absolute;
+  outline: 2px solid #5fd99e;
+  outline-offset: 4px;
+  border-radius: 10px;
+  box-shadow: 0 0 46px 6px rgba(95, 217, 158, 0.3);
+  transition:
+    box-shadow 0.35s,
+    outline-color 0.35s;
+}
+.gd-w {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.gd-w img {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  display: block;
+  transition: filter 0.35s;
+}
+.gh {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px #5fd99e;
+  transition: opacity 0.35s;
+}
+.gh.a {
+  left: -10px;
+  top: -10px;
+}
+.gh.b {
+  right: -10px;
+  top: -10px;
+}
+.gh.c {
+  left: -10px;
+  bottom: -10px;
+}
+.gh.d {
+  right: -10px;
+  bottom: -10px;
+}
+.gd-pn {
+  position: absolute;
+  left: -6px;
+  bottom: calc(100% + 16px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px 0 4px;
+  border-radius: 17px 17px 17px 4px;
+  background: #fff;
+  white-space: nowrap;
+  font: 600 13px/1 var(--sans);
+  color: var(--forest);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.35s;
+}
+.gd-pn i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #5fd99e;
+  color: var(--forest);
+  font: 700 11.5px/1 var(--sans);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.gd-pn.gd-so {
+  padding: 0 4px;
+}
+.gd-pn.ps-tr {
+  left: auto;
+  right: -6px;
+  border-radius: 17px 17px 4px 17px;
+}
+.gd-pn.ps-l {
+  left: auto;
+  bottom: auto;
+  right: calc(100% + 20px);
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 17px;
+}
+.gd-sz {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 14px);
+  transform: translateX(-50%);
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  background: #5fd99e;
+  color: var(--forest);
+  font: 600 11px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: opacity 0.35s;
+}
+.gd-ls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 64px;
+}
+.gd-i {
+  position: relative;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: default;
+}
+.gd-i::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 56px;
+  height: 2px;
+  background: #fff;
+  transition: width 0.45s;
+}
+.gd-n {
+  display: block;
+  font: 600 64px/0.9 var(--sans);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.9);
+  transition: color 0.35s;
+}
+.gd-wh {
+  display: block;
+  margin-top: 26px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5fd99e;
+}
+.gd-i h3 {
+  margin: 12px 0 0;
+  font: 600 24px/1.2 var(--sans);
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+.gd-i p {
+  margin: 12px 0 0;
+  font: 400 15.5px/1.6 var(--sans);
+  color: #c4d4cd;
+}
+.gd-i:hover::before,
+.gd-i:focus-visible::before {
+  width: 100%;
+}
+.gd-i:hover .gd-n,
+.gd-i:focus-visible .gd-n {
+  color: #5fd99e;
+}
+.gd:has(.gd-i:hover) .gd-b,
+.gd:has(.gd-i:focus-visible) .gd-b {
+  outline-color: rgba(95, 217, 158, 0.18);
+  box-shadow: none;
+}
+.gd:has(.gd-i:hover) .gd-b .gd-w img,
+.gd:has(.gd-i:focus-visible) .gd-b .gd-w img {
+  filter: brightness(0.36) saturate(0.7);
+}
+.gd:has(.gd-i:hover) .gd-b :is(.gh, .gd-pn, .gd-sz),
+.gd:has(.gd-i:focus-visible) .gd-b :is(.gh, .gd-pn, .gd-sz) {
+  opacity: 0;
+}
+.gd:has(.gd-i[data-k="1"]:hover) .gd-b[data-k="1"],
+.gd:has(.gd-i[data-k="1"]:focus-visible) .gd-b[data-k="1"],
+.gd:has(.gd-i[data-k="2"]:hover) .gd-b[data-k="2"],
+.gd:has(.gd-i[data-k="2"]:focus-visible) .gd-b[data-k="2"],
+.gd:has(.gd-i[data-k="3"]:hover) .gd-b[data-k="3"],
+.gd:has(.gd-i[data-k="3"]:focus-visible) .gd-b[data-k="3"] {
+  outline-color: #5fd99e;
+  box-shadow: 0 0 70px 14px rgba(95, 217, 158, 0.45);
+}
+.gd:has(.gd-i[data-k="1"]:hover) .gd-b[data-k="1"] .gd-w img,
+.gd:has(.gd-i[data-k="1"]:focus-visible) .gd-b[data-k="1"] .gd-w img,
+.gd:has(.gd-i[data-k="2"]:hover) .gd-b[data-k="2"] .gd-w img,
+.gd:has(.gd-i[data-k="2"]:focus-visible) .gd-b[data-k="2"] .gd-w img,
+.gd:has(.gd-i[data-k="3"]:hover) .gd-b[data-k="3"] .gd-w img,
+.gd:has(.gd-i[data-k="3"]:focus-visible) .gd-b[data-k="3"] .gd-w img {
+  filter: none;
+}
+.gd:has(.gd-i[data-k="1"]:hover) .gd-b[data-k="1"] :is(.gh, .gd-pn, .gd-sz),
+.gd:has(.gd-i[data-k="1"]:focus-visible) .gd-b[data-k="1"] :is(.gh, .gd-pn, .gd-sz),
+.gd:has(.gd-i[data-k="2"]:hover) .gd-b[data-k="2"] :is(.gh, .gd-pn, .gd-sz),
+.gd:has(.gd-i[data-k="2"]:focus-visible) .gd-b[data-k="2"] :is(.gh, .gd-pn, .gd-sz),
+.gd:has(.gd-i[data-k="3"]:hover) .gd-b[data-k="3"] :is(.gh, .gd-pn, .gd-sz),
+.gd:has(.gd-i[data-k="3"]:focus-visible) .gd-b[data-k="3"] :is(.gh, .gd-pn, .gd-sz) {
+  opacity: 1;
+}
+.p-show {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: end;
+}
+.p-tall {
+  position: relative;
+  height: 820px;
+  border-radius: 28px;
+  overflow: hidden;
+  padding: 8px;
+  background: rgba(242, 247, 244, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(95, 217, 158, 0.2);
+}
+.p-tall .qin {
+  position: relative;
+  height: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.p-tall img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  animation: pScroll 30s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@keyframes pScroll {
+  0%,
+  5% {
+    transform: translateY(0);
+  }
+  95%,
+  100% {
+    transform: translateY(calc(-100% + 804px));
+  }
+}
+.p-phone {
+  border-radius: 40px;
+  padding: 10px;
+  background: #0e1a16;
+  box-shadow:
+    inset 0 0 0 1px rgba(95, 217, 158, 0.25),
+    0 40px 80px -40px rgba(0, 0, 0, 0.7);
+}
+.p-phone img {
+  display: block;
+  width: 100%;
+  border-radius: 32px;
+}
+
+@media (max-width: 1180px) {
+  .p-split,
+  .p-two,
+  .p-show {
+    grid-template-columns: 1fr;
+  }
+  .p-h1 {
+    font-size: 64px;
+  }
+  .p-facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .p-h1 {
+    font-size: 44px;
+  }
+  .p-hero {
+    padding: 132px 0 80px;
+  }
+  .p-band {
+    grid-template-columns: 1fr;
+    padding: 40px 28px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .gd-ls {
+    grid-template-columns: 1fr;
+  }
+  .gd-pn,
+  .gd-sz,
+  .gd-bar .gd-rs {
+    display: none;
+  }
+  .gd-st {
+    padding: 20px;
+  }
+}
+
+/* from hp/site/the artboard's inline accent block.css */
+@media (min-width: 1024px) {
+  .hp :is(.p-h1, .n-h1, .xa-hero h1, .xc-hero h1) {
+    font-size: 72px !important;
+    font-weight: 600 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.04em !important;
+  }
+}
+:root :is(.g-faq .ct.hz, .cta.hz, .c.ft.hz, .g-foot.hz, .p-band.hz, .rx-sum.hz, .p-cht.hz, .gd-st.hz) {
+  background: #0e1a16 !important;
+}
+:root :is(.g-faq .ct.hz, .cta.hz, .c.ft.hz, .g-foot.hz, .p-band.hz, .rx-sum.hz, .p-cht.hz, .gd-st.hz) .hz-fx > :not(.gr):not(.nx-gr) {
+  display: none !important;
+}
+:root :is(.g-faq .ct.hz, .cta.hz, .c.ft.hz, .g-foot.hz, .p-band.hz, .rx-sum.hz, .p-cht.hz, .gd-st.hz) .hz-fx .gr {
+  opacity: 0.06 !important;
+  mix-blend-mode: overlay;
+}
+:root :is(.g-faq .ct.hz, .cta.hz, .c.ft.hz, .g-foot.hz, .p-band.hz, .rx-sum.hz, .p-cht.hz, .gd-st.hz) .hz-fx::before {
+  content: "";
+  position: absolute;
+  aspect-ratio: 2.61176;
+  background: linear-gradient(
+    to bottom,
+    rgba(31, 122, 90, 0.0003) 0%,
+    rgba(31, 122, 90, 0.0012) 4.17%,
+    rgba(31, 122, 90, 0.0038) 8.33%,
+    rgba(31, 122, 90, 0.0109) 12.5%,
+    rgba(31, 122, 90, 0.0279) 16.67%,
+    rgba(31, 122, 90, 0.0642) 20.83%,
+    rgba(31, 122, 90, 0.1322) 25%,
+    rgba(31, 122, 90, 0.2436) 29.17%,
+    rgba(31, 122, 90, 0.4017) 33.33%,
+    rgba(31, 122, 90, 0.5926) 37.5%,
+    rgba(31, 122, 90, 0.7823) 41.67%,
+    rgba(31, 122, 90, 0.9242) 45.83%,
+    rgba(31, 122, 90, 0.977) 50%,
+    rgba(31, 122, 90, 0.9242) 54.17%,
+    rgba(31, 122, 90, 0.7823) 58.33%,
+    rgba(31, 122, 90, 0.5926) 62.5%,
+    rgba(31, 122, 90, 0.4017) 66.67%,
+    rgba(31, 122, 90, 0.2436) 70.83%,
+    rgba(31, 122, 90, 0.1322) 75%,
+    rgba(31, 122, 90, 0.0642) 79.17%,
+    rgba(31, 122, 90, 0.0279) 83.33%,
+    rgba(31, 122, 90, 0.0109) 87.5%,
+    rgba(31, 122, 90, 0.0038) 91.67%,
+    rgba(31, 122, 90, 0.0012) 95.83%,
+    rgba(31, 122, 90, 0.0003) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.0003) 0%,
+    rgba(0, 0, 0, 0.0012) 4.17%,
+    rgba(0, 0, 0, 0.0039) 8.33%,
+    rgba(0, 0, 0, 0.0111) 12.5%,
+    rgba(0, 0, 0, 0.0286) 16.67%,
+    rgba(0, 0, 0, 0.0657) 20.83%,
+    rgba(0, 0, 0, 0.1353) 25%,
+    rgba(0, 0, 0, 0.2494) 29.17%,
+    rgba(0, 0, 0, 0.4111) 33.33%,
+    rgba(0, 0, 0, 0.6065) 37.5%,
+    rgba(0, 0, 0, 0.8007) 41.67%,
+    rgba(0, 0, 0, 0.946) 45.83%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.946) 54.17%,
+    rgba(0, 0, 0, 0.8007) 58.33%,
+    rgba(0, 0, 0, 0.6065) 62.5%,
+    rgba(0, 0, 0, 0.4111) 66.67%,
+    rgba(0, 0, 0, 0.2494) 70.83%,
+    rgba(0, 0, 0, 0.1353) 75%,
+    rgba(0, 0, 0, 0.0657) 79.17%,
+    rgba(0, 0, 0, 0.0286) 83.33%,
+    rgba(0, 0, 0, 0.0111) 87.5%,
+    rgba(0, 0, 0, 0.0039) 91.67%,
+    rgba(0, 0, 0, 0.0012) 95.83%,
+    rgba(0, 0, 0, 0.0003) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.0003) 0%,
+    rgba(0, 0, 0, 0.0012) 4.17%,
+    rgba(0, 0, 0, 0.0039) 8.33%,
+    rgba(0, 0, 0, 0.0111) 12.5%,
+    rgba(0, 0, 0, 0.0286) 16.67%,
+    rgba(0, 0, 0, 0.0657) 20.83%,
+    rgba(0, 0, 0, 0.1353) 25%,
+    rgba(0, 0, 0, 0.2494) 29.17%,
+    rgba(0, 0, 0, 0.4111) 33.33%,
+    rgba(0, 0, 0, 0.6065) 37.5%,
+    rgba(0, 0, 0, 0.8007) 41.67%,
+    rgba(0, 0, 0, 0.946) 45.83%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.946) 54.17%,
+    rgba(0, 0, 0, 0.8007) 58.33%,
+    rgba(0, 0, 0, 0.6065) 62.5%,
+    rgba(0, 0, 0, 0.4111) 66.67%,
+    rgba(0, 0, 0, 0.2494) 70.83%,
+    rgba(0, 0, 0, 0.1353) 75%,
+    rgba(0, 0, 0, 0.0657) 79.17%,
+    rgba(0, 0, 0, 0.0286) 83.33%,
+    rgba(0, 0, 0, 0.0111) 87.5%,
+    rgba(0, 0, 0, 0.0039) 91.67%,
+    rgba(0, 0, 0, 0.0012) 95.83%,
+    rgba(0, 0, 0, 0.0003) 100%
+  );
+  pointer-events: none;
+  height: 136%;
+  width: auto;
+  top: 24.8%;
+  right: 0;
+  left: auto;
+  bottom: auto;
+  transform: translateX(39.048%) rotate(-0.63rad);
+}
+:root :is(.g-faq .ct.hz, .cta.hz, .c.ft.hz, .g-foot.hz, .p-band.hz, .rx-sum.hz, .p-cht.hz, .gd-st.hz) .hz-fx::after {
+  content: "";
+  position: absolute;
+  aspect-ratio: 3.31579;
+  background: linear-gradient(
+    to bottom,
+    rgba(191, 235, 215, 0.0001) 0%,
+    rgba(191, 235, 215, 0.0004) 4.17%,
+    rgba(191, 235, 215, 0.0014) 8.33%,
+    rgba(191, 235, 215, 0.0041) 12.5%,
+    rgba(191, 235, 215, 0.0105) 16.67%,
+    rgba(191, 235, 215, 0.0242) 20.83%,
+    rgba(191, 235, 215, 0.0498) 25%,
+    rgba(191, 235, 215, 0.0918) 29.17%,
+    rgba(191, 235, 215, 0.1513) 33.33%,
+    rgba(191, 235, 215, 0.2232) 37.5%,
+    rgba(191, 235, 215, 0.2947) 41.67%,
+    rgba(191, 235, 215, 0.3481) 45.83%,
+    rgba(191, 235, 215, 0.368) 50%,
+    rgba(191, 235, 215, 0.3481) 54.17%,
+    rgba(191, 235, 215, 0.2947) 58.33%,
+    rgba(191, 235, 215, 0.2232) 62.5%,
+    rgba(191, 235, 215, 0.1513) 66.67%,
+    rgba(191, 235, 215, 0.0918) 70.83%,
+    rgba(191, 235, 215, 0.0498) 75%,
+    rgba(191, 235, 215, 0.0242) 79.17%,
+    rgba(191, 235, 215, 0.0105) 83.33%,
+    rgba(191, 235, 215, 0.0041) 87.5%,
+    rgba(191, 235, 215, 0.0014) 91.67%,
+    rgba(191, 235, 215, 0.0004) 95.83%,
+    rgba(191, 235, 215, 0.0001) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.0003) 0%,
+    rgba(0, 0, 0, 0.0012) 4.17%,
+    rgba(0, 0, 0, 0.0039) 8.33%,
+    rgba(0, 0, 0, 0.0111) 12.5%,
+    rgba(0, 0, 0, 0.0286) 16.67%,
+    rgba(0, 0, 0, 0.0657) 20.83%,
+    rgba(0, 0, 0, 0.1353) 25%,
+    rgba(0, 0, 0, 0.2494) 29.17%,
+    rgba(0, 0, 0, 0.4111) 33.33%,
+    rgba(0, 0, 0, 0.6065) 37.5%,
+    rgba(0, 0, 0, 0.8007) 41.67%,
+    rgba(0, 0, 0, 0.946) 45.83%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.946) 54.17%,
+    rgba(0, 0, 0, 0.8007) 58.33%,
+    rgba(0, 0, 0, 0.6065) 62.5%,
+    rgba(0, 0, 0, 0.4111) 66.67%,
+    rgba(0, 0, 0, 0.2494) 70.83%,
+    rgba(0, 0, 0, 0.1353) 75%,
+    rgba(0, 0, 0, 0.0657) 79.17%,
+    rgba(0, 0, 0, 0.0286) 83.33%,
+    rgba(0, 0, 0, 0.0111) 87.5%,
+    rgba(0, 0, 0, 0.0039) 91.67%,
+    rgba(0, 0, 0, 0.0012) 95.83%,
+    rgba(0, 0, 0, 0.0003) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.0003) 0%,
+    rgba(0, 0, 0, 0.0012) 4.17%,
+    rgba(0, 0, 0, 0.0039) 8.33%,
+    rgba(0, 0, 0, 0.0111) 12.5%,
+    rgba(0, 0, 0, 0.0286) 16.67%,
+    rgba(0, 0, 0, 0.0657) 20.83%,
+    rgba(0, 0, 0, 0.1353) 25%,
+    rgba(0, 0, 0, 0.2494) 29.17%,
+    rgba(0, 0, 0, 0.4111) 33.33%,
+    rgba(0, 0, 0, 0.6065) 37.5%,
+    rgba(0, 0, 0, 0.8007) 41.67%,
+    rgba(0, 0, 0, 0.946) 45.83%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.946) 54.17%,
+    rgba(0, 0, 0, 0.8007) 58.33%,
+    rgba(0, 0, 0, 0.6065) 62.5%,
+    rgba(0, 0, 0, 0.4111) 66.67%,
+    rgba(0, 0, 0, 0.2494) 70.83%,
+    rgba(0, 0, 0, 0.1353) 75%,
+    rgba(0, 0, 0, 0.0657) 79.17%,
+    rgba(0, 0, 0, 0.0286) 83.33%,
+    rgba(0, 0, 0, 0.0111) 87.5%,
+    rgba(0, 0, 0, 0.0039) 91.67%,
+    rgba(0, 0, 0, 0.0012) 95.83%,
+    rgba(0, 0, 0, 0.0003) 100%
+  );
+  pointer-events: none;
+  height: 60.8%;
+  width: auto;
+  top: 63.1%;
+  right: 0;
+  left: auto;
+  bottom: auto;
+  transform: translateX(29.216%) rotate(-0.662rad);
+}
+:root {
+  --nx-flute: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.5) 16px,
+    rgba(255, 255, 255, 0.28) 34px,
+    rgba(255, 255, 255, 0) 58px,
+    rgba(11, 61, 46, 0.026) 79px,
+    rgba(11, 61, 46, 0.045) 80px
+  );
+  --nx-rows: repeating-linear-gradient(180deg, rgba(11, 61, 46, 0.022) 0 1px, transparent 1px 80px);
+  --nx-flute-base: #ecf3ef;
+}
+.p-dawn {
+  background: linear-gradient(180deg, #f2f7f4, #f5faf7 70%, #fff) !important;
+}
+.p-dawn::before {
+  height: 780px !important;
+  background: var(--nx-rows), var(--nx-flute), var(--nx-flute-base) !important;
+  filter: none !important;
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%) !important;
+  mask-image: linear-gradient(180deg, #000 58%, transparent 100%) !important;
+}
+.p-dawn::after {
+  display: none !important;
+}
