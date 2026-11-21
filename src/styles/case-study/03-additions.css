@@ -317,3 +317,12 @@
   width: 100%;
   transition: width var(--gd-step, 3.6s) linear;
 }
+
+/* A case study without a phone version: the full homepage takes the whole column. The next-project band also
+   links straight to the next case study (both asked by the client, when every project got its case study). */
+.p-show.solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.p-band .qacts {
+  flex-wrap: wrap;
+}

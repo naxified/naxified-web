@@ -6,8 +6,26 @@ import gpaSceneFramed from "@/assets/case-studies/gpa/scene-framed.webp";
 import gpaSceneIso from "@/assets/case-studies/gpa/scene-iso.webp";
 import projectGpa from "@/assets/projects/gpa.webp";
 import type { PxRect } from "@/lib/crop";
+import { aggCaseStudy } from "./case-studies/agg";
+import { culturefitCaseStudy } from "./case-studies/culturefit";
+import { caymanCaseStudy } from "./case-studies/cayman";
+import { graceCaseStudy } from "./case-studies/grace";
+import { zeifmansCaseStudy } from "./case-studies/zeifmans";
+import { fluffyCaseStudy } from "./case-studies/fluffy";
+import { empoweredCaseStudy } from "./case-studies/empowered";
+import { nobleCaseStudy } from "./case-studies/noble";
+import { prestigeCaseStudy } from "./case-studies/prestige";
+import { warrenCaseStudy } from "./case-studies/warren";
+import { arpinCaseStudy } from "./case-studies/arpin";
+import { ssusaCaseStudy } from "./case-studies/ssusa";
+import { petsloungeCaseStudy } from "./case-studies/petslounge";
+import { cohenCaseStudy } from "./case-studies/cohen";
+import { scrubbyCaseStudy } from "./case-studies/scrubby";
+import { caninesCaseStudy } from "./case-studies/canines";
+import { petbeautyCaseStudy } from "./case-studies/petbeauty";
 
-// The case studies, one per project that has one, in the shape of the "Case Study · GPA LLP" artboard.
+// The case studies, one per project, in the order of the projects page, all in the shape of the
+// "Case Study · GPA LLP" artboard (the others in ./case-studies/, asked by the client).
 // The artboard still asks for the project year, the client's brief in their own words, a measured result and a
 // client quote; those are left out until the client supplies them, never shown as placeholders.
 
@@ -64,9 +82,11 @@ export type CaseStudy = {
     marks: CaseMark[];
     items: CaseDecision[];
   };
-  fullPage: { screen: StaticImageData; screenAlt: string; phone: StaticImageData; phoneAlt: string };
+  // the phone version, where the client supplied one; without it the full page takes the whole width
+  fullPage: { screen: StaticImageData; screenAlt: string; phone?: StaticImageData; phoneAlt?: string };
   result: { title: TwoLines; text: string; scene: StaticImageData; sceneAlt: string };
-  next: { name: string; line: string; text: string };
+  // the next case study, in the order of the projects page
+  next: { slug: string; name: string; line: string; text: string };
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -184,11 +204,29 @@ export const CASE_STUDIES: CaseStudy[] = [
       sceneAlt: "GPA LLP pages shown in an isometric layout",
     },
     next: {
+      slug: "agg-legal-staffing",
       name: "AGG Legal Staffing",
       line: "Two Doors, One Site.",
       text: "Two audiences, two doors. Hiring firms and legal professionals each get their own path from the very first screen.",
     },
   },
+  aggCaseStudy,
+  culturefitCaseStudy,
+  caymanCaseStudy,
+  graceCaseStudy,
+  zeifmansCaseStudy,
+  fluffyCaseStudy,
+  empoweredCaseStudy,
+  nobleCaseStudy,
+  prestigeCaseStudy,
+  warrenCaseStudy,
+  arpinCaseStudy,
+  ssusaCaseStudy,
+  petsloungeCaseStudy,
+  cohenCaseStudy,
+  scrubbyCaseStudy,
+  caninesCaseStudy,
+  petbeautyCaseStudy,
 ];
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {

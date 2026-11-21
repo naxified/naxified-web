@@ -16,8 +16,9 @@ const nextConfig: NextConfig = {
   // No "X-Powered-By: Next.js".
   poweredByHeader: false,
   images: {
-    // AVIF first (smallest), WebP for browsers without it. Photos are the heaviest thing on the page.
-    formats: ["image/avif", "image/webp"],
+    // WebP only: the sources are WebP already, and encoding AVIF took 8 to 16 seconds for each long full-page
+    // screenshot the first time it was asked for, so on a fresh container images seemed not to load.
+    formats: ["image/webp"],
     // One quality for every image (client rule: keep images sharp): a quality prop, or none (75), is served
     // at the closest allowed value, so every photo goes out at 85.
     qualities: [85],

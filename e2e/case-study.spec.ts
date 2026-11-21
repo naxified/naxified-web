@@ -167,7 +167,18 @@ test.describe("Case study", () => {
     expect(await shot.evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(112);
   });
 
-  test("answers 404 for a project without a case study", async ({ page }) => {
+  test("leads on to the next project's case study, and every project card opens its own", async ({ page }) => {
+    await page.goto("/projects/gpa-llp");
+    await page.getByRole("link", { name: "View Case Study" }).click();
+    await expect(page).toHaveURL(/\/projects\/agg-legal-staffing$/);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator(".gd-ly")).not.toHaveCount(0);
+    // no project card still sends the visitor off the site
+    await page.goto("/projects");
+    await expect(page.locator('a.pj-c[target="_blank"]')).toHaveCount(0);
+  });
+
+  test("answers 404 for a slug that is not a case study", async ({ page }) => {
     const response = await page.goto("/projects/no-such-project");
     expect(response?.status()).toBe(404);
   });

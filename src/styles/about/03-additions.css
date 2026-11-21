@@ -1,14 +1,16 @@
 /* Changes on top of the About artboard. */
 
-/* the reel runs straight under the banner, which on the artboard sat at the foot of the same section: it
-   carries on the banner's white foot instead of opening a Mist band between them */
+/* The banner has no buttons, review proof or reel (asked by the client): more room above, and the four numbers
+   close it. */
 .ab .p-hero:not(#nx) {
-  padding-bottom: 40px;
+  padding-top: 196px;
+  padding-bottom: 112px;
 }
-.ab .xa-reel {
-  margin-top: 0;
-  padding-top: 24px;
-  background: #fff;
+@media (max-width: 760px) {
+  .ab .p-hero:not(#nx) {
+    padding-top: 140px;
+    padding-bottom: 96px;
+  }
 }
 
 /* the client logos run three sets over (ClientLogos), so each loop moves a third: Home's hero rule */
@@ -18,4 +20,314 @@
 .ab .g-cta2:not(#nx) {
   background: #fff;
   padding-top: 24px;
+}
+
+/* The record in four numbers sits in the banner, minimal (asked by the client): a hairline above, the number,
+   then its label, in four columns. dt comes first in the markup for screen readers; the grid shows it under. */
+.ab-st {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 32px;
+  width: 100%;
+  margin: 64px 0 0;
+}
+.ab-st > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid rgba(11, 61, 46, 0.12);
+}
+.ab-st dd {
+  margin: 0;
+  font: 500 52px/1 var(--sans);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--forest);
+}
+.ab-st dd sup {
+  margin-left: 2px;
+  font-size: 0.5em;
+  vertical-align: 0.7em;
+  color: var(--emerald);
+}
+.ab-st dt {
+  margin-top: 12px;
+  font: 400 15px/1.4 var(--sans);
+  color: var(--slate);
+}
+@media (max-width: 1023px) {
+  .ab-st {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+    margin-top: 48px;
+  }
+  .ab-st dd {
+    font-size: 44px;
+  }
+}
+@media (max-width: 640px) {
+  .ab-st dd {
+    font-size: 36px;
+  }
+}
+
+/* ---------- The client globe (asked by the client, after Hostinger's; the artboard had a flat dotted map) ----------
+   ClientGlobe draws the land and the lines on the canvas and moves each label to its point; a label round the
+   back fades out. The country in focus (pointed at in the list or on the globe) lights up in Glow. */
+.xa-mp .bd {
+  align-items: center;
+}
+.xa-mp .cl li[data-country]:hover {
+  padding-left: 12px;
+}
+.xa-mp .cl li[data-country]:hover b {
+  color: var(--glow);
+}
+.xa-gb {
+  position: relative;
+  height: 600px;
+  touch-action: pan-y;
+}
+.xa-gb canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.xa-gb canvas:active {
+  cursor: grabbing;
+}
+.xa-gp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+/* the point itself, centred on the spot */
+.xa-gp i {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0e1a16;
+  box-shadow:
+    0 0 0 2px var(--glow),
+    0 0 14px rgba(95, 217, 158, 0.8);
+}
+/* the label, standing above its point on a short stem */
+.xa-gp b {
+  position: absolute;
+  left: 0;
+  bottom: 14px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  height: 30px;
+  padding: 0 12px 0 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  background: rgba(14, 26, 22, 0.86);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    inset 0 0 0 1px rgba(95, 217, 158, 0.28),
+    0 10px 24px -12px rgba(0, 0, 0, 0.8);
+  font: 600 13px/1 var(--sans);
+  color: #fff;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.xa-gp b::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 9px;
+  background: rgba(95, 217, 158, 0.6);
+}
+.xa-gp:is(.left, .right) b {
+  bottom: auto;
+  top: -15px;
+}
+.xa-gp.left b {
+  left: auto;
+  right: 14px;
+  translate: 0 0;
+}
+.xa-gp.right b {
+  left: 14px;
+  translate: 0 0;
+}
+.xa-gp:is(.left, .right) b::after {
+  display: none;
+}
+.xa-gp b img {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.xa-gp.on {
+  z-index: 2;
+}
+.xa-gp.on b {
+  background: var(--glow);
+  color: var(--forest);
+  box-shadow: 0 12px 28px -10px rgba(95, 217, 158, 0.75);
+}
+/* While the globe calls the countries one at a time, only the one that has answered shows its name and flag;
+   its point rings. With reduced motion every country stays named. */
+.xa-gb.tour .xa-gp:not(.hm) b {
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    opacity 0.35s ease,
+    scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1),
+    background 0.25s ease;
+}
+.xa-gb.tour .xa-gp.on b {
+  opacity: 1;
+  scale: 1;
+}
+.xa-gp.on i::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--glow);
+  animation: xa-ring 1.1s ease-out infinite;
+}
+@keyframes xa-ring {
+  to {
+    opacity: 0;
+    scale: 3.2;
+  }
+}
+/* the studio: a white label with the brand's dark pin */
+.xa-gp.hm b {
+  background: #fff;
+  color: var(--forest);
+  padding-left: 12px;
+}
+.xa-gp.hm i {
+  background: #fff;
+  box-shadow:
+    0 0 0 3px var(--forest),
+    0 0 18px rgba(255, 255, 255, 0.8);
+}
+
+/* Mission and vision as one story (asked by the client; the artboard had the two statements around a wide
+   photo): the photo is cut into the four pieces of the Naxified mark beside the statements. With JavaScript
+   (.live) the stretch pins, the pieces fly together as it scrolls in (--a, 0 to 1), and the vision takes the
+   mission's place (.cur on the statement on show). Without it, or with reduced motion, the two statements
+   stand one above the other beside the whole mark. */
+.xm:not(#nx) {
+  overflow: clip;
+}
+.xm-sg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  align-items: center;
+  gap: 72px;
+  padding: 88px 0;
+}
+.xm-sg .xm-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 0;
+}
+.xm-sg .xm-row + .xm-row {
+  margin-top: 64px;
+}
+.xm-sg .xm-st {
+  font-size: 46px;
+  line-height: 1.14;
+}
+.xm-mk {
+  --a: 1;
+  --p: 0.5;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 98.41 / 76.9;
+}
+.xm-pc {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: var(--clip);
+  opacity: calc(0.15 + 0.85 * var(--a));
+  transform: translate(calc(var(--dx) * (1 - var(--a))), calc(var(--dy) * (1 - var(--a)))) rotate(calc(var(--turn) * (1 - var(--a))));
+  will-change: transform, opacity;
+}
+.xm-pc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  scale: 1.14;
+  translate: 0 calc((var(--p) - 0.5) * -8%);
+}
+
+.xm-sty.live {
+  height: 300vh;
+}
+.xm-sty.live .xm-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: 72px;
+}
+.xm-sty.live .xm-sg {
+  padding: 0;
+}
+.xm-sty.live .xm-tx {
+  display: grid;
+}
+.xm-sty.live .xm-row {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+/* the statement on show; the other waits below (the vision) or has gone up (the mission) */
+.xm-sty.live .xm-row .xm-lb {
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 0.45s ease,
+    translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.xm-sty.live .xm-row.m .xm-lb {
+  translate: 0 -14px;
+}
+.xm-sty.live .xm-row.cur .xm-lb {
+  opacity: 1;
+  translate: 0 0;
+}
+.xm.js .xm-sty.live .xm-row .xm-st .w {
+  opacity: 0;
+  transform: translateY(0.4em);
+  transition:
+    opacity 0.35s ease calc(var(--i) * 12ms),
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 12ms);
+}
+.xm.js .xm-sty.live .xm-row.m .xm-st .w {
+  transform: translateY(-0.4em);
+}
+.xm.js .xm-sty.live .xm-row.cur .xm-st .w {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(180ms + var(--i) * 40ms),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(180ms + var(--i) * 40ms);
 }

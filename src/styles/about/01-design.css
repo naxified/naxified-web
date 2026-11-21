@@ -264,47 +264,6 @@
 .ondark .xa-h2 {
   color: #fff;
 }
-.xa-reel {
-  position: relative;
-  margin-top: 84px;
-  padding-bottom: 8px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-}
-.xa-reel .trk {
-  display: flex;
-  gap: 8px;
-  width: max-content;
-  animation: xa-reel 70s linear infinite;
-}
-.xa-reel:hover .trk {
-  animation-play-state: paused;
-}
-.xa-reel figure {
-  flex: none;
-  width: 560px;
-  height: 372px;
-  margin: 0;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow:
-    0 0 0 1px rgba(11, 61, 46, 0.08),
-    0 30px 60px -36px rgba(11, 61, 46, 0.45);
-}
-.xa-reel img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0;
-}
-@keyframes xa-reel {
-  to {
-    transform: translateX(-50%);
-  }
-}
 .xa-who {
   padding: 128px 0 112px;
   background: #fff;
@@ -401,23 +360,6 @@
   font: 400 17px/1.6 var(--sans);
   color: var(--slate);
   text-wrap: pretty;
-}
-@keyframes xa-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .xa-reel .trk {
-    animation: none;
-  }
-  .xa-map .arc {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-  .xa-map .run {
-    display: none;
-  }
 }
 .xa-rv {
   padding: 128px 0 120px;
@@ -697,202 +639,6 @@
 .xa-mp .cl li:hover b {
   color: var(--glow);
 }
-.xa-map {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1000/456;
-}
-.xa-map > img,
-.xa-map > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.xa-map .lit {
-  fill: none;
-  stroke: #5fd99e;
-  stroke-width: 3.6;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 2.5px rgba(95, 217, 158, 0.75));
-  transition: stroke 0.25s;
-}
-.xa-map .home {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 3.6;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 3px rgba(191, 235, 215, 0.8));
-}
-.xa-map .arc {
-  fill: none;
-  stroke: #5fd99e;
-  stroke-opacity: 0.8;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  filter: drop-shadow(0 0 3px rgba(95, 217, 158, 0.7));
-  animation: xa-draw 1.6s cubic-bezier(0.6, 0.1, 0.2, 1) forwards;
-  transition:
-    stroke-width 0.25s,
-    stroke-opacity 0.25s;
-}
-.xa-map .run {
-  fill: #fff;
-  filter: drop-shadow(0 0 5px #5fd99e);
-}
-.xa-pn {
-  position: absolute;
-  z-index: 3;
-  width: 0;
-  height: 0;
-  opacity: 0;
-  animation: xa-pn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1.2) var(--d) forwards;
-}
-.xa-pn > svg {
-  position: absolute;
-  left: -10px;
-  top: -26px;
-  width: 20px;
-  height: 26px;
-  overflow: visible;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 8px rgba(95, 217, 158, 0.5));
-  transform-origin: 50% 100%;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1.3);
-}
-.xa-pn > svg path {
-  fill: #5fd99e;
-  transition: fill 0.25s;
-}
-.xa-pn > svg circle {
-  fill: #06120e;
-}
-.xa-pn .gl {
-  position: absolute;
-  left: -8px;
-  top: -3px;
-  width: 16px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(95, 217, 158, 0.55);
-  box-shadow: 0 0 0 1px rgba(95, 217, 158, 0.6);
-  animation: xa-gl 2.4s ease-out var(--d) infinite;
-}
-.xa-pn.hm > svg {
-  left: -14px;
-  top: -36px;
-  width: 28px;
-  height: 36px;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 14px rgba(191, 235, 215, 0.7));
-}
-.xa-pn.hm > svg path {
-  fill: #fff;
-}
-.xa-pn.hm > svg circle {
-  fill: #1f7a5a;
-}
-.xa-pn.hm .gl {
-  left: -12px;
-  top: -5px;
-  width: 24px;
-  height: 10px;
-  background: rgba(255, 255, 255, 0.45);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6);
-}
-.xa-pn .hl {
-  position: absolute;
-  left: 22px;
-  top: -20px;
-  transform: translateY(-50%);
-  display: inline-flex;
-  align-items: center;
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 999px;
-  white-space: nowrap;
-  background: #fff;
-  color: var(--forest);
-  font: 600 14px/1 var(--sans);
-  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.7);
-}
-.xa-mp:has(.c-us:hover) .p-us,
-.xa-mp:has(.c-ca:hover) .p-ca,
-.xa-mp:has(.c-uk:hover) .p-uk,
-.xa-mp:has(.c-ie:hover) .p-ie,
-.xa-mp:has(.c-ae:hover) .p-ae,
-.xa-mp:has(.c-au:hover) .p-au {
-  z-index: 4;
-}
-.xa-mp:has(.c-us:hover) .p-us > svg,
-.xa-mp:has(.c-ca:hover) .p-ca > svg,
-.xa-mp:has(.c-uk:hover) .p-uk > svg,
-.xa-mp:has(.c-ie:hover) .p-ie > svg,
-.xa-mp:has(.c-ae:hover) .p-ae > svg,
-.xa-mp:has(.c-au:hover) .p-au > svg {
-  transform: scale(1.35);
-}
-.xa-mp:has(.c-us:hover) .p-us > svg path,
-.xa-mp:has(.c-ca:hover) .p-ca > svg path,
-.xa-mp:has(.c-uk:hover) .p-uk > svg path,
-.xa-mp:has(.c-ie:hover) .p-ie > svg path,
-.xa-mp:has(.c-ae:hover) .p-ae > svg path,
-.xa-mp:has(.c-au:hover) .p-au > svg path {
-  fill: #fff;
-}
-.xa-mp:has(.c-us:hover) .l-us,
-.xa-mp:has(.c-ca:hover) .l-ca,
-.xa-mp:has(.c-uk:hover) .l-uk,
-.xa-mp:has(.c-ie:hover) .l-ie,
-.xa-mp:has(.c-ae:hover) .l-ae,
-.xa-mp:has(.c-au:hover) .l-au {
-  stroke: #fff;
-}
-.xa-mp:has(.c-us:hover) .a-us,
-.xa-mp:has(.c-ca:hover) .a-ca,
-.xa-mp:has(.c-uk:hover) .a-uk,
-.xa-mp:has(.c-ie:hover) .a-ie,
-.xa-mp:has(.c-ae:hover) .a-ae,
-.xa-mp:has(.c-au:hover) .a-au {
-  stroke-width: 2.6;
-  stroke-opacity: 1;
-}
-@keyframes xa-pn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes xa-gl {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .xa-pn {
-    animation: none;
-    opacity: 1;
-  }
-  .xa-pn .gl {
-    animation: none;
-  }
-  .xa-map .arc {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-  .xa-map .run {
-    display: none;
-  }
-}
 :root :is(.ondark, .hz, .sx-sig, .nx-dk) :is(.g-label, .xa-lb, .xc-lb):not(#nx) {
   height: 30px;
   padding: 0 14px 0 12px;
@@ -1002,28 +748,6 @@
 .xm-st .mu {
   color: rgba(255, 255, 255, 0.42);
 }
-.xm-ph {
-  position: relative;
-  height: 520px;
-  margin: 0;
-}
-.xm-ph img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 46%;
-}
-.xm-ph figcaption {
-  position: absolute;
-  left: max(80px, calc(50% - 640px));
-  bottom: 28px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  background: #fff;
-  font: 500 13px/1 var(--sans);
-  color: #0b3d2e;
-}
 .xm-pr {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1076,9 +800,6 @@
   }
   .xm-st {
     font-size: 36px;
-  }
-  .xm-ph {
-    height: 340px;
   }
   .xm-pr {
     grid-template-columns: 1fr 1fr;

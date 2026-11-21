@@ -17,10 +17,6 @@
   .ab .xa-who .st {
     font-size: 38px;
   }
-  .ab .xa-who dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 32px;
-  }
   /* services: the three groups one under another */
   .ab .ax-sv .sh {
     grid-template-columns: minmax(0, 1fr);
@@ -88,13 +84,6 @@
   .ab .xa-who .st {
     font-size: 32px;
   }
-  .ab .xa-who dd {
-    font-size: 64px;
-  }
-  .ab .xa-reel figure {
-    width: 420px;
-    height: 280px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -114,14 +103,8 @@
   .ab .xa-who .st {
     font-size: 25px;
   }
-  .ab .xa-who dd {
-    font-size: 48px;
-  }
   .ab .xm-st {
     font-size: 27px;
-  }
-  .ab .xm-ph {
-    height: 240px;
   }
   .ab .xm-pr,
   .ab .xa-why ol {
@@ -142,18 +125,56 @@
   .ab .xa-mp .cl b {
     font-size: 18px;
   }
-  .ab .xa-reel figure {
-    width: 300px;
-    height: 200px;
+  .ab .xa-gb {
+    height: 380px;
   }
-  /* the studio's label sits to the left of its pin, inside the map */
-  .ab .xa-pn .hl {
-    left: auto;
-    right: 22px;
+  .ab .xa-gp b {
+    height: 26px;
+    font-size: 12px;
   }
   /* the team cards' names and roles may wrap on a narrow card */
   .ab .xt-tm .m h3,
   .ab .xt-tm .m p {
     white-space: normal;
+  }
+}
+
+/* the mission story: the mark narrows, then sits above the statement, both fitting the pinned screen */
+@media (max-width: 1180px) {
+  .ab .xm-sg {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    gap: 48px;
+  }
+  .ab .xm-sg .xm-st {
+    font-size: 38px;
+  }
+}
+@media (max-width: 1023px) {
+  .ab .xm-sg {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding: 64px 0;
+  }
+  .ab .xm-mk {
+    order: -1;
+    width: min(100%, 440px, 34svh * 1.28);
+    justify-self: center;
+  }
+  .ab .xm-sg .xm-st {
+    font-size: 32px;
+  }
+}
+@media (max-width: 640px) {
+  .ab .xm-sg {
+    gap: 28px;
+  }
+  .ab .xm-mk {
+    width: min(100%, 30svh * 1.28);
+  }
+  .ab .xm-sg .xm-st {
+    font-size: 25px;
+  }
+  .ab .xm-sg .xm-row {
+    gap: 14px;
   }
 }

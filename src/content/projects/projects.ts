@@ -17,12 +17,11 @@ import projectScrubby from "@/assets/projects/scrubby.webp";
 import projectSsusa from "@/assets/projects/ssusa.webp";
 import projectWarren from "@/assets/projects/warren.webp";
 import projectZeifmans from "@/assets/projects/zeifmans.webp";
-import { SITE } from "@/content/site";
 import { ROUTES } from "@/lib/routes";
 
 // The projects page: every website in the portfolio, filed by industry, in the order of the
 // "Projects · Filterable Portfolio" artboard. The screen is the site's full homepage (1200px wide), which the
-// card scrolls through on hover. GPA has its own case study; the rest open the Dribbble profile for now.
+// card scrolls through on hover. Every project opens its own case study.
 export type ProjectFolderId = "professional" | "staffing" | "healthcare" | "travel" | "pet";
 
 export type ProjectFolder = {
@@ -67,7 +66,7 @@ export const PROJECTS: Project[] = [
     name: "AGG Legal Staffing",
     kicker: "Legal Staffing · California And Nevada",
     text: "Two audiences, two doors. Hiring firms and legal professionals each get their own path from the very first screen.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/agg-legal-staffing`,
     screen: projectAgg,
   },
   {
@@ -76,7 +75,7 @@ export const PROJECTS: Project[] = [
     name: "CultureFit Talent Partners",
     kicker: "Recruiting · Chicago, Nationwide",
     text: "One hand-circled word carries the promise, and two buttons split employers from candidates on the first screen.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/culturefit-talent-partners`,
     screen: projectCulturefit,
   },
   {
@@ -85,7 +84,7 @@ export const PROJECTS: Project[] = [
     name: "Cayman Exquisite Excursions",
     kicker: "Tours And Travel · Grand Cayman, Cayman Islands",
     text: "Booking starts in the hero. Excursion, date, length and guests sit above the fold, with the refund promise right under the button.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/cayman-exquisite-excursions`,
     screen: projectCayman,
   },
   {
@@ -94,7 +93,7 @@ export const PROJECTS: Project[] = [
     name: "Grace Dental",
     kicker: "Dental Practice · Framingham, Massachusetts",
     text: "A two-part headline sets the promise, while the award, phone number and review score all sit inside the first screen.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/grace-dental`,
     screen: projectGrace,
   },
   {
@@ -103,7 +102,7 @@ export const PROJECTS: Project[] = [
     name: "Zeifmans",
     kicker: "Accounting · Toronto, Canada",
     text: "A green accent carries the promise, and the firm’s awards and client count sit in a strip right under the hero.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/zeifmans`,
     screen: projectZeifmans,
   },
   {
@@ -112,7 +111,7 @@ export const PROJECTS: Project[] = [
     name: "Fluffy Puppy Mobile Salon",
     kicker: "Mobile Pet Grooming · Long Island, New York",
     text: "The van is the hero because the van is the service. Booking and the rating sit under one short promise.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/fluffy-puppy-mobile-salon`,
     screen: projectFluffy,
   },
   {
@@ -121,7 +120,7 @@ export const PROJECTS: Project[] = [
     name: "Empowered Staffing",
     kicker: "Staffing · United States",
     text: "A hiring or job-seeking switch sits above the headline, and a named client quote sits beside the photo.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/empowered-staffing`,
     screen: projectEmpowered,
   },
   {
@@ -130,7 +129,7 @@ export const PROJECTS: Project[] = [
     name: "Noble Smile",
     kicker: "Dental Practice · Katy, Texas",
     text: "The founding dentist is the hero image, with booking, a call button and the review score in one line under the headline.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/noble-smile`,
     screen: projectNoble,
   },
   {
@@ -139,7 +138,7 @@ export const PROJECTS: Project[] = [
     name: "Prestige Staffing",
     kicker: "National Staffing · United States",
     text: "Job seekers and employers split at the search bar, so neither has to scroll through content meant for the other.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/prestige-staffing`,
     screen: projectPrestige,
   },
   {
@@ -148,7 +147,7 @@ export const PROJECTS: Project[] = [
     name: "Warren Averett",
     kicker: "Accounting And Advisory",
     text: "Industries and services are split in the navigation, so every type of client finds their own way in.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/warren-averett`,
     screen: projectWarren,
   },
   {
@@ -157,7 +156,7 @@ export const PROJECTS: Project[] = [
     name: "Dr. Arpin Khostegyan DDS",
     kicker: "Dental Practice",
     text: "The doctor leads the page, with booking and insurance answers placed before the treatments.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/dr-arpin-khostegyan-dds`,
     screen: projectArpin,
   },
   {
@@ -166,7 +165,7 @@ export const PROJECTS: Project[] = [
     name: "Staffing Service USA",
     kicker: "Staffing · Central Pennsylvania",
     text: "Employers and job seekers each get their own button, with the history and review score in a strip below.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/staffing-service-usa`,
     screen: projectSsusa,
   },
   {
@@ -175,7 +174,7 @@ export const PROJECTS: Project[] = [
     name: "Pets Lounge",
     kicker: "Pet Grooming",
     text: "Services, prices and booking sit in one clear path for busy pet owners.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/pets-lounge`,
     screen: projectPetslounge,
   },
   {
@@ -184,7 +183,7 @@ export const PROJECTS: Project[] = [
     name: "Cohen & Co",
     kicker: "Accounting",
     text: "A calm editorial layout gives a large firm the feel of a trusted advisor.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/cohen-and-co`,
     screen: projectCohen,
   },
   {
@@ -193,7 +192,7 @@ export const PROJECTS: Project[] = [
     name: "Scrubby Dubby Doo",
     kicker: "Mobile Pet Grooming",
     text: "A playful voice and bright photography, with the booking button never out of reach.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/scrubby-dubby-doo`,
     screen: projectScrubby,
   },
   {
@@ -202,7 +201,7 @@ export const PROJECTS: Project[] = [
     name: "Cleaning Canines",
     kicker: "Mobile Pet Grooming",
     text: "Service areas and booking are answered on the first screen, where mobile groomers lose most visitors.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/cleaning-canines`,
     screen: projectCanines,
   },
   {
@@ -211,7 +210,7 @@ export const PROJECTS: Project[] = [
     name: "Pet Beauty Mobile",
     kicker: "Mobile Pet Grooming",
     text: "Before and after photos do the selling, with one booking action repeated down the page.",
-    href: SITE.social.dribbble,
+    href: `${ROUTES.projects}/pet-beauty-mobile`,
     screen: projectPetbeauty,
   },
 ];
