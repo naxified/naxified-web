@@ -17,10 +17,6 @@
   .ab .xa-who .st {
     font-size: 38px;
   }
-  .ab .xa-who dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 32px;
-  }
   /* services: the three groups one under another */
   .ab .ax-sv .sh {
     grid-template-columns: minmax(0, 1fr);
@@ -88,9 +84,6 @@
   .ab .xa-who .st {
     font-size: 32px;
   }
-  .ab .xa-who dd {
-    font-size: 64px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -109,9 +102,6 @@
   }
   .ab .xa-who .st {
     font-size: 25px;
-  }
-  .ab .xa-who dd {
-    font-size: 48px;
   }
   .ab .xm-st {
     font-size: 27px;

@@ -1,10 +1,10 @@
 /* Changes on top of the About artboard. */
 
-/* The banner has no buttons, review proof or reel (asked by the client), so it gets more room above and below,
-   as on the case study. */
+/* The banner has no buttons, review proof or reel (asked by the client): more room above, and the four numbers
+   close it. */
 .ab .p-hero:not(#nx) {
   padding-top: 196px;
-  padding-bottom: 150px;
+  padding-bottom: 112px;
 }
 @media (max-width: 760px) {
   .ab .p-hero:not(#nx) {
@@ -20,4 +20,54 @@
 .ab .g-cta2:not(#nx) {
   background: #fff;
   padding-top: 24px;
+}
+
+/* The record in four numbers sits in the banner, minimal (asked by the client): a hairline above, the number,
+   then its label, in four columns. dt comes first in the markup for screen readers; the grid shows it under. */
+.ab-st {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 32px;
+  width: 100%;
+  margin: 64px 0 0;
+}
+.ab-st > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid rgba(11, 61, 46, 0.12);
+}
+.ab-st dd {
+  margin: 0;
+  font: 500 52px/1 var(--sans);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--forest);
+}
+.ab-st dd sup {
+  margin-left: 2px;
+  font-size: 0.5em;
+  vertical-align: 0.7em;
+  color: var(--emerald);
+}
+.ab-st dt {
+  margin-top: 12px;
+  font: 400 15px/1.4 var(--sans);
+  color: var(--slate);
+}
+@media (max-width: 1023px) {
+  .ab-st {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+    margin-top: 48px;
+  }
+  .ab-st dd {
+    font-size: 44px;
+  }
+}
+@media (max-width: 640px) {
+  .ab-st dd {
+    font-size: 36px;
+  }
 }

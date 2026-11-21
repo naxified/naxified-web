@@ -32,6 +32,15 @@ test.describe("About", () => {
     await expect(row).toHaveClass(/\bin\b/);
   });
 
+  test("counts the four numbers up in the banner and lands on the real figures", async ({ page }) => {
+    const stats = page.locator(".ab-st");
+    await expect(stats.locator("dt")).toHaveText(["The year we started", "Countries with Naxified clients", "Five-star client reviews", "Projects delivered"]);
+    // the real figures are in the page for screen readers and search engines from the start
+    await expect(stats.locator(".sr-only")).toHaveText(["2020", "6", "130+", "250+"]);
+    // the counting digits land on them
+    await expect(stats.locator("dd > span[aria-hidden]")).toHaveText(["2020", "6", "130", "250"], { timeout: 5000 });
+  });
+
   test("does not scroll sideways on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
