@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getEnv } from "@/env";
 import { CASE_STUDIES } from "@/content/projects/caseStudies";
+import { SERVICE_PAGES } from "@/content/services/pages";
 import { ROUTES } from "@/lib/routes";
 
 // Only pages that exist go here. Add each page as it ships (see src/lib/routes.ts).
@@ -9,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${origin}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${origin}${ROUTES.services}`, changeFrequency: "monthly", priority: 0.9 },
+    ...SERVICE_PAGES.map((page) => ({ url: `${origin}${ROUTES.services}/${page.slug}`, changeFrequency: "monthly" as const, priority: 0.9 })),
     { url: `${origin}${ROUTES.projects}`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${origin}${ROUTES.about}`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${origin}${ROUTES.reviews}`, changeFrequency: "monthly", priority: 0.7 },

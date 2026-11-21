@@ -1,0 +1,476 @@
+/* The artboards are desktop only (1440px); the smaller layouts are ours, at the Home breakpoints: 1360 (fluid
+   column), 1023 (tablet: wide grids to two columns, side-by-side heads stack, big type steps down) and 640 (phone:
+   one column). Generated from 01-design.css by rule, then checked page by page. 1440 is untouched. */
+@media (max-width: 1360px) {
+  .svp .n-w {
+    width: auto;
+    margin-inline: 40px;
+  }
+}
+@media (max-width: 1023px) {
+  .svp .n-w {
+    width: auto;
+    max-width: 100%;
+  }
+  .svp .n-h1 {
+    font-size: 65px;
+  }
+  .svp .n-h2 {
+    font-size: 44px;
+  }
+  .svp .n-hd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-num {
+    font-size: 77px;
+  }
+  .svp .n-plat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-plat .tabs button {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .n-plat .pn dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .n-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-rel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .n-shx .n-h1 {
+    font-size: 86px;
+  }
+  .svp .n-shx .rw {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-stg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-stg .au li,
+  .svp .n-stg .gl li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .n-stg .ms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-stg .pt {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .n-pd2 .rl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .n-pd2 .cs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .n-tc2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .n-acc .nm {
+    font-size: 41px;
+  }
+  .svp .n-acc .on .nm {
+    font-size: 47px;
+  }
+  .svp .n-way .ig .ln {
+    width: auto;
+    max-width: 100%;
+  }
+  .svp .k3-gd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-gd .tb button {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .k3-gd .no {
+    font-size: 68px;
+  }
+  .svp .k3-gd .sz li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .k3-us {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .k3-sg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .k3-dv {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .k3-hw > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-wu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .k3-kt .fl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .d4-run {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .d4-live {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .d4 .n-plat .tabs button {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .d4-wire .cols,
+  .svp .d4-wire .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .d4-wire .to {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .d4-lc .big {
+    font-size: 130px;
+  }
+  .svp .d4-lc .tp {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .d4-lc .big {
+    font-size: 158px;
+  }
+  .svp .d4-aft .ho .own {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .d4-aft .ho .kg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .d4-aft .cr .it {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .e5-rc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .e5-pt .rw {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .e5-sy {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .s6-ly .ba {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .s6-sc ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .s6-sc .nb {
+    font-size: 83px;
+  }
+  .svp .s6-rp ol li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .s6-wf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .s6-ly .ba {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .svp .n-w {
+    margin-inline: 20px;
+  }
+  .svp .n-h1 {
+    font-size: 49px;
+  }
+  .svp .n-h2 {
+    font-size: 34px;
+  }
+  .svp .n-hd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-num {
+    font-size: 58px;
+  }
+  .svp .n-plat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-plat .tabs button {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-plat .pn h3 {
+    font-size: 32px;
+  }
+  .svp .n-plat .pn dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-work2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-rel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-shx .n-h1 {
+    font-size: 65px;
+  }
+  .svp .n-shx .rw {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-stg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-stg .au li,
+  .svp .n-stg .gl li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-stg .ms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-stg .pt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-way {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-way h3 {
+    font-size: 26px;
+  }
+  .svp .n-pd2 .rl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-pd2 .cs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-pd2 h3 {
+    font-size: 24px;
+  }
+  .svp .n-tc2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-tc2 h3 {
+    font-size: 26px;
+  }
+  .svp .n-tc2 .dk h3 {
+    font-size: 32px;
+  }
+  .svp .n-tc2 .pf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-tc2 h3,
+  .svp .n-tc2 .dk h3 {
+    font-size: 27px;
+  }
+  .svp .n-acc .nm {
+    font-size: 31px;
+  }
+  .svp .n-acc .on .nm {
+    font-size: 36px;
+  }
+  .svp .n-acc .on .ti b {
+    font-size: 29px;
+  }
+  .svp .n-way .ig li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-gd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-gd .tb button {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-gd .sp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-gd .no {
+    font-size: 52px;
+  }
+  .svp .k3-gd .lp b {
+    font-size: 29px;
+  }
+  .svp .k3-gd .sz li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-gd .mu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-us {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-us .tg p {
+    font-size: 25px;
+  }
+  .svp .k3-sg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-dv {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-hw {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-hw > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-wu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-kt .fl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-run {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-live {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4 .n-plat .tabs button {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-wire .cols,
+  .svp .d4-wire .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-wire .to {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-aft {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-aft h3 {
+    font-size: 27px;
+  }
+  .svp .d4-aft .cr .it {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-lc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-lc .big {
+    font-size: 99px;
+  }
+  .svp .d4-lc .gr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-lc .tp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-lc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-lc .nn {
+    font-size: 24px;
+  }
+  .svp .d4-lc .big {
+    font-size: 120px;
+  }
+  .svp .d4-lc h3 {
+    font-size: 25px;
+  }
+  .svp .d4-aft h3 {
+    font-size: 26px;
+  }
+  .svp .d4-aft .ho .own {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-aft .ho .kg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .d4-aft .cr .it {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .e5-rc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .e5-pt .rw {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .e5-hw {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .e5-hw .tk li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .e5-hw .to h3 {
+    font-size: 25px;
+  }
+  .svp .e5-sy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .e5-sy .or h3 {
+    font-size: 24px;
+  }
+  .svp .s6-lt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .s6-lt h3 {
+    font-size: 27px;
+  }
+  .svp .s6-ly .ba {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .s6-ly .nm h3 {
+    font-size: 24px;
+  }
+  .svp .s6-ly li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .s6-sc ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .s6-sc .nb {
+    font-size: 63px;
+  }
+  .svp .s6-sc .bk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .s6-rp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .s6-rp .tl h3 {
+    font-size: 24px;
+  }
+  .svp .s6-rp ol li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .s6-pm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .s6-pm h3 {
+    font-size: 27px;
+  }
+  .svp .s6-wf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .s6-wf .gs h3 {
+    font-size: 24px;
+  }
+  .svp .s6-ly .ba {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Checked by hand: the brand page's sample-application mosaic (twelve columns of spanned tiles with fixed rows)
+   becomes a two-column mosaic on a tablet and a single column on a phone, each tile its own height; the logo
+   patterns, swatch strips and the deliverables' previews keep their columns at every size. */
+@media (max-width: 1023px) {
+  .svp .k3-us:not(#nx) {
+    grid-template-rows: none;
+    grid-auto-rows: 240px;
+  }
+  .svp .k3-us:not(#nx) > * {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .svp .k3-us:not(#nx) > :first-child {
+    grid-column: 1 / -1;
+    grid-row: span 2;
+  }
+}
+@media (max-width: 640px) {
+  .svp .k3-us:not(#nx) {
+    grid-auto-rows: auto;
+  }
+  .svp .k3-us:not(#nx) > * {
+    min-height: 220px;
+  }
+  .svp .k3-us:not(#nx) > :first-child {
+    grid-row: auto;
+    min-height: 320px;
+  }
+}
