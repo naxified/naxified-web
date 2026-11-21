@@ -11,7 +11,8 @@ test.describe("About", () => {
     for (const id of ["about", "mission", "team", "services", "clients", "reviews", "start"]) {
       await expect(page.locator(`#${id}`)).toBeAttached();
     }
-    await expect(page.getByRole("link", { name: "See Our Work" }).first()).toHaveAttribute("href", "/projects");
+    // the banner has no buttons or review proof (asked by the client)
+    await expect(page.locator(".p-hero .p-acts")).toHaveCount(0);
   });
 
   test("lists the nine team members in order", async ({ page }) => {

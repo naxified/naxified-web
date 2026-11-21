@@ -91,10 +91,6 @@
   .ab .xa-who dd {
     font-size: 64px;
   }
-  .ab .xa-reel figure {
-    width: 420px;
-    height: 280px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -141,10 +137,6 @@
   }
   .ab .xa-mp .cl b {
     font-size: 18px;
-  }
-  .ab .xa-reel figure {
-    width: 300px;
-    height: 200px;
   }
   /* the studio's label sits to the left of its pin, inside the map */
   .ab .xa-pn .hl {
