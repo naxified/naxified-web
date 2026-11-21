@@ -1,9 +1,5 @@
 /* The artboard is desktop only (1440px); the smaller layouts are ours, at the Home breakpoints. */
 @media (max-width: 1180px) {
-  .cs .p-split {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 24px;
-  }
   .cs .p-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 8px;
