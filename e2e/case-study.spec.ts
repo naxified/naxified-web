@@ -26,7 +26,16 @@ test.describe("Case study", () => {
     const other = page.locator('.gd-b[data-k="1"] .gd-pn');
     const own = page.locator('.gd-b[data-k="3"] .gd-pn');
     const opacity = (pin: typeof own) => pin.evaluate((el) => Number(getComputedStyle(el).opacity));
-    await page.locator('.gd-i[data-k="3"]').hover();
+    // the sections above settle their height (content-visibility) once scrolled past, so bring the decision
+    // into view until it stops moving before resting the mouse on it
+    const item = page.locator('.gd-i[data-k="3"]');
+    await expect(async () => {
+      await item.scrollIntoViewIfNeeded();
+      const before = (await item.boundingBox())!.y;
+      await page.waitForTimeout(300);
+      expect((await item.boundingBox())!.y).toBe(before);
+    }).toPass();
+    await item.hover();
     await expect.poll(() => opacity(other)).toBeLessThan(0.5);
     expect(await opacity(own)).toBeGreaterThan(0.5);
     // the decisions are in the tab order, and focus lights them the same way
