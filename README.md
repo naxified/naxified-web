@@ -35,7 +35,7 @@ CI runs the first line plus the build on every push to `main` and every pull req
 
 ## Deploy (VPS with Coolify)
 
-The `Dockerfile` builds the standalone server. In Coolify: new resource, this GitHub repository, build pack **Dockerfile**, port **3000**, environment `SITE_URL=https://naxified.com` and `SANITY_REVALIDATE_SECRET`. The container health check calls `/api/health`. Put Cloudflare in front for the CDN.
+The `Dockerfile` builds the standalone server. In Coolify: new resource, this GitHub repository, build pack **Dockerfile**, port **3000**, environment `SITE_URL=https://naxified.com`, `SANITY_REVALIDATE_SECRET` and, for the contact form, `RESEND_API_KEY` (with `CONTACT_TO` and `CONTACT_FROM` if they differ from the defaults in `.env.example`). The container health check calls `/api/health`. Put Cloudflare in front for the CDN.
 
 ## Automatic redeploy (staging)
 

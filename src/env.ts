@@ -12,6 +12,11 @@ const schema = z.object({
   // Shared with the Sanity webhook that tells the site to refresh after a publish. Without it the
   // revalidation route refuses every call and content refreshes on the hourly timer only.
   SANITY_REVALIDATE_SECRET: z.string().min(16).optional(),
+  // The contact form's email, sent through Resend. Without the key the form cannot send and offers WhatsApp
+  // instead. The sender must be on a domain verified in Resend.
+  RESEND_API_KEY: z.string().min(10).optional(),
+  CONTACT_TO: z.email(),
+  CONTACT_FROM: z.string().min(3),
 });
 
 export type Env = z.infer<typeof schema>;
@@ -29,6 +34,9 @@ export const getEnv = (): Env => {
     SANITY_PROJECT_ID: process.env.SANITY_PROJECT_ID ?? "bvprc5dk",
     SANITY_DATASET: process.env.SANITY_DATASET ?? "production",
     SANITY_REVALIDATE_SECRET: process.env.SANITY_REVALIDATE_SECRET || undefined,
+    RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
+    CONTACT_TO: process.env.CONTACT_TO || "hello@naxified.com",
+    CONTACT_FROM: process.env.CONTACT_FROM || "Naxified Website <website@naxified.com>",
   });
   return cached;
 };
