@@ -18,7 +18,9 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF first (smallest), WebP for browsers without it. Photos are the heaviest thing on the page.
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 85],
+    // One quality for every image (client rule: keep images sharp): a quality prop, or none (75), is served
+    // at the closest allowed value, so every photo goes out at 85.
+    qualities: [85],
     // The design is laid out at 1440px: serve that width (and its 2x) instead of jumping to 1920/2048.
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048, 2880, 3840],
     // Mid-size cards (430-600px) would otherwise round up to the 640px device size.
