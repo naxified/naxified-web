@@ -38,29 +38,55 @@ test.describe("About", () => {
   test("lists the nine team members in order", async ({ page }) => {
     const members = page.getByRole("list", { name: "Naxified team" }).getByRole("listitem");
     await expect(members).toHaveCount(9);
-    await expect(page.locator('.xt-tm .m[data-n="1"]')).toContainText("Habibullah Mahmud");
+    await expect(page.locator(".xt-tm .m").first()).toContainText("Habibullah Mahmud");
     await expect(page.locator(".xt-tm .no").filter({ hasText: "09" })).toHaveCount(9);
   });
 
-  test("deals the team from a fan into the grid, one card at a time, as the page scrolls", async ({ page }) => {
+  test("brings the team cards in as they scroll into view", async ({ page }) => {
+    const card = page.locator(".xt-tm .m").last();
+    await expect(page.locator("#team")).toHaveClass(/js/);
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toHaveClass(/\bin\b/);
+  });
+
+  test("opens one service row at a time, under the pointer or on a press", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    const grid = page.locator(".xt-r");
-    await expect(grid).toHaveClass(/live/);
-    await settle(grid, "start");
-    const top = await grid.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-    const placed = () =>
-      page.locator(".xt-r .m").evaluateAll((cards) => cards.filter((card) => card.style.transform.startsWith("translate(0px, 0px) rotate(0deg)")).length);
-    // the grid's top just past the middle of the screen: all nine still in the fan
-    await page.evaluate((y) => window.scrollTo({ top: y - 500, behavior: "instant" }), top);
-    await expect.poll(placed).toBe(0);
-    // further down, the first cards have settled into their places
-    await page.evaluate((y) => window.scrollTo({ top: y + 900, behavior: "instant" }), top);
-    await expect.poll(placed).toBeGreaterThanOrEqual(3);
-    await expect.poll(placed).toBeLessThan(9);
-    // with the grid's bottom on screen, the whole team stands in it together
-    const height = await grid.evaluate((el) => (el as HTMLElement).offsetHeight);
-    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + height - 800);
-    await expect.poll(placed).toBe(9);
+    const heads = page.locator(".xr-h");
+    await expect(heads).toHaveCount(3);
+    await expect(heads.nth(0)).toHaveAttribute("aria-expanded", "true");
+    await expect(heads.nth(1)).toHaveAttribute("aria-expanded", "false");
+    // the page scrolling under a still mouse opens nothing; the mouse resting on the second row opens it and
+    // closes the first
+    await settle(heads.nth(1));
+    const box = (await heads.nth(1).boundingBox())!;
+    await page.mouse.move(box.x + 200, box.y + box.height / 2);
+    await page.mouse.move(box.x + 220, box.y + box.height / 2);
+    await expect(heads.nth(1)).toHaveAttribute("aria-expanded", "true");
+    await expect(heads.nth(0)).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("#xr-p1").getByRole("link", { name: /Website Development/ })).toBeVisible();
+    // and the keyboard opens a row too
+    await heads.nth(2).focus();
+    await page.keyboard.press("Enter");
+    await expect(heads.nth(2)).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("shows the recent work one project at a time as the page scrolls, naming each one's category", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const reel = page.locator(".xp-rl");
+    await expect(reel).toHaveClass(/live/);
+    await settle(reel, "start");
+    const top = await reel.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    const travel = await reel.evaluate((el) => (el as HTMLElement).offsetHeight - window.innerHeight);
+    const front = () => page.locator(".xp-n b.on");
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + travel * 0.15);
+    await expect(front()).toHaveText("Accounting");
+    await expect(page.locator(".xp-cp > div.on")).toContainText("GPA LLP");
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + travel * 0.9);
+    await expect(front()).toHaveText("Pet Care");
+    // one project at a time
+    await expect.poll(() => page.locator(".xp-c").evaluateAll((cards) => cards.filter((card) => Number(card.style.opacity) > 0.5).length)).toBe(1);
+    // every project in the reel links to its case study
+    await expect(page.getByRole("list", { name: "Recent work" }).getByRole("listitem")).toHaveCount(4);
   });
 
   test("lights the statement's words as it is read, and brings the mission words in", async ({ page }) => {

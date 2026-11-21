@@ -128,29 +128,6 @@ export function readProgress(top: number, height: number, viewportHeight: number
   return clamp((start - top) / Math.max(1, start - end));
 }
 
-// About team fan: how far the team has been dealt from the fan into the grid, 0 while the grid's top is still
-// below the middle of the viewport and 1 once its bottom has come up to 95% of it.
-export function dealProgress(gridTop: number, gridHeight: number, viewportHeight: number): number {
-  const start = viewportHeight * 0.55;
-  const end = viewportHeight * 0.95 - gridHeight;
-  return clamp((start - gridTop) / Math.max(1, start - end));
-}
-
-// About team fan: how far card `index` has travelled from the fan to its place in the grid (0 to 1, easing out),
-// the cards leaving the fan one after another as `progress` runs from 0 to 1.
-export function dealt(progress: number, index: number, count: number): number {
-  const t = clamp(progress * count - index);
-  return 1 - (1 - t) ** 3;
-}
-
-// About team fan: where card `index` sits in the fan, relative to the fan's centre: spread out to both sides,
-// each turned a little further and sitting a little lower towards the edges, like a hand of cards. `spread`
-// narrows the fan on a small screen.
-export function fanPose(index: number, count: number, spread = 1): { x: number; y: number; rotate: number } {
-  const offset = index - (count - 1) / 2;
-  return { x: offset * 46 * spread, y: Math.abs(offset) * 9, rotate: offset * 6 };
-}
-
 // About promises: how far the light has run along the line, 0 while the line is 85% down the viewport and 1 once
 // it has risen to 45% of it (for an upright line, once its bottom has).
 export function lineScroll(top: number, height: number, viewportHeight: number): number {
@@ -163,4 +140,14 @@ export function lineProgress(progress: number, count: number): { fill: number; l
   const fill = clamp(progress);
   const step = count > 1 ? 1 / (count - 1) : 1;
   return { fill, lit: progress <= 0 ? 0 : Math.min(count, Math.floor(fill / step + 1e-9) + 1) };
+}
+
+// About project reel: how far the screens have come in from the right (0 to 1, over the first eighth of the
+// pinned stretch), and which project is in front, from 0 to count - 1, over the rest, the last tenth holding the
+// last one.
+export function reelProgress(progress: number, count: number): { enter: number; position: number } {
+  const p = clamp(progress);
+  const enter = clamp(p / 0.12);
+  const eased = 1 - (1 - enter) ** 3;
+  return { enter: eased, position: clamp((p - 0.12) / 0.78) * Math.max(0, count - 1) };
 }

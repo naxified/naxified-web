@@ -1,0 +1,18 @@
+import { PROJECTS, type Project, type ProjectFolderId } from "@/content/projects/projects";
+
+// The recent work the About page's reel shows, in its order: four projects, each a different kind of business
+// (asked by the client).
+const REEL_IDS = ["gpa", "agg", "grace", "fluffy"];
+
+export const REEL_PROJECTS: Project[] = REEL_IDS.map((id) => PROJECTS.find((project) => project.id === id)).filter((project): project is Project =>
+  Boolean(project),
+);
+
+// The kind of business each folder holds, as the reel names it in large type beside the project in front.
+export const REEL_CATEGORY: Record<ProjectFolderId, string> = {
+  professional: "Accounting",
+  staffing: "Staffing",
+  healthcare: "Dental",
+  travel: "Travel",
+  pet: "Pet Care",
+};
