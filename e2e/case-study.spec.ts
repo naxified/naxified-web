@@ -75,6 +75,24 @@ test.describe("Case study", () => {
     await expect(section).toHaveClass(/hold/);
   });
 
+  test("waits for the visitor to arrive at the section before it starts", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/projects/gpa-llp");
+    await page.mouse.move(2, 2);
+    const screen = page.locator(".gd-sc");
+    // only the window's top edge on screen: the artboard stays blank
+    await screen.evaluate((el) => {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top - window.innerHeight + 160, behavior: "instant" });
+    });
+    await page.waitForTimeout(1500);
+    await expect(page.locator(".gd-ly.in")).toHaveCount(0);
+    await expect(page.locator(".gd-cur b")).toHaveText("Naxified");
+    // the window in view: the cursor gets to work
+    await screen.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(page.locator(".gd-ly.in").first()).toBeAttached({ timeout: 5000 });
+  });
+
   test("finishes at once when the visitor points at it mid-build", async ({ page }) => {
     await page.goto("/projects/gpa-llp");
     await page.mouse.move(2, 2);
