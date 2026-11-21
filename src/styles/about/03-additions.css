@@ -503,66 +503,290 @@
   }
 }
 
-/* The team's cards (asked by the client): the card keeps the canvas's notched white panel, but the panel is
-   frosted white glass over the photo, which now runs the card's full height so the blur has the photo to show.
-   The tab and the body are one element clipped to the notched shape, so the glass has no seam where they
-   meet. */
-.xt-tm .m img {
-  height: 100%;
+/* The team as a pinned slider (asked by the client, in place of the canvas's two columns of cards): the heading
+   over a row of portraits, each a full-bleed photo with its number, department and name on it. TeamSlider adds
+   .live: the stretch pins and the row slides from right to left, the middle card full size and clear, the rest
+   smaller and faded (--f, 0 to 1). Without it the row scrolls sideways. */
+.xt-tm:not(#nx) {
+  padding: 120px 0 0;
 }
-.xt-tm .m .tb {
+.xs-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 64px;
+}
+.xs-hd .xa-h2 {
+  margin-top: 22px;
+}
+.xs-ld {
+  max-width: 420px;
+}
+.xs-ld p {
+  margin: 0;
+  font: 400 18px/1.65 var(--sans);
+  color: #4a5f57;
+  text-wrap: pretty;
+}
+.xs-ld .btn {
+  margin-top: 24px;
+}
+.xs-tr {
+  --ch: 500px;
+  display: flex;
+  gap: 24px;
+  margin-top: 56px;
+  padding: 0 max(24px, calc(50% - 640px)) 40px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.xs-c {
+  --f: 0;
+  position: relative;
+  flex: none;
+  width: calc(var(--ch) * 0.74);
+  height: var(--ch);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0a0f0d;
+  scroll-snap-align: center;
+  box-shadow: 0 40px 70px -40px rgba(11, 61, 46, 0.55);
+  cursor: pointer;
+}
+.xs-c img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  user-select: none;
+}
+/* the photo darkens towards the bottom so the name reads; faded cards also dim as a whole */
+.xs-c::before,
+.xs-c::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.xs-c::before {
+  background: linear-gradient(180deg, rgba(5, 12, 9, 0.35) 0%, rgba(5, 12, 9, 0) 22%, rgba(5, 12, 9, 0) 52%, rgba(5, 12, 9, 0.85) 100%);
+}
+.xs-c::after {
+  background: #f4f8f6;
+  opacity: calc(var(--f) * 0.55);
+}
+.xs-c .no {
+  position: absolute;
+  left: 24px;
+  top: 22px;
+  z-index: 1;
+  font: 600 15px/1 var(--sans);
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.xs-c .dc {
+  position: absolute;
+  right: 20px;
+  top: 16px;
+  z-index: 1;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font: 600 12px/1 var(--sans);
+  color: #fff;
+}
+.xs-c .dc::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5fd99e;
+}
+.xs-c .cp {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1;
+  opacity: calc(1 - var(--f) * 1.6);
+  transform: translateY(calc(var(--f) * 16px));
+}
+.xs-c h3 {
+  margin: 0;
+  font: 600 26px/1.15 var(--sans);
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.xs-c p {
+  margin: 8px 0 0;
+  font: 400 15px/1.4 var(--sans);
+  color: rgba(255, 255, 255, 0.78);
+}
+.xs-ft {
   display: none;
 }
-.xt-tm .m .bd {
-  height: 166px;
-  border-radius: 0;
-  background: rgba(255, 255, 255, 0.92);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-  /* the notched shape, drawn as one outline (a clip, unlike a mask, also cuts the frosted blur): the tab with its
-     rounded corners, the curve down to the body, and the body's rounded corner */
-  clip-path: polygon(
-    0px 166px,
-    0px 22px,
-    0.75px 16.31px,
-    2.95px 11px,
-    6.44px 6.44px,
-    11px 2.95px,
-    16.31px 0.75px,
-    22px 0px,
-    calc(100% - 118px) 0px,
-    calc(100% - 113.29px) 0.51px,
-    calc(100% - 108.8px) 2.02px,
-    calc(100% - 104.73px) 4.45px,
-    calc(100% - 101.28px) 7.7px,
-    calc(100% - 98.61px) 11.61px,
-    calc(100% - 96.83px) 16px,
-    calc(100% - 96px) 16px,
-    calc(100% - 95.25px) 21.69px,
-    calc(100% - 93.05px) 27px,
-    calc(100% - 89.56px) 31.56px,
-    calc(100% - 85px) 35.05px,
-    calc(100% - 79.69px) 37.25px,
-    calc(100% - 74px) 38px,
-    calc(100% - 22px) 38px,
-    calc(100% - 16.31px) 38.75px,
-    calc(100% - 11px) 40.95px,
-    calc(100% - 6.44px) 44.44px,
-    calc(100% - 2.95px) 49px,
-    calc(100% - 0.75px) 54.31px,
-    100% 60px,
-    100% 166px
-  );
+.xs.live {
+  height: calc(100vh + 8 * 42vh);
+}
+.xs.live .xs-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding-top: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.xs.live .xs-tr {
+  --ch: min(500px, calc(100svh - 400px));
+  position: relative;
+  display: block;
+  height: var(--ch);
+  margin-top: 40px;
+  padding: 0;
+  overflow: visible;
+}
+.xs.live .xs-c {
+  position: absolute;
+  left: calc(50% - var(--ch) * 0.37);
+  top: 0;
+  will-change: transform;
+  transform-origin: 50% 60%;
+}
+.xs.live .xs-ft {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: 36px;
+}
+.xs-ct {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex: none;
+  font: 600 22px/1 var(--sans);
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+.xs-ct small {
+  font: 500 14px/1 var(--sans);
+  color: #7d8f88;
+}
+.xs-ct span {
+  margin-left: 14px;
+  min-width: 190px;
+  font: 500 15px/1 var(--sans);
+  color: #4a5f57;
+}
+.xs-bar {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(11, 61, 46, 0.12);
+  overflow: hidden;
+}
+.xs-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--emerald);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
 }
 
-/* The team dealt from a deck into its two columns (asked by the client): TeamDeck adds .live and writes each
-   card's offset from its place. */
-.xt-tm .xt-r:not(#nx) {
-  position: relative;
+/* The glass mark (a trial the client asked for, after Musemind's glass logo; remove this block, MarkTilt and
+   the shine in Mission.tsx to go back): each piece of the mark is a pane of glass with the photo inside, a
+   rim that shifts through the colours of a prism, a soft light from the top, and a gleam that sweeps across
+   now and then. The mark drifts on its own and leans towards the pointer (MarkTilt writes --tx and --ty). */
+.xm-df {
+  position: absolute;
 }
-.xt-tm .xt-r.live .m {
-  will-change: transform;
-  box-shadow:
-    inset 0 0 0 1px rgba(11, 61, 46, 0.07),
-    0 30px 60px -30px rgba(11, 61, 46, 0.4);
+.xm-mk {
+  --tx: 0deg;
+  --ty: 0deg;
+  perspective: 1400px;
+}
+.xm-fl {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tx)) rotateY(var(--ty));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: xm-drift 9s ease-in-out infinite alternate;
+  filter: drop-shadow(0 30px 50px rgba(95, 217, 158, 0.16));
+}
+.xm-mk.held .xm-fl {
+  animation-play-state: paused;
+}
+@keyframes xm-drift {
+  0% {
+    translate: 0 -6px;
+    rotate: -1.2deg;
+  }
+  100% {
+    translate: 0 8px;
+    rotate: 1.2deg;
+  }
+}
+/* light from the top, and the gleam sweeping across, one pane after another */
+.xm-pc::before,
+.xm-pc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.xm-pc::before {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 28%, rgba(255, 255, 255, 0) 55%, rgba(158, 201, 255, 0.12) 100%);
+  mix-blend-mode: screen;
+}
+.xm-pc::after {
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 236, 196, 0.25) 52%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  mix-blend-mode: screen;
+  animation: xm-gleam 6.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--k) * 0.18s);
+}
+@keyframes xm-gleam {
+  0%,
+  55% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+/* the prism rim: half of each stroke falls inside the pane, the rest is clipped away */
+.xm-pc .eg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.xm-pc .eg polygon {
+  fill: none;
+  stroke: url(#xm-iri);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
+}
+@media (prefers-reduced-motion: reduce) {
+  .xm-fl,
+  .xm-pc::after {
+    animation: none;
+  }
 }
