@@ -114,14 +114,10 @@
   max-width: none;
   display: block;
 }
-/* the backdrop goes in first as the photo alone: blurred, so the words baked into the screenshot only arrive
-   with their own pieces */
+/* the backdrop goes in first: the photo alone, every word and button taken out of the screenshot, so each
+   arrives only with its own piece (asked by the client: no blur) */
 .gd-ly.bg {
   border-radius: 0;
-}
-.gd-ly.bg img {
-  filter: blur(14px) saturate(0.9);
-  scale: 1.08;
 }
 /* the cursor: a Glow arrow with its name, like a collaborator in a design tool */
 .gd-cur {

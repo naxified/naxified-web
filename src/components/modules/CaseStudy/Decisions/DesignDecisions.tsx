@@ -59,7 +59,13 @@ export function DesignDecisions({ study }: { study: CaseStudy }) {
                   data-name={layer.name}
                   style={boxOnStage(layer.rect, decisions.screenWidth, decisions.viewHeight)}
                 >
-                  <Image src={decisions.screen} alt="" sizes={SCREEN_SIZES} style={{ ...cropInBox(layer.rect, decisions.screenWidth), height: "auto" }} />
+                  {/* the backdrop is the photo alone; every other piece is that part of the finished screen */}
+                  <Image
+                    src={i === 0 ? decisions.backdrop : decisions.screen}
+                    alt=""
+                    sizes={SCREEN_SIZES}
+                    style={{ ...cropInBox(layer.rect, decisions.screenWidth), height: "auto" }}
+                  />
                 </span>
               ))}
             </span>
