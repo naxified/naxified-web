@@ -93,12 +93,27 @@ test.describe("Case study", () => {
     await expect(page.locator(".gd-ly.in").first()).toBeAttached({ timeout: 5000 });
   });
 
-  test("finishes at once when the visitor points at it mid-build", async ({ page }) => {
+  test("keeps building when the page scrolls under a resting mouse", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/projects/gpa-llp");
+    // the mouse rests mid-screen while the section scrolls up under it
+    await page.mouse.move(720, 450);
+    await page.locator(".gd-sc").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.waitForTimeout(2500);
+    await expect(page.locator(".gd")).not.toHaveClass(/built/);
+    await expect(page.locator(".gd")).not.toHaveClass(/hold/);
+    expect(await page.locator(".gd-ly.in").count()).toBeGreaterThan(0);
+  });
+
+  test("pauses when the mouse moves over the screen and finishes for the decision cards", async ({ page }) => {
     await page.goto("/projects/gpa-llp");
     await page.mouse.move(2, 2);
-    await page.locator(".gd-st").evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await page.locator(".gd-sc").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
     await expect(page.locator(".gd-ly.in").first()).toBeAttached({ timeout: 5000 });
     await page.locator(".gd-sc").hover();
+    await expect(page.locator(".gd")).toHaveClass(/hold/);
+    await expect(page.locator(".gd")).not.toHaveClass(/built/);
+    await page.locator('.gd-i[data-k="1"]').hover();
     await expect(page.locator(".gd")).toHaveClass(/built/);
     await expect(page.locator(".gd-ly:not(.in)")).toHaveCount(0);
   });
