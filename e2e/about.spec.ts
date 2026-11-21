@@ -38,29 +38,37 @@ test.describe("About", () => {
   test("lists the nine team members in order", async ({ page }) => {
     const members = page.getByRole("list", { name: "Naxified team" }).getByRole("listitem");
     await expect(members).toHaveCount(9);
-    await expect(page.locator('.xt-tm .m[data-n="1"]')).toContainText("Habibullah Mahmud");
-    await expect(page.locator(".xt-tm .no").filter({ hasText: "09" })).toHaveCount(9);
+    await expect(page.locator(".xs-c").first()).toContainText("Habibullah Mahmud");
+    await expect(page.locator(".xs-c").last()).toContainText("Sharmin Akter");
   });
 
-  test("deals the team from a deck into its columns, one card at a time, as the page scrolls", async ({ page }) => {
+  test("slides the team across as the page scrolls, the middle card counted", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    const grid = page.locator(".xt-r");
-    await expect(grid).toHaveClass(/live/);
-    await settle(grid, "start");
-    const top = await grid.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-    const placed = () =>
-      page.locator(".xt-r .m").evaluateAll((cards) => cards.filter((card) => card.style.transform.startsWith("translate(0px, 0px) scale(1)")).length);
-    // the grid's top just past the middle of the screen: all nine still in the deck
-    await page.evaluate((y) => window.scrollTo({ top: y - 500, behavior: "instant" }), top);
-    await expect.poll(placed).toBe(0);
-    // further down, the first cards have settled into their places
-    await page.evaluate((y) => window.scrollTo({ top: y + 900, behavior: "instant" }), top);
-    await expect.poll(placed).toBeGreaterThanOrEqual(3);
-    await expect.poll(placed).toBeLessThan(9);
-    // with the grid's bottom on screen, the whole team stands in it together
-    const height = await grid.evaluate((el) => (el as HTMLElement).offsetHeight);
-    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + height - 800);
-    await expect.poll(placed).toBe(9);
+    const story = page.locator(".xs");
+    await expect(story).toHaveClass(/live/);
+    await settle(story, "start");
+    const top = await story.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    const counter = page.locator(".xs-ct b");
+    const middleX = (n: number) =>
+      page
+        .locator(".xs-c")
+        .nth(n)
+        .evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          return box.left + box.width / 2;
+        });
+    // pinned at its start: the first card in the middle
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+    await expect(counter).toHaveText("01");
+    expect(Math.abs((await middleX(0)) - 720)).toBeLessThan(40);
+    // further down, the row has slid left and the fifth card is in the middle
+    const travel = await story.evaluate((el) => (el as HTMLElement).offsetHeight - window.innerHeight);
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + travel * 0.45);
+    await expect(counter).toHaveText("05");
+    expect(Math.abs((await middleX(4)) - 720)).toBeLessThan(40);
+    // at the end, the last one
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + travel);
+    await expect(counter).toHaveText("09");
   });
 
   test("lights the statement's words as it is read, and brings the mission words in", async ({ page }) => {
