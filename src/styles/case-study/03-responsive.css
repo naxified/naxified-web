@@ -1,0 +1,66 @@
+/* The artboard is desktop only (1440px); the smaller layouts are ours, at the Home breakpoints. */
+@media (max-width: 1180px) {
+  .cs .p-split {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px;
+  }
+  .cs .p-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+  .cs .gd-ls {
+    gap: 28px;
+  }
+  .cs .p-tall {
+    height: 620px;
+  }
+  .cs .p-phone {
+    max-width: 300px;
+  }
+}
+@media (max-width: 1023px) {
+  .cs .gd-ls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs .gd-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .cs .p-two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+  .cs .p-band {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 44px 36px;
+  }
+}
+@media (max-width: 640px) {
+  .cs .p-wide {
+    margin-top: 44px;
+    border-radius: 24px;
+  }
+  .cs .gd-st {
+    padding: 14px;
+    border-radius: 26px;
+  }
+  /* on a phone the boxes are too small for their labels and sizes */
+  .cs .gd-pn,
+  .cs .gd-sz {
+    display: none;
+  }
+  .cs .p-tall {
+    height: 460px;
+  }
+  .cs .p-phone {
+    margin: 0 auto;
+  }
+  .cs .p-band {
+    padding: 36px 24px;
+    border-radius: 28px;
+  }
+  .cs .p-band h3 {
+    font-size: 32px;
+  }
+}
