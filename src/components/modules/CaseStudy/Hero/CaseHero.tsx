@@ -5,10 +5,17 @@ import type { CaseStudy } from "@/content/projects/caseStudies";
 import { ROUTES } from "@/lib/routes";
 
 // 1 Hero: the Projects page's banner (asked by the client), with the case study's own heading and summary and
-// the project facts under the review proof, which makes it a little taller.
+// the project facts under them; no buttons or review proof here (asked by the client).
 export function CaseHero({ study }: { study: CaseStudy }) {
   return (
-    <PageHero crumb={study.name} trail={[{ name: "Projects", href: ROUTES.projects }]} title={study.title} accent={study.accent} lead={study.lead}>
+    <PageHero
+      crumb={study.name}
+      trail={[{ name: "Projects", href: ROUTES.projects }]}
+      title={study.title}
+      accent={study.accent}
+      lead={study.lead}
+      actions={false}
+    >
       <dl className="p-facts" style={{ "--n": study.facts.length } as CSSProperties}>
         {study.facts.map((fact) => (
           <div key={fact.label}>

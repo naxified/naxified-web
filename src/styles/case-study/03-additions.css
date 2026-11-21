@@ -36,3 +36,22 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* The banner has no buttons or review proof (asked by the client), so it gets more room above and below, and
+   stays a little taller than the Projects banner, as the client asked. */
+.cs .p-hero:not(#nx) {
+  padding-top: 196px;
+  padding-bottom: 150px;
+}
+.cs .p-hero .p-facts {
+  margin-top: 72px;
+}
+@media (max-width: 760px) {
+  .cs .p-hero:not(#nx) {
+    padding-top: 140px;
+    padding-bottom: 96px;
+  }
+  .cs .p-hero .p-facts {
+    margin-top: 48px;
+  }
+}
