@@ -49,6 +49,24 @@ test.describe("About", () => {
     await expect(card).toHaveClass(/\bin\b/);
   });
 
+  test("opens one service row at a time, under the pointer or on a press", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const heads = page.locator(".xr-h");
+    await expect(heads).toHaveCount(3);
+    await expect(heads.nth(0)).toHaveAttribute("aria-expanded", "true");
+    await expect(heads.nth(1)).toHaveAttribute("aria-expanded", "false");
+    // the pointer on the second row opens it and closes the first
+    await settle(heads.nth(1));
+    await heads.nth(1).hover();
+    await expect(heads.nth(1)).toHaveAttribute("aria-expanded", "true");
+    await expect(heads.nth(0)).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("#xr-p1").getByRole("link", { name: /Website Development/ })).toBeVisible();
+    // and the keyboard opens a row too
+    await heads.nth(2).focus();
+    await page.keyboard.press("Enter");
+    await expect(heads.nth(2)).toHaveAttribute("aria-expanded", "true");
+  });
+
   test("lights the statement's words as it is read, and brings the mission words in", async ({ page }) => {
     const words = page.locator(".xa-rd .w");
     await expect(page.locator(".xa-rd")).toHaveClass(/live/);
