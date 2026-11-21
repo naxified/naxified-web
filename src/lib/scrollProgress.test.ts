@@ -2,9 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   bandOpacity,
   collapseProgress,
-  dealProgress,
-  dealt,
-  deckPose,
   growScale,
   landingProgress,
   lerp,
@@ -17,6 +14,8 @@ import {
   pileOffset,
   pinProgress,
   readProgress,
+  slidePose,
+  slidePosition,
   screenOpacity,
   stackAmount,
   stagePosition,
@@ -261,36 +260,25 @@ describe("readProgress", () => {
   });
 });
 
-describe("dealProgress", () => {
-  it("deals the team as the grid comes up the screen", () => {
-    // viewport 1000, grid 1600 tall: from top 550 to top -650
-    expect(dealProgress(700, 1600, 1000)).toBe(0);
-    expect(dealProgress(550, 1600, 1000)).toBe(0);
-    expect(dealProgress(-50, 1600, 1000)).toBeCloseTo(0.5);
-    expect(dealProgress(-650, 1600, 1000)).toBe(1);
+describe("slidePosition", () => {
+  it("moves through the team, holding the last card at the end", () => {
+    expect(slidePosition(0, 9)).toBe(0);
+    expect(slidePosition(0.45, 9)).toBeCloseTo(4);
+    expect(slidePosition(0.9, 9)).toBe(8);
+    expect(slidePosition(1, 9)).toBe(8);
   });
 });
 
-describe("dealt", () => {
-  it("sends the cards out of the fan one after another", () => {
-    expect(dealt(0, 0, 9)).toBe(0);
-    expect(dealt(1 / 9, 0, 9)).toBeCloseTo(1);
-    expect(dealt(1 / 9, 1, 9)).toBeCloseTo(0);
-    expect(dealt(1.5 / 9, 1, 9)).toBeCloseTo(0.875);
-    expect(dealt(1, 8, 9)).toBe(1);
-  });
-});
-
-describe("deckPose", () => {
-  it("squares the deck up, each card behind a little higher and smaller", () => {
-    expect(deckPose(0)).toEqual({ y: 0, scale: 1, opacity: 1 });
-    expect(deckPose(2)).toEqual({ y: -24, scale: 0.92, opacity: 1 });
-    expect(deckPose(4).y).toBe(-48);
+describe("slidePose", () => {
+  it("draws the middle card full size and clear", () => {
+    expect(slidePose(0)).toEqual({ scale: 1, fade: 0, z: 100 });
   });
 
-  it("hides the cards deep in the deck and treats a dealt card as the top one", () => {
-    expect(deckPose(6).opacity).toBe(0);
-    expect(deckPose(-0.5)).toEqual({ y: 0, scale: 1, opacity: 1 });
+  it("shrinks and fades its neighbours, the farther ones behind", () => {
+    expect(slidePose(1)).toEqual({ scale: 0.78, fade: 0.5, z: 90 });
+    expect(slidePose(-2).fade).toBe(1);
+    expect(slidePose(3).scale).toBeCloseTo(0.78);
+    expect(slidePose(3).z).toBeLessThan(slidePose(1).z);
   });
 });
 

@@ -128,28 +128,18 @@ export function readProgress(top: number, height: number, viewportHeight: number
   return clamp((start - top) / Math.max(1, start - end));
 }
 
-// About team deck: how far the team has been dealt from the deck into its columns, 0 while the grid's top is still
-// below the middle of the viewport and 1 once its bottom has come up to 95% of it.
-export function dealProgress(gridTop: number, gridHeight: number, viewportHeight: number): number {
-  const start = viewportHeight * 0.55;
-  const end = viewportHeight * 0.95 - gridHeight;
-  return clamp((start - gridTop) / Math.max(1, start - end));
+// About team slider: which card is in the middle, from 0 (the first) to count - 1 (the last), as the pinned
+// stretch scrolls, the last tenth holding the last card.
+export function slidePosition(progress: number, count: number): number {
+  return clamp(progress / 0.9) * Math.max(0, count - 1);
 }
 
-// About team deck: how far card `index` has travelled from the deck to its place (0 to 1, easing out),
-// the cards leaving the deck one after another as `progress` runs from 0 to 1.
-export function dealt(progress: number, index: number, count: number): number {
-  const t = clamp(progress * count - index);
-  return 1 - (1 - t) ** 3;
-}
-
-// About team deck: where a card waiting in the deck sits, relative to the deck's place, `depth` cards from the
-// top (0 for the top card, which is the next to be dealt). The deck is squared up like a pack of cards: each
-// card a little higher and smaller than the one in front, so their top edges show, and from the fifth down they
-// hide behind.
-export function deckPose(depth: number): { y: number; scale: number; opacity: number } {
-  const d = Math.max(0, depth);
-  return { y: d === 0 ? 0 : -12 * Math.min(d, 4), scale: 1 - 0.04 * Math.min(d, 4), opacity: d > 5 ? 0 : 1 };
+// About team slider: how a card `offset` places from the middle one is drawn (offset 0 is the middle card):
+// the middle card full size and clear, its neighbours smaller and faded (`fade`, 0 to 1, full two places away),
+// the nearer cards above the farther ones.
+export function slidePose(offset: number): { scale: number; fade: number; z: number } {
+  const d = Math.abs(offset);
+  return { scale: 1 - 0.22 * Math.min(d, 1), fade: Math.min(d, 2) / 2, z: Math.round(100 - d * 10) };
 }
 
 // About promises: how far the light has run along the line, 0 while the line is 85% down the viewport and 1 once
