@@ -262,3 +262,42 @@
     font-size: 18px;
   }
 }
+
+/* the project reel: the line over the screens on a tablet; a plain list on a phone */
+@media (max-width: 1180px) {
+  .ab .xp-st {
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 40px;
+  }
+  .ab .xp-n b {
+    font-size: 150px;
+  }
+  .ab .xp-h {
+    font-size: 22px;
+  }
+}
+@media (max-width: 1023px) {
+  .ab .xp-st {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .ab .xp-rl.live .xp-nm,
+  .ab .xp-rl.live .xp-cp,
+  .ab .xp-rl.live .xp-all {
+    display: none;
+  }
+  .ab .xp-rl.live .xp-tr {
+    --cw: min(340px, calc((100svh - 420px) * 0.7));
+  }
+}
+@media (max-width: 640px) {
+  .ab .xp:not(#nx) {
+    padding: 64px 0;
+  }
+  .ab .xp-tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab .xp-h {
+    font-size: 20px;
+  }
+}

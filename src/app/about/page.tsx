@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProjectReel } from "@/components/modules/About/Reel/ProjectReel";
 import { ClientMap } from "@/components/modules/About/ClientMap/ClientMap";
 import { ClientLogos } from "@/components/modules/About/Clients/ClientLogos";
 import { AboutHero } from "@/components/modules/About/Hero/AboutHero";
@@ -57,6 +58,7 @@ export default function AboutPage() {
         <AboutServices />
         <WhyClients />
         <ClientMap />
+        <ProjectReel />
         <AboutReviews />
         <StartProject />
       </main>

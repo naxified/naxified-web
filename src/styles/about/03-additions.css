@@ -859,3 +859,225 @@
     transition: none;
   }
 }
+
+/* Selected projects (asked by the client, after Outcrowd's about page, with a project number in place of the
+   year), on the white ground: a line about the work and a big number beside the projects' screens. ReelMotion
+   adds .live: the stretch pins, the screens come in from the right and run past one after another, each
+   scrolling through its own homepage (--scroll), the one in front clear (.on) and the rest dimmed (--dim), while
+   the number and the project's name follow it. Without it the projects stand in a list. */
+.xp {
+  background: #fff;
+  padding: 128px 0;
+}
+.xp-st {
+  display: grid;
+  grid-template-columns: 430px minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+}
+.xp-h {
+  margin: 22px 0 0;
+  font: 500 26px/1.35 var(--sans);
+  letter-spacing: -0.016em;
+  color: var(--forest);
+  text-wrap: pretty;
+}
+.xp-h .mu {
+  color: #8aa198;
+}
+.xp-nm,
+.xp-cp {
+  display: none;
+}
+.xp-all {
+  margin-top: 36px;
+}
+.xp-tr {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.xp-sc {
+  display: block;
+  padding: 8px;
+  border-radius: 26px;
+  background: #e4eee8;
+  box-shadow:
+    inset 0 0 0 1px rgba(11, 61, 46, 0.06),
+    0 40px 70px -40px rgba(11, 61, 46, 0.5);
+}
+.xp-bar {
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px 12px;
+}
+.xp-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(11, 61, 46, 0.2);
+}
+.xp-pg {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+}
+.xp-pg img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+}
+.xp-ln {
+  margin: 16px 4px 0;
+}
+.xp-ln span {
+  display: block;
+  font: 500 12px/1.4 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8aa198;
+}
+.xp-ln a {
+  display: inline-block;
+  margin-top: 6px;
+  font: 500 20px/1.3 var(--sans);
+  color: var(--forest);
+  text-decoration: none;
+}
+.xp-ln a:hover,
+.xp-ln a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* the pinned reel */
+.xp:has(.xp-rl.live) {
+  padding: 0;
+}
+.xp-rl.live {
+  height: calc(100vh + 9 * 55vh);
+}
+.xp-rl.live .xp-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-top: 72px;
+}
+.xp-rl.live .xp-st {
+  align-items: center;
+}
+/* the screens that have gone by slide under the text column and fade there */
+.xp-rl.live .xp-l {
+  position: relative;
+  z-index: 2;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background: #fff;
+  box-shadow: 48px 0 40px 8px #fff;
+}
+.xp-rl.live .xp-nm {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 28px;
+}
+.xp-n {
+  display: grid;
+  overflow: hidden;
+}
+.xp-n b {
+  grid-area: 1 / 1;
+  font: 600 200px/0.82 var(--sans);
+  letter-spacing: -0.06em;
+  background: linear-gradient(100deg, #b9c9c2 0%, #0b3d2e 55%, #1f7a5a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 6px;
+  opacity: 0;
+  translate: 0 60%;
+  transition:
+    opacity 0.45s ease,
+    translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.xp-n b.on {
+  opacity: 1;
+  translate: 0 0;
+}
+.xp-nm small {
+  margin-bottom: 18px;
+  font: 500 18px/1 var(--sans);
+  color: #8aa198;
+}
+.xp-rl.live .xp-cp {
+  display: grid;
+  margin-top: 18px;
+}
+.xp-cp > div {
+  grid-area: 1 / 1;
+  opacity: 0;
+  translate: 0 10px;
+  transition:
+    opacity 0.4s ease,
+    translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.xp-cp > div.on {
+  opacity: 1;
+  translate: 0 0;
+}
+.xp-cp span {
+  display: block;
+  font: 500 12px/1.4 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8aa198;
+}
+.xp-cp strong {
+  display: block;
+  margin-top: 6px;
+  font: 500 26px/1.2 var(--sans);
+  letter-spacing: -0.016em;
+  color: var(--forest);
+}
+.xp-rl.live .xp-tr {
+  --cw: min(400px, calc((100svh - 240px) * 0.7));
+  display: block;
+  position: relative;
+  height: calc(var(--cw) / 0.75 + 44px);
+}
+.xp-rl.live .xp-c {
+  --dim: 0;
+  --scroll: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw);
+  will-change: transform;
+}
+.xp-rl.live .xp-sc {
+  scale: calc(1 - var(--dim) * 0.08);
+  transition:
+    opacity 0.3s ease,
+    scale 0.3s ease;
+}
+.xp-rl.live .xp-pg img {
+  translate: 0 calc(var(--scroll) * (-100% + var(--cw) / 0.75 - 16px) * 0.5);
+}
+.xp-rl.live .xp-ln {
+  display: none;
+}
