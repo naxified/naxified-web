@@ -1,4 +1,15 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
+
+// Sections above settle their height (content-visibility) once scrolled past, so scroll a block to the given
+// place in the viewport until it stops moving.
+async function settle(block: Locator, where: ScrollLogicalPosition = "center") {
+  await expect(async () => {
+    await block.evaluate((el, at) => el.scrollIntoView({ block: at, behavior: "instant" }), where);
+    const before = (await block.boundingBox())!.y;
+    await block.page().waitForTimeout(250);
+    expect((await block.boundingBox())!.y).toBe(before);
+  }).toPass();
+}
 
 test.describe("About", () => {
   test.beforeEach(async ({ page }) => {
@@ -22,11 +33,38 @@ test.describe("About", () => {
     await expect(page.locator(".xt-tm .no").filter({ hasText: "09" })).toHaveCount(9);
   });
 
-  test("brings the team cards and the mission words in as they scroll into view", async ({ page }) => {
-    const card = page.locator(".xt-tm .m").last();
-    await expect(page.locator("#team")).toHaveClass(/js/);
-    await card.scrollIntoViewIfNeeded();
-    await expect(card).toHaveClass(/\bin\b/);
+  test("deals the team cards onto one pile, one at a time, as the page scrolls", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const deck = page.locator(".xt-dk");
+    await expect(deck).toHaveClass(/live/);
+    await settle(deck, "start");
+    const top = await deck.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    const shown = () => page.locator(".xt-dk .m").evaluateAll((cards) => cards.filter((card) => card.style.visibility !== "hidden").length);
+    const counter = page.locator(".xt-ct b");
+    // pinned at its start: only the first card is down
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+    await expect.poll(shown).toBe(1);
+    await expect(counter).toHaveText("01");
+    // further down, more cards have landed, the latest on top
+    await page.evaluate((y) => window.scrollTo({ top: y + 1300, behavior: "instant" }), top);
+    await expect(counter).toHaveText("04");
+    await expect.poll(shown).toBeGreaterThanOrEqual(4);
+    // at the end the whole team is on the pile
+    await page.evaluate((y) => window.scrollTo({ top: y + 3700, behavior: "instant" }), top);
+    await expect(counter).toHaveText("09");
+    await expect.poll(shown).toBe(9);
+  });
+
+  test("lights the statement's words as it is read, and brings the mission words in", async ({ page }) => {
+    const words = page.locator(".xa-rd .w");
+    await expect(page.locator(".xa-rd")).toHaveClass(/live/);
+    const total = await words.count();
+    await page.locator(".xa-who").evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" }));
+    await page.evaluate(() => window.scrollBy({ top: 200, behavior: "instant" }));
+    await expect.poll(() => page.locator(".xa-rd .w.on").count()).toBeGreaterThan(0);
+    await page.locator(".xa-who").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    await page.evaluate(() => window.scrollBy({ top: 400, behavior: "instant" }));
+    await expect.poll(() => page.locator(".xa-rd .w.on").count()).toBe(total);
     const row = page.locator("#mission .xm-row").first();
     await row.scrollIntoViewIfNeeded();
     await expect(row).toHaveClass(/\bin\b/);
@@ -45,7 +83,7 @@ test.describe("About", () => {
     test.setTimeout(40000);
     const globe = page.locator(".xa-gb");
     await page.mouse.move(2, 2);
-    await globe.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await settle(globe);
     await expect(globe).toHaveClass(/tour/);
     await expect(globe.locator(".xa-gp")).toHaveCount(7);
     // the first country answers, then the next; never two at once
