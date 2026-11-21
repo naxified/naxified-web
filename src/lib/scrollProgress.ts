@@ -119,3 +119,39 @@ export function missionStory(progress: number): { assembled: number; vision: boo
   const t = clamp(progress / 0.35);
   return { assembled: t * t * (3 - 2 * t), vision: progress >= 0.6 };
 }
+
+// About statement: how far it has been read, 0 when its top is 85% down the viewport and 1 when its bottom has
+// risen to 40% of it, so the words light up while the statement crosses the middle of the screen.
+export function readProgress(top: number, height: number, viewportHeight: number): number {
+  const start = viewportHeight * 0.85;
+  const end = viewportHeight * 0.4 - height;
+  return clamp((start - top) / Math.max(1, start - end));
+}
+
+// About team deck: which card is arriving, from 1 (the first card already down) to `count` (all dealt), with
+// the last tenth of the scroll holding the full deck.
+export function deckPosition(progress: number, count: number): number {
+  return 1 + clamp(progress / 0.9) * Math.max(0, count - 1);
+}
+
+// The resting tilt of each card in the deck (degrees), so the pile looks dealt by hand, not stacked by machine.
+const TILT = [-2.5, 3, -1.5, 2.5, -3, 1.5, -2, 3.5, -1];
+
+// About team deck: where card `index` sits at deck position `position`. A card flies in from below and to the
+// side, turning, and lands on the pile at its own tilt (arrive 0 to 1, easing out); each card dealt on top of it
+// pushes it a little back (up, smaller, darker), up to four deep. `viewportHeight` sets how far below it starts.
+export function dealPose(position: number, index: number, viewportHeight: number) {
+  const arrive = clamp(position - index);
+  const eased = 1 - (1 - arrive) ** 3;
+  const depth = clamp(position - index - 1, 0, 4);
+  const side = index % 2 === 0 ? -1 : 1;
+  const tilt = TILT[index % TILT.length] ?? 0;
+  return {
+    x: side * 220 * (1 - eased) + tilt * 3,
+    y: viewportHeight * 0.95 * (1 - eased) - 16 * depth,
+    rotate: tilt + side * 16 * (1 - eased),
+    scale: 1 - 0.04 * depth,
+    dim: 0.13 * depth,
+    shown: arrive > 0,
+  };
+}

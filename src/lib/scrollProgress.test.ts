@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   bandOpacity,
   collapseProgress,
+  dealPose,
+  deckPosition,
   growScale,
   landingProgress,
   lerp,
@@ -11,6 +13,7 @@ import {
   oneWayStack,
   pileOffset,
   pinProgress,
+  readProgress,
   screenOpacity,
   stackAmount,
   stagePosition,
@@ -241,5 +244,55 @@ describe("missionStory", () => {
     expect(missionStory(0.59).vision).toBe(false);
     expect(missionStory(0.6).vision).toBe(true);
     expect(missionStory(1).vision).toBe(true);
+  });
+});
+
+describe("readProgress", () => {
+  it("lights the statement while it crosses the middle of the screen", () => {
+    // viewport 1000, statement 300 tall: from top 850 to top 100
+    expect(readProgress(900, 300, 1000)).toBe(0);
+    expect(readProgress(850, 300, 1000)).toBe(0);
+    expect(readProgress(475, 300, 1000)).toBeCloseTo(0.5);
+    expect(readProgress(100, 300, 1000)).toBe(1);
+    expect(readProgress(-500, 300, 1000)).toBe(1);
+  });
+});
+
+describe("deckPosition", () => {
+  it("starts with the first card down and deals the rest, holding the full deck at the end", () => {
+    expect(deckPosition(0, 9)).toBe(1);
+    expect(deckPosition(0.45, 9)).toBeCloseTo(5);
+    expect(deckPosition(0.9, 9)).toBe(9);
+    expect(deckPosition(1, 9)).toBe(9);
+  });
+});
+
+describe("dealPose", () => {
+  it("keeps a card off the table until its turn, then flies it in from below", () => {
+    expect(dealPose(1, 1, 900).shown).toBe(false);
+    const flying = dealPose(1.5, 1, 900);
+    expect(flying.shown).toBe(true);
+    expect(flying.y).toBeGreaterThan(50);
+    expect(Math.abs(flying.rotate)).toBeGreaterThan(Math.abs(dealPose(2, 1, 900).rotate));
+  });
+
+  it("lands a card flat on the pile at its own tilt", () => {
+    const down = dealPose(2, 1, 900);
+    expect(down.y).toBe(0);
+    expect(down.scale).toBe(1);
+    expect(down.dim).toBe(0);
+    expect(down.rotate).toBe(3);
+  });
+
+  it("pushes a card back as others land on it, at most four deep", () => {
+    const under = dealPose(4, 1, 900);
+    expect(under.y).toBe(-32);
+    expect(under.scale).toBeCloseTo(0.92);
+    expect(dealPose(20, 0, 900).scale).toBeCloseTo(0.84);
+  });
+
+  it("deals cards from alternate sides", () => {
+    expect(dealPose(0.5, 0, 900).x).toBeLessThan(0);
+    expect(dealPose(1.5, 1, 900).x).toBeGreaterThan(0);
   });
 });
