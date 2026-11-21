@@ -15,9 +15,10 @@ export const VISION: Statement = {
   rest: "from the first impression to the next stage of growth.",
 };
 
-export const PROMISES = [
-  { title: "A Direct Line To Habib", text: "Since 2020 the founder has been the direct contact on every project." },
-  { title: "You Own Everything", text: "Your domain, website, brand files, content and accounts stay yours." },
-  { title: "Tested Before Launch", text: "Every form, page and automation checked on real devices first." },
-  { title: "Reporting You Can Read", text: "Plain-English updates on what we did, what moved and what comes next." },
+// each with the sprite icon its card shows
+export const PROMISES: { title: string; text: string; icon: string }[] = [
+  { title: "A Direct Line To Habib", text: "Since 2020 the founder has been the direct contact on every project.", icon: "phone" },
+  { title: "You Own Everything", text: "Your domain, website, brand files, content and accounts stay yours.", icon: "shield-check" },
+  { title: "Tested Before Launch", text: "Every form, page and automation checked on real devices first.", icon: "badge-check" },
+  { title: "Reporting You Can Read", text: "Plain-English updates on what we did, what moved and what comes next.", icon: "file-text" },
 ];

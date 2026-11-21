@@ -283,7 +283,7 @@
   color: var(--forest);
   text-wrap: pretty;
 }
-.xa-who .st span {
+.xa-who .st .mu {
   color: #9aada5;
 }
 .xa-who dl {
@@ -654,7 +654,7 @@
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
-:root .xa-who .st span:not(#nx) {
+:root .xa-who .st .mu:not(#nx) {
   color: #71857c;
 }
 .ax-w {

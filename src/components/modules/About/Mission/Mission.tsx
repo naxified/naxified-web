@@ -97,8 +97,16 @@ export function Mission() {
           </a>
         </div>
         <div className="xm-pr">
-          {PROMISES.map((promise) => (
+          {PROMISES.map((promise, i) => (
             <div key={promise.title}>
+              <span className="pn" aria-hidden="true">
+                <span className="ic">
+                  <svg>
+                    <use href={`#i-${promise.icon}`} />
+                  </svg>
+                </span>
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <h3>{promise.title}</h3>
               <p>{promise.text}</p>
             </div>
