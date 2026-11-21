@@ -2,7 +2,7 @@ import Image from "next/image";
 import { CLIENT_COUNTRIES } from "@/content/about/clientCountries";
 import { ClientGlobe } from "./ClientGlobe";
 
-// 7 International client base: the six countries, and a globe on which the studio calls each in turn (asked
+// 7 International client base: the six countries, and a turning globe on which the studio calls them all at once (asked
 // by the client, after Hostinger's; the artboard had a flat dotted map).
 export function ClientMap() {
   return (
