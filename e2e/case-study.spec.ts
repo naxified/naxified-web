@@ -75,6 +75,24 @@ test.describe("Case study", () => {
     await expect(section).toHaveClass(/hold/);
   });
 
+  test("waits for the visitor to arrive at the section before it starts", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/projects/gpa-llp");
+    await page.mouse.move(2, 2);
+    const screen = page.locator(".gd-sc");
+    // only the window's top edge on screen: the artboard stays blank
+    await screen.evaluate((el) => {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top - window.innerHeight + 160, behavior: "instant" });
+    });
+    await page.waitForTimeout(1500);
+    await expect(page.locator(".gd-ly.in")).toHaveCount(0);
+    await expect(page.locator(".gd-cur b")).toHaveText("Naxified");
+    // the window in view: the cursor gets to work
+    await screen.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(page.locator(".gd-ly.in").first()).toBeAttached({ timeout: 5000 });
+  });
+
   test("finishes at once when the visitor points at it mid-build", async ({ page }) => {
     await page.goto("/projects/gpa-llp");
     await page.mouse.move(2, 2);
@@ -99,6 +117,19 @@ test.describe("Case study", () => {
         .evaluate((el) => getComputedStyle(el).opacity),
     ).toBe("1");
     await context.close();
+  });
+
+  test("grows the showcase from small to the full column as the page scrolls", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/projects/gpa-llp");
+    const shot = page.locator(".cs-shot .p-wide");
+    const width = () => shot.evaluate((el) => el.getBoundingClientRect().width);
+    const small = await width();
+    const top = await page.locator(".cs-grow").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + 250);
+    await expect.poll(width).toBeGreaterThan(small * 1.4);
+    // it stays under the header while it grows
+    expect(await shot.evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(112);
   });
 
   test("answers 404 for a project without a case study", async ({ page }) => {

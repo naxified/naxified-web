@@ -19,6 +19,10 @@ const TYPE_MAX_MS = 900;
 // Once the screen is built: the artboard gives way to the finished page, then the decision boxes pop in.
 const REVEAL_MS = 900;
 const BOX_GAP_MS = 220;
+// How much of the review window must be on screen before the cursor starts (or picks up again), as a share of
+// the window, or of the screen when the window is taller than the screen (asked by the client: it starts work
+// only once the visitor has arrived at the section, not as its edge scrolls in).
+const IN_VIEW = 0.6;
 // The cursor's name when it is not adding anything.
 const IDLE_NAME = "Naxified";
 const LINEAR = "linear";
@@ -39,7 +43,8 @@ function rectOf(el: HTMLElement): Rect {
 // the artboard gives way to the finished page, the decision boxes pop in, and the decisions light up in turn
 // (01, 02, 03, again) with a progress line on each card, the cursor clicking each one. The visitor's own hover
 // or focus takes over at once (everything is finished, the cursor steps aside) and the review waits while
-// they look. It only runs on screen, and not at all with reduced motion, where the finished page shows.
+// they look. It starts only once most of the window is on screen, pauses when the visitor scrolls away, and
+// does not run at all with reduced motion, where the finished page shows.
 export function DecisionPlayer({ count }: { count: number }) {
   const anchor = useRef<HTMLSpanElement>(null);
 
@@ -235,14 +240,18 @@ export function DecisionPlayer({ count }: { count: number }) {
 
     const seen = new IntersectionObserver(
       ([entry]) => {
-        visible = Boolean(entry?.isIntersecting);
+        if (!entry) return;
+        const room = Math.min(entry.boundingClientRect.height, entry.rootBounds?.height ?? window.innerHeight);
+        const arrived = entry.isIntersecting && entry.intersectionRect.height >= room * IN_VIEW;
+        if (arrived === visible) return;
+        visible = arrived;
         if (!visible) return stop();
         resume(started ? RESUME_MS : 500);
         started = true;
       },
-      { threshold: 0.35 },
+      { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
     );
-    seen.observe(stage);
+    seen.observe(screen);
 
     // the visitor's pointer or keyboard takes over: everything is finished and the cursor steps aside
     const hold = () => {

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { PageHero } from "@/components/shared/PageHero/PageHero";
 import type { CaseStudy } from "@/content/projects/caseStudies";
 import { ROUTES } from "@/lib/routes";
+import { ShowcaseGrow } from "./ShowcaseGrow";
 
 // 1 Hero: the Projects page's banner (asked by the client), with the case study's own heading and summary and
 // the project facts under them; no buttons or review proof here (asked by the client).
@@ -28,14 +29,17 @@ export function CaseHero({ study }: { study: CaseStudy }) {
   );
 }
 
-// 1b The site on a framed screen, right under the banner.
+// 1b The site on a framed screen, right under the banner, growing from small to the full column as the page
+// scrolls (ShowcaseGrow).
 export function CaseShowcase({ study }: { study: CaseStudy }) {
   return (
     <section className="zsec zpa cs-shot">
       <div className="zwrap">
-        <div className="p-wide">
-          <Image src={study.scene} alt={study.sceneAlt} sizes="(max-width: 1360px) calc(100vw - 48px), 1280px" priority />
-        </div>
+        <ShowcaseGrow>
+          <div className="p-wide">
+            <Image src={study.scene} alt={study.sceneAlt} sizes="(max-width: 1360px) calc(100vw - 48px), 1280px" priority />
+          </div>
+        </ShowcaseGrow>
       </div>
     </section>
   );

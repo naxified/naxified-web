@@ -16,6 +16,28 @@
 .cs-shot .p-wide {
   margin-top: 0;
 }
+/* it sticks under the header and grows from small to the full column over the run below it (asked by the
+   client), then the page scrolls on; ShowcaseGrow writes the scale as --g */
+.cs-grow.live .cs-pin {
+  position: sticky;
+  top: 112px;
+}
+.cs-grow.live .p-wide {
+  transform-origin: 50% 0;
+  scale: var(--g, 1);
+  will-change: scale;
+}
+.cs-grow.live .cs-run {
+  height: 60vh;
+}
+@media (max-width: 760px) {
+  .cs-grow.live .cs-pin {
+    top: 96px;
+  }
+  .cs-grow.live .cs-run {
+    height: 45vh;
+  }
+}
 .p-facts dt {
   display: block;
   font: 600 11.5px/1 var(--sans);
