@@ -46,7 +46,8 @@ export function DesignDecisions({ study }: { study: CaseStudy }) {
               Design Review <b>{decisions.items.length} Decisions</b>
             </span>
           </div>
-          <div className="gd-sc">
+          {/* the stage shows the screenshot's top viewHeight px at full width, so it takes that shape */}
+          <div className="gd-sc" style={{ aspectRatio: `${decisions.screenWidth} / ${decisions.viewHeight}` }}>
             <div className="gd-base">
               <Image src={decisions.screen} alt={decisions.screenAlt} sizes={SCREEN_SIZES} />
             </div>
