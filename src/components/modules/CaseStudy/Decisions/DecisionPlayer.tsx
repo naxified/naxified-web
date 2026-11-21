@@ -19,7 +19,7 @@ const TYPE_MAX_MS = 900;
 // Once the screen is built: the artboard gives way to the finished page, then the decision boxes pop in.
 const REVEAL_MS = 900;
 const BOX_GAP_MS = 220;
-// How much of the review window must be on screen before the cursor starts (or picks up again), as a share of
+// How much of the review window must be on screen before the cursor starts from scratch, as a share of
 // the window, or of the screen when the window is taller than the screen (asked by the client: it starts work
 // only once the visitor has arrived at the section, not as its edge scrolls in).
 const IN_VIEW = 0.6;
@@ -41,9 +41,12 @@ function rectOf(el: HTMLElement): Rect {
 // the logo), clicks each piece of text in and types it (the top bar, the eyebrow, the headline, the intro), and
 // draws each shape and fills it (the menu, the buttons, the review card), its label naming what it adds. Then
 // the artboard gives way to the finished page, the decision boxes pop in, and the decisions light up in turn
-// (01, 02, 03, again) with a progress line on each card, the cursor clicking each one. The visitor's own mouse
-// or focus takes over (see below) and the review waits while they look. It starts only once most of the window is on screen, pauses when the visitor scrolls away, and
-// does not run at all with reduced motion, where the finished page shows.
+// (01, 02, 03, again) with a progress line on each card, the cursor clicking each one. The mouse never stops
+// the build (asked by the client); once it is done, moving the mouse onto a decision card pauses the turns so
+// that card's decision shows alone, and moving off picks them up again. Keyboard focus finishes the build at
+// once, so a focused card can light its boxes. Every visit starts from the blank artboard once most of the
+// window is on screen; leaving the section wipes it back. It does not run at all with reduced motion, where
+// the finished page shows.
 export function DecisionPlayer({ count }: { count: number }) {
   const anchor = useRef<HTMLSpanElement>(null);
 
@@ -65,7 +68,6 @@ export function DecisionPlayer({ count }: { count: number }) {
 
     let visible = false;
     let held = false;
-    let started = false;
     let on = 0;
     let timer = 0;
     // bumped to cancel whatever sequence is running
@@ -237,25 +239,46 @@ export function DecisionPlayer({ count }: { count: number }) {
       timer = window.setTimeout(() => void perform(token), delay);
     };
 
+    // back to the blank artboard, so the next visit watches the whole build again (asked by the client)
+    const reset = () => {
+      stop();
+      held = false;
+      section.classList.remove("built", "hold");
+      objects.forEach((object) => {
+        object.classList.remove("in", "typing");
+        object.style.clipPath = "";
+      });
+      boxes.forEach((box) => box.classList.remove("in"));
+      cursor.classList.remove("carry");
+      label.textContent = IDLE_NAME;
+      jumpTo(50, 50);
+    };
+
+    // Each visit starts from scratch: the build begins once most of the window is on screen, and everything is
+    // wiped back to the blank artboard only once the window has left the screen altogether, so reading the
+    // decision cards under it never undoes it.
     const seen = new IntersectionObserver(
       ([entry]) => {
         if (!entry) return;
+        if (!entry.isIntersecting) {
+          if (visible) reset();
+          visible = false;
+          return;
+        }
         const room = Math.min(entry.boundingClientRect.height, entry.rootBounds?.height ?? window.innerHeight);
-        const arrived = entry.isIntersecting && entry.intersectionRect.height >= room * IN_VIEW;
-        if (arrived === visible) return;
-        visible = arrived;
-        if (!visible) return stop();
-        resume(started ? RESUME_MS : 500);
-        started = true;
+        if (visible || entry.intersectionRect.height < room * IN_VIEW) return;
+        visible = true;
+        resume(500);
       },
       { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
     );
     seen.observe(screen);
 
-    // The visitor takes over only when they really move the mouse over the stage: when the page scrolls under
-    // a resting mouse the browser reports the pointer entering, and that must not stop or finish the build
-    // (reported by the client: it was done before they arrived). Moving over the screen pauses the cursor;
-    // moving over the decision cards, or focusing one, finishes the build so their boxes can light up.
+    // The mouse never stops the build (asked by the client). Once it is done, really moving the mouse onto a
+    // decision card pauses the turns, so that card's decision shows alone, and leaving the cards resumes them.
+    // A move counts only when the pointer itself moved: when the page scrolls under a resting mouse the
+    // browser reports pointer events too, and those must not pause anything. Keyboard focus finishes the build
+    // at once and pauses it, so a focused card can light its boxes.
     const list = section.querySelector<HTMLElement>(".gd-ls");
     const last = { x: Number.NaN, y: Number.NaN };
     const hold = (finish: boolean) => {
@@ -274,27 +297,25 @@ export function DecisionPlayer({ count }: { count: number }) {
       const moved = event.clientX !== last.x || event.clientY !== last.y;
       last.x = event.clientX;
       last.y = event.clientY;
-      if (!moved || event.pointerType !== "mouse") return;
-      const overList = Boolean(list && event.target instanceof Node && list.contains(event.target));
-      if (!held || (overList && !built())) hold(overList);
+      if (moved && event.pointerType === "mouse" && !held && built()) hold(false);
     };
     const track = (event: PointerEvent) => {
       last.x = event.clientX;
       last.y = event.clientY;
     };
     const onFocus = () => hold(true);
-    stage.addEventListener("pointermove", onMove);
+    list?.addEventListener("pointermove", onMove);
+    list?.addEventListener("pointerleave", release);
     window.addEventListener("pointermove", track, { passive: true });
-    stage.addEventListener("pointerleave", release);
     stage.addEventListener("focusin", onFocus);
     stage.addEventListener("focusout", release);
 
     return () => {
       seen.disconnect();
       stop();
-      stage.removeEventListener("pointermove", onMove);
+      list?.removeEventListener("pointermove", onMove);
+      list?.removeEventListener("pointerleave", release);
       window.removeEventListener("pointermove", track);
-      stage.removeEventListener("pointerleave", release);
       stage.removeEventListener("focusin", onFocus);
       stage.removeEventListener("focusout", release);
       section.classList.remove("auto", "built", "hold");
