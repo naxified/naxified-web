@@ -33,26 +33,26 @@ test.describe("About", () => {
     await expect(page.locator(".xt-tm .no").filter({ hasText: "09" })).toHaveCount(9);
   });
 
-  test("deals the team cards onto one pile, one at a time, as the page scrolls", async ({ page }) => {
+  test("stacks the team and slides the front card away, one at a time, as the page scrolls", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const deck = page.locator(".xt-dk");
     await expect(deck).toHaveClass(/live/);
     await settle(deck, "start");
     const top = await deck.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-    const shown = () => page.locator(".xt-dk .m").evaluateAll((cards) => cards.filter((card) => card.style.visibility !== "hidden").length);
+    const gone = () =>
+      page.locator(".xt-dk .m").evaluateAll((cards) => cards.filter((card) => Number(card.style.opacity) === 0 && Number(card.dataset.n) < 6).length);
     const counter = page.locator(".xt-ct b");
-    // pinned at its start: only the first card is down
+    // pinned at its start: the first card in front, none gone
     await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
-    await expect.poll(shown).toBe(1);
     await expect(counter).toHaveText("01");
-    // further down, more cards have landed, the latest on top
+    await expect.poll(gone).toBe(0);
+    // further down, the front cards have slid away
     await page.evaluate((y) => window.scrollTo({ top: y + 1300, behavior: "instant" }), top);
     await expect(counter).toHaveText("04");
-    await expect.poll(shown).toBeGreaterThanOrEqual(4);
-    // at the end the whole team is on the pile
+    await expect.poll(gone).toBe(3);
+    // at the end only the last card is left in front
     await page.evaluate((y) => window.scrollTo({ top: y + 3700, behavior: "instant" }), top);
     await expect(counter).toHaveText("09");
-    await expect.poll(shown).toBe(9);
   });
 
   test("lights the statement's words as it is read, and brings the mission words in", async ({ page }) => {
@@ -79,18 +79,15 @@ test.describe("About", () => {
     await expect(stats.locator("dd > span[aria-hidden]")).toHaveText(["2020", "6", "130", "250"], { timeout: 5000 });
   });
 
-  test("calls the countries on the globe one at a time, naming each as it answers", async ({ page }) => {
-    test.setTimeout(40000);
+  test("calls every country on the globe at once, naming them all as they answer", async ({ page }) => {
     const globe = page.locator(".xa-gb");
     await page.mouse.move(2, 2);
     await settle(globe);
     await expect(globe).toHaveClass(/tour/);
     await expect(globe.locator(".xa-gp")).toHaveCount(7);
-    // the first country answers, then the next; never two at once
-    await expect(globe.locator('[data-pin="us"]')).toHaveClass(/\bon\b/, { timeout: 8000 });
-    await expect(globe.locator(".xa-gp.on")).toHaveCount(1);
-    await expect(globe.locator('[data-pin="ca"]')).toHaveClass(/\bon\b/, { timeout: 8000 });
-    await expect(globe.locator(".xa-gp.on")).toHaveCount(1);
+    // the six countries answer together, the studio label always shows
+    await expect(globe.locator(".xa-gp.on")).toHaveCount(6, { timeout: 8000 });
+    await expect(globe.locator('[data-pin="studio"]')).not.toHaveClass(/\bon\b/);
   });
 
   test("holds the globe still under the pointer and turns it only by dragging", async ({ page }) => {
