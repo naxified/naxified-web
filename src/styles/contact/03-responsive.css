@@ -1,0 +1,104 @@
+/* The artboard is desktop only (1440px); the smaller layouts are ours, at the Home breakpoints: 1360 (fluid
+   column), 1180 (side-by-side blocks stack), 1023 (tablet) and 640 (phone). 1440 is untouched. */
+
+@media (max-width: 1360px) {
+  .ct .xc-w {
+    width: auto;
+    margin-inline: 40px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .ct .xc-hero .gr,
+  .ct .xc-faq .gr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+  .ct .xc-dir .pn {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ct .xc-hero {
+    padding-top: 136px;
+  }
+  .ct .xc-hero h1 {
+    font-size: 54px;
+  }
+  .ct .xc-h2:not(#nx) {
+    font-size: 44px;
+  }
+  .ct .xc-off .hd {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .ct .xc-off .gr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct .xc-off h3 {
+    font-size: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ct .xc-w {
+    margin-inline: 20px;
+  }
+  .ct .xc-hero {
+    padding: 112px 0 72px;
+  }
+  .ct .xc-hero h1 {
+    font-size: 40px;
+  }
+  .ct .xc-h2:not(#nx) {
+    font-size: 34px;
+  }
+  .ct .xc-g2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct .xc-sb {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .ct .xc-off h3 {
+    font-size: 48px;
+  }
+  /* the direct lines fill the narrow panel; the long ones wrap under their label */
+  .ct .xc-dir .pn:not(#nx) {
+    padding: 40px 18px 18px;
+    border-radius: 28px;
+  }
+  .ct .xc-dir li {
+    gap: 12px;
+    padding: 12px;
+  }
+  .ct .xc-dir li .tx {
+    flex: 1;
+    min-width: 0;
+  }
+  .ct .xc-dir li .tx b {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .ct .xc-dir li .cp span {
+    display: none;
+  }
+  .ct .xc-pf .av img {
+    flex: none;
+  }
+  .ct .xc-pf .av {
+    flex: none;
+  }
+  .ct .xc-form:not(#nx) {
+    padding: 32px 22px 28px;
+    border-radius: 26px;
+  }
+  .ct .xc-done dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
