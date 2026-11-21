@@ -8,7 +8,7 @@ import { ROUTES } from "@/lib/routes";
 import { MobileMenu } from "./MobileMenu";
 import { useStickyHeader } from "./useStickyHeader";
 import brandNaxifiedHorizontalFullcolor from "@/assets/brand/naxified-horizontal-fullcolor.svg";
-import founderHabibFace from "@/assets/home/founder/habib-face.jpg";
+import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import { SITE } from "@/content/site";
 
 // How long the Services menu waits before closing once the mouse has left it, so the pointer can cross the
