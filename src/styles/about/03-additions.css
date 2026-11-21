@@ -588,3 +588,36 @@
     animation: none;
   }
 }
+
+/* Client reviews (asked by the client): the three columns end level, each column's last card stretching to fill
+   it, its reviewer kept at the bottom; and the reviews run straight into the start-a-project panel on the same
+   ground, without the white band and double gap between them. */
+.xa-rv .wl:not(#nx) {
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.xa-rv .wl .cl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.xa-rv .wl .cl > .c {
+  margin: 0;
+}
+.xa-rv .wl .cl > .c:last-child {
+  flex: 1;
+}
+.xa-rv .wl .cl > .c:last-child figcaption {
+  margin-top: auto;
+}
+.xa-rv .wl .cl > .c:last-child blockquote {
+  margin-bottom: 26px;
+}
+.ab .xa-rv.xa-rv:not(#nx) {
+  padding-bottom: 48px;
+}
+.ab .g-cta2:not(#nx) {
+  background: #f2f7f4;
+}

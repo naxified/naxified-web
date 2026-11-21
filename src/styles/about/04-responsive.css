@@ -53,8 +53,23 @@
     text-align: left !important;
     margin: 0 !important;
   }
-  .ab .xa-rv .wl {
-    columns: 2;
+  /* reviews: the featured review across the top, then two to a row, each row level, the last review across
+     the bottom */
+  .ab .xa-rv .wl:not(#nx) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ab .xa-rv .wl .cl {
+    display: contents;
+  }
+  .ab .xa-rv .wl .c.ft,
+  .ab .xa-rv .wl .cl:last-child > .c:last-child {
+    grid-column: 1 / -1;
+  }
+  .ab .xa-rv .wl .cl > .c figcaption {
+    margin-top: auto;
+  }
+  .ab .xa-rv .wl .cl > .c blockquote {
+    margin-bottom: 26px;
   }
   /* team: the heading over the cards (the artboard stacks at 1100; at 1180 the cards are already too narrow) */
   .ab .xt-tm .xt-gr {
@@ -116,8 +131,8 @@
   .ab .ax-sv .sc h3 {
     font-size: 26px;
   }
-  .ab .xa-rv .wl {
-    columns: 1;
+  .ab .xa-rv .wl:not(#nx) {
+    grid-template-columns: minmax(0, 1fr);
   }
   .ab .xa-rv .sm {
     flex-wrap: wrap;
