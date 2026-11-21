@@ -35,16 +35,18 @@ test.describe("Case study", () => {
       await page.waitForTimeout(300);
       expect((await item.boundingBox())!.y).toBe(before);
     }).toPass();
-    await item.hover();
-    await expect.poll(() => opacity(other)).toBeLessThan(0.5);
-    // the boxes may still be drawing themselves in
-    await expect.poll(() => opacity(own)).toBeGreaterThan(0.5);
-    // the decisions are in the tab order, and focus lights them the same way
-    await page.mouse.move(0, 0);
+    // the decisions are in the tab order: focus finishes the build at once and lights the focused one
     await page.locator('.gd-i[data-k="2"]').focus();
     await page.keyboard.press("Tab");
     await expect(page.locator('.gd-i[data-k="3"]')).toBeFocused();
+    await expect(page.locator(".gd")).toHaveClass(/built/);
     await expect.poll(() => opacity(other)).toBeLessThan(0.5);
+    await expect.poll(() => opacity(own)).toBeGreaterThan(0.5);
+    // with the build done, the mouse lights a decision the same way
+    await page.locator('.gd-i[data-k="3"]').blur();
+    await item.hover();
+    await expect.poll(() => opacity(other)).toBeLessThan(0.5);
+    await expect.poll(() => opacity(own)).toBeGreaterThan(0.5);
   });
 
   test("builds the first screen from a blank artboard, then plays the decisions on its own", async ({ page }) => {
@@ -69,7 +71,7 @@ test.describe("Case study", () => {
     await expect(page.locator(".gd-b.in")).toHaveCount(await page.locator(".gd-b").count(), { timeout: 5000 });
     await expect(section).toHaveAttribute("data-on", "1", { timeout: 6000 });
     await expect(section).toHaveAttribute("data-on", "2", { timeout: 6000 });
-    // the visitor's pointer takes over and the review waits
+    // the visitor's mouse on a decision card pauses the turns
     await page.locator('.gd-i[data-k="3"]').hover();
     await expect(section).not.toHaveAttribute("data-on");
     await expect(section).toHaveClass(/hold/);
@@ -105,17 +107,35 @@ test.describe("Case study", () => {
     expect(await page.locator(".gd-ly.in").count()).toBeGreaterThan(0);
   });
 
-  test("pauses when the mouse moves over the screen and finishes for the decision cards", async ({ page }) => {
+  test("keeps building while the mouse moves over it", async ({ page }) => {
     await page.goto("/projects/gpa-llp");
     await page.mouse.move(2, 2);
     await page.locator(".gd-sc").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
     await expect(page.locator(".gd-ly.in").first()).toBeAttached({ timeout: 5000 });
-    await page.locator(".gd-sc").hover();
-    await expect(page.locator(".gd")).toHaveClass(/hold/);
-    await expect(page.locator(".gd")).not.toHaveClass(/built/);
-    await page.locator('.gd-i[data-k="1"]').hover();
-    await expect(page.locator(".gd")).toHaveClass(/built/);
-    await expect(page.locator(".gd-ly:not(.in)")).toHaveCount(0);
+    const before = await page.locator(".gd-ly.in").count();
+    const box = (await page.locator(".gd-sc").boundingBox())!;
+    for (let i = 0; i < 20; i++) {
+      await page.mouse.move(box.x + 100 + i * 30, box.y + 100 + i * 10);
+      await page.waitForTimeout(100);
+    }
+    await expect(page.locator(".gd")).not.toHaveClass(/hold/);
+    expect(await page.locator(".gd-ly.in").count()).toBeGreaterThan(before);
+  });
+
+  test("starts over from the blank artboard on every visit", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/projects/gpa-llp");
+    await page.mouse.move(2, 2);
+    const screen = page.locator(".gd-sc");
+    await screen.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(page.locator(".gd-ly.in")).not.toHaveCount(0, { timeout: 5000 });
+    await page.waitForTimeout(2500);
+    // away from the section altogether: wiped back to blank
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect(page.locator(".gd-ly.in")).toHaveCount(0);
+    // back again: the build starts from its first object
+    await screen.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(page.locator(".gd-cur b")).toHaveText("Background Photo", { timeout: 3000 });
   });
 
   test("shows every decision at once with reduced motion", async ({ browser }) => {
