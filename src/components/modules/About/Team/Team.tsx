@@ -36,7 +36,7 @@ function Member({ member, number }: { member: TeamMember; number: number }) {
 }
 
 // 5 Our team: the heading sticks on the left while the portraits fill two offset columns on the right (odd
-// numbers left, even right). With JavaScript the team starts as a hand of cards fanned out over the columns and
+// numbers left, even right). With JavaScript the team starts as a squared-up deck of cards over the columns and
 // is dealt into them one card at a time as the page scrolls (TeamDeck, asked by the client), until every member
 // stands in place together.
 export function Team() {

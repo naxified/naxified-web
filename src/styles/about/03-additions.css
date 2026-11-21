@@ -516,7 +516,7 @@
 .xt-tm .m .bd {
   height: 166px;
   border-radius: 0;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.92);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   /* the notched shape, drawn as one outline (a clip, unlike a mask, also cuts the frosted blur): the tab with its
@@ -555,7 +555,7 @@
   );
 }
 
-/* The team dealt from a fan into its two columns (asked by the client): TeamDeck adds .live and writes each
+/* The team dealt from a deck into its two columns (asked by the client): TeamDeck adds .live and writes each
    card's offset from its place. */
 .xt-tm .xt-r:not(#nx) {
   position: relative;
