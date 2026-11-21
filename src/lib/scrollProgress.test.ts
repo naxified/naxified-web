@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   bandOpacity,
   collapseProgress,
+  growScale,
   landingProgress,
   lerp,
   litWindow,
@@ -12,6 +13,7 @@ import {
   screenOpacity,
   stackAmount,
   stagePosition,
+  stickyProgress,
   tabAtScroll,
 } from "./scrollProgress";
 
@@ -189,5 +191,25 @@ describe("lerp", () => {
   it("moves a point part of the way", () => {
     expect(lerp(100, 300, 0.25)).toBe(150);
     expect(lerp(100, 300, 1)).toBe(300);
+  });
+});
+
+describe("stickyProgress", () => {
+  it("is 0 until the block sticks and 1 after its travel", () => {
+    expect(stickyProgress(400, 96, 500)).toBe(0);
+    expect(stickyProgress(96, 96, 500)).toBe(0);
+    expect(stickyProgress(-154, 96, 500)).toBe(0.5);
+    expect(stickyProgress(-900, 96, 500)).toBe(1);
+  });
+});
+
+describe("growScale", () => {
+  it("runs from the start scale to full size", () => {
+    expect(growScale(0, 0.6)).toBe(0.6);
+    expect(growScale(1, 0.6)).toBe(1);
+    expect(growScale(2, 0.6)).toBe(1);
+  });
+  it("eases out: most of the growth comes early", () => {
+    expect(growScale(0.5, 0.6)).toBeCloseTo(0.6 + 0.4 * 0.875);
   });
 });

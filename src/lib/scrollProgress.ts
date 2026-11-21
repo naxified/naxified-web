@@ -90,3 +90,16 @@ export function landingProgress(diagramTop: number, start: number, end: number):
 export function lerp(from: number, to: number, t: number): number {
   return from + (to - from) * t;
 }
+
+// A block that sticks `stickyTop` px from the top of the viewport for `travel` px of scroll: 0 until it sticks,
+// 1 once the visitor has scrolled `travel` px past that point. `top` is the block's top relative to the viewport.
+export function stickyProgress(top: number, stickyTop: number, travel: number): number {
+  return clamp((stickyTop - top) / Math.max(1, travel));
+}
+
+// Case study showcase: the scale of the screen as it grows into the column, from `from` to full size, easing
+// out so it slows as it arrives.
+export function growScale(progress: number, from: number): number {
+  const eased = 1 - (1 - clamp(progress)) ** 3;
+  return from + (1 - from) * eased;
+}
