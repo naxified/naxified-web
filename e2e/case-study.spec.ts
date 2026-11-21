@@ -47,18 +47,39 @@ test.describe("Case study", () => {
     await expect.poll(() => opacity(other)).toBeLessThan(0.5);
   });
 
-  test("plays the decisions on its own once the review is on screen", async ({ page }) => {
+  test("builds the first screen from a blank artboard, then plays the decisions on its own", async ({ page }) => {
+    test.setTimeout(60000);
     await page.goto("/projects/gpa-llp");
     const section = page.locator(".gd");
-    await expect(section).not.toHaveClass(/drawn/);
     await page.mouse.move(2, 2);
     await page.locator(".gd-st").evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await expect(section).toHaveClass(/drawn/);
+    // a blank artboard, and the cursor at work on it
+    await expect(page.locator(".gd-board")).toBeVisible();
+    await expect(page.locator(".gd-cur")).toBeVisible();
+    await expect(section).not.toHaveClass(/built/);
+    // it adds the pieces one after another, saying what it adds
+    await expect(page.locator(".gd-cur b")).toHaveText("Hero Photo");
+    await expect(page.locator(".gd-cur b")).toHaveText("Headline", { timeout: 15000 });
+    const pieces = await page.locator(".gd-ly").count();
+    await expect(page.locator(".gd-ly.in")).toHaveCount(pieces, { timeout: 20000 });
+    await expect(section).toHaveClass(/built/);
+    await expect(page.locator(".gd-b.in")).toHaveCount(await page.locator(".gd-b").count(), { timeout: 5000 });
     await expect(section).toHaveAttribute("data-on", "1", { timeout: 6000 });
     await expect(section).toHaveAttribute("data-on", "2", { timeout: 6000 });
     // the visitor's pointer takes over and the review waits
     await page.locator('.gd-i[data-k="3"]').hover();
     await expect(section).not.toHaveAttribute("data-on");
+    await expect(section).toHaveClass(/hold/);
+  });
+
+  test("finishes at once when the visitor points at it mid-build", async ({ page }) => {
+    await page.goto("/projects/gpa-llp");
+    await page.mouse.move(2, 2);
+    await page.locator(".gd-st").evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(page.locator(".gd-ly.in").first()).toBeAttached({ timeout: 5000 });
+    await page.locator(".gd-sc").hover();
+    await expect(page.locator(".gd")).toHaveClass(/built/);
+    await expect(page.locator(".gd-ly:not(.in)")).toHaveCount(0);
   });
 
   test("shows every decision at once with reduced motion", async ({ browser }) => {
