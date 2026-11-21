@@ -41,15 +41,48 @@ test.describe("About", () => {
     await expect(stats.locator("dd > span[aria-hidden]")).toHaveText(["2020", "6", "130", "250"], { timeout: 5000 });
   });
 
-  test("turns the globe to a country pointed at in the list and lights its label", async ({ page }) => {
+  test("calls the countries on the globe one at a time, naming each as it answers", async ({ page }) => {
+    test.setTimeout(40000);
     const globe = page.locator(".xa-gb");
-    await globe.scrollIntoViewIfNeeded();
-    await expect(globe.locator("canvas")).toBeVisible();
+    await page.mouse.move(2, 2);
+    await globe.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(globe).toHaveClass(/tour/);
     await expect(globe.locator(".xa-gp")).toHaveCount(7);
-    await page.locator('[data-country="au"]').hover();
-    await expect(globe.locator('[data-pin="au"]')).toHaveClass(/\bon\b/);
-    // turned to the front: the label is shown
-    await expect.poll(() => globe.locator('[data-pin="au"]').evaluate((el) => Number(getComputedStyle(el).opacity))).toBeGreaterThan(0.9);
+    // the first country answers, then the next; never two at once
+    await expect(globe.locator('[data-pin="us"]')).toHaveClass(/\bon\b/, { timeout: 8000 });
+    await expect(globe.locator(".xa-gp.on")).toHaveCount(1);
+    await expect(globe.locator('[data-pin="ca"]')).toHaveClass(/\bon\b/, { timeout: 8000 });
+    await expect(globe.locator(".xa-gp.on")).toHaveCount(1);
+  });
+
+  test("holds the globe still under the pointer and turns it only by dragging", async ({ page }) => {
+    const globe = page.locator(".xa-gb");
+    // the sections above settle their height once scrolled past, so bring the globe into view until it stops moving
+    await expect(async () => {
+      await globe.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      const before = (await globe.boundingBox())!.y;
+      await page.waitForTimeout(300);
+      expect((await globe.boundingBox())!.y).toBe(before);
+    }).toPass();
+    const box = (await globe.boundingBox())!;
+    const pinX = () => globe.locator('[data-pin="studio"]').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForTimeout(300);
+    const before = await pinX();
+    await page.waitForTimeout(1500);
+    expect(Math.abs((await pinX()) - before)).toBeLessThan(2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 150, box.y + box.height / 2, { steps: 8 });
+    await page.mouse.up();
+    expect(Math.abs((await pinX()) - before)).toBeGreaterThan(20);
+    // and over the top too: a long drag down carries it past the pole
+    const pinY = () => globe.locator('[data-pin="studio"]').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42);
+    const high = await pinY();
+    await page.mouse.move(box.x + box.width / 2, box.y + 40);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height - 40, { steps: 12 });
+    await page.mouse.up();
+    expect(Math.abs((await pinY()) - high)).toBeGreaterThan(20);
   });
 
   test("does not scroll sideways on a phone", async ({ page }) => {
