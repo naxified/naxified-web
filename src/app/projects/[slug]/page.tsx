@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CaseHero } from "@/components/modules/CaseStudy/Hero/CaseHero";
+import { CaseHero, CaseShowcase } from "@/components/modules/CaseStudy/Hero/CaseHero";
 import { CaseResult } from "@/components/modules/CaseStudy/Result/CaseResult";
 import { CaseStory } from "@/components/modules/CaseStudy/Story/CaseStory";
 import { DesignDecisions } from "@/components/modules/CaseStudy/Decisions/DesignDecisions";
@@ -60,6 +60,7 @@ export default async function CaseStudyPage(props: PageProps<"/projects/[slug]">
       <SiteHeader />
       <main id="main">
         <CaseHero study={study} />
+        <CaseShowcase study={study} />
         <CaseStory study={study} />
         <DesignDecisions study={study} />
         <FullPage study={study} />
