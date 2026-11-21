@@ -3,6 +3,7 @@ import Image from "next/image";
 import aboutStockPlanning from "@/assets/about/stock-planning.webp";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { MISSION, PROMISES, VISION, type Statement } from "@/content/about/mission";
+import { MarkTilt } from "./MarkTilt";
 import { MissionStory } from "./MissionStory";
 import { SITE } from "@/content/site";
 
@@ -69,17 +70,34 @@ export function Mission() {
             <StatementRow statement={MISSION} kind="m" />
             <StatementRow statement={VISION} kind="v" />
           </div>
-          <div className="xm-mk" role="img" aria-label="A team planning a project together at a wall of sticky notes, cut into the Naxified mark">
-            {PIECES.map((piece) => (
+          <MarkTilt label="A team planning a project together at a wall of sticky notes, cut into the Naxified mark">
+            {/* the shine the glass edges share (a trial asked by the client, after Musemind's glass logo) */}
+            <svg className="xm-df" aria-hidden="true" width="0" height="0">
+              <defs>
+                <linearGradient id="xm-iri" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#ffffff" />
+                  <stop offset="0.2" stopColor="#ffb3d9" />
+                  <stop offset="0.4" stopColor="#ffe29a" />
+                  <stop offset="0.6" stopColor="#8ff0c4" />
+                  <stop offset="0.8" stopColor="#9ec9ff" />
+                  <stop offset="1" stopColor="#d2b6ff" />
+                  <animateTransform attributeName="gradientTransform" type="rotate" from="0 0.5 0.5" to="360 0.5 0.5" dur="9s" repeatCount="indefinite" />
+                </linearGradient>
+              </defs>
+            </svg>
+            {PIECES.map((piece, k) => (
               <div
                 key={piece.clip}
                 className="xm-pc"
-                style={{ "--clip": `polygon(${piece.clip})`, "--dx": piece.dx, "--dy": piece.dy, "--turn": piece.turn } as CSSProperties}
+                style={{ "--clip": `polygon(${piece.clip})`, "--dx": piece.dx, "--dy": piece.dy, "--turn": piece.turn, "--k": k } as CSSProperties}
               >
                 <Image src={aboutStockPlanning} alt="" sizes="(max-width: 1023px) 90vw, 600px" />
+                <svg className="eg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <polygon points={piece.clip.replace(/%/g, "").replace(/ /g, ",").replace(/,,/g, " ")} />
+                </svg>
               </div>
             ))}
-          </div>
+          </MarkTilt>
         </div>
       </MissionStory>
       <div className="ax-w">
@@ -97,8 +115,16 @@ export function Mission() {
           </a>
         </div>
         <div className="xm-pr">
-          {PROMISES.map((promise) => (
+          {PROMISES.map((promise, i) => (
             <div key={promise.title}>
+              <span className="pn" aria-hidden="true">
+                <span className="ic">
+                  <svg>
+                    <use href={`#i-${promise.icon}`} />
+                  </svg>
+                </span>
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <h3>{promise.title}</h3>
               <p>{promise.text}</p>
             </div>

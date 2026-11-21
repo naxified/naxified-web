@@ -252,9 +252,12 @@
   font-size: 46px;
   line-height: 1.14;
 }
-.xm-mk {
+/* whole and still until MissionStory writes the story's own values on .xm-sty */
+.xm-sty {
   --a: 1;
   --p: 0.5;
+}
+.xm-mk {
   position: relative;
   width: 100%;
   aspect-ratio: 98.41 / 76.9;
@@ -330,4 +333,324 @@
   transition:
     opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(180ms + var(--i) * 40ms),
     transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(180ms + var(--i) * 40ms);
+}
+
+/* Who we are (asked by the client): the team's faces under the label, leading down to the team, and the
+   statement's words lighting up one after another as it is read down the screen (ReadLight adds .live, then
+   .on word by word). Only opacity moves; once lit every word is as the canvas draws it. */
+.xa-who .xa-wl {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 36px;
+}
+.xa-crew {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-decoration: none;
+}
+.xa-crew .fc {
+  display: flex;
+  align-items: center;
+}
+.xa-crew .fc img,
+.xa-crew .fc b {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  margin-left: -10px;
+  box-shadow: 0 6px 14px -6px rgba(11, 61, 46, 0.35);
+  transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.xa-crew .fc img {
+  object-fit: cover;
+  object-position: 50% 18%;
+  background: #0a0f0d;
+}
+.xa-crew .fc :first-child {
+  margin-left: 0;
+}
+.xa-crew .fc b {
+  display: grid;
+  place-items: center;
+  background: var(--forest);
+  color: #5fd99e;
+  font: 600 13px/1 var(--sans);
+}
+.xa-crew:hover .fc > * {
+  translate: 0 -3px;
+}
+.xa-crew:hover .fc > :nth-child(2n) {
+  translate: 0 3px;
+}
+.xa-crew .tx strong {
+  display: block;
+  font: 600 16px/1.3 var(--sans);
+  color: var(--forest);
+}
+.xa-crew .tx small {
+  display: block;
+  margin-top: 4px;
+  font: 400 14px/1.4 var(--sans);
+  color: #6b7f77;
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 122, 90, 0.35);
+  text-underline-offset: 3px;
+}
+.xa-crew:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+.xa-rd.live .st .w {
+  opacity: 0.16;
+  transition: opacity 0.35s ease;
+}
+.xa-rd.live .st .w.on {
+  opacity: 1;
+}
+
+/* What you can count on (asked by the client): each promise a glass card with its icon and number, lifting
+   and lighting its top edge under the pointer. */
+.xm-pr > div {
+  position: relative;
+  padding: 28px 26px 30px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition:
+    translate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.45s ease,
+    background 0.45s ease;
+}
+.xm-pr > div::before {
+  content: "";
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  top: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #5fd99e, rgba(95, 217, 158, 0));
+  transform-origin: left;
+  scale: 0.35 1;
+  transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.xm-pr > div:hover {
+  translate: 0 -6px;
+  background: linear-gradient(180deg, rgba(95, 217, 158, 0.1), rgba(255, 255, 255, 0.02));
+  box-shadow:
+    inset 0 0 0 1px rgba(95, 217, 158, 0.3),
+    0 30px 60px -30px rgba(95, 217, 158, 0.35);
+}
+.xm-pr > div:hover::before {
+  scale: 1 1;
+}
+.xm-pr .pn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 14px/1 var(--sans);
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.4);
+}
+.xm-pr .pn .ic {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(95, 217, 158, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(95, 217, 158, 0.25);
+  color: #5fd99e;
+}
+.xm-pr .pn svg {
+  width: 22px;
+  height: 22px;
+}
+.xm .xm-pr h3:not(#nx) {
+  margin-top: 28px;
+  padding-top: 0;
+  border-top: 0;
+}
+.xm-pt strong {
+  font-size: 40px;
+}
+
+/* The team's cards (asked by the client): the card keeps the canvas's notched white panel, but the panel is
+   frosted white glass over the photo, which now runs the card's full height so the blur has the photo to show. */
+.xt-tm .m img {
+  height: 100%;
+}
+.xt-tm .m .bd,
+.xt-tm .m .tb,
+.xt-tm .m .tb::after {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+/* the curve beside the tab: the same glass, cut to the canvas's quarter circle */
+.xt-tm .m .tb::after {
+  -webkit-mask: radial-gradient(circle at 100% 0, transparent 21.5px, #000 22px);
+  mask: radial-gradient(circle at 100% 0, transparent 21.5px, #000 22px);
+}
+
+/* The team as a dealt deck (TeamDeck adds .live): the stretch pins under the header and the cards land on one
+   pile in the middle of the column, each pushed back and darkened (--dim) as others land on it. */
+.xt-dk.live {
+  height: calc(100vh + 8 * 48vh);
+}
+.xt-dk.live .xt-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding-top: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.xt-dk.live .xt-r {
+  --ch: min(540px, calc(100svh - 230px));
+  display: block;
+  position: relative;
+  width: calc(var(--ch) * 0.64);
+  height: var(--ch);
+}
+.xt-dk.live .xt-c {
+  display: contents;
+}
+.xt-tm .xt-dk.live .m {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  opacity: 1;
+  transition: none;
+  will-change: transform;
+  box-shadow:
+    inset 0 0 0 1px rgba(11, 61, 46, 0.07),
+    0 30px 60px -30px rgba(11, 61, 46, 0.45);
+}
+.xt-dk.live .m::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #0b3d2e;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+.xt-dk.live .m p,
+.xt-dk.live .m h3 {
+  white-space: normal;
+}
+.xt-ct {
+  display: none;
+}
+.xt-dk.live .xt-ct {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font: 600 22px/1 var(--sans);
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+.xt-ct small {
+  font: 500 14px/1 var(--sans);
+  color: #7d8f88;
+}
+.xt-ct span {
+  margin-left: 14px;
+  font: 500 15px/1 var(--sans);
+  color: #4a5f57;
+}
+
+/* The glass mark (a trial the client asked for, after Musemind's glass logo; remove this block, MarkTilt and
+   the shine in Mission.tsx to go back): each piece of the mark is a pane of glass with the photo inside, a
+   rim that shifts through the colours of a prism, a soft light from the top, and a gleam that sweeps across
+   now and then. The mark drifts on its own and leans towards the pointer (MarkTilt writes --tx and --ty). */
+.xm-df {
+  position: absolute;
+}
+.xm-mk {
+  --tx: 0deg;
+  --ty: 0deg;
+  perspective: 1400px;
+}
+.xm-fl {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tx)) rotateY(var(--ty));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: xm-drift 9s ease-in-out infinite alternate;
+  filter: drop-shadow(0 30px 50px rgba(95, 217, 158, 0.16));
+}
+.xm-mk.held .xm-fl {
+  animation-play-state: paused;
+}
+@keyframes xm-drift {
+  0% {
+    translate: 0 -6px;
+    rotate: -1.2deg;
+  }
+  100% {
+    translate: 0 8px;
+    rotate: 1.2deg;
+  }
+}
+/* light from the top, and the gleam sweeping across, one pane after another */
+.xm-pc::before,
+.xm-pc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.xm-pc::before {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 28%, rgba(255, 255, 255, 0) 55%, rgba(158, 201, 255, 0.12) 100%);
+  mix-blend-mode: screen;
+}
+.xm-pc::after {
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 236, 196, 0.25) 52%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  mix-blend-mode: screen;
+  animation: xm-gleam 6.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--k) * 0.18s);
+}
+@keyframes xm-gleam {
+  0%,
+  55% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+/* the prism rim: half of each stroke falls inside the pane, the rest is clipped away */
+.xm-pc .eg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.xm-pc .eg polygon {
+  fill: none;
+  stroke: url(#xm-iri);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
+}
+@media (prefers-reduced-motion: reduce) {
+  .xm-fl,
+  .xm-pc::after {
+    animation: none;
+  }
 }

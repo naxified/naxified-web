@@ -4,12 +4,14 @@ import Link from "next/link";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { TEAM, type TeamMember } from "@/content/about/team";
 import { ROUTES } from "@/lib/routes";
+import { TeamDeck } from "./TeamDeck";
 
 const pad = (n: number) => String(n).padStart(2, "0");
+const NAMES = TEAM.map((member) => member.name);
 
 function Member({ member, number, delay }: { member: TeamMember; number: number; delay: number }) {
   return (
-    <div className="m" role="listitem" style={{ "--d": `${delay}ms` } as CSSProperties}>
+    <div className="m" role="listitem" data-n={number} style={{ "--d": `${delay}ms` } as CSSProperties}>
       <div className="in">
         <Image
           src={member.photo}
@@ -36,7 +38,8 @@ function Member({ member, number, delay }: { member: TeamMember; number: number;
   );
 }
 
-// 5 Our team: the heading sticks on the left while the portraits run down two offset columns (odd numbers
+// 5 Our team: the heading sticks on the left while the portraits are dealt onto a pile one by one as the page
+// scrolls (TeamDeck, asked by the client). Without JavaScript they run down two offset columns (odd numbers
 // left, even right), each card rising in as it scrolls into view.
 export function Team() {
   const columns = [0, 1].map((column) => TEAM.map((member, i) => ({ member, number: i + 1 })).filter((_, i) => i % 2 === column));
@@ -64,15 +67,17 @@ export function Team() {
               </span>
             </Link>
           </div>
-          <div className="xt-r" role="list" aria-label="Naxified team">
-            {columns.map((column, c) => (
-              <div className="xt-c" key={c}>
-                {column.map(({ member, number }, i) => (
-                  <Member key={member.name} member={member} number={number} delay={(i % 2) * 120} />
-                ))}
-              </div>
-            ))}
-          </div>
+          <TeamDeck count={TEAM.length} names={NAMES}>
+            <div className="xt-r" role="list" aria-label="Naxified team">
+              {columns.map((column, c) => (
+                <div className="xt-c" key={c}>
+                  {column.map(({ member, number }, i) => (
+                    <Member key={member.name} member={member} number={number} delay={(i % 2) * 120} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </TeamDeck>
         </div>
       </div>
       <RevealOnView items=".m" />
