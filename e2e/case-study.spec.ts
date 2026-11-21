@@ -119,6 +119,19 @@ test.describe("Case study", () => {
     await context.close();
   });
 
+  test("grows the showcase from small to the full column as the page scrolls", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/projects/gpa-llp");
+    const shot = page.locator(".cs-shot .p-wide");
+    const width = () => shot.evaluate((el) => el.getBoundingClientRect().width);
+    const small = await width();
+    const top = await page.locator(".cs-grow").evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + 250);
+    await expect.poll(width).toBeGreaterThan(small * 1.4);
+    // it stays under the header while it grows
+    expect(await shot.evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(112);
+  });
+
   test("answers 404 for a project without a case study", async ({ page }) => {
     const response = await page.goto("/projects/no-such-project");
     expect(response?.status()).toBe(404);
