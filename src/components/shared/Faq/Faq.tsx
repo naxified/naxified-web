@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { FaqItem } from "@/content/home/faq";
 import { FaqAccordion } from "./FaqAccordion";
-import founderHabibFace from "@/assets/home/founder/habib-face.jpg";
+import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
 import { SITE } from "@/content/site";
 

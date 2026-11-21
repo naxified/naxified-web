@@ -8,7 +8,7 @@ import toolsShopify from "@/assets/tools/shopify.svg";
 import toolsWebflow from "@/assets/tools/webflow.svg";
 import toolsWix from "@/assets/tools/wix.svg";
 import toolsWordpress from "@/assets/tools/wordpress.svg";
-import workEmpoweredTall from "@/assets/home/work/empowered-tall.jpg";
+import workEmpoweredTall from "@/assets/home/work/empowered-tall.webp";
 
 // Services tab: Website Development.
 export function DevelopmentPanel() {

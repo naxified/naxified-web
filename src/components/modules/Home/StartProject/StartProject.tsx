@@ -1,9 +1,9 @@
 import Image from "next/image";
-import avatarsA1 from "@/assets/home/avatars/a1.jpg";
-import avatarsA2 from "@/assets/home/avatars/a2.jpg";
-import avatarsA4 from "@/assets/home/avatars/a4.jpg";
-import avatarsA5 from "@/assets/home/avatars/a5.jpg";
-import founderHabibFace from "@/assets/home/founder/habib-face.jpg";
+import avatarsA1 from "@/assets/home/avatars/a1.webp";
+import avatarsA2 from "@/assets/home/avatars/a2.webp";
+import avatarsA4 from "@/assets/home/avatars/a4.webp";
+import avatarsA5 from "@/assets/home/avatars/a5.webp";
+import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
 import { SITE } from "@/content/site";
 

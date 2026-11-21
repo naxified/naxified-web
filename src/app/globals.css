@@ -48,3 +48,50 @@ body {
   opacity: 1;
   translate: 0 0;
 }
+
+/* Text reveal (every page, asked by the client). The page's h1 rises out of a blur on load; each section
+   heading (.txr, set by ScrollReveal) does the same as it scrolls into view, its accent line a beat later.
+   Only opacity, translate and a blur that clears move: once in, every heading is exactly as designed. The
+   accent keeps its own opacity and filter at rest (the design pins them), so it only lifts and clears. */
+@media (prefers-reduced-motion: no-preference) {
+  main h1 {
+    animation: txr-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  main h1 :is(.it, .n-ac) {
+    animation: txr-accent 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  }
+  .txr {
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--rv-d, 0ms);
+  }
+  .txr:not(.in) {
+    opacity: 0;
+    translate: 0 0.45em;
+    filter: blur(10px);
+  }
+  .txr :is(.it, .n-ac) {
+    transition:
+      translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--rv-d, 0ms) + 220ms),
+      filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--rv-d, 0ms) + 220ms);
+  }
+  .txr:not(.in) :is(.it, .n-ac) {
+    translate: 0 0.35em;
+    filter: blur(8px);
+  }
+}
+@keyframes txr-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.4em;
+    filter: blur(10px);
+  }
+}
+@keyframes txr-accent {
+  from {
+    translate: 0 0.3em;
+    filter: blur(8px);
+  }
+}

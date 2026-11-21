@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
-import brandOgCoffee from "@/assets/home/services/brand/og-coffee.jpg";
-import brandOgCups from "@/assets/home/services/brand/og-cups.jpg";
-import brandOgMenu from "@/assets/home/services/brand/og-menu.jpg";
-import brandOgSign from "@/assets/home/services/brand/og-sign.jpg";
-import brandOgTote from "@/assets/home/services/brand/og-tote.jpg";
+import brandOgCoffee from "@/assets/home/services/brand/og-coffee.webp";
+import brandOgCups from "@/assets/home/services/brand/og-cups.webp";
+import brandOgMenu from "@/assets/home/services/brand/og-menu.webp";
+import brandOgSign from "@/assets/home/services/brand/og-sign.webp";
+import brandOgTote from "@/assets/home/services/brand/og-tote.webp";
 import toolsFigma from "@/assets/tools/figma.svg";
 import toolsIllustrator from "@/assets/tools/illustrator.svg";
 import toolsPhotoshop from "@/assets/tools/photoshop.svg";

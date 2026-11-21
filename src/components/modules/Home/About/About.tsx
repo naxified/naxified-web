@@ -1,6 +1,6 @@
 import Image from "next/image";
-import founderHabibMic from "@/assets/home/founder/habib-mic.jpg";
-import workGpaHero from "@/assets/home/work/gpa-hero.jpg";
+import founderHabibMic from "@/assets/home/founder/habib-mic.webp";
+import workGpaHero from "@/assets/home/work/gpa-hero.webp";
 import { StatementHighlight } from "./StatementHighlight";
 
 const words = (text: string) => text.split(" ");

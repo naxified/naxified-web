@@ -1,10 +1,10 @@
 import type { StaticImageData } from "next/image";
-import gpaHero from "@/assets/case-studies/gpa/hero.jpg";
-import gpaHeroBackdrop from "@/assets/case-studies/gpa/hero-backdrop.jpg";
-import gpaPhone from "@/assets/case-studies/gpa/phone.jpg";
-import gpaSceneFramed from "@/assets/case-studies/gpa/scene-framed.jpg";
-import gpaSceneIso from "@/assets/case-studies/gpa/scene-iso.jpg";
-import projectGpa from "@/assets/projects/gpa.jpg";
+import gpaHero from "@/assets/case-studies/gpa/hero.webp";
+import gpaHeroBackdrop from "@/assets/case-studies/gpa/hero-backdrop.webp";
+import gpaPhone from "@/assets/case-studies/gpa/phone.webp";
+import gpaSceneFramed from "@/assets/case-studies/gpa/scene-framed.webp";
+import gpaSceneIso from "@/assets/case-studies/gpa/scene-iso.webp";
+import projectGpa from "@/assets/projects/gpa.webp";
 import type { PxRect } from "@/lib/crop";
 
 // The case studies, one per project that has one, in the shape of the "Case Study · GPA LLP" artboard.

@@ -1,7 +1,7 @@
 import type { FaqItem } from "@/content/home/faq";
 import { SITE } from "@/content/site";
 
-// schema.org graphs for the Home page. Everything here must also be visible on the page:
+// schema.org graphs for the site's pages. Everything here must also be visible on the page:
 // search engines (and AI answer engines) ignore or penalise markup the visitor cannot see.
 
 type Thing = Record<string, unknown>;
@@ -66,6 +66,40 @@ export function breadcrumbJsonLd(origin: string, trail: ReadonlyArray<{ name: st
       name: step.name,
       item: `${origin}${step.path === "/" ? "/" : step.path}`,
     })),
+  };
+}
+
+// A list the page shows (services, projects), as schema.org ItemList. A url only where the item links to a
+// page that exists.
+export function itemListJsonLd(name: string, items: ReadonlyArray<{ type: string; name: string; description?: string; url?: string }>): Thing {
+  return {
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: { "@type": item.type, name: item.name, ...(item.description && { description: item.description }), ...(item.url && { url: item.url }) },
+    })),
+  };
+}
+
+// A case study page, as the work it shows: a CreativeWork by Naxified for the client.
+export function caseStudyJsonLd(
+  origin: string,
+  study: { name: string; description: string; path: string; image: string; industry: string; location: string },
+): Thing {
+  return {
+    "@type": "CreativeWork",
+    "@id": `${origin}${study.path}#work`,
+    name: `${study.name} Website Design`,
+    headline: `${study.name} Case Study`,
+    description: study.description,
+    url: `${origin}${study.path}`,
+    image: `${origin}${study.image}`,
+    creator: { "@id": `${origin}/#organization`, "@type": "ProfessionalService", name: SITE.name },
+    about: { "@type": "Organization", name: study.name, description: `${study.industry}, ${study.location}` },
+    inLanguage: "en",
   };
 }
 

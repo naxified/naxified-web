@@ -6,20 +6,17 @@ import { JsonLd } from "@/components/shared/JsonLd/JsonLd";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader/SiteHeader";
 import { getEnv } from "@/env";
-import { breadcrumbJsonLd, graph } from "@/lib/jsonLd";
+import { PROJECTS } from "@/content/projects/projects";
+import { breadcrumbJsonLd, graph, itemListJsonLd } from "@/lib/jsonLd";
 import { ROUTES } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 import "@/styles/home/index.css";
 import "@/styles/projects/index.css";
 
 const description =
   "Websites Naxified designed and built for accounting firms, recruiters, dentists, travel and pet care brands, filed by industry. Hover any project to scroll its full homepage.";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description,
-  alternates: { canonical: ROUTES.projects },
-  openGraph: { url: ROUTES.projects, title: "Naxified · Projects", description },
-};
+export const metadata: Metadata = pageMetadata({ title: "Projects", description, path: ROUTES.projects });
 
 // Projects, from the "Projects · Filterable Portfolio" artboard on the design canvas: the services banner
 // (asked by the client), then the portfolio as folders, six projects to a page.
@@ -34,6 +31,16 @@ export default function ProjectsPage() {
             { name: "Home", path: ROUTES.home },
             { name: "Projects", path: ROUTES.projects },
           ]),
+          itemListJsonLd(
+            "Naxified Projects",
+            PROJECTS.map((project) => ({
+              type: "CreativeWork",
+              name: `${project.name} Website`,
+              description: project.text,
+              // only the case studies are pages on this site
+              ...(project.href.startsWith("/") && { url: `${origin}${project.href}` }),
+            })),
+          ),
         )}
       />
       <a className="skip" href="#main">

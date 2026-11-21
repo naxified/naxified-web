@@ -1,9 +1,9 @@
 import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import avatarsA1 from "@/assets/home/avatars/a1.jpg";
-import avatarsA4 from "@/assets/home/avatars/a4.jpg";
-import avatarsA5 from "@/assets/home/avatars/a5.jpg";
+import avatarsA1 from "@/assets/home/avatars/a1.webp";
+import avatarsA4 from "@/assets/home/avatars/a4.webp";
+import avatarsA5 from "@/assets/home/avatars/a5.webp";
 import { SITE } from "@/content/site";
 import { ROUTES } from "@/lib/routes";
 import { HeroLight } from "./HeroLight";

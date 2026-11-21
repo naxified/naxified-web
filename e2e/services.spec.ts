@@ -21,7 +21,7 @@ test.describe("Services overview", () => {
     await expect(page).toHaveTitle("Services · Naxified");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/services$/);
     const graph = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
-    expect(graph["@graph"].map((thing: { "@type": string }) => thing["@type"])).toEqual(["BreadcrumbList", "FAQPage"]);
+    expect(graph["@graph"].map((thing: { "@type": string }) => thing["@type"])).toEqual(["BreadcrumbList", "ItemList", "FAQPage"]);
   });
 
   test("marks Services current on /services, and Home only on Home", async ({ page }) => {

@@ -1,11 +1,11 @@
 import type { StaticImageData } from "next/image";
-import servicesAeo from "@/assets/services/aeo.jpg";
-import servicesAutomation from "@/assets/services/automation.jpg";
-import servicesBrand from "@/assets/services/brand.jpg";
-import servicesDevelopment from "@/assets/services/development.jpg";
-import servicesEcommerce from "@/assets/services/ecommerce.jpg";
-import servicesSeo from "@/assets/services/seo.jpg";
-import servicesUx from "@/assets/services/ux.jpg";
+import servicesAeo from "@/assets/services/aeo.webp";
+import servicesAutomation from "@/assets/services/automation.webp";
+import servicesBrand from "@/assets/services/brand.webp";
+import servicesDevelopment from "@/assets/services/development.webp";
+import servicesEcommerce from "@/assets/services/ecommerce.webp";
+import servicesSeo from "@/assets/services/seo.webp";
+import servicesUx from "@/assets/services/ux.webp";
 import { ROUTES } from "@/lib/routes";
 
 // The services overview: seven services in three groups, in the order of the "Services · Overview" artboard.
