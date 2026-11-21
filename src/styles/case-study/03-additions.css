@@ -56,72 +56,142 @@
   }
 }
 
-/* ---------- Design decisions play themselves (asked by the client) ----------
-   DecisionPlayer marks the section .auto, then .drawn when the stage comes into view, then lights one
-   decision at a time with data-on. Without JavaScript, or with reduced motion, every box simply shows. */
+/* ---------- Design decisions play themselves, built from scratch by a cursor (asked by the client) ----------
+   DecisionPlayer marks the section .auto: the review window shows a blank artboard, and a named cursor drags
+   out each piece of the first screen (.gd-ly gets .in as it lets go). When all are in, the section is .built:
+   the artboard fades into the finished page, the decision boxes pop in (.gd-b gets .in), then the decisions
+   light up one at a time with data-on. While the visitor's pointer or focus is on the stage the section is
+   .hold. Without JavaScript, or with reduced motion, the finished page and every box simply show. */
 
-/* before the stage is seen: a dimmed screen with nothing marked on it */
-.gd.auto:not(.drawn) .gd-b {
+/* boxes not yet shown: nothing marked on the page */
+.gd.auto .gd-b:not(.in) {
   outline-color: transparent;
   box-shadow: none;
 }
-.gd.auto:not(.drawn) .gd-b .gd-w img {
+.gd.auto .gd-b:not(.in) .gd-w img {
   filter: brightness(0.36) saturate(0.7);
 }
-.gd.auto:not(.drawn) .gd-b :is(.gh, .gd-pn, .gd-sz) {
+.gd.auto .gd-b:not(.in) :is(.gh, .gd-pn, .gd-sz) {
   opacity: 0;
 }
-/* a scan line sweeps the screen once, then each box draws in: the outline closes in, the handles pop, the
-   crop lights up, the label and the size follow */
-.gd.drawn .gd-sc::after {
-  content: "";
+/* the blank artboard: white, with a design tool's dot grid */
+.gd-board {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  z-index: 3;
-  height: 2px;
-  border-radius: 2px;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, #5fd99e 20%, #bfebd7 50%, #5fd99e 80%, transparent);
-  box-shadow: 0 0 24px 4px rgba(95, 217, 158, 0.45);
+  inset: 0;
+  z-index: 2;
+  display: none;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, rgba(14, 26, 22, 0.14) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    #fff;
+  transition: opacity 0.9s ease;
+}
+.gd.auto .gd-board {
+  display: block;
+}
+.gd.built .gd-board {
   opacity: 0;
-  animation: gd-scan 1.3s cubic-bezier(0.45, 0, 0.55, 1);
+  pointer-events: none;
 }
-@keyframes gd-scan {
-  from {
-    top: 0;
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  to {
-    top: 100%;
-    opacity: 0;
-  }
+/* a piece of the first screen, waiting to be added */
+.gd-ly {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 6px;
+  opacity: 0;
+  scale: 0.96;
+  transition:
+    opacity 0.45s ease,
+    scale 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.gd.drawn .gd-b {
-  --at: calc(0.5s + var(--m, 0) * 0.32s);
-  animation: gd-draw 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) backwards;
+.gd-ly.in {
+  opacity: 1;
+  scale: 1;
+}
+.gd-ly img {
+  position: absolute;
+  max-width: none;
+  display: block;
+}
+/* the backdrop goes in first: the photo alone, every word and button taken out of the screenshot, so each
+   arrives only with its own piece (asked by the client: no blur) */
+.gd-ly.bg {
+  border-radius: 0;
+}
+/* the cursor: a Glow arrow with its name, like a collaborator in a design tool */
+.gd-cur {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  z-index: 7;
+  display: none;
+  pointer-events: none;
+  transform-origin: 3px 2px;
+  transition: opacity 0.3s ease;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+}
+.gd.auto .gd-cur {
+  display: block;
+}
+.gd.hold .gd-cur {
+  opacity: 0;
+}
+.gd-cur svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: -3px 0 0 -4px;
+}
+.gd-cur path {
+  fill: #5fd99e;
+  stroke: #0e1a16;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.gd-cur b {
+  position: absolute;
+  left: 18px;
+  top: 20px;
+  padding: 5px 10px;
+  border-radius: 7px 7px 7px 2px;
+  background: #5fd99e;
+  font: 600 13px/1 var(--sans);
+  color: var(--forest);
+  white-space: nowrap;
+}
+/* the box being dragged out */
+.gd-drag {
+  position: absolute;
+  z-index: 5;
+  border: 1.5px solid #5fd99e;
+  border-radius: 8px;
+  background: rgba(95, 217, 158, 0.1);
+  box-shadow: 0 0 30px rgba(95, 217, 158, 0.25);
+  pointer-events: none;
+  opacity: 0;
+}
+/* a box let go: its outline closes in, the handles pop, the crop lights up, the label and the size follow */
+.gd-b.in {
+  animation: gd-draw 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 @keyframes gd-draw {
   from {
     outline-color: transparent;
-    outline-offset: 26px;
+    outline-offset: 14px;
     box-shadow: none;
   }
 }
-.gd.drawn .gd-b .gd-w img {
-  animation: gd-lit 0.7s ease var(--at) backwards;
+.gd-b.in .gd-w img {
+  animation: gd-lit 0.6s ease backwards;
 }
 @keyframes gd-lit {
   from {
     filter: brightness(0.36) saturate(0.7);
   }
 }
-.gd.drawn .gd-b .gh {
-  animation: gd-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--at) + 0.3s) backwards;
+.gd-b.in .gh {
+  animation: gd-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) 0.05s backwards;
 }
 @keyframes gd-pop {
   from {
@@ -129,8 +199,8 @@
     scale: 0;
   }
 }
-.gd.drawn .gd-b .gd-pn {
-  animation: gd-pin 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--at) + 0.45s) backwards;
+.gd-b.in .gd-pn {
+  animation: gd-pin 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s backwards;
 }
 @keyframes gd-pin {
   from {
@@ -138,8 +208,8 @@
     translate: 0 10px;
   }
 }
-.gd.drawn .gd-b .gd-sz {
-  animation: gd-fade 0.4s ease calc(var(--at) + 0.55s) backwards;
+.gd-b.in .gd-sz {
+  animation: gd-fade 0.35s ease 0.25s backwards;
 }
 @keyframes gd-fade {
   from {

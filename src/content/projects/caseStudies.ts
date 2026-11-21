@@ -1,9 +1,11 @@
 import type { StaticImageData } from "next/image";
 import gpaHero from "@/assets/case-studies/gpa/hero.jpg";
+import gpaHeroBackdrop from "@/assets/case-studies/gpa/hero-backdrop.jpg";
 import gpaPhone from "@/assets/case-studies/gpa/phone.jpg";
 import gpaSceneFramed from "@/assets/case-studies/gpa/scene-framed.jpg";
 import gpaSceneIso from "@/assets/case-studies/gpa/scene-iso.jpg";
 import projectGpa from "@/assets/projects/gpa.jpg";
+import type { PxRect } from "@/lib/crop";
 
 // The case studies, one per project that has one, in the shape of the "Case Study · GPA LLP" artboard.
 // The artboard still asks for the project year, the client's brief in their own words, a measured result and a
@@ -27,6 +29,9 @@ export type CaseMark = {
 
 export type CaseDecision = { where: string; title: string; text: string };
 
+// One piece of the first screen, in px on the screenshot, in the order the cursor adds it to the blank artboard.
+export type CaseLayer = { name: string; rect: PxRect };
+
 export type CaseStudy = {
   slug: string;
   name: string;
@@ -47,6 +52,13 @@ export type CaseStudy = {
     path: string[];
     screen: StaticImageData;
     screenAlt: string;
+    // the screenshot's width and how much of its top the review window shows, in px
+    screenWidth: number;
+    viewHeight: number;
+    // the screenshot with every word, button and card taken out (inpainted), the photo the cursor starts from
+    backdrop: StaticImageData;
+    // the first screen, piece by piece, as the cursor builds it from a blank artboard (the first is the backdrop)
+    layers: CaseLayer[];
     marks: CaseMark[];
     items: CaseDecision[];
   };
@@ -87,6 +99,21 @@ export const CASE_STUDIES: CaseStudy[] = [
       path: ["GPA LLP", "Homepage", "Desktop"],
       screen: gpaHero,
       screenAlt: "The GPA LLP homepage hero, with three design decisions highlighted",
+      screenWidth: 1600,
+      viewHeight: 900,
+      backdrop: gpaHeroBackdrop,
+      layers: [
+        { name: "Hero Photo", rect: { x: 0, y: 0, w: 1600, h: 900 } },
+        { name: "Top Bar", rect: { x: 108, y: 6, w: 1384, h: 40 } },
+        { name: "Logo", rect: { x: 108, y: 76, w: 180, h: 66 } },
+        { name: "Menu", rect: { x: 338, y: 78, w: 788, h: 66 } },
+        { name: "Booking Button", rect: { x: 1180, y: 78, w: 306, h: 66 } },
+        { name: "Eyebrow", rect: { x: 108, y: 290, w: 375, h: 34 } },
+        { name: "Headline", rect: { x: 106, y: 343, w: 762, h: 237 } },
+        { name: "Intro", rect: { x: 108, y: 595, w: 600, h: 98 } },
+        { name: "Buttons", rect: { x: 108, y: 726, w: 512, h: 76 } },
+        { name: "Client Review", rect: { x: 1120, y: 580, w: 368, h: 286 } },
+      ],
       marks: [
         {
           decision: 1,
