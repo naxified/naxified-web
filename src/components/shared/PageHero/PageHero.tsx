@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import avatarsA1 from "@/assets/home/avatars/a1.jpg";
@@ -11,16 +11,20 @@ import { HeroLight } from "./HeroLight";
 type PageHeroProps = {
   // the page's name in the breadcrumb
   crumb: string;
+  // the pages between Home and this one, linked (a case study passes Projects)
+  trail?: { name: string; href: string }[];
   title: ReactNode;
   // the second line of the heading, in the green gradient
   accent: ReactNode;
   lead: ReactNode;
+  // anything the page adds under the review proof (a case study's facts)
+  children?: ReactNode;
 };
 
 // The inner pages' hero, from the "Services · Overview" artboard: breadcrumb, the promise, two ways in and the
 // review proof, on the fluted light ground that follows the pointer. Every page that uses it loads the
 // matching rules from its own stylesheet (.p-hero and friends).
-export function PageHero({ crumb, title, accent, lead }: PageHeroProps) {
+export function PageHero({ crumb, trail = [], title, accent, lead, children }: PageHeroProps) {
   return (
     <section className="p-hero">
       <div className="p-dawn" aria-hidden="true" />
@@ -29,6 +33,12 @@ export function PageHero({ crumb, title, accent, lead }: PageHeroProps) {
         <nav className="p-crumb" aria-label="Breadcrumb">
           <Link href={ROUTES.home}>Home</Link>
           <i aria-hidden="true" />
+          {trail.map((step) => (
+            <Fragment key={step.href}>
+              <Link href={step.href}>{step.name}</Link>
+              <i aria-hidden="true" />
+            </Fragment>
+          ))}
           <b aria-current="page">{crumb}</b>
         </nav>
         <h1 className="p-h1">
@@ -71,6 +81,7 @@ export function PageHero({ crumb, title, accent, lead }: PageHeroProps) {
             <b>130+</b> five-star reviews since 2020
           </span>
         </div>
+        {children}
       </div>
     </section>
   );
