@@ -1,18 +1,18 @@
 import type { StaticImageData } from "next/image";
-import avatarsA1 from "@/assets/home/avatars/a1.jpg";
-import avatarsA2 from "@/assets/home/avatars/a2.jpg";
-import avatarsA3 from "@/assets/home/avatars/a3.jpg";
-import avatarsA4 from "@/assets/home/avatars/a4.jpg";
-import avatarsA5 from "@/assets/home/avatars/a5.jpg";
-import avatarsA6 from "@/assets/home/avatars/a6.jpg";
-import avatarsA7 from "@/assets/home/avatars/a7.jpg";
-import videoReviewsV1b from "@/assets/home/video-reviews/v1b.jpg";
-import videoReviewsV2b from "@/assets/home/video-reviews/v2b.jpg";
-import videoReviewsV3 from "@/assets/home/video-reviews/v3.jpg";
-import videoReviewsV4 from "@/assets/home/video-reviews/v4.jpg";
-import videoReviewsV5b from "@/assets/home/video-reviews/v5b.jpg";
-import videoReviewsV6 from "@/assets/home/video-reviews/v6.jpg";
-import videoReviewsV7 from "@/assets/home/video-reviews/v7.jpg";
+import avatarsA1 from "@/assets/home/avatars/a1.webp";
+import avatarsA2 from "@/assets/home/avatars/a2.webp";
+import avatarsA3 from "@/assets/home/avatars/a3.webp";
+import avatarsA4 from "@/assets/home/avatars/a4.webp";
+import avatarsA5 from "@/assets/home/avatars/a5.webp";
+import avatarsA6 from "@/assets/home/avatars/a6.webp";
+import avatarsA7 from "@/assets/home/avatars/a7.webp";
+import videoReviewsV1b from "@/assets/home/video-reviews/v1b.webp";
+import videoReviewsV2b from "@/assets/home/video-reviews/v2b.webp";
+import videoReviewsV3 from "@/assets/home/video-reviews/v3.webp";
+import videoReviewsV4 from "@/assets/home/video-reviews/v4.webp";
+import videoReviewsV5b from "@/assets/home/video-reviews/v5b.webp";
+import videoReviewsV6 from "@/assets/home/video-reviews/v6.webp";
+import videoReviewsV7 from "@/assets/home/video-reviews/v7.webp";
 
 // Client video reviews, in carousel order. Each opens on Vimeo. The highlight is the phrase the
 // design sets in green; framing nudges the poster crop (--z zoom, --ox/--oy focus).

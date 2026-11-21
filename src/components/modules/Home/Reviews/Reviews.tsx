@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { DragMarquee } from "@/components/shared/DragMarquee/DragMarquee";
-import reviewersAhmedKhalaf from "@/assets/home/reviewers/ahmed-khalaf.png";
-import reviewersAnamariasavin from "@/assets/home/reviewers/anamariasavin.png";
-import reviewersDwaynedwilliams from "@/assets/home/reviewers/dwaynedwilliams.png";
-import reviewersKorstone from "@/assets/home/reviewers/korstone.png";
-import reviewersLoucoghlan from "@/assets/home/reviewers/loucoghlan.png";
-import reviewersRcsmit09 from "@/assets/home/reviewers/rcsmit09.png";
+import reviewersAhmedKhalaf from "@/assets/home/reviewers/ahmed-khalaf.webp";
+import reviewersAnamariasavin from "@/assets/home/reviewers/anamariasavin.webp";
+import reviewersDwaynedwilliams from "@/assets/home/reviewers/dwaynedwilliams.webp";
+import reviewersKorstone from "@/assets/home/reviewers/korstone.webp";
+import reviewersLoucoghlan from "@/assets/home/reviewers/loucoghlan.webp";
+import reviewersRcsmit09 from "@/assets/home/reviewers/rcsmit09.webp";
 
 // 5d Client reviews (light): two rows of written reviews moving in opposite directions. Each row repeats its
 // reviews (--k sets in all, the extra sets hidden from screen readers) so it stays full on screens up to

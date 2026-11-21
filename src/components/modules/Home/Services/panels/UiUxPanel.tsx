@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import toolsFigma from "@/assets/tools/figma.svg";
 import toolsIllustrator from "@/assets/tools/illustrator.svg";
 import toolsPhotoshop from "@/assets/tools/photoshop.svg";
-import workAggTall from "@/assets/home/work/agg-tall.jpg";
+import workAggTall from "@/assets/home/work/agg-tall.webp";
 
 // Services tab: Website UI/UX Design.
 export function UiUxPanel() {

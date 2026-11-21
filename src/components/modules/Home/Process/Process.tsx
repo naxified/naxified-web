@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import brandNaxifiedSymbolGlow from "@/assets/brand/naxified-symbol-glow.svg";
-import founderHabibFace from "@/assets/home/founder/habib-face.jpg";
+import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import toolsClaude from "@/assets/tools/claude.svg";
 import toolsFigma from "@/assets/tools/figma.svg";
 import toolsGanalytics from "@/assets/tools/ganalytics.svg";

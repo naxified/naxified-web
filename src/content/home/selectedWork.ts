@@ -1,9 +1,9 @@
 import type { StaticImageData } from "next/image";
-import selectedWorkCayman from "@/assets/home/selected-work/cayman.jpg";
-import selectedWorkCulturefit from "@/assets/home/selected-work/culturefit.jpg";
-import selectedWorkFluffy from "@/assets/home/selected-work/fluffy.jpg";
-import selectedWorkGpa from "@/assets/home/selected-work/gpa.jpg";
-import selectedWorkGrace from "@/assets/home/selected-work/grace.jpg";
+import selectedWorkCayman from "@/assets/home/selected-work/cayman.webp";
+import selectedWorkCulturefit from "@/assets/home/selected-work/culturefit.webp";
+import selectedWorkFluffy from "@/assets/home/selected-work/fluffy.webp";
+import selectedWorkGpa from "@/assets/home/selected-work/gpa.webp";
+import selectedWorkGrace from "@/assets/home/selected-work/grace.webp";
 import { ROUTES } from "@/lib/routes";
 
 // The projects in the Home "Selected Work" stage, in scroll order. The screen is the site's first view.
