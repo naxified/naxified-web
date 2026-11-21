@@ -252,9 +252,12 @@
   font-size: 46px;
   line-height: 1.14;
 }
-.xm-mk {
+/* whole and still until MissionStory writes the story's own values on .xm-sty */
+.xm-sty {
   --a: 1;
   --p: 0.5;
+}
+.xm-mk {
   position: relative;
   width: 100%;
   aspect-ratio: 98.41 / 76.9;
@@ -564,4 +567,90 @@
   margin-left: 14px;
   font: 500 15px/1 var(--sans);
   color: #4a5f57;
+}
+
+/* The glass mark (a trial the client asked for, after Musemind's glass logo; remove this block, MarkTilt and
+   the shine in Mission.tsx to go back): each piece of the mark is a pane of glass with the photo inside, a
+   rim that shifts through the colours of a prism, a soft light from the top, and a gleam that sweeps across
+   now and then. The mark drifts on its own and leans towards the pointer (MarkTilt writes --tx and --ty). */
+.xm-df {
+  position: absolute;
+}
+.xm-mk {
+  --tx: 0deg;
+  --ty: 0deg;
+  perspective: 1400px;
+}
+.xm-fl {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tx)) rotateY(var(--ty));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: xm-drift 9s ease-in-out infinite alternate;
+  filter: drop-shadow(0 30px 50px rgba(95, 217, 158, 0.16));
+}
+.xm-mk.held .xm-fl {
+  animation-play-state: paused;
+}
+@keyframes xm-drift {
+  0% {
+    translate: 0 -6px;
+    rotate: -1.2deg;
+  }
+  100% {
+    translate: 0 8px;
+    rotate: 1.2deg;
+  }
+}
+/* light from the top, and the gleam sweeping across, one pane after another */
+.xm-pc::before,
+.xm-pc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.xm-pc::before {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 28%, rgba(255, 255, 255, 0) 55%, rgba(158, 201, 255, 0.12) 100%);
+  mix-blend-mode: screen;
+}
+.xm-pc::after {
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 236, 196, 0.25) 52%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  mix-blend-mode: screen;
+  animation: xm-gleam 6.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--k) * 0.18s);
+}
+@keyframes xm-gleam {
+  0%,
+  55% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+/* the prism rim: half of each stroke falls inside the pane, the rest is clipped away */
+.xm-pc .eg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.xm-pc .eg polygon {
+  fill: none;
+  stroke: url(#xm-iri);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
+}
+@media (prefers-reduced-motion: reduce) {
+  .xm-fl,
+  .xm-pc::after {
+    animation: none;
+  }
 }
