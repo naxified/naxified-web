@@ -1,13 +1,15 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { CaseStudy } from "@/content/projects/caseStudies";
+import { DecisionPlayer } from "./DecisionPlayer";
 
 // The screenshot is drawn at the review window's width; every crop inside a box is the same picture at the
 // same scale, so all of them use the one file the browser already has.
 const SCREEN_SIZES = "(max-width: 1360px) calc(100vw - 128px), 1200px";
 
 // 3 Design decisions: the first screen in a review window, each decision boxed on it. Hovering or focusing a
-// decision below lifts its boxes out of the dimmed screen (CSS only, :has on the section).
+// decision below lifts its boxes out of the dimmed screen (CSS, :has on the section); DecisionPlayer draws the
+// boxes in and plays the decisions in turn on its own.
 export function DesignDecisions({ study }: { study: CaseStudy }) {
   const { decisions } = study;
   return (
@@ -48,7 +50,7 @@ export function DesignDecisions({ study }: { study: CaseStudy }) {
               <Image src={decisions.screen} alt={decisions.screenAlt} sizes={SCREEN_SIZES} />
             </div>
             {decisions.marks.map((mark, i) => (
-              <span key={i} className="gd-b" data-k={mark.decision} aria-hidden="true" style={mark.box}>
+              <span key={i} className="gd-b" data-k={mark.decision} aria-hidden="true" style={{ ...mark.box, "--m": i } as CSSProperties}>
                 <span className="gd-w">
                   <Image src={decisions.screen} alt="" sizes={SCREEN_SIZES} style={{ ...mark.crop, height: "auto" } as CSSProperties} />
                 </span>
@@ -77,6 +79,7 @@ export function DesignDecisions({ study }: { study: CaseStudy }) {
           </div>
         </div>
       </div>
+      <DecisionPlayer count={decisions.items.length} />
     </section>
   );
 }

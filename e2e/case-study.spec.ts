@@ -37,13 +37,44 @@ test.describe("Case study", () => {
     }).toPass();
     await item.hover();
     await expect.poll(() => opacity(other)).toBeLessThan(0.5);
-    expect(await opacity(own)).toBeGreaterThan(0.5);
+    // the boxes may still be drawing themselves in
+    await expect.poll(() => opacity(own)).toBeGreaterThan(0.5);
     // the decisions are in the tab order, and focus lights them the same way
     await page.mouse.move(0, 0);
     await page.locator('.gd-i[data-k="2"]').focus();
     await page.keyboard.press("Tab");
     await expect(page.locator('.gd-i[data-k="3"]')).toBeFocused();
     await expect.poll(() => opacity(other)).toBeLessThan(0.5);
+  });
+
+  test("plays the decisions on its own once the review is on screen", async ({ page }) => {
+    await page.goto("/projects/gpa-llp");
+    const section = page.locator(".gd");
+    await expect(section).not.toHaveClass(/drawn/);
+    await page.mouse.move(2, 2);
+    await page.locator(".gd-st").evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(section).toHaveClass(/drawn/);
+    await expect(section).toHaveAttribute("data-on", "1", { timeout: 6000 });
+    await expect(section).toHaveAttribute("data-on", "2", { timeout: 6000 });
+    // the visitor's pointer takes over and the review waits
+    await page.locator('.gd-i[data-k="3"]').hover();
+    await expect(section).not.toHaveAttribute("data-on");
+  });
+
+  test("shows every decision at once with reduced motion", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/projects/gpa-llp");
+    await page.locator(".gd-st").evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(500);
+    await expect(page.locator(".gd")).not.toHaveClass(/auto/);
+    expect(
+      await page
+        .locator('.gd-b[data-k="2"] .gd-pn')
+        .first()
+        .evaluate((el) => getComputedStyle(el).opacity),
+    ).toBe("1");
+    await context.close();
   });
 
   test("answers 404 for a project without a case study", async ({ page }) => {

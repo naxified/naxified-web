@@ -55,3 +55,133 @@
     margin-top: 48px;
   }
 }
+
+/* ---------- Design decisions play themselves (asked by the client) ----------
+   DecisionPlayer marks the section .auto, then .drawn when the stage comes into view, then lights one
+   decision at a time with data-on. Without JavaScript, or with reduced motion, every box simply shows. */
+
+/* before the stage is seen: a dimmed screen with nothing marked on it */
+.gd.auto:not(.drawn) .gd-b {
+  outline-color: transparent;
+  box-shadow: none;
+}
+.gd.auto:not(.drawn) .gd-b .gd-w img {
+  filter: brightness(0.36) saturate(0.7);
+}
+.gd.auto:not(.drawn) .gd-b :is(.gh, .gd-pn, .gd-sz) {
+  opacity: 0;
+}
+/* a scan line sweeps the screen once, then each box draws in: the outline closes in, the handles pop, the
+   crop lights up, the label and the size follow */
+.gd.drawn .gd-sc::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 3;
+  height: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #5fd99e 20%, #bfebd7 50%, #5fd99e 80%, transparent);
+  box-shadow: 0 0 24px 4px rgba(95, 217, 158, 0.45);
+  opacity: 0;
+  animation: gd-scan 1.3s cubic-bezier(0.45, 0, 0.55, 1);
+}
+@keyframes gd-scan {
+  from {
+    top: 0;
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 0;
+  }
+}
+.gd.drawn .gd-b {
+  --at: calc(0.5s + var(--m, 0) * 0.32s);
+  animation: gd-draw 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) backwards;
+}
+@keyframes gd-draw {
+  from {
+    outline-color: transparent;
+    outline-offset: 26px;
+    box-shadow: none;
+  }
+}
+.gd.drawn .gd-b .gd-w img {
+  animation: gd-lit 0.7s ease var(--at) backwards;
+}
+@keyframes gd-lit {
+  from {
+    filter: brightness(0.36) saturate(0.7);
+  }
+}
+.gd.drawn .gd-b .gh {
+  animation: gd-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--at) + 0.3s) backwards;
+}
+@keyframes gd-pop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+.gd.drawn .gd-b .gd-pn {
+  animation: gd-pin 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--at) + 0.45s) backwards;
+}
+@keyframes gd-pin {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+.gd.drawn .gd-b .gd-sz {
+  animation: gd-fade 0.4s ease calc(var(--at) + 0.55s) backwards;
+}
+@keyframes gd-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* one decision lit at a time, exactly as a hover lights it, with a progress line along its card */
+.gd[data-on] .gd-b {
+  outline-color: rgba(95, 217, 158, 0.18);
+  box-shadow: none;
+}
+.gd[data-on] .gd-b .gd-w img {
+  filter: brightness(0.36) saturate(0.7);
+}
+.gd[data-on] .gd-b :is(.gh, .gd-pn, .gd-sz) {
+  opacity: 0;
+}
+.gd[data-on="1"] .gd-b[data-k="1"],
+.gd[data-on="2"] .gd-b[data-k="2"],
+.gd[data-on="3"] .gd-b[data-k="3"] {
+  outline-color: #5fd99e;
+  box-shadow: 0 0 70px 14px rgba(95, 217, 158, 0.45);
+}
+.gd[data-on="1"] .gd-b[data-k="1"] .gd-w img,
+.gd[data-on="2"] .gd-b[data-k="2"] .gd-w img,
+.gd[data-on="3"] .gd-b[data-k="3"] .gd-w img {
+  filter: none;
+}
+.gd[data-on="1"] .gd-b[data-k="1"] :is(.gh, .gd-pn, .gd-sz),
+.gd[data-on="2"] .gd-b[data-k="2"] :is(.gh, .gd-pn, .gd-sz),
+.gd[data-on="3"] .gd-b[data-k="3"] :is(.gh, .gd-pn, .gd-sz) {
+  opacity: 1;
+}
+.gd[data-on="1"] .gd-i[data-k="1"] .gd-n,
+.gd[data-on="2"] .gd-i[data-k="2"] .gd-n,
+.gd[data-on="3"] .gd-i[data-k="3"] .gd-n {
+  color: #5fd99e;
+}
+.gd[data-on="1"] .gd-i[data-k="1"]::before,
+.gd[data-on="2"] .gd-i[data-k="2"]::before,
+.gd[data-on="3"] .gd-i[data-k="3"]::before {
+  width: 100%;
+  transition: width var(--gd-step, 3.6s) linear;
+}
