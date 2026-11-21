@@ -128,10 +128,12 @@
   .ab .xa-mp .cl b {
     font-size: 18px;
   }
-  /* the studio's label sits to the left of its pin, inside the map */
-  .ab .xa-pn .hl {
-    left: auto;
-    right: 22px;
+  .ab .xa-gb {
+    height: 380px;
+  }
+  .ab .xa-gp b {
+    height: 26px;
+    font-size: 12px;
   }
   /* the team cards' names and roles may wrap on a narrow card */
   .ab .xt-tm .m h3,

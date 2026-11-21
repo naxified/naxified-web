@@ -41,6 +41,17 @@ test.describe("About", () => {
     await expect(stats.locator("dd > span[aria-hidden]")).toHaveText(["2020", "6", "130", "250"], { timeout: 5000 });
   });
 
+  test("turns the globe to a country pointed at in the list and lights its label", async ({ page }) => {
+    const globe = page.locator(".xa-gb");
+    await globe.scrollIntoViewIfNeeded();
+    await expect(globe.locator("canvas")).toBeVisible();
+    await expect(globe.locator(".xa-gp")).toHaveCount(7);
+    await page.locator('[data-country="au"]').hover();
+    await expect(globe.locator('[data-pin="au"]')).toHaveClass(/\bon\b/);
+    // turned to the front: the label is shown
+    await expect.poll(() => globe.locator('[data-pin="au"]').evaluate((el) => Number(getComputedStyle(el).opacity))).toBeGreaterThan(0.9);
+  });
+
   test("does not scroll sideways on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
