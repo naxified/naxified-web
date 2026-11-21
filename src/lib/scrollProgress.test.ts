@@ -2,12 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   bandOpacity,
   collapseProgress,
-  dealPose,
-  deckPosition,
   growScale,
   landingProgress,
   lerp,
   litWindow,
+  lineProgress,
   litWord,
   missionStory,
   oneWayStack,
@@ -16,6 +15,8 @@ import {
   readProgress,
   screenOpacity,
   stackAmount,
+  stackPose,
+  stackPosition,
   stagePosition,
   stickyProgress,
   storyProgress,
@@ -258,41 +259,51 @@ describe("readProgress", () => {
   });
 });
 
-describe("deckPosition", () => {
-  it("starts with the first card down and deals the rest, holding the full deck at the end", () => {
-    expect(deckPosition(0, 9)).toBe(1);
-    expect(deckPosition(0.45, 9)).toBeCloseTo(5);
-    expect(deckPosition(0.9, 9)).toBe(9);
-    expect(deckPosition(1, 9)).toBe(9);
+describe("stackPosition", () => {
+  it("slides the cards off one by one, holding the last card at the end", () => {
+    expect(stackPosition(0, 9)).toBe(0);
+    expect(stackPosition(0.45, 9)).toBeCloseTo(4);
+    expect(stackPosition(0.9, 9)).toBe(8);
+    expect(stackPosition(1, 9)).toBe(8);
   });
 });
 
-describe("dealPose", () => {
-  it("keeps a card off the table until its turn, then flies it in from below", () => {
-    expect(dealPose(1, 1, 900).shown).toBe(false);
-    const flying = dealPose(1.5, 1, 900);
-    expect(flying.shown).toBe(true);
-    expect(flying.y).toBeGreaterThan(50);
-    expect(Math.abs(flying.rotate)).toBeGreaterThan(Math.abs(dealPose(2, 1, 900).rotate));
+describe("stackPose", () => {
+  it("puts the top card flat at the front and cascades the rest back and to the right", () => {
+    expect(stackPose(0, 0)).toEqual({ x: 0, y: 0, rotate: 0, scale: 1, dim: 0, opacity: 1 });
+    const second = stackPose(0, 1);
+    expect(second.x).toBe(34);
+    expect(second.y).toBe(-26);
+    expect(second.scale).toBeCloseTo(0.95);
   });
 
-  it("lands a card flat on the pile at its own tilt", () => {
-    const down = dealPose(2, 1, 900);
-    expect(down.y).toBe(0);
-    expect(down.scale).toBe(1);
-    expect(down.dim).toBe(0);
-    expect(down.rotate).toBe(3);
+  it("hides the cards more than four deep", () => {
+    expect(stackPose(0, 5).opacity).toBe(0);
+    expect(stackPose(0, 4).opacity).toBe(1);
   });
 
-  it("pushes a card back as others land on it, at most four deep", () => {
-    const under = dealPose(4, 1, 900);
-    expect(under.y).toBe(-32);
-    expect(under.scale).toBeCloseTo(0.92);
-    expect(dealPose(20, 0, 900).scale).toBeCloseTo(0.84);
+  it("narrows the cascade by the spread", () => {
+    expect(stackPose(0, 2, 0.5).x).toBe(34);
   });
 
-  it("deals cards from alternate sides", () => {
-    expect(dealPose(0.5, 0, 900).x).toBeLessThan(0);
-    expect(dealPose(1.5, 1, 900).x).toBeGreaterThan(0);
+  it("slides the top card off to the left as the next moves up", () => {
+    const leaving = stackPose(0.5, 0);
+    expect(leaving.x).toBe(-280);
+    expect(leaving.opacity).toBe(0.5);
+    expect(stackPose(1, 0).opacity).toBe(0);
+    expect(stackPose(0.5, 1).x).toBe(17);
+  });
+});
+
+describe("lineProgress", () => {
+  it("lights nothing before the line starts", () => {
+    expect(lineProgress(0, 4)).toEqual({ fill: 0, lit: 0 });
+  });
+
+  it("lights each promise as the light reaches its point", () => {
+    expect(lineProgress(0.01, 4).lit).toBe(1);
+    expect(lineProgress(0.34, 4).lit).toBe(2);
+    expect(lineProgress(0.7, 4).lit).toBe(3);
+    expect(lineProgress(1, 4)).toEqual({ fill: 1, lit: 4 });
   });
 });
