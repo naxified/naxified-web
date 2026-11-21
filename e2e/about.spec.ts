@@ -42,15 +42,15 @@ test.describe("About", () => {
     await expect(page.locator(".xt-tm .no").filter({ hasText: "09" })).toHaveCount(9);
   });
 
-  test("deals the team from a fan into the grid, one card at a time, as the page scrolls", async ({ page }) => {
+  test("deals the team from a deck into its columns, one card at a time, as the page scrolls", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const grid = page.locator(".xt-r");
     await expect(grid).toHaveClass(/live/);
     await settle(grid, "start");
     const top = await grid.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
     const placed = () =>
-      page.locator(".xt-r .m").evaluateAll((cards) => cards.filter((card) => card.style.transform.startsWith("translate(0px, 0px) rotate(0deg)")).length);
-    // the grid's top just past the middle of the screen: all nine still in the fan
+      page.locator(".xt-r .m").evaluateAll((cards) => cards.filter((card) => card.style.transform.startsWith("translate(0px, 0px) scale(1)")).length);
+    // the grid's top just past the middle of the screen: all nine still in the deck
     await page.evaluate((y) => window.scrollTo({ top: y - 500, behavior: "instant" }), top);
     await expect.poll(placed).toBe(0);
     // further down, the first cards have settled into their places
