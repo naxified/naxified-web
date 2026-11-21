@@ -2,9 +2,8 @@ import Image from "next/image";
 import { CLIENT_COUNTRIES } from "@/content/about/clientCountries";
 import { ClientGlobe } from "./ClientGlobe";
 
-// 7 International client base: the six countries, and a turning globe with lines from the studio to each
-// (asked by the client, after Hostinger's; the artboard had a flat dotted map). Pointing at a country turns
-// the globe to it.
+// 7 International client base: the six countries, and a globe on which the studio calls each in turn (asked
+// by the client, after Hostinger's; the artboard had a flat dotted map).
 export function ClientMap() {
   return (
     <section className="xa-mp ondark" id="clients">
