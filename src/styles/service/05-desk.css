@@ -488,9 +488,9 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 22px;
-  height: 220px;
-  margin: -220px 0 0 -11px;
+  width: 30px;
+  height: 244px;
+  margin: -244px 0 0 -15px;
   pointer-events: none;
   transform: translate(calc(100cqw - 70px), calc(100cqh - 30px));
   transition: transform 0.5s var(--ease);
@@ -514,17 +514,57 @@
 .dk-pen:not(.on) svg {
   transform: rotate(38deg);
 }
-.dk-pen .body {
-  fill: #f4f7f5;
+.dk-pen .barrel {
+  fill: url(#dk-barrel);
 }
-.dk-pen .band {
-  fill: var(--glow);
+.dk-pen .b1 {
+  stop-color: #0e4a37;
+}
+.dk-pen .b2 {
+  stop-color: #1f7a5a;
+}
+.dk-pen .b3 {
+  stop-color: #082e22;
+}
+.dk-pen .shine {
+  fill: rgba(255, 255, 255, 0.28);
 }
 .dk-pen .clip {
-  fill: #c3cec8;
+  fill: #d7dfdb;
+  stroke: rgba(0, 0, 0, 0.18);
+  stroke-width: 0.5;
 }
-.dk-pen .cone {
-  fill: #23332d;
+.dk-pen .ring {
+  fill: var(--glow);
+}
+.dk-pen .grip {
+  fill: #15201c;
+}
+.dk-pen .nib {
+  fill: url(#dk-nib);
+  stroke: rgba(84, 56, 18, 0.45);
+  stroke-width: 0.5;
+}
+.dk-pen .n1 {
+  stop-color: #b8873e;
+}
+.dk-pen .n2 {
+  stop-color: #f6dc9e;
+}
+.dk-pen .n3 {
+  stop-color: #a87631;
+}
+.dk-pen .etch {
+  fill: none;
+  stroke: rgba(84, 56, 18, 0.55);
+  stroke-width: 0.6;
+}
+.dk-pen .slit {
+  stroke: #3b2a12;
+  stroke-width: 0.9;
+}
+.dk-pen .hole {
+  fill: #3b2a12;
 }
 
 @media (max-width: 1023px) {
@@ -568,9 +608,9 @@
     font-size: 14px;
   }
   .dk-pen {
-    width: 14px;
-    height: 140px;
-    margin: -140px 0 0 -7px;
+    width: 18px;
+    height: 146px;
+    margin: -146px 0 0 -9px;
   }
 }
 
