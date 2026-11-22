@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  cursorAt,
+  coverAmount,
   easeToward,
   bookPage,
   bookProgressFor,
@@ -385,5 +387,37 @@ describe("easeToward", () => {
     expect(easeToward(0.5, 0, 0.5)).toBe(0.25);
     expect(easeToward(0.9995, 1, 0.1)).toBe(1);
     expect(easeToward(1, 1, 0.3)).toBe(1);
+  });
+});
+
+describe("coverAmount", () => {
+  it("is nothing while the next card is below, and full once it covers this one", () => {
+    expect(coverAmount(100, 400, 600)).toBe(0);
+    expect(coverAmount(100, 400, 300)).toBe(0.5);
+    expect(coverAmount(100, 400, 116)).toBeCloseTo(0.96);
+    expect(coverAmount(100, 400, 50)).toBe(1);
+  });
+});
+
+describe("cursorAt", () => {
+  const path = [
+    { at: 1, x: 0, y: 0 },
+    { at: 2, x: 100, y: 50 },
+    { at: 4, x: 100, y: 250 },
+  ];
+  it("rests on the first waypoint before it and the last after it", () => {
+    expect(cursorAt(0, path)).toEqual({ x: 0, y: 0 });
+    expect(cursorAt(9, path)).toEqual({ x: 100, y: 250 });
+  });
+  it("glides between waypoints, halfway in the middle", () => {
+    expect(cursorAt(1.5, path)).toEqual({ x: 50, y: 25 });
+    expect(cursorAt(3, path)).toEqual({ x: 100, y: 150 });
+    expect(cursorAt(2, path)).toEqual({ x: 100, y: 50 });
+  });
+  it("eases: slow at the ends of a glide", () => {
+    expect(cursorAt(1.1, path).x).toBeLessThan(10);
+  });
+  it("copes with no waypoints", () => {
+    expect(cursorAt(1, [])).toEqual({ x: 0, y: 0 });
   });
 });

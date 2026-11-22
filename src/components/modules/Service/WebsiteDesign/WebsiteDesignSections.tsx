@@ -2,6 +2,9 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
+import { StepStack } from "@/components/modules/Service/StepStack/StepStack";
+import { FigmaBoard } from "./Figma/FigmaBoard";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
@@ -134,7 +137,8 @@ export function WebsiteDesignSections() {
                 </p>
               </div>
             </div>
-            <div className="n-stg n-acc n-r">
+            <RevealOnView items=".n-acc" margin="-15%" />
+            <div className="n-stg n-acc">
               <div className="ac on" data-tc="px:0">
                 <button type="button" className="hb" data-tt="px:0">
                   <span className="nm">01</span>
@@ -511,6 +515,30 @@ export function WebsiteDesignSections() {
             </div>
           </div>
         </section>
+        <section className="n-sec fgx" aria-label="Inside Figma">
+          <div className="n-w">
+            <div className="n-hd n-r">
+              <div>
+                <span className="s-tag">
+                  <i />
+                  Inside Figma
+                </span>
+                <h2 className="n-h2">
+                  Watch A Page
+                  <br />
+                  <span className="n-mu">Come Together.</span>
+                </h2>
+              </div>
+              <div className="rt">
+                <p className="n-lead">
+                  Every website we design starts as an empty frame in Figma. Here is the Kordal homepage, built the way we build yours: wireframe, grid, type,
+                  color, components, photos, mobile and a clickable prototype.
+                </p>
+              </div>
+            </div>
+            <FigmaBoard />
+          </div>
+        </section>
         <section className="n-sec mi" aria-label="New site or redesign">
           <div className="n-w">
             <div className="n-hd n-r">
@@ -531,8 +559,9 @@ export function WebsiteDesignSections() {
                 <p className="n-lead">Most projects are one of two kinds. Where we start is different. The steps after that are the same.</p>
               </div>
             </div>
+            <RevealOnView items=".wy" margin="-15%" />
             <div className="n-way">
-              <article className="wy n-r" style={{ "--d": "0" } as CSSProperties}>
+              <article className="wy">
                 <div className="vz ig ig-nw" aria-hidden="true">
                   <div className="ph">
                     <span>
@@ -547,10 +576,10 @@ export function WebsiteDesignSections() {
                         <stop offset="1" stopColor="#5FD99E" />
                       </linearGradient>
                     </defs>
-                    <path d="M138 173 C222 173 216 89 300 89" stroke="url(#gw-nw)" />
-                    <path d="M138 173 C222 173 216 145 300 145" stroke="url(#gw-nw)" />
-                    <path d="M138 173 C222 173 216 201 300 201" stroke="url(#gw-nw)" />
-                    <path d="M138 173 C222 173 216 257 300 257" stroke="url(#gw-nw)" />
+                    <path d="M138 173 C222 173 216 89 300 89" pathLength={1} stroke="url(#gw-nw)" />
+                    <path d="M138 173 C222 173 216 145 300 145" pathLength={1} stroke="url(#gw-nw)" />
+                    <path d="M138 173 C222 173 216 201 300 201" pathLength={1} stroke="url(#gw-nw)" />
+                    <path d="M138 173 C222 173 216 257 300 257" pathLength={1} stroke="url(#gw-nw)" />
                     <circle className="h" cx="300" cy="89" r="7" />
                     <circle cx="300" cy="89" r="3.5" />
                     <circle className="h" cx="300" cy="145" r="7" />
@@ -655,7 +684,7 @@ export function WebsiteDesignSections() {
                   </div>
                 </div>
               </article>
-              <article className="wy n-r" style={{ "--d": "1" } as CSSProperties}>
+              <article className="wy">
                 <div className="vz ig ig-rd" aria-hidden="true">
                   <div className="ph">
                     <span>
@@ -664,10 +693,10 @@ export function WebsiteDesignSections() {
                     <i>Read First</i>
                   </div>
                   <svg className="ln" viewBox="0 0 600 300" fill="none">
-                    <path d="M138 173 H200 Q210 173 210 163 V99 Q210 89 220 89 H300" />
-                    <path d="M138 173 H200 Q210 173 210 163 V155 Q210 145 220 145 H300" />
-                    <path d="M138 173 H200 Q210 173 210 183 V191 Q210 201 220 201 H300" />
-                    <path d="M138 173 H200 Q210 173 210 183 V247 Q210 257 220 257 H300" />
+                    <path d="M138 173 H200 Q210 173 210 163 V99 Q210 89 220 89 H300" pathLength={1} />
+                    <path d="M138 173 H200 Q210 173 210 163 V155 Q210 145 220 145 H300" pathLength={1} />
+                    <path d="M138 173 H200 Q210 173 210 183 V191 Q210 201 220 201 H300" pathLength={1} />
+                    <path d="M138 173 H200 Q210 173 210 183 V247 Q210 257 220 257 H300" pathLength={1} />
                     <circle className="h" cx="300" cy="89" r="7" />
                     <circle cx="300" cy="89" r="3.5" />
                     <circle className="h" cx="300" cy="145" r="7" />
@@ -805,7 +834,7 @@ export function WebsiteDesignSections() {
                 </Link>
               </div>
             </div>
-            <div className="n-pd2">
+            <StepStack className="n-pd2 stk">
               <div className="rl" aria-hidden="true">
                 <span className="nd">
                   <b>01</b>
@@ -825,7 +854,7 @@ export function WebsiteDesignSections() {
                 </span>
               </div>
               <div className="cs">
-                <article className="cd n-r" style={{ "--d": "0" } as CSSProperties}>
+                <article className="cd">
                   <span className="sn">Step 01</span>
                   <h3>Discover</h3>
                   <p>A call and a look at what you have today. Then a fixed scope and price.</p>
@@ -853,7 +882,7 @@ export function WebsiteDesignSections() {
                     </span>
                   </div>
                 </article>
-                <article className="cd n-r" style={{ "--d": "1" } as CSSProperties}>
+                <article className="cd">
                   <span className="sn">Step 02</span>
                   <h3>Structure</h3>
                   <p>Every page planned and every section put in order, before any visual design.</p>
@@ -892,7 +921,7 @@ export function WebsiteDesignSections() {
                     </span>
                   </div>
                 </article>
-                <article className="cd n-r" style={{ "--d": "2" } as CSSProperties}>
+                <article className="cd">
                   <span className="sn">Step 03</span>
                   <h3>Design</h3>
                   <p>Your brand on every key page, designed for desktop, tablet and mobile.</p>
@@ -942,7 +971,7 @@ export function WebsiteDesignSections() {
                     </span>
                   </div>
                 </article>
-                <article className="cd dk n-r" style={{ "--d": "3" } as CSSProperties}>
+                <article className="cd dk">
                   <span className="sn">Step 04</span>
                   <h3>Handoff</h3>
                   <p>The whole site, clickable, with files ready for any developer.</p>
@@ -986,7 +1015,7 @@ export function WebsiteDesignSections() {
                   </div>
                 </article>
               </div>
-            </div>
+            </StepStack>
           </div>
         </section>
         <section className="n-sec wh" aria-label="Platforms and tools">
@@ -1011,7 +1040,8 @@ export function WebsiteDesignSections() {
                 </p>
               </div>
             </div>
-            <div className="n-tc2 n-r">
+            <RevealOnView items=".n-tc2" margin="-15%" />
+            <div className="n-tc2">
               <div className="cw">
                 <span className="bd" aria-hidden="true">
                   <svg className="ico" aria-hidden="true">
@@ -1218,7 +1248,7 @@ export function WebsiteDesignSections() {
                 <span className="mt">
                   <span>
                     <h3>GPA LLP</h3>
-                    <p style={{ position: "absolute", left: "71px", top: "-1px", width: "480px", margin: "0px" }}>
+                    <p>
                       Business owners and families see in one line how the firm helps them, with a real client review placed right beside the button to book a
                       consultation.
                     </p>
@@ -1246,14 +1276,6 @@ export function WebsiteDesignSections() {
                   <br />
                   <span className="n-mu">After Launch.</span>
                 </h2>
-              </div>
-              <div className="rt">
-                <Link className="n-link" href={ROUTES.reviews}>
-                  Read All Reviews
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-arrow-up-right" />
-                  </svg>
-                </Link>
               </div>
             </div>
             <div className="n-rv">

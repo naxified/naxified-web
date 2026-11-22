@@ -1077,3 +1077,10 @@
 .xp-rl.live .xp-ln {
   display: none;
 }
+
+/* Team cards: the dark ground behind the photo turns white under the white name panel, so the card's rounded bottom
+   corners no longer show a thin dark arc where the panel and the ground were cut by the same curve (reported by the
+   client). Nothing else changes: the photo covers the dark part as before. */
+.xt-tm .m .in {
+  background: linear-gradient(#0a0f0d calc(100% - 128px), #fff calc(100% - 128px));
+}

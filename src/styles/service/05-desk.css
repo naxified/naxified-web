@@ -61,17 +61,27 @@
 .k3-desk.live .dk-steps li.cur {
   opacity: 1;
 }
+/* the description of the part being drawn opens, the one before closes. Every description opens to the same
+   height (three lines, the longest), and both move on the same curve, so the list keeps one height throughout and
+   nothing next to it or below it moves as the parts change (the client saw it jump) */
 .k3-desk.live .dk-steps p {
-  max-height: 0;
+  height: 0;
+  margin-top: 0;
   overflow: hidden;
   opacity: 0;
   transition:
-    max-height 0.45s var(--ease),
+    height 0.45s var(--ease),
+    margin-top 0.45s var(--ease),
     opacity 0.35s ease;
 }
 .k3-desk.live .dk-steps li.cur p {
-  max-height: 90px;
+  height: 4.5em;
+  margin-top: 6px;
   opacity: 1;
+}
+.k3-desk.live .dk-grid {
+  /* the list stays at the top beside the desk, rather than re-centring as it changes */
+  align-items: start;
 }
 
 /* the cutting mat: a fine and a coarse grid, rulers along two edges */
@@ -573,14 +583,16 @@
     gap: 20px;
   }
   .k3-desk.live .dk-steps {
-    /* room for the longest part, so the desk under it does not jump as the parts change */
-    min-height: 104px;
+    /* one part at a time here, always the same height, so the desk under it does not jump as the parts change */
+    height: 140px;
+    overflow: hidden;
   }
   .k3-desk.live .dk-steps li:not(.cur) {
     display: none;
   }
   .k3-desk.live .dk-steps li.cur p {
-    max-height: none;
+    height: auto;
+    transition: none;
   }
   .dk-mat {
     aspect-ratio: 4 / 3.4;

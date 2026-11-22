@@ -126,3 +126,16 @@
     height: 300px;
   }
 }
+
+/* The notched label over a picture (.n-tab): the picture leaves out a small square in the corner the label covers.
+   When the picture and the label were both cut by the frame's rounded corner, the half-covered pixels along that
+   curve let the picture show through, and a thin dark arc showed under the label (reported by the client on several
+   pages). Now only the frame's ground, in the label's own colour, lies under that curve. The frame, its ring and its
+   rounded corner stay as drawn, and the cut-out is always under the label (smaller than any label), hover zoom
+   included. */
+.n-fr:has(> .n-tab) > img {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 44px 100%, 44px calc(100% - 44px), 0 calc(100% - 44px));
+}
+.n-fr:has(> .n-tab:not(.mi)) {
+  background: #fff;
+}

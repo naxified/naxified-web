@@ -1,0 +1,212 @@
+/* ---------- Website Design, "Four Steps, Eight Files You Keep": a stack of step cards (asked by the client) ----------
+   In place of the artboard's four columns. On a laptop each step is one wide card: the step, its promise and what
+   you approve on the left, its files as paper documents on the right. The cards pin near the top of the screen and
+   each slides up over the one before, which settles back a little smaller and dimmer (StepStack writes --cover). As
+   a card reaches its place its files are dealt in and its approval is stamped (StepStack adds "in"). Below 1024px
+   the cards stand one under another; without JavaScript, and with reduced motion, everything stands as it ends. */
+section:has(> .n-w > .n-pd2.stk) {
+  /* clip, never hidden, or the cards stop pinning */
+  overflow: clip;
+}
+.n-pd2.stk .rl {
+  display: none;
+}
+.n-pd2.stk .cs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.n-pd2.stk .cd {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    "sn lb"
+    "h3 ul"
+    "p ul"
+    "ap ul";
+  column-gap: 64px;
+  min-height: 0;
+  padding: 46px 50px;
+}
+.n-pd2.stk .sn {
+  grid-area: sn;
+}
+.n-pd2.stk h3 {
+  grid-area: h3;
+  margin-top: 18px;
+  font-size: 52px;
+  letter-spacing: -0.035em;
+}
+.n-pd2.stk .cd > p {
+  grid-area: p;
+  max-width: 420px;
+  min-height: 0;
+  margin-top: 16px;
+  font-size: 18px;
+}
+.n-pd2.stk .lb {
+  grid-area: lb;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.n-pd2.stk .ap {
+  grid-area: ap;
+  position: relative;
+  align-self: end;
+  margin-top: 28px;
+}
+/* the stamp on what you approve */
+.n-pd2.stk .ap::after {
+  content: "Approved";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  translate: 0 -50%;
+  rotate: -12deg;
+  padding: 6px 12px;
+  border: 2px solid var(--emerald);
+  border-radius: 9px;
+  font: 700 12.5px/1 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  opacity: 0.85;
+}
+.n-pd2.stk .dk .ap::after {
+  content: "Delivered";
+  border-color: var(--glow);
+  color: var(--glow);
+}
+/* the files, as paper documents with a folded corner and a few lines of text */
+.n-pd2.stk .cd ul {
+  grid-area: ul;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: stretch;
+  gap: 16px;
+  margin: 18px 0 0;
+}
+.n-pd2.stk .cd li {
+  --paper: #f3f8f5;
+  --fold: #dcebe3;
+  --line: #dfeae4;
+  position: relative;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 300px;
+  padding: 24px 22px 70px;
+  border-radius: 18px;
+  clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
+  background:
+    linear-gradient(var(--line), var(--line)) 22px calc(100% - 50px) / 64% 6px no-repeat,
+    linear-gradient(var(--line), var(--line)) 22px calc(100% - 36px) / 46% 6px no-repeat,
+    linear-gradient(var(--line), var(--line)) 22px calc(100% - 22px) / 56% 6px no-repeat,
+    var(--paper);
+}
+.n-pd2.stk .cd li::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-bottom-left-radius: 8px;
+  background: linear-gradient(225deg, transparent 50%, var(--fold) 50%);
+}
+.n-pd2.stk .cd li b {
+  font-size: 17px;
+}
+.n-pd2.stk .cd li small {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.n-pd2.stk .dk li {
+  --paper: rgba(255, 255, 255, 0.06);
+  --fold: rgba(255, 255, 255, 0.16);
+  --line: rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 1024px) {
+  .n-pd2.stk .cd {
+    position: sticky;
+    top: calc(100px + var(--k, 0) * 16px);
+    height: 460px;
+    transform-origin: 50% 0;
+    scale: calc(1 - var(--cover, 0) * 0.06);
+    filter: brightness(calc(1 - var(--cover, 0) * 0.08));
+  }
+  .n-pd2.stk .cd:nth-child(2) {
+    --k: 1;
+  }
+  .n-pd2.stk .cd:nth-child(3) {
+    --k: 2;
+  }
+  .n-pd2.stk .cd:nth-child(4) {
+    --k: 3;
+  }
+  .n-pd2.stk .cd li {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .n-pd2.stk.live .cd li {
+    transition:
+      opacity 0.6s ease,
+      translate 0.75s var(--ease),
+      rotate 0.75s var(--ease);
+  }
+  .n-pd2.stk.live .cd:not(.in) li {
+    opacity: 0;
+    translate: 60px 40px;
+    rotate: 8deg;
+  }
+  .n-pd2.stk.live .cd li:nth-child(2) {
+    transition-delay: 0.12s;
+  }
+  .n-pd2.stk.live .cd li:nth-child(3) {
+    transition-delay: 0.24s;
+  }
+  .n-pd2.stk.live .cd .ap::after {
+    transition:
+      opacity 0.3s ease 0.75s,
+      scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.75s;
+  }
+  .n-pd2.stk.live .cd:not(.in) .ap::after {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+@media (max-width: 1023px) {
+  .svp .n-pd2.stk .cs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .n-pd2.stk .cd {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "sn" "h3" "p" "lb" "ul" "ap";
+    padding: 34px 28px;
+  }
+  .n-pd2.stk h3 {
+    font-size: 38px;
+  }
+  .n-pd2.stk .lb {
+    margin-top: 26px;
+  }
+  .n-pd2.stk .cd li {
+    min-height: 220px;
+  }
+}
+@media (max-width: 640px) {
+  .n-pd2.stk .cd ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .n-pd2.stk .cd li {
+    min-height: 180px;
+  }
+  .n-pd2.stk .ap::after {
+    right: 12px;
+    font-size: 11px;
+  }
+}

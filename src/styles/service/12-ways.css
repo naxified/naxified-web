@@ -1,0 +1,196 @@
+/* ---------- Website Design, "New Site Or Redesign": the two project types, animated (asked by the client) ----------
+   Once a card scrolls into view (RevealOnView marks the section .js and the card .in): it rises in, its hub springs
+   up and keeps a soft pulse, the lines draw out from the hub to each page, the pages slide in one after another with
+   their dots lighting in turn, then the copy, the ticks of "Right For You If" and "We Start With". Everything keeps
+   only its starting point (fill backwards), so once played each card is exactly as drawn. Reduced motion: it stands. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .wy:not(.in) {
+    opacity: 0;
+  }
+  .js .wy.in {
+    animation: wy-rise 0.8s var(--ease) backwards;
+  }
+  .js .n-way .wy.in:nth-child(3) {
+    animation-delay: 0.15s;
+  }
+  .js .wy.in .ig .ph {
+    animation: wy-down 0.5s var(--ease) 0.25s backwards;
+  }
+  .js .wy.in .ig .hx {
+    animation:
+      wy-spring 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.35s backwards,
+      wy-pulse 3.2s ease-in-out 1.6s infinite;
+  }
+  .js .wy.in .ig .hub :is(b, small) {
+    animation: wy-up 0.5s var(--ease) 0.55s backwards;
+  }
+  .js .wy.in .ig .ln path {
+    stroke-dasharray: 1;
+    animation: wy-draw 0.7s var(--ease) backwards;
+  }
+  .js .wy.in .ig .ln path:nth-of-type(1) {
+    animation-delay: 0.6s;
+  }
+  .js .wy.in .ig .ln path:nth-of-type(2) {
+    animation-delay: 0.7s;
+  }
+  .js .wy.in .ig .ln path:nth-of-type(3) {
+    animation-delay: 0.8s;
+  }
+  .js .wy.in .ig .ln path:nth-of-type(4) {
+    animation-delay: 0.9s;
+  }
+  .js .wy.in .ig .ln circle {
+    animation: wy-fade 0.4s ease 1.2s backwards;
+  }
+  /* the halos at the line ends light up one after another, again and again */
+  .js .wy.in .ig .ln circle.h {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation:
+      wy-fade 0.4s ease 1.2s backwards,
+      wy-ping 4s ease-in-out 2s infinite;
+  }
+  .js .wy.in .ig .ln circle.h:nth-of-type(3) {
+    animation-delay: 1.2s, 3s;
+  }
+  .js .wy.in .ig .ln circle.h:nth-of-type(5) {
+    animation-delay: 1.2s, 4s;
+  }
+  .js .wy.in .ig .ln circle.h:nth-of-type(7) {
+    animation-delay: 1.2s, 5s;
+  }
+  .js .wy.in .ig ol > li {
+    animation: wy-left 0.6s var(--ease) backwards;
+  }
+  .js .wy.in .ig ol > li:nth-child(1) {
+    animation-delay: 0.85s;
+  }
+  .js .wy.in .ig ol > li:nth-child(2) {
+    animation-delay: 0.97s;
+  }
+  .js .wy.in .ig ol > li:nth-child(3) {
+    animation-delay: 1.09s;
+  }
+  .js .wy.in .ig ol > li:nth-child(4) {
+    animation-delay: 1.21s;
+  }
+  .js .wy.in .ig .nx {
+    animation: wy-spring 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.35s backwards;
+  }
+  .js .wy.in .tx > * {
+    animation: wy-up 0.6s var(--ease) 0.5s backwards;
+  }
+  .js .wy.in .tx > :nth-child(2) {
+    animation-delay: 0.6s;
+  }
+  .js .wy.in .tx > :nth-child(3) {
+    animation-delay: 0.7s;
+  }
+  .js .wy.in .tx > :nth-child(4) {
+    animation-delay: 0.8s;
+  }
+  .js .wy.in .tx ul > li {
+    animation: wy-left 0.5s var(--ease) backwards;
+  }
+  .js .wy.in .tx ul > li:nth-child(1) {
+    animation-delay: 0.9s;
+  }
+  .js .wy.in .tx ul > li:nth-child(2) {
+    animation-delay: 1s;
+  }
+  .js .wy.in .tx ul > li:nth-child(3) {
+    animation-delay: 1.1s;
+  }
+  .js .wy.in .tx ul > li .ico {
+    animation: wy-spring 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 1.25s backwards;
+  }
+  .js .wy.in .tx .fs {
+    animation: wy-up 0.6s var(--ease) 1.25s backwards;
+  }
+}
+@keyframes wy-rise {
+  from {
+    opacity: 0;
+    translate: 0 70px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes wy-down {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes wy-up {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes wy-left {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes wy-spring {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes wy-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.06;
+  }
+}
+@keyframes wy-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes wy-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wy-ping {
+  0%,
+  70%,
+  100% {
+    scale: 1;
+  }
+  80% {
+    scale: 1.9;
+  }
+}

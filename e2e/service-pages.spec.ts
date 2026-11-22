@@ -141,6 +141,47 @@ test.describe("Service pages", () => {
       .toBe("1");
   });
 
+  test("opens a design decision with its column widening smoothly", async ({ page }) => {
+    await page.goto("/services/website-ui-ux-design");
+    const acc = page.locator(".n-acc");
+    await acc.scrollIntoViewIfNeeded();
+    await expect(acc).toHaveClass(/\bin\b/);
+    const columns = acc.locator(".ac");
+    await columns.nth(2).locator(".hb").click();
+    await expect(columns.nth(2)).toHaveClass(/\bon\b/);
+    // part way through, the column is still widening
+    const early = await columns.nth(2).evaluate((el) => el.getBoundingClientRect().width);
+    await expect.poll(() => columns.nth(2).evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(early + 100);
+    await expect.poll(() => columns.nth(0).evaluate((el) => Math.round(el.getBoundingClientRect().width))).toBe(140);
+  });
+
+  test("stacks the four steps, each card sliding over the one before and stamping its approval", async ({ page }) => {
+    await page.goto("/services/website-ui-ux-design");
+    const stack = page.locator(".n-pd2.stk");
+    await expect(stack).toHaveClass(/\blive\b/);
+    const cards = stack.locator(".cd");
+    await expect(cards).toHaveCount(4);
+    const top = await stack.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    await page.evaluate((y) => window.scrollTo(0, y + 900), top);
+    // the first card is pinned near the top and covered by the next
+    await expect.poll(() => cards.nth(0).evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(100);
+    await expect.poll(() => cards.nth(0).evaluate((el) => Number(el.style.getPropertyValue("--cover")))).toBeGreaterThan(0.5);
+    await expect(cards.nth(0)).toHaveClass(/\bin\b/);
+    await expect(cards.nth(1)).toHaveClass(/\bin\b/);
+  });
+
+  test("plays the Figma board on its own, page by page", async ({ page }) => {
+    await page.goto("/services/website-ui-ux-design");
+    const board = page.locator(".fg-run");
+    await expect(board).toHaveClass(/\blive\b/);
+    await expect(board.locator(".fg-pages > li")).toHaveCount(8);
+    await board.locator(".fg-win").scrollIntoViewIfNeeded();
+    await expect(board).toHaveAttribute("data-step", "0");
+    await expect(board).toHaveAttribute("data-step", "1", { timeout: 8000 });
+    await expect(board.locator(".fg-pages > li").nth(1)).toHaveClass(/\bcur\b/);
+    await expect(board.locator(".fg-cap > li.cur")).toContainText("Twelve-Column Grid");
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();
