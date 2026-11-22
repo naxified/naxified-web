@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  deskPosition,
+  deskStep,
+  deskStroke,
   bandOpacity,
   collapseProgress,
   growScale,
@@ -291,5 +294,36 @@ describe("reelProgress", () => {
     expect(reelProgress(0.51, 8).position).toBeCloseTo(3.5);
     expect(reelProgress(0.9, 8).position).toBe(7);
     expect(reelProgress(1, 8).position).toBe(7);
+  });
+});
+
+describe("deskPosition", () => {
+  it("holds the empty pad, runs through the steps, then holds the finished logo", () => {
+    expect(deskPosition(0, 8)).toBe(0);
+    expect(deskPosition(0.04, 8)).toBe(0);
+    expect(deskPosition(0.48, 8)).toBeCloseTo(4);
+    expect(deskPosition(0.92, 8)).toBe(8);
+    expect(deskPosition(1, 8)).toBe(8);
+  });
+});
+
+describe("deskStep", () => {
+  it("is the step under way, and keeps the last one at the end", () => {
+    expect(deskStep(0, 8)).toBe(0);
+    expect(deskStep(2.5, 8)).toBe(2);
+    expect(deskStep(8, 8)).toBe(7);
+    expect(deskStep(-1, 8)).toBe(0);
+  });
+});
+
+describe("deskStroke", () => {
+  it("draws inside its own share of its step", () => {
+    expect(deskStroke(1.2, 1, 0.3, 0.7)).toBe(0);
+    expect(deskStroke(1.5, 1, 0.3, 0.7)).toBeCloseTo(0.5);
+    expect(deskStroke(1.9, 1, 0.3, 0.7)).toBe(1);
+  });
+  it("is done once its step has passed, and not begun before", () => {
+    expect(deskStroke(5, 1, 0, 1)).toBe(1);
+    expect(deskStroke(0.5, 1, 0, 1)).toBe(0);
   });
 });

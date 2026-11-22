@@ -95,9 +95,6 @@
   .svp .k3-sg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .svp .k3-dv {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .k3-hw > li {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -296,9 +293,6 @@
     font-size: 25px;
   }
   .svp .k3-sg {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .k3-dv {
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .k3-hw {
