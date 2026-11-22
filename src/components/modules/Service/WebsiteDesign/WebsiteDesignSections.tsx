@@ -1498,7 +1498,7 @@ export function WebsiteDesignSections() {
                 </p>
               </div>
             </div>
-            <ScrollAssemble className="n-rel">
+            <ScrollAssemble className="n-rel" deal>
               <Link className="n-c n-rl" href={ROUTES.service.development}>
                 <span className="n-fr">
                   <Image src={svcSceneEmpowered} sizes="(max-width: 1023px) 100vw, 720px" alt="" />

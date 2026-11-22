@@ -1140,7 +1140,7 @@ export function EcommerceSections() {
                 <p className="n-lead">E-commerce pairs especially well with Search Engine Optimization, so shoppers find your products on Google.</p>
               </div>
             </div>
-            <ScrollAssemble className="n-rel">
+            <ScrollAssemble className="n-rel" deal>
               <Link className="n-c n-rl" href={ROUTES.service.seo}>
                 <span className="n-fr">
                   <Image src={svcSvcSeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />

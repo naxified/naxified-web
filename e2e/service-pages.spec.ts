@@ -99,6 +99,45 @@ test.describe("Service pages", () => {
     }
   });
 
+  test("turns the brand guidelines book page by page as the page scrolls", async ({ page }) => {
+    await page.goto("/services/brand-identity-design");
+    const run = page.locator(".gd-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    const { top, height } = await run.evaluate((el) => ({ top: el.getBoundingClientRect().top + window.scrollY, height: el.getBoundingClientRect().height }));
+    const open = () => page.locator('[data-tt^="bk:"][aria-pressed="true"]').getAttribute("data-tt");
+    for (const [share, tab] of [
+      [0.1, "bk:0"],
+      [0.4, "bk:1"],
+      [0.65, "bk:2"],
+      [0.9, "bk:3"],
+    ] as const) {
+      await page.evaluate((y) => window.scrollTo(0, y), top - 160 + (height - 628) * share);
+      await expect.poll(open).toBe(tab);
+    }
+    // pinned: the book stays on screen while its pages turn
+    const pinTop = await page.locator(".gd-pin").evaluate((el) => el.getBoundingClientRect().top);
+    expect(pinTop).toBeGreaterThan(0);
+    expect(pinTop).toBeLessThan(400);
+  });
+
+  test("loads the brand kit folder by folder once it scrolls into view", async ({ page }) => {
+    await page.goto("/services/brand-identity-design");
+    const kit = page.locator(".k3-kt");
+    await expect(kit).not.toHaveClass(/\bin\b/);
+    await kit.scrollIntoViewIfNeeded();
+    await expect(kit).toHaveClass(/\bin\b/);
+    await expect
+      .poll(
+        () =>
+          kit
+            .locator(".fd")
+            .last()
+            .evaluate((el) => getComputedStyle(el).opacity),
+        { timeout: 5000 },
+      )
+      .toBe("1");
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();

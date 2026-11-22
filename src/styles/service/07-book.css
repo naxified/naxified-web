@@ -1,0 +1,70 @@
+/* ---------- Brand Identity, "Rules Anyone Can Follow": the book turned by the scroll (asked by the client) ----------
+   On a laptop or larger, BookScroll marks the run .live: the book pins while the page scrolls past a little over
+   half a screen per page, opening 2.1 to 2.4 in turn, then the page moves on. Each page that opens turns in over the
+   spine (the right-hand page from the right going forwards, the left-hand page from the left going back). Below
+   1024px, and with reduced motion, it is the artboard's tabbed book. */
+section:has(> .n-w > .gd-run) {
+  /* clip, never hidden, or the book stops pinning */
+  overflow: clip;
+}
+@media (min-width: 1024px) {
+  /* the room the book travels through while pinned; a block after it, since a pinned box stays inside its
+     parent's content and padding does not count */
+  .gd-run.live::after {
+    content: "";
+    display: block;
+    height: 200vh;
+  }
+  .gd-run.live .gd-pin {
+    position: sticky;
+    top: max(96px, calc(50vh - 290px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .k3-gd .bk .sv-if:not([data-off]) .rp {
+    transform-origin: left center;
+    animation: gd-turn 0.8s var(--ease) both;
+  }
+  .k3-gd .bk .sv-if:not([data-off]) .lp {
+    animation: gd-fade 0.55s ease both;
+  }
+  .k3-gd .bk.back .sv-if:not([data-off]) .rp {
+    animation: gd-fade 0.55s ease both;
+  }
+  .k3-gd .bk.back .sv-if:not([data-off]) .lp {
+    transform-origin: right center;
+    animation: gd-turn-back 0.8s var(--ease) both;
+  }
+}
+@keyframes gd-turn {
+  from {
+    transform: perspective(2200px) rotateY(-78deg);
+    filter: brightness(0.82);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    filter: none;
+    opacity: 1;
+  }
+}
+@keyframes gd-turn-back {
+  from {
+    transform: perspective(2200px) rotateY(78deg);
+    filter: brightness(0.82);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    filter: none;
+    opacity: 1;
+  }
+}
+@keyframes gd-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

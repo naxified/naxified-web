@@ -1286,7 +1286,7 @@ export function SearchOptimizationSections() {
                 <p className="n-lead">SEO pairs especially well with Answer Engine Optimization, so you show up on Google and in AI answers.</p>
               </div>
             </div>
-            <ScrollAssemble className="n-rel">
+            <ScrollAssemble className="n-rel" deal>
               <Link className="n-c n-rl" href={ROUTES.service.aeo}>
                 <span className="n-fr">
                   <Image src={svcSvcAeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />

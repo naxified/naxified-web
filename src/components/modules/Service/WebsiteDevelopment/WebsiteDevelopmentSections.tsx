@@ -1471,7 +1471,7 @@ export function WebsiteDevelopmentSections() {
                 <p className="n-lead">Development pairs especially well with Search Engine Optimization, so the new site is found from the day it launches.</p>
               </div>
             </div>
-            <ScrollAssemble className="n-rel">
+            <ScrollAssemble className="n-rel" deal>
               <Link className="n-c n-rl" href={ROUTES.service.uiUx}>
                 <span className="n-fr">
                   <Image src={svcSceneAgg} sizes="(max-width: 1023px) 100vw, 720px" alt="" />

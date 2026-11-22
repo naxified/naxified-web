@@ -187,3 +187,20 @@ export function arrival(top: number, viewportHeight: number, lag: number): numbe
 export function columnLag(left: number, gridLeft: number, gridWidth: number): number {
   return clamp((left - gridLeft) / Math.max(1, gridWidth)) * 0.25;
 }
+
+// Brand guidelines book: the page open at a point of the pinned scroll, each of `pages` taking an equal share and the
+// last staying open at the end.
+export function bookPage(progress: number, pages: number): number {
+  return Math.max(0, Math.min(pages - 1, Math.floor(clamp(progress) * pages)));
+}
+
+// Brand guidelines book: where in the pinned scroll a page sits, the middle of its share, for a click on its tab.
+export function bookProgressFor(page: number, pages: number): number {
+  return clamp((page + 0.5) / Math.max(1, pages));
+}
+
+// Cards dealt from a stack (ScrollAssemble's deal): card `index` of `count` waits for this share of the way, so the
+// cards leave the stack one after another, the first (which goes furthest) first.
+export function dealLag(index: number, count: number): number {
+  return count > 1 ? clamp(index / (count - 1)) * 0.3 : 0;
+}
