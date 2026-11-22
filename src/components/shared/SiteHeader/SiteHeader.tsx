@@ -24,7 +24,9 @@ export function SiteHeader() {
   const { stuck, onDark } = useStickyHeader();
   // The link to the page being shown is marked current (and highlighted by the design's CSS).
   const pathname = usePathname();
-  const current = (href: string) => (pathname === href ? ("page" as const) : undefined);
+  // the page itself is "page"; a section's own pages (a service, a case study) mark their section "true"
+  const current = (href: string) =>
+    pathname === href ? ("page" as const) : href !== ROUTES.home && pathname.startsWith(`${href}/`) ? ("true" as const) : undefined;
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const hoverTimer = useRef(0);
   const hoverOpen = useCallback((event: ReactPointerEvent) => {

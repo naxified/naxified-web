@@ -25,7 +25,7 @@
 .hp header.g-nav:not(.stuck) .n-lk nav::before{display:none}
 .hp header.g-nav:not(.stuck) nav a,.hp header.g-nav:not(.stuck) nav .dd{height:44px;color:#2E3D37}
 .hp header.g-nav:not(.stuck) nav a:hover,.hp header.g-nav:not(.stuck) nav .dd:hover{color:var(--forest);background:rgba(255,255,255,.55)}
-.hp header.g-nav:not(.stuck) nav a[aria-current="page"]{color:#fff;background:var(--forest)}
+.hp header.g-nav:not(.stuck) nav a[aria-current]{color:#fff;background:var(--forest)}
 .hp header.g-nav:not(.stuck) .dd .ci{background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(11,61,46,.1)}
 .hp header.g-nav:not(.stuck) .r{margin-left:auto;gap:10px}
 .hp header.g-nav:not(.stuck) .r .tl{width:46px;height:46px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(11,61,46,.1)}

@@ -103,9 +103,10 @@ jobs:
         with:
           sparse-checkout: scripts
       - name: Warm the image cache
-        # a fresh container starts with an empty image cache: ask for every image once, so no visitor waits for
-        # the first encode of a long screenshot. Never fails the deploy.
+        # a fresh container starts with an empty image cache: ask for each image at a phone and a desktop width, so
+        # no visitor waits for the first encode of a long screenshot. Light by design (two widths, two at a time,
+        # its own user agent). Never fails the deploy.
         if: env.VPS_SSH_KEY != '' && env.VPS_HOST != '' && env.VPS_USER != '' && env.VPS_KNOWN_HOSTS != ''
         continue-on-error: true
-        timeout-minutes: 20
+        timeout-minutes: 10
         run: bash scripts/warm-images.sh "$SITE_URL"

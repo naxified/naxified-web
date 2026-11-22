@@ -143,15 +143,16 @@ test.describe("About", () => {
     await page.mouse.down();
     await page.mouse.move(box.x + box.width / 2 + 150, box.y + box.height / 2, { steps: 8 });
     await page.mouse.up();
-    expect(Math.abs((await pinX()) - before)).toBeGreaterThan(20);
-    // and over the top too: a long drag down carries it past the pole
+    // the globe redraws on the next frame
+    await expect.poll(async () => Math.abs((await pinX()) - before)).toBeGreaterThan(20);
+    // and up and down too (a drag of about a third of a turn, so it cannot come round to where it started)
     const pinY = () => globe.locator('[data-pin="studio"]').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42);
     const high = await pinY();
-    await page.mouse.move(box.x + box.width / 2, box.y + 40);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 - 120);
     await page.mouse.down();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height - 40, { steps: 12 });
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 120, { steps: 12 });
     await page.mouse.up();
-    expect(Math.abs((await pinY()) - high)).toBeGreaterThan(20);
+    await expect.poll(async () => Math.abs((await pinY()) - high)).toBeGreaterThan(20);
   });
 
   test("brings the photo together inside the mark, then puts the vision in the mission's place", async ({ page }) => {

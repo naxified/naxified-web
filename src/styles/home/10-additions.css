@@ -635,11 +635,11 @@
   font: inherit;
   cursor: pointer;
 }
-.hp header.g-nav nav .dd:has(> a[aria-current="page"]):not(#nx) {
+.hp header.g-nav nav .dd:has(> a[aria-current]):not(#nx) {
   color: #fff;
   background: var(--forest);
 }
-.hp header.g-nav.stuck.dk nav .dd:has(> a[aria-current="page"]):not(#nx) {
+.hp header.g-nav.stuck.dk nav .dd:has(> a[aria-current]):not(#nx) {
   color: var(--night);
   background: var(--glow);
 }

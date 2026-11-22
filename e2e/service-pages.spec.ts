@@ -13,6 +13,10 @@ test.describe("Service pages", () => {
     test(`${page.slug} shows its heading and does not scroll sideways on a phone`, async ({ page: tab }) => {
       await tab.goto(`/services/${page.slug}`);
       await expect(tab.getByRole("heading", { level: 1 })).toContainText(page.h1);
+      // the services overview's banner, under Services in the breadcrumb, with Services marked in the menu
+      await expect(tab.locator(".p-hero")).toBeVisible();
+      await expect(tab.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Services");
+      await expect(tab.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Services" })).toHaveAttribute("aria-current", "true");
       await tab.setViewportSize({ width: 390, height: 844 });
       expect(await tab.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
     });

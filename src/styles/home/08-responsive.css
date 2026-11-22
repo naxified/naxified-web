@@ -159,7 +159,7 @@
     letter-spacing: -0.02em;
     color: var(--color-forest);
   }
-  .hp .m-nav .m-main a[aria-current="page"] {
+  .hp .m-nav .m-main a[aria-current] {
     color: var(--color-emerald);
   }
   .hp .m-nav .m-h {
