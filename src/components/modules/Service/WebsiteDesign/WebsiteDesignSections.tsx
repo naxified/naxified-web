@@ -1249,14 +1249,6 @@ export function WebsiteDesignSections() {
                   <span className="n-mu">After Launch.</span>
                 </h2>
               </div>
-              <div className="rt">
-                <Link className="n-link" href={ROUTES.reviews}>
-                  Read All Reviews
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-arrow-up-right" />
-                  </svg>
-                </Link>
-              </div>
             </div>
             <div className="n-rv">
               <Link className="n-c gl rate n-r" href={ROUTES.reviews}>
