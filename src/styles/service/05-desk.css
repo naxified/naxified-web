@@ -1,37 +1,18 @@
 /* ---------- Brand Identity, "Everything Your Brand Needs To Work": the design desk (asked by the client) ----------
    In place of the artboard's eight cards: a cutting mat with a sketch pad on it, and the eight parts listed beside
-   it. DeskStory pins the desk while the page scrolls and writes, on everything the pad draws, how far it has come
-   (--u, 0 to 1); --end fades the construction and --hl lifts the finished logo at the end. Every value defaults to
+   it. DeskStory plays it on its own while it is on screen and writes, on everything the pad draws, how far it has
+   come (--u, 0 to 1); --end fades the construction and --hl lifts the finished logo at the end. Every value defaults to
    the finished state, so without JavaScript, or with reduced motion, the pad shows the finished sheet. The mat is a
    size container and the pad an inline-size one, so everything on the pad scales with it like the drawing does. */
-.k3-dk {
-  /* clip, never hidden, or the desk stops pinning */
-  overflow: clip;
-}
 .k3-desk {
   --u: 1;
   margin-top: 56px;
-}
-.k3-desk.live {
-  /* one viewport to pin plus a little over half of one per part */
-  height: calc(100vh + 8 * 55vh);
-}
-.k3-desk.live .dk-pin {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  padding: 96px 0 28px;
-  box-sizing: border-box;
-  display: grid;
 }
 .dk-grid {
   display: grid;
   grid-template-columns: 340px minmax(0, 1fr);
   gap: 48px;
   align-items: center;
-}
-.k3-desk.live .dk-grid {
-  height: 100%;
 }
 
 /* the eight parts, the one being drawn marked */
@@ -115,11 +96,6 @@
     24px 24px;
   background-position: center;
   box-shadow: 0 40px 70px -48px rgba(6, 18, 14, 0.75);
-}
-.k3-desk.live .dk-mat {
-  aspect-ratio: auto;
-  height: 100%;
-  max-height: 780px;
 }
 .dk-ruler,
 .dk-ruler::after {
@@ -556,17 +532,14 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
-  .k3-desk.live .dk-grid {
-    grid-template-rows: auto minmax(0, 1fr);
-    align-items: stretch;
+  .k3-desk.live .dk-steps {
+    /* room for the longest part, so the desk under it does not jump as the parts change */
+    min-height: 104px;
   }
   .k3-desk.live .dk-steps li:not(.cur) {
     display: none;
   }
   .k3-desk.live .dk-steps li.cur p {
-    max-height: none;
-  }
-  .k3-desk.live .dk-mat {
     max-height: none;
   }
   .dk-mat {
@@ -580,21 +553,10 @@
   .k3-desk {
     margin-top: 36px;
   }
-  /* a phone's tall mat would leave empty green above and below the pad: the mat keeps the pad's shape instead */
-  .k3-desk.live .dk-grid {
-    grid-template-rows: auto auto;
-    align-content: center;
-  }
-  .dk-mat,
-  .k3-desk.live .dk-mat {
-    height: auto;
-    aspect-ratio: 760 / 640;
-  }
-  .k3-desk.live .dk-pin {
-    padding-top: 84px;
-  }
+
   .dk-mat {
     border-radius: 20px;
+    aspect-ratio: 760 / 640;
   }
   .dk-pad {
     width: 94cqw;
@@ -610,4 +572,9 @@
     height: 140px;
     margin: -140px 0 0 -7px;
   }
+}
+
+/* starting over: what is on the pad fades out instead of vanishing */
+.k3-desk.wipe :is(.dk-pad [data-k], .dk-pad svg *, .dk-photo, .dk-done) {
+  transition: opacity 0.55s ease;
 }

@@ -181,7 +181,7 @@ export function BrandIdentitySections() {
             </CellLight>
           </div>
         </section>
-        <section className="n-sec mi k3-dk" aria-label="What we design">
+        <section className="n-sec mi" aria-label="What we design">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>

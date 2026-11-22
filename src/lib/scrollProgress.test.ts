@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  deskPosition,
+  deskClock,
   deskStep,
   deskStroke,
   bandOpacity,
@@ -297,13 +297,19 @@ describe("reelProgress", () => {
   });
 });
 
-describe("deskPosition", () => {
-  it("holds the empty pad, runs through the steps, then holds the finished logo", () => {
-    expect(deskPosition(0, 8)).toBe(0);
-    expect(deskPosition(0.04, 8)).toBe(0);
-    expect(deskPosition(0.48, 8)).toBeCloseTo(4);
-    expect(deskPosition(0.92, 8)).toBe(8);
-    expect(deskPosition(1, 8)).toBe(8);
+describe("deskClock", () => {
+  // 8 steps of 1000 ms, 500 ms of empty pad first and 2000 ms of finished logo after: a run of 10.5 s
+  const clock = (ms: number) => deskClock(ms, 8, 1000, 500, 2000);
+  it("rests on the empty pad, then plays a step a second", () => {
+    expect(clock(0)).toEqual({ position: 0, cycle: 0 });
+    expect(clock(500).position).toBe(0);
+    expect(clock(3000).position).toBeCloseTo(2.5);
+  });
+  it("holds the finished logo, then starts again", () => {
+    expect(clock(8500).position).toBe(8);
+    expect(clock(10400).position).toBe(8);
+    expect(clock(10500)).toEqual({ position: 0, cycle: 1 });
+    expect(clock(13500).position).toBeCloseTo(2.5);
   });
 });
 
