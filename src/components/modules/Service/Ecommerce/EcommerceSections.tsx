@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
@@ -1139,8 +1140,8 @@ export function EcommerceSections() {
                 <p className="n-lead">E-commerce pairs especially well with Search Engine Optimization, so shoppers find your products on Google.</p>
               </div>
             </div>
-            <div className="n-rel">
-              <Link className="n-c n-rl n-r" style={{ "--d": "0" } as CSSProperties} href={ROUTES.service.seo}>
+            <ScrollAssemble className="n-rel">
+              <Link className="n-c n-rl" href={ROUTES.service.seo}>
                 <span className="n-fr">
                   <Image src={svcSvcSeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1164,7 +1165,7 @@ export function EcommerceSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl n-r" style={{ "--d": "1" } as CSSProperties} href={ROUTES.service.automation}>
+              <Link className="n-c n-rl" href={ROUTES.service.automation}>
                 <span className="n-fr">
                   <Image src={svcSvcAutoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1188,7 +1189,7 @@ export function EcommerceSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl n-r" style={{ "--d": "2" } as CSSProperties} href={ROUTES.service.brand}>
+              <Link className="n-c n-rl" href={ROUTES.service.brand}>
                 <span className="n-fr">
                   <Image src={svcKdCards} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1212,7 +1213,7 @@ export function EcommerceSections() {
                   </span>
                 </span>
               </Link>
-            </div>
+            </ScrollAssemble>
           </div>
         </section>
       </div>

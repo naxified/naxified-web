@@ -173,3 +173,17 @@ export function deskStep(position: number, steps: number): number {
 export function deskStroke(position: number, step: number, from: number, to: number): number {
   return clamp((position - step - from) / Math.max(0.0001, to - from));
 }
+
+// Cards that gather into place as they scroll in (ScrollAssemble): how far one has arrived, 0 while its top is below
+// 95% of the viewport and 1 once it has risen to 45% of it, easing in and out. `lag` (0 to 1) holds it back by that
+// share of the way, so cards further right arrive a little after the ones on their left.
+export function arrival(top: number, viewportHeight: number, lag: number): number {
+  const t = clamp((viewportHeight * 0.95 - top) / Math.max(1, viewportHeight * 0.5) - lag);
+  return t * t * (3 - 2 * t);
+}
+
+// Cards that gather into place: the hold-back for a card whose left edge is at `left`, a quarter of the way at most
+// for the card furthest right of the grid.
+export function columnLag(left: number, gridLeft: number, gridWidth: number): number {
+  return clamp((left - gridLeft) / Math.max(1, gridWidth)) * 0.25;
+}

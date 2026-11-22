@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  arrival,
+  columnLag,
   deskClock,
   deskStep,
   deskStroke,
@@ -331,5 +333,26 @@ describe("deskStroke", () => {
   it("is done once its step has passed, and not begun before", () => {
     expect(deskStroke(5, 1, 0, 1)).toBe(1);
     expect(deskStroke(0.5, 1, 0, 1)).toBe(0);
+  });
+});
+
+describe("arrival", () => {
+  it("runs from 95% of the viewport to 45%, easing in and out", () => {
+    expect(arrival(950, 1000, 0)).toBe(0);
+    expect(arrival(700, 1000, 0)).toBeCloseTo(0.5);
+    expect(arrival(450, 1000, 0)).toBe(1);
+    expect(arrival(-500, 1000, 0)).toBe(1);
+  });
+  it("holds a card back by its lag", () => {
+    expect(arrival(700, 1000, 0.5)).toBe(0);
+    expect(arrival(450, 1000, 0.25)).toBeCloseTo(0.84375);
+  });
+});
+
+describe("columnLag", () => {
+  it("is nothing on the left and a quarter on the far right", () => {
+    expect(columnLag(100, 100, 1200)).toBe(0);
+    expect(columnLag(700, 100, 1200)).toBeCloseTo(0.125);
+    expect(columnLag(1300, 100, 1200)).toBe(0.25);
   });
 });

@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { CellLight } from "@/components/modules/Service/CellLight/CellLight";
 import { BrandDesk } from "./Desk/BrandDesk";
@@ -846,7 +847,7 @@ export function BrandIdentitySections() {
                 </p>
               </div>
             </div>
-            <div className="k3-us n-r">
+            <ScrollAssemble className="k3-us">
               <figure className="ph a">
                 <Image src={svcKdBag} sizes="(max-width: 1023px) 100vw, 720px" alt="Kordal coffee bag, Kordal sample identity" />
                 <span className="n-chip n-glass">Packaging</span>
@@ -885,7 +886,7 @@ export function BrandIdentitySections() {
                 <Image src={svcKdCards} sizes="(max-width: 1023px) 100vw, 720px" alt="Kordal business cards, Kordal sample identity" />
                 <span className="n-chip n-glass">Print</span>
               </figure>
-              <div className="tl pa" aria-hidden="true">
+              <div className="tl pa" aria-hidden="true" data-seq>
                 <span>
                   <svg className="ka" viewBox="0 0 100 122" aria-hidden="true">
                     <path fill="#2B1810" d="M0 122 L0 50 A50 50 0 0 1 100 50 L100 122 Z" />
@@ -1047,7 +1048,7 @@ export function BrandIdentitySections() {
                   </svg>
                 </span>
               </div>
-            </div>
+            </ScrollAssemble>
           </div>
         </section>
         <section className="n-sec wh" aria-label="How it works">
@@ -1072,10 +1073,10 @@ export function BrandIdentitySections() {
                 </p>
               </div>
             </div>
-            <ol className="k3-hw">
-              <li className="n-r" style={{ "--d": "0" } as CSSProperties}>
+            <ScrollAssemble as="ol" className="k3-hw">
+              <li>
                 <div className="vz">
-                  <dl className="dn">
+                  <dl className="dn" data-seq>
                     <div>
                       <dt>Audience</dt>
                       <dd>Home brewers</dd>
@@ -1104,9 +1105,9 @@ export function BrandIdentitySections() {
                   </em>
                 </div>
               </li>
-              <li className="n-r" style={{ "--d": "1" } as CSSProperties}>
+              <li>
                 <div className="vz">
-                  <div className="rt">
+                  <div className="rt" data-seq>
                     <span>
                       <svg className="kp" viewBox="0 0 200 200" aria-hidden="true">
                         <circle cx="100" cy="100" r="96" fill="#B4572E" />
@@ -1303,7 +1304,7 @@ export function BrandIdentitySections() {
                   </em>
                 </div>
               </li>
-              <li className="n-r" style={{ "--d": "0" } as CSSProperties}>
+              <li>
                 <div className="vz">
                   <div className="rf">
                     <svg className="ka" viewBox="0 0 100 122" aria-hidden="true">
@@ -1314,7 +1315,7 @@ export function BrandIdentitySections() {
                         d="M40.65 52.99 C48.54 49.48 59.12 56.03 64.29 67.64 C69.45 79.24 67.25 91.5 59.35 95.01 C51.46 98.52 40.88 91.97 35.71 80.36 C30.55 68.76 32.75 56.5 40.65 52.99 Z M44.06 54.99 C37.34 71.58 58.27 77.87 55.94 93.01 C62.66 76.42 41.73 70.13 44.06 54.99 Z"
                       />
                     </svg>
-                    <div className="dt">
+                    <div className="dt" data-seq>
                       <i style={{ background: "#2B1810" }} />
                       <i style={{ background: "#B4572E" }} />
                       <i style={{ background: "#C9A47A" }} />
@@ -1342,9 +1343,9 @@ export function BrandIdentitySections() {
                   </em>
                 </div>
               </li>
-              <li className="n-r" style={{ "--d": "1" } as CSSProperties}>
+              <li>
                 <div className="vz">
-                  <ul className="fs">
+                  <ul className="fs" data-seq>
                     <li>
                       <svg className="" aria-hidden="true">
                         <use href="#i-layers" />
@@ -1391,7 +1392,7 @@ export function BrandIdentitySections() {
                   </em>
                 </div>
               </li>
-            </ol>
+            </ScrollAssemble>
           </div>
         </section>
         <section className="n-sec mi" aria-label="What you receive">
@@ -1929,8 +1930,8 @@ export function BrandIdentitySections() {
                 <p className="n-lead">Brand Identity pairs especially well with Website Design, so your brand and your website launch together.</p>
               </div>
             </div>
-            <div className="n-rel">
-              <Link className="n-c n-rl n-r" style={{ "--d": "0" } as CSSProperties} href={ROUTES.service.uiUx}>
+            <ScrollAssemble className="n-rel">
+              <Link className="n-c n-rl" href={ROUTES.service.uiUx}>
                 <span className="n-fr">
                   <Image src={svcSceneAgg} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1954,7 +1955,7 @@ export function BrandIdentitySections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl n-r" style={{ "--d": "1" } as CSSProperties} href={ROUTES.service.development}>
+              <Link className="n-c n-rl" href={ROUTES.service.development}>
                 <span className="n-fr">
                   <Image src={svcSceneEmpowered} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1978,7 +1979,7 @@ export function BrandIdentitySections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl n-r" style={{ "--d": "2" } as CSSProperties} href={ROUTES.service.seo}>
+              <Link className="n-c n-rl" href={ROUTES.service.seo}>
                 <span className="n-fr">
                   <Image src={svcSvcSeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -2002,7 +2003,7 @@ export function BrandIdentitySections() {
                   </span>
                 </span>
               </Link>
-            </div>
+            </ScrollAssemble>
           </div>
         </section>
       </div>

@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
@@ -1285,8 +1286,8 @@ export function SearchOptimizationSections() {
                 <p className="n-lead">SEO pairs especially well with Answer Engine Optimization, so you show up on Google and in AI answers.</p>
               </div>
             </div>
-            <div className="n-rel">
-              <Link className="n-c n-rl n-r" style={{ "--d": "0" } as CSSProperties} href={ROUTES.service.aeo}>
+            <ScrollAssemble className="n-rel">
+              <Link className="n-c n-rl" href={ROUTES.service.aeo}>
                 <span className="n-fr">
                   <Image src={svcSvcAeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1310,7 +1311,7 @@ export function SearchOptimizationSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl n-r" style={{ "--d": "1" } as CSSProperties} href={ROUTES.service.development}>
+              <Link className="n-c n-rl" href={ROUTES.service.development}>
                 <span className="n-fr">
                   <Image src={svcSceneEmpowered} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1334,7 +1335,7 @@ export function SearchOptimizationSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl n-r" style={{ "--d": "2" } as CSSProperties} href={ROUTES.service.automation}>
+              <Link className="n-c n-rl" href={ROUTES.service.automation}>
                 <span className="n-fr">
                   <Image src={svcSvcAutoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1358,7 +1359,7 @@ export function SearchOptimizationSections() {
                   </span>
                 </span>
               </Link>
-            </div>
+            </ScrollAssemble>
           </div>
         </section>
       </div>
