@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  easeToward,
+  bookPage,
+  bookProgressFor,
   arrival,
   columnLag,
   deskClock,
@@ -354,5 +357,33 @@ describe("columnLag", () => {
     expect(columnLag(100, 100, 1200)).toBe(0);
     expect(columnLag(700, 100, 1200)).toBeCloseTo(0.125);
     expect(columnLag(1300, 100, 1200)).toBe(0.25);
+  });
+});
+
+describe("bookPage", () => {
+  it("turns a page every quarter, and keeps the last one open", () => {
+    expect(bookPage(0, 4)).toBe(0);
+    expect(bookPage(0.24, 4)).toBe(0);
+    expect(bookPage(0.25, 4)).toBe(1);
+    expect(bookPage(0.6, 4)).toBe(2);
+    expect(bookPage(1, 4)).toBe(3);
+    expect(bookPage(-1, 4)).toBe(0);
+  });
+});
+
+describe("bookProgressFor", () => {
+  it("is the middle of the page's share, and opens that page", () => {
+    expect(bookProgressFor(0, 4)).toBe(0.125);
+    expect(bookProgressFor(3, 4)).toBe(0.875);
+    for (const page of [0, 1, 2, 3]) expect(bookPage(bookProgressFor(page, 4), 4)).toBe(page);
+  });
+});
+
+describe("easeToward", () => {
+  it("moves a share of the way each frame and lands on the target", () => {
+    expect(easeToward(0, 1, 0.25)).toBe(0.25);
+    expect(easeToward(0.5, 0, 0.5)).toBe(0.25);
+    expect(easeToward(0.9995, 1, 0.1)).toBe(1);
+    expect(easeToward(1, 1, 0.3)).toBe(1);
   });
 });

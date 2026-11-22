@@ -4,8 +4,7 @@
    and scale properties, so it adds to the design's own transforms (hovers included) instead of replacing them, and
    every value defaults to 1, so at rest, without JavaScript and with reduced motion the cards stand exactly where
    the artboard puts them. --sc shrinks the distances on smaller screens. */
-.k3-us,
-.n-rel {
+.k3-us {
   --sc: 1;
 }
 [data-seq] > * {
@@ -114,29 +113,142 @@
   scale: clamp(0.3, calc(0.3 + (var(--g, 1) - 0.85) / 0.15 * 0.7), 1);
 }
 
-/* every service page, "Works Even Better Together": the cards are dealt in from below right, like a hand of cards */
-.n-rel > * {
-  translate: calc((1 - var(--g, 1)) * 110px * var(--sc)) calc((1 - var(--g, 1)) * 140px * var(--sc));
-  rotate: calc((1 - var(--g, 1)) * 7deg);
-  opacity: var(--g, 1);
+/* every service page, "Works Even Better Together", and Brand Identity's four audience cards: the services overview's
+   "Combine Them" pile. ScrollPile sets --s on the row and --dx / --dy / --sc / --dim on each card; the cards arrive
+   piled behind the last one, each a little smaller and darker, and spread into the row as the page scrolls. Once
+   spread they stay spread while the visitor scrolls back up. Individual transform properties, so nothing of the
+   card's own styling (its hover included) is overridden; on a phone they simply stand in their column. */
+.n-rel > .n-rl,
+.k3-wu > li {
+  translate: calc(var(--dx, 0px) * var(--s, 0)) calc(var(--dy, 0px) * var(--s, 0));
+  scale: calc(1 - (1 - var(--sc, 1)) * var(--s, 0));
+  filter: brightness(calc(1 - var(--dim, 0) * 0.5 * var(--s, 0)));
 }
-.n-rel .n-tab {
-  opacity: clamp(0, calc(var(--g, 1) * 4 - 3), 1);
-  translate: calc((1 - var(--g, 1)) * -18px) 0;
-}
-.n-rel .n-go {
-  scale: clamp(0.4, calc(0.4 + (var(--g, 1) - 0.7) / 0.3 * 0.6), 1);
+@media (max-width: 760px) {
+  .n-rel > .n-rl,
+  .k3-wu > li {
+    translate: none;
+    scale: none;
+    filter: none;
+  }
 }
 
 @media (max-width: 1023px) {
-  .k3-us,
-  .n-rel {
+  .k3-us {
     --sc: 0.5;
   }
 }
 @media (max-width: 640px) {
-  .k3-us,
-  .n-rel {
+  .k3-us {
     --sc: 0.3;
+  }
+}
+
+/* Brand Identity, the brand kit: once it scrolls into view the dark panel slides in from the side, then its title,
+   then the five folders one after another, each loading its files and formats (RevealOnView marks the section .js
+   and the panel .in). The animations keep only their start (fill backwards), so once done the panel is the design's,
+   its shadow unclipped. Without JavaScript, and with reduced motion, it simply stands. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .k3-kt:not(.in),
+  .js .k3-kt:not(.in) :is(.kh, .fd, .fd li, .fx span) {
+    opacity: 0;
+  }
+  .js .k3-kt.in {
+    animation: kt-panel 0.9s var(--ease) backwards;
+  }
+  .js .k3-kt.in .kh {
+    animation: kt-in 0.6s var(--ease) 0.45s backwards;
+  }
+  .js .k3-kt.in .fd {
+    animation: kt-in 0.6s var(--ease) calc(0.7s + var(--f) * 0.22s) backwards;
+  }
+  .js .k3-kt.in .fd li {
+    animation: kt-line 0.4s ease calc(0.95s + var(--f) * 0.22s + var(--l) * 0.09s) backwards;
+  }
+  .js .k3-kt.in .fx span {
+    animation: kt-pop 0.4s var(--ease) calc(1.3s + var(--f) * 0.22s + var(--l) * 0.06s) backwards;
+  }
+  .js .k3-kt.in .fd .ai {
+    animation: kt-glow 1.2s ease calc(0.8s + var(--f) * 0.22s) backwards;
+  }
+}
+.k3-kt .fd:nth-child(1) {
+  --f: 0;
+}
+.k3-kt .fd:nth-child(2) {
+  --f: 1;
+}
+.k3-kt .fd:nth-child(3) {
+  --f: 2;
+}
+.k3-kt .fd:nth-child(4) {
+  --f: 3;
+}
+.k3-kt .fd:nth-child(5) {
+  --f: 4;
+}
+.k3-kt :is(li, .fx span):nth-child(1) {
+  --l: 0;
+}
+.k3-kt :is(li, .fx span):nth-child(2) {
+  --l: 1;
+}
+.k3-kt :is(li, .fx span):nth-child(3) {
+  --l: 2;
+}
+.k3-kt :is(li, .fx span):nth-child(4) {
+  --l: 3;
+}
+@keyframes kt-panel {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0 round 34px);
+    translate: -60px 0;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 34px);
+    translate: 0 0;
+  }
+}
+@keyframes kt-in {
+  from {
+    opacity: 0;
+    translate: -28px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes kt-line {
+  from {
+    opacity: 0;
+    translate: -10px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes kt-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes kt-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0);
+  }
+  40% {
+    box-shadow: 0 0 0 6px rgba(95, 217, 158, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0);
   }
 }

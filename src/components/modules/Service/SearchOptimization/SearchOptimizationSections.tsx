@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
-import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
+import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
@@ -1286,7 +1286,8 @@ export function SearchOptimizationSections() {
                 <p className="n-lead">SEO pairs especially well with Answer Engine Optimization, so you show up on Google and in AI answers.</p>
               </div>
             </div>
-            <ScrollAssemble className="n-rel">
+            <ScrollPile list=".n-rel" item=".n-rl" anchor="last" peek={{ x: 44, y: 34 }} />
+            <div className="n-rel">
               <Link className="n-c n-rl" href={ROUTES.service.aeo}>
                 <span className="n-fr">
                   <Image src={svcSvcAeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
@@ -1359,7 +1360,7 @@ export function SearchOptimizationSections() {
                   </span>
                 </span>
               </Link>
-            </ScrollAssemble>
+            </div>
           </div>
         </section>
       </div>

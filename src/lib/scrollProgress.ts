@@ -187,3 +187,21 @@ export function arrival(top: number, viewportHeight: number, lag: number): numbe
 export function columnLag(left: number, gridLeft: number, gridWidth: number): number {
   return clamp((left - gridLeft) / Math.max(1, gridWidth)) * 0.25;
 }
+
+// Brand guidelines book: the page open at a point of the pinned scroll, each of `pages` taking an equal share and the
+// last staying open at the end.
+export function bookPage(progress: number, pages: number): number {
+  return Math.max(0, Math.min(pages - 1, Math.floor(clamp(progress) * pages)));
+}
+
+// Brand guidelines book: where in the pinned scroll a page sits, the middle of its share, for a click on its tab.
+export function bookProgressFor(page: number, pages: number): number {
+  return clamp((page + 0.5) / Math.max(1, pages));
+}
+
+// Cards that gather into place: one frame's step of a value easing toward its target, a share `rate` of the way,
+// landing exactly on the target once it is within a thousandth.
+export function easeToward(now: number, target: number, rate: number): number {
+  const next = now + (target - now) * clamp(rate);
+  return Math.abs(target - next) < 0.001 ? target : next;
+}

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
-import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
+import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
@@ -1140,7 +1140,8 @@ export function EcommerceSections() {
                 <p className="n-lead">E-commerce pairs especially well with Search Engine Optimization, so shoppers find your products on Google.</p>
               </div>
             </div>
-            <ScrollAssemble className="n-rel">
+            <ScrollPile list=".n-rel" item=".n-rl" anchor="last" peek={{ x: 44, y: 34 }} />
+            <div className="n-rel">
               <Link className="n-c n-rl" href={ROUTES.service.seo}>
                 <span className="n-fr">
                   <Image src={svcSvcSeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
@@ -1213,7 +1214,7 @@ export function EcommerceSections() {
                   </span>
                 </span>
               </Link>
-            </ScrollAssemble>
+            </div>
           </div>
         </section>
       </div>
