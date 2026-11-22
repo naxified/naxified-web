@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { StepStack } from "@/components/modules/Service/StepStack/StepStack";
+import { FigmaBoard } from "./Figma/FigmaBoard";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
@@ -512,6 +513,30 @@ export function WebsiteDesignSections() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+        <section className="n-sec fgx" aria-label="Inside Figma">
+          <div className="n-w">
+            <div className="n-hd n-r">
+              <div>
+                <span className="s-tag">
+                  <i />
+                  Inside Figma
+                </span>
+                <h2 className="n-h2">
+                  Watch A Page
+                  <br />
+                  <span className="n-mu">Come Together.</span>
+                </h2>
+              </div>
+              <div className="rt">
+                <p className="n-lead">
+                  Every website we design starts as an empty frame in Figma. Here is the Kordal homepage, built the way we build yours: wireframe, grid, type,
+                  color, components, photos, mobile and a clickable prototype.
+                </p>
+              </div>
+            </div>
+            <FigmaBoard />
           </div>
         </section>
         <section className="n-sec mi" aria-label="New site or redesign">

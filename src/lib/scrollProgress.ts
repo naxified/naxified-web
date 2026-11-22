@@ -211,3 +211,23 @@ export function easeToward(now: number, target: number, rate: number): number {
 export function coverAmount(top: number, height: number, nextTop: number): number {
   return clamp((top + height - nextTop) / Math.max(1, height));
 }
+
+// Website Design Figma board: where the designer's cursor is at a point of the story (0 to the number of steps),
+// gliding between waypoints (each { at, x, y }, `at` in the same units, in order) with an ease in and out, resting on
+// the first before it and on the last after it.
+export function cursorAt(position: number, waypoints: { at: number; x: number; y: number }[]): { x: number; y: number } {
+  const first = waypoints[0];
+  if (!first) return { x: 0, y: 0 };
+  if (position <= first.at) return { x: first.x, y: first.y };
+  for (let i = 1; i < waypoints.length; i++) {
+    const to = waypoints[i]!;
+    const from = waypoints[i - 1]!;
+    if (position <= to.at) {
+      const t = clamp((position - from.at) / Math.max(0.0001, to.at - from.at));
+      const e = t * t * (3 - 2 * t);
+      return { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e };
+    }
+  }
+  const last = waypoints[waypoints.length - 1]!;
+  return { x: last.x, y: last.y };
+}

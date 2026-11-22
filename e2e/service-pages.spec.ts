@@ -170,6 +170,18 @@ test.describe("Service pages", () => {
     await expect(cards.nth(1)).toHaveClass(/\bin\b/);
   });
 
+  test("plays the Figma board on its own, page by page", async ({ page }) => {
+    await page.goto("/services/website-ui-ux-design");
+    const board = page.locator(".fg-run");
+    await expect(board).toHaveClass(/\blive\b/);
+    await expect(board.locator(".fg-pages > li")).toHaveCount(8);
+    await board.locator(".fg-win").scrollIntoViewIfNeeded();
+    await expect(board).toHaveAttribute("data-step", "0");
+    await expect(board).toHaveAttribute("data-step", "1", { timeout: 8000 });
+    await expect(board.locator(".fg-pages > li").nth(1)).toHaveClass(/\bcur\b/);
+    await expect(board.locator(".fg-cap > li.cur")).toContainText("Twelve-Column Grid");
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();
