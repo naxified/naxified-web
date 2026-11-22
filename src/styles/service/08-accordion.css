@@ -152,3 +152,17 @@
     translate: 0 0;
   }
 }
+
+/* the closed decisions' numbers stand tall (asked by the client): one digit above the other, set large and drawn
+   out upward, filling the column; the open decision keeps its number on one line */
+@media (min-width: 1101px) {
+  .n-acc .ac:not(.on) .nm {
+    width: min-content;
+    font-size: 112px;
+    line-height: 0.84;
+    letter-spacing: 0;
+    word-break: break-all;
+    transform: scale(1, 1.5);
+    transform-origin: 0 0;
+  }
+}
