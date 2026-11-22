@@ -1221,7 +1221,7 @@ export function WebsiteDesignSections() {
                 <span className="mt">
                   <span>
                     <h3>GPA LLP</h3>
-                    <p style={{ position: "absolute", left: "71px", top: "-1px", width: "480px", margin: "0px" }}>
+                    <p>
                       Business owners and families see in one line how the firm helps them, with a real client review placed right beside the button to book a
                       consultation.
                     </p>
