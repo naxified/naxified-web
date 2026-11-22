@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
@@ -134,7 +135,8 @@ export function WebsiteDesignSections() {
                 </p>
               </div>
             </div>
-            <div className="n-stg n-acc n-r">
+            <RevealOnView items=".n-acc" margin="-15%" />
+            <div className="n-stg n-acc">
               <div className="ac on" data-tc="px:0">
                 <button type="button" className="hb" data-tt="px:0">
                   <span className="nm">01</span>

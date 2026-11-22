@@ -141,6 +141,20 @@ test.describe("Service pages", () => {
       .toBe("1");
   });
 
+  test("opens a design decision with its column widening smoothly", async ({ page }) => {
+    await page.goto("/services/website-ui-ux-design");
+    const acc = page.locator(".n-acc");
+    await acc.scrollIntoViewIfNeeded();
+    await expect(acc).toHaveClass(/\bin\b/);
+    const columns = acc.locator(".ac");
+    await columns.nth(2).locator(".hb").click();
+    await expect(columns.nth(2)).toHaveClass(/\bon\b/);
+    // part way through, the column is still widening
+    const early = await columns.nth(2).evaluate((el) => el.getBoundingClientRect().width);
+    await expect.poll(() => columns.nth(2).evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(early + 100);
+    await expect.poll(() => columns.nth(0).evaluate((el) => Math.round(el.getBoundingClientRect().width))).toBe(140);
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();
