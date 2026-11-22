@@ -559,8 +559,9 @@ export function WebsiteDesignSections() {
                 <p className="n-lead">Most projects are one of two kinds. Where we start is different. The steps after that are the same.</p>
               </div>
             </div>
+            <RevealOnView items=".wy" margin="-15%" />
             <div className="n-way">
-              <article className="wy n-r" style={{ "--d": "0" } as CSSProperties}>
+              <article className="wy">
                 <div className="vz ig ig-nw" aria-hidden="true">
                   <div className="ph">
                     <span>
@@ -575,10 +576,10 @@ export function WebsiteDesignSections() {
                         <stop offset="1" stopColor="#5FD99E" />
                       </linearGradient>
                     </defs>
-                    <path d="M138 173 C222 173 216 89 300 89" stroke="url(#gw-nw)" />
-                    <path d="M138 173 C222 173 216 145 300 145" stroke="url(#gw-nw)" />
-                    <path d="M138 173 C222 173 216 201 300 201" stroke="url(#gw-nw)" />
-                    <path d="M138 173 C222 173 216 257 300 257" stroke="url(#gw-nw)" />
+                    <path d="M138 173 C222 173 216 89 300 89" pathLength={1} stroke="url(#gw-nw)" />
+                    <path d="M138 173 C222 173 216 145 300 145" pathLength={1} stroke="url(#gw-nw)" />
+                    <path d="M138 173 C222 173 216 201 300 201" pathLength={1} stroke="url(#gw-nw)" />
+                    <path d="M138 173 C222 173 216 257 300 257" pathLength={1} stroke="url(#gw-nw)" />
                     <circle className="h" cx="300" cy="89" r="7" />
                     <circle cx="300" cy="89" r="3.5" />
                     <circle className="h" cx="300" cy="145" r="7" />
@@ -683,7 +684,7 @@ export function WebsiteDesignSections() {
                   </div>
                 </div>
               </article>
-              <article className="wy n-r" style={{ "--d": "1" } as CSSProperties}>
+              <article className="wy">
                 <div className="vz ig ig-rd" aria-hidden="true">
                   <div className="ph">
                     <span>
@@ -692,10 +693,10 @@ export function WebsiteDesignSections() {
                     <i>Read First</i>
                   </div>
                   <svg className="ln" viewBox="0 0 600 300" fill="none">
-                    <path d="M138 173 H200 Q210 173 210 163 V99 Q210 89 220 89 H300" />
-                    <path d="M138 173 H200 Q210 173 210 163 V155 Q210 145 220 145 H300" />
-                    <path d="M138 173 H200 Q210 173 210 183 V191 Q210 201 220 201 H300" />
-                    <path d="M138 173 H200 Q210 173 210 183 V247 Q210 257 220 257 H300" />
+                    <path d="M138 173 H200 Q210 173 210 163 V99 Q210 89 220 89 H300" pathLength={1} />
+                    <path d="M138 173 H200 Q210 173 210 163 V155 Q210 145 220 145 H300" pathLength={1} />
+                    <path d="M138 173 H200 Q210 173 210 183 V191 Q210 201 220 201 H300" pathLength={1} />
+                    <path d="M138 173 H200 Q210 173 210 183 V247 Q210 257 220 257 H300" pathLength={1} />
                     <circle className="h" cx="300" cy="89" r="7" />
                     <circle cx="300" cy="89" r="3.5" />
                     <circle className="h" cx="300" cy="145" r="7" />
