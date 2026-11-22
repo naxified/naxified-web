@@ -2,7 +2,7 @@
    Once a card scrolls into view (RevealOnView marks the section .js and the card .in): it rises in, its hub springs
    up and keeps a soft pulse, the lines draw out from the hub to each page, the pages slide in one after another with
    their dots lighting in turn, then the copy, the ticks of "Right For You If" and "We Start With". After that it keeps
-   running (asked by the client): a light runs out along each line in turn and the page it reaches lights up, while
+   running (asked by the client, at a calm pace): a light runs out along each line in turn and the page it reaches lights up, while
    the hub sends out a ripple. Everything else keeps only its starting point (fill backwards), so the card is as drawn.
    Reduced motion: it stands, without the lights. */
 /* the moving lights only run with motion; otherwise they are not there */
@@ -25,8 +25,8 @@
   .js .wy.in .ig .hx {
     animation:
       wy-spring 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.35s backwards,
-      wy-pulse 2.4s ease-in-out 1.6s infinite,
-      wy-ripple 2.4s ease-out 1.9s infinite;
+      wy-pulse 4.8s ease-in-out 1.6s infinite,
+      wy-ripple 4.8s ease-out 1.9s infinite;
   }
   /* then it keeps going: a light runs out along each line in turn, and the page it reaches lights up */
   .js .wy.in .ig .ln .fl {
@@ -36,20 +36,20 @@
     stroke-linecap: round;
     stroke-dasharray: 0.14 1.2;
     filter: drop-shadow(0 0 4px rgba(95, 217, 158, 0.9));
-    animation: wy-flow 2.4s linear 2s infinite backwards;
+    animation: wy-flow 4.8s linear 2s infinite backwards;
   }
   .js .wy.in .ig-rd .ln .fl {
     stroke: var(--emerald);
     filter: drop-shadow(0 0 4px rgba(31, 122, 90, 0.6));
   }
   .js .wy.in .ig .ln .fl:nth-of-type(6) {
-    animation-delay: 2.6s;
-  }
-  .js .wy.in .ig .ln .fl:nth-of-type(7) {
     animation-delay: 3.2s;
   }
+  .js .wy.in .ig .ln .fl:nth-of-type(7) {
+    animation-delay: 4.4s;
+  }
   .js .wy.in .ig .ln .fl:nth-of-type(8) {
-    animation-delay: 3.8s;
+    animation-delay: 5.6s;
   }
   .js .wy.in .ig .hub :is(b, small) {
     animation: wy-up 0.5s var(--ease) 0.55s backwards;
@@ -93,19 +93,19 @@
   .js .wy.in .ig ol > li {
     animation:
       wy-left 0.6s var(--ease) backwards,
-      wy-hit 2.4s ease infinite;
+      wy-hit 4.8s ease infinite;
   }
   .js .wy.in .ig ol > li:nth-child(1) {
     animation-delay: 0.85s, 2s;
   }
   .js .wy.in .ig ol > li:nth-child(2) {
-    animation-delay: 0.97s, 2.6s;
+    animation-delay: 0.97s, 3.2s;
   }
   .js .wy.in .ig ol > li:nth-child(3) {
-    animation-delay: 1.09s, 3.2s;
+    animation-delay: 1.09s, 4.4s;
   }
   .js .wy.in .ig ol > li:nth-child(4) {
-    animation-delay: 1.21s, 3.8s;
+    animation-delay: 1.21s, 5.6s;
   }
   .js .wy.in .ig .nx {
     animation: wy-spring 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.35s backwards;
