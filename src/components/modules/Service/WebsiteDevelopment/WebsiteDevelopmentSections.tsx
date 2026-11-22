@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
@@ -1470,8 +1471,8 @@ export function WebsiteDevelopmentSections() {
                 <p className="n-lead">Development pairs especially well with Search Engine Optimization, so the new site is found from the day it launches.</p>
               </div>
             </div>
-            <div className="n-rel">
-              <Link className="n-c n-rl n-r" style={{ "--d": "0" } as CSSProperties} href={ROUTES.service.uiUx}>
+            <ScrollAssemble className="n-rel">
+              <Link className="n-c n-rl" href={ROUTES.service.uiUx}>
                 <span className="n-fr">
                   <Image src={svcSceneAgg} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1495,7 +1496,7 @@ export function WebsiteDevelopmentSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl n-r" style={{ "--d": "1" } as CSSProperties} href={ROUTES.service.seo}>
+              <Link className="n-c n-rl" href={ROUTES.service.seo}>
                 <span className="n-fr">
                   <Image src={svcSvcSeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1519,7 +1520,7 @@ export function WebsiteDevelopmentSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl n-r" style={{ "--d": "2" } as CSSProperties} href={ROUTES.service.ecommerce}>
+              <Link className="n-c n-rl" href={ROUTES.service.ecommerce}>
                 <span className="n-fr">
                   <Image src={svcEcomWide} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1543,7 +1544,7 @@ export function WebsiteDevelopmentSections() {
                   </span>
                 </span>
               </Link>
-            </div>
+            </ScrollAssemble>
           </div>
         </section>
       </div>

@@ -1,0 +1,142 @@
+/* ---------- Cards that gather into place as they scroll in (asked by the client) ----------
+   ScrollAssemble writes on each card how far it has arrived (--g, 0 to 1); the inner lists marked data-seq get
+   their place (--i of --n) so they come in one after another. Everything here uses the separate translate, rotate
+   and scale properties, so it adds to the design's own transforms (hovers included) instead of replacing them, and
+   every value defaults to 1, so at rest, without JavaScript and with reduced motion the cards stand exactly where
+   the artboard puts them. --sc shrinks the distances on smaller screens. */
+.k3-us,
+.n-rel {
+  --sc: 1;
+}
+[data-seq] > * {
+  /* an inner item's own arrival: they follow each other over the second half of the card's */
+  --s: clamp(0, calc((var(--g, 1) - var(--i, 0) / var(--n, 1) * 0.5 - 0.3) / 0.2), 1);
+}
+
+/* Brand Identity, "One Identity, On Everything It Touches": the mosaic flies together from around the page */
+.k3-us > * {
+  translate: calc(var(--dx, 0px) * var(--sc) * (1 - var(--g, 1))) calc(var(--dy, 0px) * var(--sc) * (1 - var(--g, 1)));
+  rotate: calc(var(--rot, 0deg) * (1 - var(--g, 1)));
+  scale: calc(1 - (1 - var(--g, 1)) * 0.12);
+  opacity: calc(0.1 + var(--g, 1) * 0.9);
+}
+.k3-us > .a {
+  --dx: -150px;
+  --dy: 90px;
+  --rot: -7deg;
+}
+.k3-us > .lw {
+  --dy: -130px;
+  --rot: 4deg;
+}
+.k3-us > .b {
+  --dx: 160px;
+  --dy: 80px;
+  --rot: 7deg;
+}
+.k3-us > .tg {
+  --dx: -40px;
+  --dy: 150px;
+  --rot: -3deg;
+}
+.k3-us > .c {
+  --dx: -130px;
+  --dy: 170px;
+  --rot: -5deg;
+}
+.k3-us > .d {
+  --dx: 30px;
+  --dy: 200px;
+  --rot: 3deg;
+}
+.k3-us > .pa {
+  --dx: 150px;
+  --dy: 160px;
+  --rot: 6deg;
+}
+/* inside: the photos settle from a slight zoom, labels and lines arrive last, the pattern fills in mark by mark */
+.k3-us .ph img {
+  scale: calc(1 + (1 - var(--g, 1)) * 0.22);
+}
+.k3-us .n-chip {
+  opacity: clamp(0, calc(var(--g, 1) * 4 - 3), 1);
+  translate: 0 calc((1 - var(--g, 1)) * 14px);
+}
+.k3-us .lw .kw {
+  scale: calc(0.82 + var(--g, 1) * 0.18);
+}
+.k3-us .tl small,
+.k3-us .tg .pk {
+  opacity: clamp(0, calc(var(--g, 1) * 4 - 3), 1);
+}
+.k3-us .tg p {
+  opacity: clamp(0, calc(var(--g, 1) * 2.5 - 1.5), 1);
+  translate: 0 calc((1 - var(--g, 1)) * 34px);
+}
+.k3-us .pa > span {
+  opacity: var(--s);
+  scale: calc(0.4 + var(--s) * 0.6);
+}
+
+/* Brand Identity, "One Clear Brand": each step rises in, then its sample builds up and its promise is ticked */
+.k3-hw > li {
+  translate: 0 calc((1 - var(--g, 1)) * 80px);
+  scale: calc(0.95 + var(--g, 1) * 0.05);
+  opacity: var(--g, 1);
+}
+.k3-hw .dn > *,
+.k3-hw .fs > * {
+  opacity: var(--s);
+  translate: calc((1 - var(--s)) * -26px) 0;
+}
+.k3-hw .rt > *,
+.k3-hw .rf .dt > * {
+  opacity: var(--s);
+  scale: calc(0.7 + var(--s) * 0.3);
+}
+.k3-hw .rf > .ka {
+  scale: clamp(0.6, calc(0.6 + (var(--g, 1) - 0.2) / 0.4 * 0.4), 1);
+  opacity: clamp(0, calc((var(--g, 1) - 0.2) / 0.3), 1);
+}
+.k3-hw .rf .aa {
+  opacity: clamp(0, calc(var(--g, 1) * 2.5 - 1.5), 1);
+  translate: 0 calc((1 - var(--g, 1)) * 22px);
+}
+.k3-hw .tx > * {
+  opacity: clamp(0, calc(var(--g, 1) * 2 - 0.8), 1);
+  translate: 0 calc((1 - var(--g, 1)) * 16px);
+}
+.k3-hw .tx em {
+  opacity: clamp(0, calc(var(--g, 1) * 5 - 4), 1);
+  scale: clamp(0.85, calc(0.85 + (var(--g, 1) - 0.8) * 0.75), 1);
+}
+.k3-hw .tx em .n-ic {
+  scale: clamp(0.3, calc(0.3 + (var(--g, 1) - 0.85) / 0.15 * 0.7), 1);
+}
+
+/* every service page, "Works Even Better Together": the cards are dealt in from below right, like a hand of cards */
+.n-rel > * {
+  translate: calc((1 - var(--g, 1)) * 110px * var(--sc)) calc((1 - var(--g, 1)) * 140px * var(--sc));
+  rotate: calc((1 - var(--g, 1)) * 7deg);
+  opacity: var(--g, 1);
+}
+.n-rel .n-tab {
+  opacity: clamp(0, calc(var(--g, 1) * 4 - 3), 1);
+  translate: calc((1 - var(--g, 1)) * -18px) 0;
+}
+.n-rel .n-go {
+  scale: clamp(0.4, calc(0.4 + (var(--g, 1) - 0.7) / 0.3 * 0.6), 1);
+}
+
+@media (max-width: 1023px) {
+  .k3-us,
+  .n-rel {
+    --sc: 0.5;
+  }
+}
+@media (max-width: 640px) {
+  .k3-us,
+  .n-rel {
+    --sc: 0.3;
+  }
+}

@@ -223,12 +223,31 @@ export function BrandDesk() {
             <Image src={svcKdCards} sizes="(max-width: 1023px) 30vw, 220px" alt="" />
           </figure>
 
+          {/* a fountain pen: forest-green barrel, silver clip, a glow ring, and a gold nib with its slit and breather
+              hole; the nib's point is the bottom centre of the drawing */}
           <span className="dk-pen">
-            <svg viewBox="0 0 24 240">
-              <path className="body" d="M5 22 Q12 0 19 22 V196 H5 Z" />
-              <rect className="band" x="5" y="150" width="14" height="10" />
-              <rect className="clip" x="16" y="30" width="4" height="70" rx="2" />
-              <path className="cone" d="M5 196 H19 L13 236 Q12 240 11 236 Z" />
+            <svg viewBox="0 0 32 260">
+              <defs>
+                <linearGradient id="dk-nib" x1="0" x2="1">
+                  <stop className="n1" offset="0" />
+                  <stop className="n2" offset="0.45" />
+                  <stop className="n3" offset="1" />
+                </linearGradient>
+                <linearGradient id="dk-barrel" x1="0" x2="1">
+                  <stop className="b1" offset="0" />
+                  <stop className="b2" offset="0.35" />
+                  <stop className="b3" offset="1" />
+                </linearGradient>
+              </defs>
+              <path className="barrel" d="M9 20 Q9 4 16 4 Q23 4 23 20 V152 Q23 158 21.5 162 H10.5 Q9 158 9 152 Z" />
+              <rect className="shine" x="11.2" y="12" width="1.8" height="136" rx="0.9" />
+              <path className="clip" d="M21.5 16 H24.5 Q25.5 16 25.5 17 V92 Q25.5 96 23 96 Q21.5 96 21.5 94 Z" />
+              <rect className="ring" x="9" y="140" width="14" height="7" />
+              <path className="grip" d="M10.5 162 H21.5 L19.6 198 H12.4 Z" />
+              <path className="nib" d="M10.6 197 Q16 192.5 21.4 197 L22.2 208 Q21.4 226 16.6 257.5 Q16 260.5 15.4 257.5 Q10.6 226 9.8 208 Z" />
+              <path className="etch" d="M12.6 205 Q16 209.5 19.4 205" />
+              <line className="slit" x1="16" y1="223" x2="16" y2="257" />
+              <circle className="hole" cx="16" cy="220.5" r="2.1" />
             </svg>
           </span>
         </div>

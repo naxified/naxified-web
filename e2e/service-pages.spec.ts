@@ -77,6 +77,28 @@ test.describe("Service pages", () => {
     await context.close();
   });
 
+  test("gathers the related services into place as they scroll in", async ({ page }) => {
+    await page.goto("/services/brand-identity-design");
+    const cards = page.locator(".n-rel > *");
+    await expect(page.locator(".n-rel")).toHaveClass(/\bsa-live\b/);
+    const first = () => cards.first().evaluate((card) => Number(card.style.getPropertyValue("--g")));
+    expect(await first()).toBe(0);
+    await page.locator(".n-rel").scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 300));
+    await expect.poll(first).toBe(1);
+  });
+
+  test("does not scroll sideways on a phone while the cards gather", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/services/brand-identity-design");
+    for (const grid of [".k3-us", ".k3-hw", ".n-rel"]) {
+      const top = await page.locator(grid).evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+      await page.evaluate((y) => window.scrollTo(0, y - 700), top);
+      await page.waitForTimeout(150);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+    }
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();
