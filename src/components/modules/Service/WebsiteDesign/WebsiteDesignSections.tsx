@@ -580,6 +580,10 @@ export function WebsiteDesignSections() {
                     <path d="M138 173 C222 173 216 145 300 145" pathLength={1} stroke="url(#gw-nw)" />
                     <path d="M138 173 C222 173 216 201 300 201" pathLength={1} stroke="url(#gw-nw)" />
                     <path d="M138 173 C222 173 216 257 300 257" pathLength={1} stroke="url(#gw-nw)" />
+                    <path className="fl" d="M138 173 C222 173 216 89 300 89" pathLength={1} />
+                    <path className="fl" d="M138 173 C222 173 216 145 300 145" pathLength={1} />
+                    <path className="fl" d="M138 173 C222 173 216 201 300 201" pathLength={1} />
+                    <path className="fl" d="M138 173 C222 173 216 257 300 257" pathLength={1} />
                     <circle className="h" cx="300" cy="89" r="7" />
                     <circle cx="300" cy="89" r="3.5" />
                     <circle className="h" cx="300" cy="145" r="7" />
@@ -697,6 +701,10 @@ export function WebsiteDesignSections() {
                     <path d="M138 173 H200 Q210 173 210 163 V155 Q210 145 220 145 H300" pathLength={1} />
                     <path d="M138 173 H200 Q210 173 210 183 V191 Q210 201 220 201 H300" pathLength={1} />
                     <path d="M138 173 H200 Q210 173 210 183 V247 Q210 257 220 257 H300" pathLength={1} />
+                    <path className="fl" d="M138 173 H200 Q210 173 210 163 V99 Q210 89 220 89 H300" pathLength={1} />
+                    <path className="fl" d="M138 173 H200 Q210 173 210 163 V155 Q210 145 220 145 H300" pathLength={1} />
+                    <path className="fl" d="M138 173 H200 Q210 173 210 183 V191 Q210 201 220 201 H300" pathLength={1} />
+                    <path className="fl" d="M138 173 H200 Q210 173 210 183 V247 Q210 257 220 257 H300" pathLength={1} />
                     <circle className="h" cx="300" cy="89" r="7" />
                     <circle cx="300" cy="89" r="3.5" />
                     <circle className="h" cx="300" cy="145" r="7" />
@@ -1200,8 +1208,9 @@ export function WebsiteDesignSections() {
                 </Link>
               </div>
             </div>
+            <RevealOnView items=".n-pj" margin="-15%" />
             <div className="n-work2">
-              <Link className="n-pj n-r" style={{ "--d": "0" } as CSSProperties} href={ROUTES.projects}>
+              <Link className="n-pj" href={ROUTES.projects}>
                 <span className="n-fr">
                   <Image src={svcSceneAgg} sizes="(max-width: 1023px) 100vw, 720px" alt="AGG Legal Staffing website, designed by Naxified" />
                   <span className="n-tab mi">
@@ -1229,7 +1238,7 @@ export function WebsiteDesignSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-pj n-r" style={{ "--d": "1" } as CSSProperties} href={ROUTES.caseStudy.gpa}>
+              <Link className="n-pj" href={ROUTES.caseStudy.gpa}>
                 <span className="n-fr">
                   <Image src={svcSceneGpa} sizes="(max-width: 1023px) 100vw, 720px" alt="GPA LLP website, designed by Naxified" />
                   <span className="n-tab mi">
