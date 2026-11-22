@@ -34,7 +34,6 @@ export function SearchOptimizationSections() {
   return (
     <>
       <div>
-        
         <section className="n-sec wh sx6" aria-label="Where you show up">
           <div className="n-w">
             <div className="n-hd n-r">

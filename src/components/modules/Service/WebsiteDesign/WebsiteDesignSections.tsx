@@ -35,7 +35,6 @@ export function WebsiteDesignSections() {
   return (
     <>
       <div>
-        
         <section className="n-sec wh" aria-label="Strategy before screens">
           <div className="n-w">
             <div className="n-hd n-r">

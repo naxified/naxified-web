@@ -23,7 +23,6 @@ export function EcommerceSections() {
   return (
     <>
       <div>
-        
         <section className="n-sec wh e5" aria-label="Project types">
           <div className="n-w">
             <div className="n-hd n-r">

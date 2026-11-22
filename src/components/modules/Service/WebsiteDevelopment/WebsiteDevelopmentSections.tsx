@@ -36,7 +36,6 @@ export function WebsiteDevelopmentSections() {
   return (
     <>
       <div>
-        
         <section className="n-sec wh d4" aria-label="Choose your platform">
           <div className="n-w">
             <div className="n-hd n-r">

@@ -23,7 +23,6 @@ export function BrandIdentitySections() {
   return (
     <>
       <div>
-        
         <section className="n-sec wh" aria-label="Signs you need a brand identity">
           <div className="n-w">
             <div className="n-hd n-r">
