@@ -4,7 +4,7 @@
 # encode the first time). Usage: scripts/warm-images.sh https://naxified.softech.agency
 #
 # Kept light on purpose: each image is warmed at two widths only (the one a phone asks for and the one a desktop
-# asks for), two at a time, under a user agent that names this script, so it never floods the server or its logs.
+# asks for), two at a time and under 10 a second, under a user agent that names this script, so it never floods the server or its logs.
 # An earlier version fetched every width of every image on every deploy (some 3,600 requests each time).
 set -euo pipefail
 site="${1:?site URL}"
@@ -24,4 +24,5 @@ urls=$(echo "$all" | awk -F'[?&]' '
   }
   END { for (key in best) print best[key] }' | sort -u)
 echo "warming $(echo "$urls" | grep -c . || true) of $(echo "$all" | grep -c . || true) image URLs"
-echo "$urls" | xargs -P 2 -I{} curl -s -o /dev/null -A "$agent" -H "Accept: image/webp,*/*" -w "%{http_code}\n" "$site{}" | sort | uniq -c
+# two at a time with a pause after each, so it stays under the server's limit of 10 image requests a second per IP
+echo "$urls" | xargs -P 2 -I{} sh -c 'curl -s -o /dev/null -A "$1" -H "Accept: image/webp,*/*" -w "%{http_code}\n" "$2"; sleep 0.3' _ "$agent" "$site{}" | sort | uniq -c
