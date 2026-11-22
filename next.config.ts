@@ -22,8 +22,10 @@ const nextConfig: NextConfig = {
     // One quality for every image (client rule: keep images sharp): a quality prop, or none (75), is served
     // at the closest allowed value, so every photo goes out at 85.
     qualities: [85],
-    // The design is laid out at 1440px: serve that width (and its 2x) instead of jumping to 1920/2048.
-    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048, 2880, 3840],
+    // The design is laid out at 1440px: serve that width, and stop at 1920. Every width is one more file the
+    // optimizer can be asked to make, and anyone can ask for all of them; above 1920 no screen gains enough to
+    // be worth it.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920],
     // Mid-size cards (430-600px) would otherwise round up to the 640px device size.
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 480, 560],
     // Images uploaded in the Sanity Studio (project bvprc5dk).
