@@ -141,6 +141,20 @@ export function contactPageJsonLd(origin: string, path: string, offices: Readonl
   };
 }
 
+// A service page: the service Naxified provides, and who provides it.
+export function serviceJsonLd(origin: string, service: { name: string; description: string; path: string }): Thing {
+  return {
+    "@type": "Service",
+    "@id": `${origin}${service.path}#service`,
+    url: `${origin}${service.path}`,
+    name: service.name,
+    serviceType: service.name,
+    description: service.description,
+    provider: { "@id": `${origin}/#organization` },
+    areaServed: ["US", "GB", "CA", "AU", "IE", "AE"],
+  };
+}
+
 export function graph(...things: Thing[]) {
   return { "@context": "https://schema.org", "@graph": things };
 }

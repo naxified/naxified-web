@@ -1,0 +1,56 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+
+// The service pages' toggles, from the design: the questions open one at a time and can all close (group "sq"),
+// and the tabbed panels always show one (the other groups). The markup is server-rendered with the first item of
+// each group open; each control carries data-tt="group:index", and the parts it switches carry data-tc (the
+// "on" class), data-te (aria-expanded or aria-pressed) and data-to (the panel, shown or hidden).
+const CLOSABLE = new Set(["sq"]);
+
+export function ServiceToggles({ children }: { children: ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const box = root.current;
+    if (!box) return;
+    const current = new Map<string, number>();
+    const set = (group: string, index: number) => {
+      current.set(group, index);
+      const of = (el: Element, attr: string) => {
+        const [g, i] = (el.getAttribute(attr) ?? "").split(":");
+        return g === group ? Number(i) : null;
+      };
+      box.querySelectorAll("[data-tc]").forEach((el) => {
+        const i = of(el, "data-tc");
+        if (i !== null) el.classList.toggle("on", i === index);
+      });
+      box.querySelectorAll("[data-te]").forEach((el) => {
+        const i = of(el, "data-te");
+        if (i === null) return;
+        const attr = el.hasAttribute("aria-pressed") ? "aria-pressed" : "aria-expanded";
+        el.setAttribute(attr, String(i === index));
+      });
+      box.querySelectorAll("[data-to]").forEach((el) => {
+        const i = of(el, "data-to");
+        if (i !== null) el.toggleAttribute("data-off", i !== index);
+      });
+    };
+    const click = (event: MouseEvent) => {
+      const control = (event.target as Element).closest("[data-tt]");
+      if (!control || !box.contains(control)) return;
+      const [group = "", raw] = (control.getAttribute("data-tt") ?? "").split(":");
+      const index = Number(raw);
+      const now = current.get(group) ?? 0;
+      set(group, CLOSABLE.has(group) && now === index ? -1 : index);
+    };
+    box.addEventListener("click", click);
+    return () => box.removeEventListener("click", click);
+  }, []);
+
+  return (
+    <div className="sv-tg" ref={root}>
+      {children}
+    </div>
+  );
+}

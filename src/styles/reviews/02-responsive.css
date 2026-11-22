@@ -1,0 +1,84 @@
+/* The artboard is desktop only (1440px); the smaller layouts are ours, at the Home breakpoints: 1360 (fluid
+   column), 1180 (side-by-side blocks stack), 1023 (tablet) and 640 (phone). 1440 is untouched. */
+
+@media (max-width: 1180px) {
+  .rv-pg .rx-hg,
+  .rv-pg .rx-fg {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .rv-pg .rx-hv {
+    max-width: 640px;
+  }
+  .rv-pg .rx-wg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rv-pg .rx-wg .rx-col:nth-child(3) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: inherit;
+  }
+}
+
+@media (max-width: 1023px) {
+  .rv-pg .rx-ht .p-h1 {
+    font-size: 60px;
+  }
+  /* one card to a row, the still beside the words */
+  .rv-pg .rx-vg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rv-pg .rx-vcb {
+    grid-template-columns: 236px minmax(0, 1fr);
+    min-height: 388px;
+  }
+  .rv-pg .rx-logos > div {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .rv-pg .rx-hv {
+    height: 470px;
+  }
+  .rv-pg .rx-reel {
+    width: 150px;
+    height: 268px;
+  }
+  .rv-pg .rx-hq {
+    width: min(300px, 82vw);
+  }
+  .rv-pg .rx-ht .p-h1 {
+    font-size: 42px;
+  }
+  .rv-pg .rx-nw {
+    white-space: normal;
+  }
+  .rv-pg .rx-wg,
+  .rv-pg .rx-wg .rx-col:nth-child(3) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* each video card: the still on top, the words under it */
+  .rv-pg .rx-vc:not(#nx),
+  .rv-pg .rx-vcb:not(#nx) {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .rv-pg .rx-vm {
+    aspect-ratio: 4 / 3;
+  }
+  .rv-pg .rx-vcb .rx-vm img {
+    height: 100%;
+  }
+  .rv-pg .rx-vcb .rx-vq {
+    font-size: 24px;
+  }
+  .rv-pg .rx-score {
+    flex-wrap: wrap;
+  }
+  .rv-pg .rx-big {
+    font-size: 40px;
+  }
+}

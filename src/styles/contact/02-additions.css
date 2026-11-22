@@ -37,3 +37,13 @@
   min-width: 90px;
   min-height: 1em;
 }
+
+/* The direct-contact panel sits across the seam between the banner's mint ground and the white below it, half
+   on each, instead of leaving a thin white strip above it (asked by the client). */
+.ct .xc-hero:not(#nx) {
+  padding-bottom: 88px;
+}
+.ct .xc-dir:not(#nx) {
+  padding-top: 0;
+  background: linear-gradient(var(--mist) 50%, #fff 50%);
+}

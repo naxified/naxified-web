@@ -1,0 +1,4 @@
+/* The Reviews stylesheet. The page loads the Home stylesheet first (header, footer, buttons, tokens and the
+   client's site-wide changes), then this. The cascade depends on this order. */
+@import "./01-design.css";
+@import "./02-responsive.css";

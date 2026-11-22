@@ -213,6 +213,14 @@ export function IconSprite() {
           <path d="M216,40V168H168V88H88V40Z" className="t" style={{ fill: "var(--ico-tint,currentColor)", opacity: "var(--ico-o,.2)" }} />
           <path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z" />
         </symbol>
+        <symbol id="i-play" viewBox="0 0 256 256" fill="currentColor" stroke="none">
+          <path
+            d="M228.23,134.69,84.15,222.81A8,8,0,0,1,72,216.12V39.88a8,8,0,0,1,12.15-6.69l144.08,88.12A7.82,7.82,0,0,1,228.23,134.69Z"
+            className="t"
+            style={{ fill: "var(--ico-tint,currentColor)", opacity: "var(--ico-o,.2)" }}
+          />
+          <path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z" />
+        </symbol>
       </defs>
     </svg>
   );

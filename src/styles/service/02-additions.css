@@ -1,0 +1,11 @@
+/* The design's toggled panels: shown or hidden by ServiceToggles (data-off), laid out as if the wrapper were not
+   there. */
+.sv-tg {
+  display: contents;
+}
+.sv-if {
+  display: contents;
+}
+.sv-if[data-off] {
+  display: none;
+}

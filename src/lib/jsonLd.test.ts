@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { HOME_FAQ } from "@/content/home/faq";
-import { breadcrumbJsonLd, contactPageJsonLd, faqJsonLd, graph, organizationJsonLd, serializeJsonLd, websiteJsonLd } from "./jsonLd";
+import { breadcrumbJsonLd, contactPageJsonLd, faqJsonLd, serviceJsonLd, graph, organizationJsonLd, serializeJsonLd, websiteJsonLd } from "./jsonLd";
 
 const origin = "https://naxified.com";
 
@@ -61,5 +61,17 @@ describe("contactPageJsonLd", () => {
     const org = page.mainEntity as Record<string, unknown>;
     expect(org.email).toBe("hello@naxified.com");
     expect(org.location).toEqual([{ "@type": "Place", name: "Decatur", address: "3136 Pheasant Dr., Decatur, GA, USA" }]);
+  });
+});
+
+describe("serviceJsonLd", () => {
+  it("marks up the service with its page and the studio as provider", () => {
+    const service = serviceJsonLd(origin, { name: "Website Development", description: "Sites.", path: "/services/website-development" }) as Record<
+      string,
+      unknown
+    >;
+    expect(service["@type"]).toBe("Service");
+    expect(service.url).toBe("https://naxified.com/services/website-development");
+    expect(service.provider).toEqual({ "@id": "https://naxified.com/#organization" });
   });
 });
