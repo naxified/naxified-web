@@ -1013,7 +1013,8 @@ export function WebsiteDesignSections() {
                 </p>
               </div>
             </div>
-            <div className="n-tc2 n-r">
+            <RevealOnView items=".n-tc2" margin="-15%" />
+            <div className="n-tc2">
               <div className="cw">
                 <span className="bd" aria-hidden="true">
                   <svg className="ico" aria-hidden="true">
