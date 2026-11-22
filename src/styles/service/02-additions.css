@@ -60,3 +60,61 @@
     transform: none;
   }
 }
+
+/* ---------- Brand Identity, "Is Your Brand Costing You Clients?": the grid catches a light (asked by the client) ----------
+   CellLight passes a light across the grid once as it comes into view, then (with a mouse) lets it follow the
+   pointer. Each cell has the light's position in its own coordinates (--x / --y) and how near it is (--n). The grid
+   lines glow around the light, the cell under it brightens, and its icon's ring lights up and lifts a little. At
+   rest, and with reduced motion, the grid is exactly the artboard. */
+.k3-sg li > * {
+  position: relative;
+  z-index: 1;
+}
+.k3-sg li::before,
+.k3-sg li::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+/* the cell under the light */
+.k3-sg li::before {
+  inset: 0;
+  background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgba(95, 217, 158, 0.16), rgba(95, 217, 158, 0) 70%);
+}
+/* the grid lines: a 1px ring over the cell's own lines, lit only near the light */
+.k3-sg li::after {
+  inset: -1px;
+  padding: 1px;
+  background: radial-gradient(240px circle at calc(var(--x, 50%) + 1px) calc(var(--y, 50%) + 1px), rgba(95, 217, 158, 0.95), rgba(95, 217, 158, 0) 70%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.k3-sg.lit li::before,
+.k3-sg.lit li::after {
+  opacity: 1;
+}
+/* the icon lights up as the light comes near */
+.k3-sg .n-ic.dk {
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.k3-sg.lit li .n-ic.dk {
+  border-color: rgba(95, 217, 158, calc(0.18 + var(--n, 0) * 0.62));
+  box-shadow: 0 0 calc(var(--n, 0) * 28px) calc(var(--n, 0) * -2px) rgba(95, 217, 158, calc(var(--n, 0) * 0.6));
+  transform: translateY(calc(var(--n, 0) * -3px));
+}
+@media (prefers-reduced-motion: reduce) {
+  .k3-sg li::before,
+  .k3-sg li::after {
+    display: none;
+  }
+}
