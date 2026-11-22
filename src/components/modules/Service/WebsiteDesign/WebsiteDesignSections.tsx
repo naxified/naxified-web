@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
+import { StepStack } from "@/components/modules/Service/StepStack/StepStack";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
@@ -807,7 +808,7 @@ export function WebsiteDesignSections() {
                 </Link>
               </div>
             </div>
-            <div className="n-pd2">
+            <StepStack className="n-pd2 stk">
               <div className="rl" aria-hidden="true">
                 <span className="nd">
                   <b>01</b>
@@ -827,7 +828,7 @@ export function WebsiteDesignSections() {
                 </span>
               </div>
               <div className="cs">
-                <article className="cd n-r" style={{ "--d": "0" } as CSSProperties}>
+                <article className="cd">
                   <span className="sn">Step 01</span>
                   <h3>Discover</h3>
                   <p>A call and a look at what you have today. Then a fixed scope and price.</p>
@@ -855,7 +856,7 @@ export function WebsiteDesignSections() {
                     </span>
                   </div>
                 </article>
-                <article className="cd n-r" style={{ "--d": "1" } as CSSProperties}>
+                <article className="cd">
                   <span className="sn">Step 02</span>
                   <h3>Structure</h3>
                   <p>Every page planned and every section put in order, before any visual design.</p>
@@ -894,7 +895,7 @@ export function WebsiteDesignSections() {
                     </span>
                   </div>
                 </article>
-                <article className="cd n-r" style={{ "--d": "2" } as CSSProperties}>
+                <article className="cd">
                   <span className="sn">Step 03</span>
                   <h3>Design</h3>
                   <p>Your brand on every key page, designed for desktop, tablet and mobile.</p>
@@ -944,7 +945,7 @@ export function WebsiteDesignSections() {
                     </span>
                   </div>
                 </article>
-                <article className="cd dk n-r" style={{ "--d": "3" } as CSSProperties}>
+                <article className="cd dk">
                   <span className="sn">Step 04</span>
                   <h3>Handoff</h3>
                   <p>The whole site, clickable, with files ready for any developer.</p>
@@ -988,7 +989,7 @@ export function WebsiteDesignSections() {
                   </div>
                 </article>
               </div>
-            </div>
+            </StepStack>
           </div>
         </section>
         <section className="n-sec wh" aria-label="Platforms and tools">

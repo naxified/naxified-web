@@ -205,3 +205,9 @@ export function easeToward(now: number, target: number, rate: number): number {
   const next = now + (target - now) * clamp(rate);
   return Math.abs(target - next) < 0.001 ? target : next;
 }
+
+// Stacked step cards: how far the next card has slid over this one, 0 while it is still below this card and 1 once
+// it has covered it. `top` and `height` are this card's, `nextTop` the next card's, all relative to the viewport.
+export function coverAmount(top: number, height: number, nextTop: number): number {
+  return clamp((top + height - nextTop) / Math.max(1, height));
+}

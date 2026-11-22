@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  coverAmount,
   easeToward,
   bookPage,
   bookProgressFor,
@@ -385,5 +386,14 @@ describe("easeToward", () => {
     expect(easeToward(0.5, 0, 0.5)).toBe(0.25);
     expect(easeToward(0.9995, 1, 0.1)).toBe(1);
     expect(easeToward(1, 1, 0.3)).toBe(1);
+  });
+});
+
+describe("coverAmount", () => {
+  it("is nothing while the next card is below, and full once it covers this one", () => {
+    expect(coverAmount(100, 400, 600)).toBe(0);
+    expect(coverAmount(100, 400, 300)).toBe(0.5);
+    expect(coverAmount(100, 400, 116)).toBeCloseTo(0.96);
+    expect(coverAmount(100, 400, 50)).toBe(1);
   });
 });

@@ -155,6 +155,21 @@ test.describe("Service pages", () => {
     await expect.poll(() => columns.nth(0).evaluate((el) => Math.round(el.getBoundingClientRect().width))).toBe(140);
   });
 
+  test("stacks the four steps, each card sliding over the one before and stamping its approval", async ({ page }) => {
+    await page.goto("/services/website-ui-ux-design");
+    const stack = page.locator(".n-pd2.stk");
+    await expect(stack).toHaveClass(/\blive\b/);
+    const cards = stack.locator(".cd");
+    await expect(cards).toHaveCount(4);
+    const top = await stack.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    await page.evaluate((y) => window.scrollTo(0, y + 900), top);
+    // the first card is pinned near the top and covered by the next
+    await expect.poll(() => cards.nth(0).evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(100);
+    await expect.poll(() => cards.nth(0).evaluate((el) => Number(el.style.getPropertyValue("--cover")))).toBeGreaterThan(0.5);
+    await expect(cards.nth(0)).toHaveClass(/\bin\b/);
+    await expect(cards.nth(1)).toHaveClass(/\bin\b/);
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();
