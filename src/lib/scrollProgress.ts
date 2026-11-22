@@ -152,10 +152,15 @@ export function reelProgress(progress: number, count: number): { enter: number; 
   return { enter: eased, position: clamp((p - 0.12) / 0.78) * Math.max(0, count - 1) };
 }
 
-// Brand Identity design desk: where the story is, from 0 to `steps`, over the pinned stretch. The first 4% holds the
-// empty pad and the last 8% holds the finished logo, so both ends rest for a moment.
-export function deskPosition(progress: number, steps: number): number {
-  return clamp((progress - 0.04) / 0.88) * steps;
+// Brand Identity design desk, playing on its own: where the story is (0 to `steps`) after `elapsed` ms of play. Each
+// step takes `stepMs`; the empty pad rests for `holdStart` first and the finished logo for `holdEnd` after, then it
+// starts again. `cycle` counts the runs, so the desk can tell when it has started over.
+export function deskClock(elapsed: number, steps: number, stepMs: number, holdStart: number, holdEnd: number): { position: number; cycle: number } {
+  const run = holdStart + steps * stepMs + holdEnd;
+  const t = Math.max(0, elapsed);
+  const cycle = Math.floor(t / run);
+  const within = t - cycle * run;
+  return { position: clamp((within - holdStart) / Math.max(1, steps * stepMs)) * steps, cycle };
 }
 
 // Brand Identity design desk: the step on show (0 to steps - 1) at a position, the last one staying on at the end.

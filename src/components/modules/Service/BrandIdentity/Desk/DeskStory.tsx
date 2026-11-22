@@ -1,20 +1,23 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { deskPosition, deskStep, deskStroke, storyProgress } from "@/lib/scrollProgress";
+import { deskClock, deskStep, deskStroke } from "@/lib/scrollProgress";
 
-// How far ahead of pinning the story starts, as a share of the viewport, and how many parts it draws.
-const LEAD = 0.15;
+// How many parts the desk draws, how long each takes, and how long the empty pad and the finished logo rest (ms).
 const STEPS = 8;
+const STEP_MS = 2600;
+const HOLD_START = 700;
+const HOLD_END = 5000;
 
 type Drawn = { el: SVGGeometryElement | HTMLElement; step: number; from: number; to: number; pen: boolean };
 
-// The Brand Identity design desk as one pinned stretch of scroll (asked by the client). Each frame it works out how
-// far the story has come and writes, on everything the pad draws (data-k="step:from:to"), how far that drawing has
-// come (--u, 0 to 1); the CSS turns that into a stroke being drawn or a piece arriving. The pen's tip follows
-// whichever stroke is being drawn (data-pen) and rests at the side otherwise. The part being drawn is marked in the
-// list (.cur, with its own progress as --u), and at the end the construction fades (--end) and the logo lifts
-// (--hl). Without JavaScript, or with reduced motion, none of this runs and the pad shows the finished sheet.
+// The Brand Identity design desk, playing on its own (asked by the client): once it is on screen the pen works
+// through the eight parts, rests on the finished logo, clears the pad and starts again. It pauses while the desk is
+// off screen. Each frame writes, on everything the pad draws (data-k="step:from:to"), how far that drawing has come
+// (--u, 0 to 1); the CSS turns that into a stroke being drawn or a piece arriving. The pen's tip follows whichever
+// stroke is being drawn (data-pen) and rests at the side otherwise. The part being drawn is marked in the list
+// (.cur, with its own progress as --u), and at the end the construction fades (--end) and the logo lifts (--hl).
+// Without JavaScript, or with reduced motion, none of this runs and the pad shows the finished sheet.
 export function DeskStory({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -31,14 +34,8 @@ export function DeskStory({ children }: { children: ReactNode }) {
       return { el, step, from, to, pen: el.hasAttribute("data-pen") };
     });
 
-    story.classList.add("live");
-    let frame = 0;
-    const measure = () => {
-      frame = 0;
-      const box = story.getBoundingClientRect();
-      const position = deskPosition(storyProgress(box.top, box.height, window.innerHeight, LEAD), STEPS);
+    const draw = (position: number) => {
       const current = deskStep(position, STEPS);
-
       let tip: DOMPoint | null = null;
       for (const item of drawn) {
         const u = deskStroke(position, item.step, item.from, item.to);
@@ -49,7 +46,6 @@ export function DeskStory({ children }: { children: ReactNode }) {
           if (matrix) tip = path.getPointAtLength(u * path.getTotalLength()).matrixTransform(matrix);
         }
       }
-
       items.forEach((item, index) => {
         item.classList.toggle("cur", index === current);
         item.classList.toggle("done", index < current);
@@ -63,17 +59,45 @@ export function DeskStory({ children }: { children: ReactNode }) {
       if (tip) pen.style.transform = `translate(${(tip.x - area.left).toFixed(1)}px, ${(tip.y - area.top).toFixed(1)}px)`;
       else pen.style.removeProperty("transform");
     };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(measure);
+
+    story.classList.add("live");
+    draw(0);
+
+    // the clock only runs while the desk is on screen
+    let elapsed = 0;
+    let last = 0;
+    let cycle = 0;
+    let wipeUntil = 0;
+    let frame = 0;
+    const tick = (now: number) => {
+      elapsed += last ? Math.min(100, now - last) : 0;
+      last = now;
+      const clock = deskClock(elapsed, STEPS, STEP_MS, HOLD_START, HOLD_END);
+      // starting over: the pad clears with a short fade rather than at once
+      if (clock.cycle !== cycle) wipeUntil = elapsed + 600;
+      story.classList.toggle("wipe", elapsed < wipeUntil);
+      cycle = clock.cycle;
+      draw(clock.position);
+      frame = requestAnimationFrame(tick);
     };
-    measure();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting && !frame) {
+          last = 0;
+          frame = requestAnimationFrame(tick);
+        } else if (!entry?.isIntersecting && frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+      },
+      { threshold: 0.35 },
+    );
+    seen.observe(mat);
+
     return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      seen.disconnect();
       cancelAnimationFrame(frame);
-      story.classList.remove("live");
+      story.classList.remove("live", "wipe");
     };
   }, []);
 

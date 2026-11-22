@@ -50,22 +50,19 @@ test.describe("Service pages", () => {
     await expect(grid).not.toHaveClass(/\blit\b/);
   });
 
-  test("draws the brand on the design desk as the page scrolls, part by part", async ({ page }) => {
+  test("draws the brand on the design desk on its own, part by part", async ({ page }) => {
     await page.goto("/services/brand-identity-design");
     const desk = page.locator(".k3-desk");
     await expect(desk).toHaveClass(/\blive\b/);
     const steps = desk.locator(".dk-steps > li");
     await expect(steps).toHaveCount(8);
-    const { top, height } = await desk.evaluate((d) => ({ top: d.getBoundingClientRect().top + scrollY, height: d.getBoundingClientRect().height }));
-    const travel = height - (page.viewportSize()?.height ?? 900);
-    await page.evaluate((y) => window.scrollTo(0, y), top + 10);
     await expect(steps.nth(0)).toHaveClass(/\bcur\b/);
-    await page.evaluate((y) => window.scrollTo(0, y), top + travel * 0.45);
-    await expect(steps.nth(3)).toHaveClass(/\bcur\b/);
+    // it waits until it is on screen, then moves on by itself
+    await page.waitForTimeout(1500);
+    await expect(steps.nth(0)).toHaveClass(/\bcur\b/);
+    await desk.locator(".dk-mat").scrollIntoViewIfNeeded();
+    await expect(steps.nth(1)).toHaveClass(/\bcur\b/, { timeout: 8000 });
     await expect(steps.nth(0)).toHaveClass(/\bdone\b/);
-    await page.evaluate((y) => window.scrollTo(0, y), top + travel);
-    await expect(steps.nth(7)).toHaveClass(/\bcur\b/);
-    await expect.poll(() => desk.evaluate((d) => d.style.getPropertyValue("--hl"))).toBe("1.0000");
   });
 
   test("shows the finished brand sheet and every part without motion", async ({ browser }) => {

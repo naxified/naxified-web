@@ -15,12 +15,12 @@ const k = (step: number, from: number, to: number) => `${step}:${from}:${to}`;
 const MARK = "translate(129.15 -191.16) scale(0.78)";
 
 // Brand Identity, "Everything Your Brand Needs To Work" (asked by the client in place of the artboard's eight cards):
-// a designer's desk. As the page scrolls, a pen works on a sketch pad from scratch, one part of the identity at a
-// time (the positioning sentence, the measured construction of the mark, its colours, the type, the voice, the
-// pattern, the clear space), and at the end the finished Kordal logo lifts off the page with its first printed
-// pieces around it. The parts are listed beside the desk, the one being drawn marked. The drawing itself is
-// decoration; the list carries the words. Without JavaScript, or with reduced motion, the pad shows the finished
-// sheet.
+// a designer's desk that plays on its own while it is on screen. A pen works on a sketch pad from scratch, one part
+// of the identity at a time (the positioning sentence, the measured construction of the mark, its colours, the type,
+// the voice, the pattern, the clear space), and at the end the finished Kordal logo lifts off the page with its first
+// printed pieces around it; then it starts again. The parts are listed beside the desk, the one being drawn marked.
+// The drawing itself is decoration; the list carries the words. Without JavaScript, or with reduced motion, the pad
+// shows the finished sheet.
 export function BrandDesk() {
   return (
     <DeskStory>
