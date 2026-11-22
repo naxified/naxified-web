@@ -7,13 +7,13 @@ const EASE = 0.08;
 
 // The hero's moving light (asked by the client): a soft Glow spot follows the pointer across the fluted
 // ground, and the flutes drift a few pixels the other way. The pointer position, eased every frame, goes on
-// the hero as --mx / --my (0..1); the CSS draws the rest. Only for a mouse or trackpad, never on touch, and
-// not at all with reduced motion.
+// the banner that holds it as --mx / --my (0..1); the CSS draws the rest. Used by PageHero and by the service
+// pages' own banner (.n-sh). Only for a mouse or trackpad, never on touch, and not at all with reduced motion.
 export function HeroLight() {
   const glow = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const hero = glow.current?.closest<HTMLElement>(".p-hero");
+    const hero = glow.current?.parentElement;
     if (!hero || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 

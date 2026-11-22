@@ -9,8 +9,6 @@ export type ServicePage = {
   name: string;
   title: string;
   description: string;
-  // the banner: the heading, its accent line and the lead, from the artboard's banner
-  hero: { title: string; accent: string; lead: string };
 };
 
 const slugOf = (path: string) => path.replace(`${ROUTES.services}/`, "");
@@ -23,11 +21,6 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "Website UI/UX Design",
     description:
       "Strategy first, screens second. Naxified plans the structure and designs every page in Figma around what your visitors need to take the next step.",
-    hero: {
-      title: "Website UI/UX Design",
-      accent: "Made To Stand Out.",
-      lead: "Strategy first, screens second. We plan the structure, map the path and design every page around one question: what does this visitor need to\n                see to take the next step?",
-    },
   },
   {
     key: "brand",
@@ -36,11 +29,6 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "Brand Identity Design",
     description:
       "Logo, colors, type and voice that make your business look established, with brand guidelines anyone can follow and every file named and ready.",
-    hero: {
-      title: "Brand Identity Design",
-      accent: "Built To Be Remembered.",
-      lead: "We design the logo, colors, type and voice that make your business look like it has been doing this for years, then turn them into rules anyone\n                can follow.",
-    },
   },
   {
     key: "development",
@@ -49,11 +37,6 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "Website Development",
     description:
       "Websites built on the platform that fits how you work, from WordPress and Webflow to custom Next.js, handed over fast, secure and easy to update.",
-    hero: {
-      title: "Website Development",
-      accent: "Services.",
-      lead: "We build on the platform that fits how you work, from WordPress and Webflow to custom Next.js, and hand it over fast, secure and easy to update.",
-    },
   },
   {
     key: "seo",
@@ -62,11 +45,6 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "SEO Services",
     description:
       "Technical fixes, pages built around what your buyers search and authority that moves you up on Google, with a plain-English report every month.",
-    hero: {
-      title: "Search Engine",
-      accent: "Optimization.",
-      lead: "We fix what holds your site back, build pages around what your buyers search and earn the authority that moves you up, with a clear report every\n                month.",
-    },
   },
   {
     key: "ecommerce",
@@ -75,11 +53,6 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "E-commerce Website Development",
     description:
       "Online stores that are easy to shop and easy to run: a new store, a redesign or a move to Shopify or WooCommerce, with checkout tested before launch.",
-    hero: {
-      title: "E-commerce Website",
-      accent: "Development.",
-      lead: "We design and build online stores that are easy to shop and easy to run. A new store, a redesign or a move to a better platform, with checkout\n                tested before launch.",
-    },
   },
 ];
 

@@ -9,3 +9,54 @@
 .sv-if[data-off] {
   display: none;
 }
+
+/* ---------- The banner's moving light (asked by the client) ----------
+   The artboard's own banner (.n-sh) keeps its design; only the services overview's light comes over: a soft Glow
+   spot follows the pointer (HeroLight eases it into --mx / --my), the flutes under it brighten, and the fluted
+   ground drifts a few pixels the other way. Hidden until the pointer is over the banner. */
+.n-sh {
+  isolation: isolate;
+}
+.n-sh::before {
+  /* a little wider than the banner, so the drift never shows an edge */
+  left: -40px;
+  right: -40px;
+  transform: translate3d(calc((var(--mx, 0.5) - 0.5) * -56px), calc((var(--my, 0.35) - 0.35) * -18px), 0);
+  will-change: transform;
+}
+.n-sh .p-light {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 780px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(
+    640px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.35) * 100%),
+    rgba(95, 217, 158, 0.45),
+    rgba(95, 217, 158, 0.14) 45%,
+    rgba(95, 217, 158, 0) 70%
+  );
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+}
+.n-shx .p-light {
+  height: 900px;
+}
+/* the flutes catch the light: the same fluting again, only around the pointer */
+.n-sh .p-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--nx-flute), var(--nx-flute);
+  -webkit-mask-image: radial-gradient(460px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.35) * 100%), #000, transparent 70%);
+  mask-image: radial-gradient(460px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.35) * 100%), #000, transparent 70%);
+}
+.n-sh.lit .p-light {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .n-sh::before {
+    transform: none;
+  }
+}
