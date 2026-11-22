@@ -50,6 +50,36 @@ test.describe("Service pages", () => {
     await expect(grid).not.toHaveClass(/\blit\b/);
   });
 
+  test("draws the brand on the design desk as the page scrolls, part by part", async ({ page }) => {
+    await page.goto("/services/brand-identity-design");
+    const desk = page.locator(".k3-desk");
+    await expect(desk).toHaveClass(/\blive\b/);
+    const steps = desk.locator(".dk-steps > li");
+    await expect(steps).toHaveCount(8);
+    const { top, height } = await desk.evaluate((d) => ({ top: d.getBoundingClientRect().top + scrollY, height: d.getBoundingClientRect().height }));
+    const travel = height - (page.viewportSize()?.height ?? 900);
+    await page.evaluate((y) => window.scrollTo(0, y), top + 10);
+    await expect(steps.nth(0)).toHaveClass(/\bcur\b/);
+    await page.evaluate((y) => window.scrollTo(0, y), top + travel * 0.45);
+    await expect(steps.nth(3)).toHaveClass(/\bcur\b/);
+    await expect(steps.nth(0)).toHaveClass(/\bdone\b/);
+    await page.evaluate((y) => window.scrollTo(0, y), top + travel);
+    await expect(steps.nth(7)).toHaveClass(/\bcur\b/);
+    await expect.poll(() => desk.evaluate((d) => d.style.getPropertyValue("--hl"))).toBe("1.0000");
+  });
+
+  test("shows the finished brand sheet and every part without motion", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/services/brand-identity-design");
+    const desk = page.locator(".k3-desk");
+    await expect(desk).not.toHaveClass(/\blive\b/);
+    for (const title of ["Brand Strategy", "Logo Suite", "Launch Files"]) {
+      await expect(desk.getByRole("heading", { level: 3, name: title })).toBeVisible();
+    }
+    await context.close();
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();

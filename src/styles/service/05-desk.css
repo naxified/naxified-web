@@ -1,0 +1,613 @@
+/* ---------- Brand Identity, "Everything Your Brand Needs To Work": the design desk (asked by the client) ----------
+   In place of the artboard's eight cards: a cutting mat with a sketch pad on it, and the eight parts listed beside
+   it. DeskStory pins the desk while the page scrolls and writes, on everything the pad draws, how far it has come
+   (--u, 0 to 1); --end fades the construction and --hl lifts the finished logo at the end. Every value defaults to
+   the finished state, so without JavaScript, or with reduced motion, the pad shows the finished sheet. The mat is a
+   size container and the pad an inline-size one, so everything on the pad scales with it like the drawing does. */
+.k3-dk {
+  /* clip, never hidden, or the desk stops pinning */
+  overflow: clip;
+}
+.k3-desk {
+  --u: 1;
+  margin-top: 56px;
+}
+.k3-desk.live {
+  /* one viewport to pin plus a little over half of one per part */
+  height: calc(100vh + 8 * 55vh);
+}
+.k3-desk.live .dk-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 96px 0 28px;
+  box-sizing: border-box;
+  display: grid;
+}
+.dk-grid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+.k3-desk.live .dk-grid {
+  height: 100%;
+}
+
+/* the eight parts, the one being drawn marked */
+.dk-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dk-steps li {
+  position: relative;
+  padding: 12px 0 12px 24px;
+  border-left: 2px solid rgba(11, 61, 46, 0.1);
+  transition: opacity 0.35s ease;
+}
+.dk-steps .dk-bar {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 2px;
+  height: calc(var(--u, 1) * 100%);
+  background: var(--emerald);
+}
+.dk-steps .dk-n {
+  display: block;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.08em;
+  color: var(--emerald);
+}
+.dk-steps h3 {
+  margin: 7px 0 0;
+  font: 500 21px/1.2 var(--sans);
+  letter-spacing: -0.018em;
+  color: var(--forest);
+}
+.dk-steps p {
+  margin: 6px 0 0;
+  font: 400 15px/1.5 var(--sans);
+  color: var(--slate);
+}
+.k3-desk.live .dk-steps li {
+  opacity: 0.4;
+}
+.k3-desk.live .dk-steps li.done {
+  opacity: 0.62;
+}
+.k3-desk.live .dk-steps li.cur {
+  opacity: 1;
+}
+.k3-desk.live .dk-steps p {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.45s var(--ease),
+    opacity 0.35s ease;
+}
+.k3-desk.live .dk-steps li.cur p {
+  max-height: 90px;
+  opacity: 1;
+}
+
+/* the cutting mat: a fine and a coarse grid, rulers along two edges */
+.dk-mat {
+  position: relative;
+  container-type: size;
+  aspect-ratio: 872 / 660;
+  border-radius: 32px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background-color: var(--forest);
+  background-image:
+    radial-gradient(70% 60% at 50% 46%, rgba(95, 217, 158, 0.16), rgba(95, 217, 158, 0) 70%), linear-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.075) 1px, transparent 1px), linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-position: center;
+  box-shadow: 0 40px 70px -48px rgba(6, 18, 14, 0.75);
+}
+.k3-desk.live .dk-mat {
+  aspect-ratio: auto;
+  height: 100%;
+  max-height: 780px;
+}
+.dk-ruler,
+.dk-ruler::after {
+  position: absolute;
+  pointer-events: none;
+}
+.dk-ruler {
+  inset: 0 0 auto 0;
+  height: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 1px, transparent 1px 60px) bottom / 100% 12px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 12px) bottom / 100% 6px no-repeat;
+}
+.dk-ruler::after {
+  content: "";
+  left: 0;
+  top: 18px;
+  width: 18px;
+  height: calc(100cqh - 18px);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0 1px, transparent 1px 60px) right / 12px 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 12px) right / 6px 100% no-repeat;
+}
+
+/* the sketch pad: cream dot-grid paper, a few sheets under it, rings along the top */
+.dk-pad {
+  position: relative;
+  container-type: inline-size;
+  width: min(84cqw, 80cqh * 1.4074);
+  aspect-ratio: 760 / 540;
+  border-radius: 1.4cqw;
+  background:
+    radial-gradient(rgba(43, 24, 16, 0.14) 0.09cqw, transparent 0.16cqw) 0 0 / 2.6cqw 2.6cqw,
+    #fbf8f2;
+  box-shadow:
+    0 0.25cqw 0 #ece4d6,
+    0 0.5cqw 0 #f6f1e8,
+    0 0.75cqw 0 #e6ddcd,
+    0 3cqw 5cqw -1.5cqw rgba(0, 0, 0, 0.55);
+  transform: rotate(-1.2deg);
+}
+.dk-rings {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: -1.4cqw;
+  height: 2.8cqw;
+  background: radial-gradient(circle, transparent 0 0.5cqw, #b9c2bd 0.55cqw 0.85cqw, transparent 0.9cqw) 0 0 / 3.2cqw 100% repeat-x;
+  filter: drop-shadow(0 0.2cqw 0.2cqw rgba(0, 0, 0, 0.25));
+}
+.dk-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* the drawing: graphite ink drawn along its length, construction in the brand green */
+.dk-ink {
+  fill: none;
+  stroke: #2b1810;
+  stroke-opacity: 0.82;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--u, 1));
+  opacity: min(1, calc(var(--u, 1) * 40));
+}
+.dk-clear {
+  stroke: var(--emerald);
+  stroke-width: 1.2;
+}
+.cn {
+  opacity: calc(var(--u, 1) * (1 - var(--end, 1)));
+}
+.cn.dk-ink {
+  opacity: calc(min(1, var(--u, 1) * 40) * (1 - var(--end, 1)));
+}
+.dk-guide line,
+.dk-dim line,
+.dk-dim path {
+  fill: none;
+  stroke: var(--emerald);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.dk-guide line {
+  stroke-opacity: 0.5;
+}
+.dk-guide .dash {
+  stroke-dasharray: 4 4;
+}
+.dk-guide text,
+.dk-dim text {
+  font: 500 9.5px var(--sans);
+  letter-spacing: 0.04em;
+  fill: var(--emerald);
+}
+.dk-dim circle {
+  fill: var(--emerald);
+}
+.dk-x rect {
+  fill: rgba(251, 248, 242, 0.92);
+  stroke: var(--emerald);
+  stroke-width: 1;
+}
+.dk-track {
+  fill: none;
+  stroke: none;
+}
+
+/* the colour, the type and the lift at the end */
+.dk-art {
+  transform-origin: 380px 265px;
+  transform: translateY(calc(var(--hl, 1) * -6px)) scale(calc(1 + var(--hl, 1) * 0.05));
+}
+.dk-halo {
+  fill: var(--glow);
+  opacity: calc(var(--hl, 1) * 0.4);
+  filter: blur(34px);
+}
+.dk-tile {
+  fill: #b4572e;
+  opacity: var(--u, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(calc(0.94 + var(--u, 1) * 0.06));
+  filter: drop-shadow(0 calc(var(--hl, 1) * 16px) calc(var(--hl, 1) * 22px) rgba(43, 24, 16, calc(var(--hl, 1) * 0.38)));
+}
+.dk-shine {
+  transform: translateX(calc(-200px + var(--hl, 1) * 640px));
+  opacity: calc(var(--hl, 1) * (1 - var(--hl, 1)) * 4);
+}
+.dk-stop {
+  stop-color: #fff;
+}
+.dk-fill {
+  opacity: var(--u, 1);
+}
+.dk-fill.cream {
+  fill: #f7f1e6;
+}
+.dk-fill.roast {
+  fill: #2b1810;
+}
+.dk-word {
+  fill: #f7f1e6;
+}
+.dk-wipe {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(var(--u, 1));
+}
+
+/* the notes, chips and pieces on the pad, scaled with it */
+.dk-pad [data-k]:not(svg *) {
+  opacity: var(--u, 1);
+}
+.dk-note {
+  position: absolute;
+  left: 4.6%;
+  top: 4.2%;
+  width: 38%;
+  margin: 0;
+  font: 500 1.9cqw/1.72 var(--sans);
+  letter-spacing: -0.01em;
+  color: #2b1810;
+  transform: translateY(calc((1 - var(--u, 1)) * 1cqw));
+}
+.dk-note small {
+  display: block;
+  margin-bottom: 0.3cqw;
+  font: 600 1.05cqw/1.4 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.dk-ring {
+  position: relative;
+  display: inline-block;
+  margin: 0 0.5cqw;
+  white-space: nowrap;
+}
+.dk-ring svg {
+  position: absolute;
+  left: -0.9cqw;
+  top: 50%;
+  width: calc(100% + 1.8cqw);
+  height: 1.75em;
+  transform: translateY(-52%) rotate(-1.5deg);
+  overflow: visible;
+}
+.dk-ring .dk-ink {
+  stroke-width: 1.5;
+  vector-effect: none;
+}
+.dk-swatches {
+  position: absolute;
+  right: 3.4%;
+  top: 25%;
+  width: 16.5%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.85cqw;
+}
+.dk-swatches li {
+  display: grid;
+  grid-template-columns: 3.2cqw 1fr;
+  column-gap: 1cqw;
+  align-items: center;
+  transform: translateX(calc((1 - var(--u, 1)) * 3cqw));
+}
+.dk-swatches i {
+  grid-row: span 2;
+  width: 3.2cqw;
+  height: 3.2cqw;
+  border-radius: 0.8cqw;
+  box-shadow: inset 0 0 0 1px rgba(43, 24, 16, 0.14);
+}
+.dk-swatches b {
+  font: 600 1.3cqw/1.2 var(--sans);
+  color: #2b1810;
+}
+.dk-swatches span {
+  font: 400 1.1cqw/1.2 var(--sans);
+  color: rgba(43, 24, 16, 0.6);
+}
+.dk-chip {
+  position: absolute;
+  left: 4.6%;
+  margin: 0;
+  padding: 0.9cqw 1.2cqw;
+  border-radius: 0.9cqw;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(43, 24, 16, 0.1);
+  font: 500 1.25cqw/1.6 var(--sans);
+  color: #2b1810;
+  transform: translateY(calc((1 - var(--u, 1)) * 1cqw));
+}
+.dk-chip b {
+  font-weight: 600;
+}
+.dk-pair {
+  top: 67%;
+}
+.dk-pair b {
+  display: inline-block;
+  width: 2.6cqw;
+  font:
+    500 1.9cqw/1 Georgia,
+    "Times New Roman",
+    serif;
+  color: #b4572e;
+}
+.dk-pair b.sn {
+  font-family: var(--sans);
+  font-weight: 600;
+}
+.dk-min {
+  left: auto;
+  right: 3.4%;
+  top: 60%;
+}
+.dk-sticky {
+  position: absolute;
+  right: 3.4%;
+  top: 3%;
+  width: 21%;
+  padding: 1.7cqw 1.5cqw 1.4cqw;
+  background: #f3e6b5;
+  box-shadow: 0 1cqw 1.6cqw -0.8cqw rgba(43, 24, 16, 0.4);
+  transform: rotate(3deg) translateY(calc((1 - var(--u, 1)) * -2cqw)) scale(calc(0.92 + var(--u, 1) * 0.08));
+}
+.dk-sticky::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.9cqw;
+  width: 7cqw;
+  height: 1.8cqw;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(43, 24, 16, 0.06);
+}
+.dk-sticky b {
+  display: block;
+  font: 600 1.5cqw/1.3 var(--sans);
+  color: #2b1810;
+}
+.dk-sticky span {
+  display: block;
+  margin-top: 0.6cqw;
+  font: 500 1.2cqw/1.3 var(--sans);
+  color: #2f6b3f;
+}
+.dk-sticky span.no {
+  color: #9a3b2a;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.dk-pattern {
+  position: absolute;
+  left: 4.6%;
+  right: 4.6%;
+  bottom: 3.6%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+.dk-pattern li {
+  transform: translateY(calc((1 - var(--u, 1)) * 1.2cqw)) scale(calc(0.6 + var(--u, 1) * 0.4));
+}
+.dk-pattern svg {
+  display: block;
+  width: 3.4cqw;
+  height: auto;
+  aspect-ratio: 100 / 122;
+}
+.dk-pattern .a {
+  fill: #c9a47a;
+}
+.dk-pattern li:nth-child(even) .a {
+  fill: #b4572e;
+}
+.dk-pattern .b {
+  fill: #2b1810;
+}
+.dk-done {
+  position: absolute;
+  left: 50%;
+  top: 78.5%;
+  margin: 0;
+  padding: 0.75cqw 1.5cqw;
+  border-radius: 99px;
+  background: var(--forest);
+  font: 600 1.25cqw/1 var(--sans);
+  color: #fff;
+  white-space: nowrap;
+  opacity: clamp(0, calc((var(--hl, 1) - 0.6) * 2.5), 1);
+  transform: translateX(-50%) translateY(calc((1 - var(--hl, 1)) * 1cqw));
+}
+
+/* the first printed pieces, landing on the mat at the end */
+.dk-photo {
+  position: absolute;
+  margin: 0;
+  padding: 0.6cqw 0.6cqw 1.8cqw;
+  background: #fff;
+  border-radius: 0.4cqw;
+  box-shadow: 0 1.6cqw 2.4cqw -1.2cqw rgba(0, 0, 0, 0.55);
+  opacity: var(--u, 1);
+}
+.dk-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.2cqw;
+}
+.dk-photo.p1 {
+  left: 3cqw;
+  bottom: 5cqh;
+  width: 18cqw;
+  transform: rotate(-7deg) translateY(calc((1 - var(--u, 1)) * 40cqh));
+}
+.dk-photo.p2 {
+  right: 1.5cqw;
+  top: 3cqh;
+  width: 11cqw;
+  transform: rotate(6deg) translateY(calc((1 - var(--u, 1)) * -40cqh));
+}
+.dk-photo.p3 {
+  right: 3.5cqw;
+  bottom: 6cqh;
+  width: 17cqw;
+  transform: rotate(-4deg) translateX(calc((1 - var(--u, 1)) * 40cqw));
+}
+
+/* the pen: its tip follows the stroke being drawn, and it rests at the side between strokes */
+.dk-pen {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 220px;
+  margin: -220px 0 0 -11px;
+  pointer-events: none;
+  transform: translate(calc(100cqw - 70px), calc(100cqh - 30px));
+  transition: transform 0.5s var(--ease);
+  filter: drop-shadow(-8px 12px 8px rgba(0, 0, 0, 0.35));
+  z-index: 2;
+}
+.k3-desk.live .dk-pen {
+  display: block;
+}
+.dk-pen.on {
+  transition: transform 0.12s linear;
+}
+.dk-pen svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  transform: rotate(26deg);
+  transition: transform 0.5s var(--ease);
+}
+.dk-pen:not(.on) svg {
+  transform: rotate(38deg);
+}
+.dk-pen .body {
+  fill: #f4f7f5;
+}
+.dk-pen .band {
+  fill: var(--glow);
+}
+.dk-pen .clip {
+  fill: #c3cec8;
+}
+.dk-pen .cone {
+  fill: #23332d;
+}
+
+@media (max-width: 1023px) {
+  .dk-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .k3-desk.live .dk-grid {
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .k3-desk.live .dk-steps li:not(.cur) {
+    display: none;
+  }
+  .k3-desk.live .dk-steps li.cur p {
+    max-height: none;
+  }
+  .k3-desk.live .dk-mat {
+    max-height: none;
+  }
+  .dk-mat {
+    aspect-ratio: 4 / 3.4;
+  }
+  .dk-pad {
+    width: min(90cqw, 76cqh * 1.4074);
+  }
+}
+@media (max-width: 640px) {
+  .k3-desk {
+    margin-top: 36px;
+  }
+  /* a phone's tall mat would leave empty green above and below the pad: the mat keeps the pad's shape instead */
+  .k3-desk.live .dk-grid {
+    grid-template-rows: auto auto;
+    align-content: center;
+  }
+  .dk-mat,
+  .k3-desk.live .dk-mat {
+    height: auto;
+    aspect-ratio: 760 / 640;
+  }
+  .k3-desk.live .dk-pin {
+    padding-top: 84px;
+  }
+  .dk-mat {
+    border-radius: 20px;
+  }
+  .dk-pad {
+    width: 94cqw;
+  }
+  .dk-steps h3 {
+    font-size: 19px;
+  }
+  .dk-steps p {
+    font-size: 14px;
+  }
+  .dk-pen {
+    width: 14px;
+    height: 140px;
+    margin: -140px 0 0 -7px;
+  }
+}
