@@ -7,6 +7,7 @@ import { SearchOptimizationSections } from "@/components/modules/Service/SearchO
 import { ServiceToggles } from "@/components/modules/Service/ServiceToggles";
 import { WebsiteDesignSections } from "@/components/modules/Service/WebsiteDesign/WebsiteDesignSections";
 import { WebsiteDevelopmentSections } from "@/components/modules/Service/WebsiteDevelopment/WebsiteDevelopmentSections";
+import { PageHero } from "@/components/shared/PageHero/PageHero";
 import { IconSprite } from "@/components/shared/IconSprite/IconSprite";
 import { JsonLd } from "@/components/shared/JsonLd/JsonLd";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
@@ -67,6 +68,14 @@ export default async function ServicePageRoute(props: PageProps<"/services/[slug
       </a>
       <SiteHeader />
       <main id="main">
+        {/* the inner pages' banner, as on the services overview (asked by the client), with the artboard's copy */}
+        <PageHero
+          crumb={page.name}
+          trail={[{ name: "Services", href: ROUTES.services }]}
+          title={page.hero.title}
+          accent={page.hero.accent}
+          lead={page.hero.lead}
+        />
         <ServiceToggles>
           <Sections />
         </ServiceToggles>
