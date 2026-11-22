@@ -77,15 +77,18 @@ test.describe("Service pages", () => {
     await context.close();
   });
 
-  test("gathers the related services into place as they scroll in", async ({ page }) => {
+  test("spreads the related services out of a pile as they scroll in, like the services overview", async ({ page }) => {
     await page.goto("/services/brand-identity-design");
-    const cards = page.locator(".n-rel > *");
-    await expect(page.locator(".n-rel")).toHaveClass(/\bsa-live\b/);
-    const first = () => cards.first().evaluate((card) => Number(card.style.getPropertyValue("--g")));
-    expect(await first()).toBe(0);
-    await page.locator(".n-rel").scrollIntoViewIfNeeded();
-    await page.evaluate(() => window.scrollBy(0, 300));
-    await expect.poll(first).toBe(1);
+    const row = page.locator(".n-rel");
+    const piled = () => row.evaluate((el) => Number(el.style.getPropertyValue("--s")));
+    await expect.poll(piled).toBe(1);
+    await row.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 400));
+    await expect.poll(piled).toBe(0);
+    // once spread, it stays spread on the way back up
+    await page.evaluate(() => window.scrollBy(0, -300));
+    await page.waitForTimeout(200);
+    expect(await piled()).toBe(0);
   });
 
   test("does not scroll sideways on a phone while the cards gather", async ({ page }) => {

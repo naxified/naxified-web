@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  dealLag,
+  easeToward,
   bookPage,
   bookProgressFor,
   arrival,
@@ -379,11 +379,11 @@ describe("bookProgressFor", () => {
   });
 });
 
-describe("dealLag", () => {
-  it("sends the first card first and the last a third of the way later", () => {
-    expect(dealLag(0, 3)).toBe(0);
-    expect(dealLag(1, 3)).toBeCloseTo(0.15);
-    expect(dealLag(2, 3)).toBeCloseTo(0.3);
-    expect(dealLag(0, 1)).toBe(0);
+describe("easeToward", () => {
+  it("moves a share of the way each frame and lands on the target", () => {
+    expect(easeToward(0, 1, 0.25)).toBe(0.25);
+    expect(easeToward(0.5, 0, 0.5)).toBe(0.25);
+    expect(easeToward(0.9995, 1, 0.1)).toBe(1);
+    expect(easeToward(1, 1, 0.3)).toBe(1);
   });
 });

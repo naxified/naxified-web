@@ -4,9 +4,7 @@
    and scale properties, so it adds to the design's own transforms (hovers included) instead of replacing them, and
    every value defaults to 1, so at rest, without JavaScript and with reduced motion the cards stand exactly where
    the artboard puts them. --sc shrinks the distances on smaller screens. */
-.k3-us,
-.n-rel,
-.k3-wu {
+.k3-us {
   --sc: 1;
 }
 [data-seq] > * {
@@ -115,34 +113,33 @@
   scale: clamp(0.3, calc(0.3 + (var(--g, 1) - 0.85) / 0.15 * 0.7), 1);
 }
 
-/* every service page, "Works Even Better Together", and Brand Identity's four audience cards: dealt from a stack.
-   They start piled on the last card's place, each one behind stepping down and to the right, and slide out to
-   their own places as the grid scrolls in (ScrollAssemble deal) */
-.n-rel > *,
-.k3-wu > * {
-  translate: calc((1 - var(--g, 1)) * (var(--dx, 0px) + var(--k, 0) * 40px * var(--sc)))
-    calc((1 - var(--g, 1)) * (var(--dy, 0px) + var(--k, 0) * 44px * var(--sc)));
-  rotate: calc((1 - var(--g, 1)) * var(--k, 0) * 1.5deg);
+/* every service page, "Works Even Better Together", and Brand Identity's four audience cards: the services overview's
+   "Combine Them" pile. ScrollPile sets --s on the row and --dx / --dy / --sc / --dim on each card; the cards arrive
+   piled behind the last one, each a little smaller and darker, and spread into the row as the page scrolls. Once
+   spread they stay spread while the visitor scrolls back up. Individual transform properties, so nothing of the
+   card's own styling (its hover included) is overridden; on a phone they simply stand in their column. */
+.n-rel > .n-rl,
+.k3-wu > li {
+  translate: calc(var(--dx, 0px) * var(--s, 0)) calc(var(--dy, 0px) * var(--s, 0));
+  scale: calc(1 - (1 - var(--sc, 1)) * var(--s, 0));
+  filter: brightness(calc(1 - var(--dim, 0) * 0.5 * var(--s, 0)));
 }
-.n-rel .n-tab {
-  opacity: clamp(0, calc(var(--g, 1) * 4 - 3), 1);
-  translate: calc((1 - var(--g, 1)) * -18px) 0;
-}
-.n-rel .n-go {
-  scale: clamp(0.4, calc(0.4 + (var(--g, 1) - 0.7) / 0.3 * 0.6), 1);
+@media (max-width: 760px) {
+  .n-rel > .n-rl,
+  .k3-wu > li {
+    translate: none;
+    scale: none;
+    filter: none;
+  }
 }
 
 @media (max-width: 1023px) {
-  .k3-us,
-  .n-rel,
-  .k3-wu {
+  .k3-us {
     --sc: 0.5;
   }
 }
 @media (max-width: 640px) {
-  .k3-us,
-  .n-rel,
-  .k3-wu {
+  .k3-us {
     --sc: 0.3;
   }
 }

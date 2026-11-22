@@ -199,8 +199,9 @@ export function bookProgressFor(page: number, pages: number): number {
   return clamp((page + 0.5) / Math.max(1, pages));
 }
 
-// Cards dealt from a stack (ScrollAssemble's deal): card `index` of `count` waits for this share of the way, so the
-// cards leave the stack one after another, the first (which goes furthest) first.
-export function dealLag(index: number, count: number): number {
-  return count > 1 ? clamp(index / (count - 1)) * 0.3 : 0;
+// Cards that gather into place: one frame's step of a value easing toward its target, a share `rate` of the way,
+// landing exactly on the target once it is within a thousandth.
+export function easeToward(now: number, target: number, rate: number): number {
+  const next = now + (target - now) * clamp(rate);
+  return Math.abs(target - next) < 0.001 ? target : next;
 }

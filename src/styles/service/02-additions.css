@@ -118,3 +118,11 @@
     display: none;
   }
 }
+
+/* "Works Even Better Together" on every service page: taller cards, the picture 300px instead of the artboard's
+   230px (asked by the client, to match the services overview's Combine Them cards) */
+@media (min-width: 1024px) {
+  .n-rel .n-rl .n-fr {
+    height: 300px;
+  }
+}

@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
@@ -1541,7 +1542,8 @@ export function BrandIdentitySections() {
                 </div>
               </div>
             </div>
-            <ScrollAssemble as="ul" className="k3-wu" deal>
+            <ScrollPile list=".k3-wu" item=".k3-wu > li" anchor="last" peek={{ x: 44, y: 34 }} />
+            <ul className="k3-wu">
               <li>
                 <div className="tp">
                   <span className="mg" aria-hidden="true">
@@ -1642,7 +1644,7 @@ export function BrandIdentitySections() {
                   Kordal_Symbol_Roast.svg
                 </span>
               </li>
-            </ScrollAssemble>
+            </ul>
           </div>
         </section>
         <section className="n-sec wh" aria-label="Client reviews">
@@ -1935,7 +1937,8 @@ export function BrandIdentitySections() {
                 <p className="n-lead">Brand Identity pairs especially well with Website Design, so your brand and your website launch together.</p>
               </div>
             </div>
-            <ScrollAssemble className="n-rel" deal>
+            <ScrollPile list=".n-rel" item=".n-rl" anchor="last" peek={{ x: 44, y: 34 }} />
+            <div className="n-rel">
               <Link className="n-c n-rl" href={ROUTES.service.uiUx}>
                 <span className="n-fr">
                   <Image src={svcSceneAgg} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
@@ -2008,7 +2011,7 @@ export function BrandIdentitySections() {
                   </span>
                 </span>
               </Link>
-            </ScrollAssemble>
+            </div>
           </div>
         </section>
       </div>
