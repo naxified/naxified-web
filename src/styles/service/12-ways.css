@@ -1,8 +1,14 @@
 /* ---------- Website Design, "New Site Or Redesign": the two project types, animated (asked by the client) ----------
    Once a card scrolls into view (RevealOnView marks the section .js and the card .in): it rises in, its hub springs
    up and keeps a soft pulse, the lines draw out from the hub to each page, the pages slide in one after another with
-   their dots lighting in turn, then the copy, the ticks of "Right For You If" and "We Start With". Everything keeps
-   only its starting point (fill backwards), so once played each card is exactly as drawn. Reduced motion: it stands. */
+   their dots lighting in turn, then the copy, the ticks of "Right For You If" and "We Start With". After that it keeps
+   running (asked by the client): a light runs out along each line in turn and the page it reaches lights up, while
+   the hub sends out a ripple. Everything else keeps only its starting point (fill backwards), so the card is as drawn.
+   Reduced motion: it stands, without the lights. */
+/* the moving lights only run with motion; otherwise they are not there */
+.n-way .ig .ln .fl {
+  opacity: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
   .js .wy:not(.in) {
     opacity: 0;
@@ -19,7 +25,31 @@
   .js .wy.in .ig .hx {
     animation:
       wy-spring 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.35s backwards,
-      wy-pulse 3.2s ease-in-out 1.6s infinite;
+      wy-pulse 2.4s ease-in-out 1.6s infinite,
+      wy-ripple 2.4s ease-out 1.9s infinite;
+  }
+  /* then it keeps going: a light runs out along each line in turn, and the page it reaches lights up */
+  .js .wy.in .ig .ln .fl {
+    opacity: 1;
+    stroke: #8bf0c0;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 0.14 1.2;
+    filter: drop-shadow(0 0 4px rgba(95, 217, 158, 0.9));
+    animation: wy-flow 2.4s linear 2s infinite backwards;
+  }
+  .js .wy.in .ig-rd .ln .fl {
+    stroke: var(--emerald);
+    filter: drop-shadow(0 0 4px rgba(31, 122, 90, 0.6));
+  }
+  .js .wy.in .ig .ln .fl:nth-of-type(6) {
+    animation-delay: 2.6s;
+  }
+  .js .wy.in .ig .ln .fl:nth-of-type(7) {
+    animation-delay: 3.2s;
+  }
+  .js .wy.in .ig .ln .fl:nth-of-type(8) {
+    animation-delay: 3.8s;
   }
   .js .wy.in .ig .hub :is(b, small) {
     animation: wy-up 0.5s var(--ease) 0.55s backwards;
@@ -61,19 +91,21 @@
     animation-delay: 1.2s, 5s;
   }
   .js .wy.in .ig ol > li {
-    animation: wy-left 0.6s var(--ease) backwards;
+    animation:
+      wy-left 0.6s var(--ease) backwards,
+      wy-hit 2.4s ease infinite;
   }
   .js .wy.in .ig ol > li:nth-child(1) {
-    animation-delay: 0.85s;
+    animation-delay: 0.85s, 2s;
   }
   .js .wy.in .ig ol > li:nth-child(2) {
-    animation-delay: 0.97s;
+    animation-delay: 0.97s, 2.6s;
   }
   .js .wy.in .ig ol > li:nth-child(3) {
-    animation-delay: 1.09s;
+    animation-delay: 1.09s, 3.2s;
   }
   .js .wy.in .ig ol > li:nth-child(4) {
-    animation-delay: 1.21s;
+    animation-delay: 1.21s, 3.8s;
   }
   .js .wy.in .ig .nx {
     animation: wy-spring 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.35s backwards;
@@ -184,6 +216,38 @@
     opacity: 1;
   }
 }
+@keyframes wy-flow {
+  from {
+    stroke-dashoffset: 0.14;
+  }
+  to {
+    stroke-dashoffset: -1.06;
+  }
+}
+@keyframes wy-hit {
+  0%,
+  72%,
+  100% {
+    translate: 0 0;
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0);
+  }
+  84% {
+    translate: 4px 0;
+    box-shadow:
+      0 0 0 1.5px rgba(95, 217, 158, 0.75),
+      0 10px 26px -10px rgba(95, 217, 158, 0.7);
+  }
+}
+@keyframes wy-ripple {
+  from {
+    outline: 2px solid rgba(95, 217, 158, 0.6);
+    outline-offset: 0;
+  }
+  to {
+    outline: 2px solid rgba(95, 217, 158, 0);
+    outline-offset: 18px;
+  }
+}
 @keyframes wy-ping {
   0%,
   70%,
@@ -192,5 +256,81 @@
   }
   80% {
     scale: 1.9;
+  }
+}
+
+/* ---------- Website Design, selected work: the two project cards, animated (asked by the client) ----------
+   Once a card scrolls into view (RevealOnView marks it .in): it rises in, the second a beat later; its picture settles
+   from a slight zoom and then breathes very slowly; the label slides in from the side with its badge spinning in;
+   then the name, the line about it and the arrow. Separate scale and translate properties, so the hover zoom still
+   works. Everything keeps only its starting point, so the card ends as drawn. Reduced motion: it stands. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .n-pj:not(.in) {
+    opacity: 0;
+  }
+  .js .n-pj.in {
+    animation: wy-rise 0.9s var(--ease) backwards;
+  }
+  .js .n-work2 .n-pj.in:nth-child(3) {
+    animation-delay: 0.15s;
+  }
+  .js .n-pj.in .n-fr img {
+    animation:
+      pj-settle 1.6s var(--ease) backwards,
+      pj-breathe 9s ease-in-out 1.6s infinite;
+  }
+  .js .n-pj.in .n-tab {
+    animation: pj-tab 0.7s var(--ease) 0.55s backwards;
+  }
+  .js .n-pj.in .n-tab .vb {
+    animation: pj-badge 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.85s backwards;
+  }
+  .js .n-pj.in .mt h3 {
+    animation: wy-up 0.6s var(--ease) 0.6s backwards;
+  }
+  .js .n-pj.in .mt p {
+    animation: wy-up 0.6s var(--ease) 0.72s backwards;
+  }
+  .js .n-pj.in .mt .n-go {
+    animation: wy-spring 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) 0.9s backwards;
+  }
+}
+@keyframes pj-settle {
+  from {
+    scale: 1.14;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes pj-breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.03;
+  }
+}
+@keyframes pj-tab {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes pj-badge {
+  from {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -120deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
   }
 }
