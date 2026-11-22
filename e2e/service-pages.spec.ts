@@ -13,8 +13,9 @@ test.describe("Service pages", () => {
     test(`${page.slug} shows its heading and does not scroll sideways on a phone`, async ({ page: tab }) => {
       await tab.goto(`/services/${page.slug}`);
       await expect(tab.getByRole("heading", { level: 1 })).toContainText(page.h1);
-      // the services overview's banner, under Services in the breadcrumb, with Services marked in the menu
-      await expect(tab.locator(".p-hero")).toBeVisible();
+      // the artboard's own banner with the services overview's moving light, under Services in the breadcrumb,
+      // with Services marked in the menu
+      await expect(tab.locator(".n-sh .p-light")).toHaveCount(1);
       await expect(tab.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Services");
       await expect(tab.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Services" })).toHaveAttribute("aria-current", "true");
       await tab.setViewportSize({ width: 390, height: 844 });
