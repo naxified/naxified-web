@@ -38,6 +38,18 @@ test.describe("Service pages", () => {
     await expect(second).toHaveAttribute("aria-expanded", "false");
   });
 
+  test("lights the brand signs grid under the pointer", async ({ page }) => {
+    await page.goto("/services/brand-identity-design");
+    const grid = page.locator(".k3-sg");
+    await grid.scrollIntoViewIfNeeded();
+    const cell = grid.locator("li").nth(4);
+    await cell.hover();
+    await expect(grid).toHaveClass(/\blit\b/);
+    await expect.poll(() => cell.evaluate((li) => li.style.getPropertyValue("--n"))).toBe("1.000");
+    await page.mouse.move(5, 5);
+    await expect(grid).not.toHaveClass(/\blit\b/);
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();
