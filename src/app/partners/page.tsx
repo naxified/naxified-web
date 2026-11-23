@@ -7,12 +7,14 @@ import { WhiteLabelSteps } from "@/components/modules/Partners/HowItWorks/WhiteL
 import { Affiliate } from "@/components/modules/Partners/Affiliate/Affiliate";
 import { CommissionTerms } from "@/components/modules/Partners/Commission/CommissionTerms";
 import { PartnerTeam } from "@/components/modules/Partners/Team/PartnerTeam";
+import { PartnerQuestions } from "@/components/modules/Partners/Faq/PartnerQuestions";
 import { IconSprite } from "@/components/shared/IconSprite/IconSprite";
 import { JsonLd } from "@/components/shared/JsonLd/JsonLd";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader/SiteHeader";
+import { PARTNER_FAQ } from "@/content/partners/faq";
 import { getEnv } from "@/env";
-import { breadcrumbJsonLd, graph } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqJsonLd, graph } from "@/lib/jsonLd";
 import { ROUTES } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import "@/styles/home/index.css";
@@ -37,6 +39,7 @@ export default function PartnersPage() {
             { name: "Home", path: ROUTES.home },
             { name: "Partnership", path: ROUTES.partners },
           ]),
+          faqJsonLd(PARTNER_FAQ),
         )}
       />
       <a className="skip" href="#main">
@@ -52,6 +55,7 @@ export default function PartnersPage() {
         <Affiliate />
         <CommissionTerms />
         <PartnerTeam />
+        <PartnerQuestions />
       </main>
       <SiteFooter />
       <IconSprite />
