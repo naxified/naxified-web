@@ -1,6 +1,109 @@
 /* SEO & AEO, "Set Up Once, Then Better Every Month" (.s6-sc, SeoSteps): everything the section adds to the canvas.
    The canvas rules it is built on stay in 01-design.css; this file comes last so it can build on all of them. */
 
+/* ---------- At rest: the canvas, lined up (asked by the client: "a bit more perfect") ----------
+   Every step's text keeps three lines' room, so the "Checked With" rows, the logos and the approvals sit at the
+   same height in every card (Fix's two lines lifted its row 22px above the others). The two monthly steps use the
+   room their taller stairs leave under the approval: Build lists what it adds every month, Report keeps a year of
+   reports, one mark a month. */
+.s6-sc .tx > p {
+  min-height: 4.5em;
+}
+.s6-sc .ad,
+.s6-sc .mo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.s6-sc .ad small,
+.s6-sc .mo small {
+  font: 600 10px/1.2 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.s6-sc .mo small {
+  color: rgba(255, 255, 255, 0.5);
+}
+/* the four things Build adds, two by two on the mint (the list items undo the cards' own li rules) */
+.s6-sc .ad ul {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  list-style: none;
+}
+.s6-sc .c3 .ad li {
+  display: block;
+  min-height: 0;
+  padding: 8px 12px;
+  overflow: visible;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  font: 500 13px/1.1 var(--sans);
+  color: var(--fo);
+}
+.s6-sc .c3 .ad li::before {
+  content: "+";
+  margin-right: 5px;
+  color: var(--gr);
+}
+/* Report's year: the month, and a bar for each month's report, each a little taller than the last ("better every
+   month"); at rest month 12, every bar lit. SeoLoop moves --step (the month, 0 to 11) and --p (how far through it)
+   while it plays. */
+.s6-sc .mo b {
+  display: block;
+  height: 20px;
+  overflow: hidden;
+  font: 600 20px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.s6-sc .mo b i {
+  display: block;
+  height: 20px;
+  font-style: normal;
+  translate: 0 calc(var(--step, 11) * -20px);
+}
+.s6-sc .mo .pp {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 5px;
+  height: 46px;
+}
+.s6-sc .mo .pp i {
+  position: relative;
+  height: calc(10px + var(--k, 0) * 3.25px);
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.s6-sc .mo .pp i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #7fe0ae;
+  transform-origin: 50% 100%;
+  /* lit once its month's report is in: every month before the one running, and the running one from mid-month */
+  scale: 1 clamp(0, calc(var(--step, 11) - var(--k, 0) + clamp(0, (var(--p, 1) - 0.46) / 0.08, 1)), 1);
+}
+/* two by two and one under another the stairs are gone: each text takes its own height, and the two cards of a row
+   stand equally tall, their numbers on one line */
+@media (max-width: 1100px) {
+  .s6-sc .tx > p {
+    min-height: 0;
+  }
+  .s6-sc > ol {
+    align-items: stretch;
+  }
+}
+
 /* ---------- "Set Up Once, Then Better Every Month": the approvals stamp and the two spans draw (asked by the client) ----------
    As each step's approval scrolls into view its badge stamps in, and under the cards the two brackets draw out
    from their middle, "Once, At The Start" first, then "Every Month", whose repeat arrows turn once. */

@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
-import { SEO_STEPS } from "@/content/services/seoSteps";
+import { SEO_BUILD_ADDS, SEO_REPORT_MONTHS, SEO_STEPS } from "@/content/services/seoSteps";
+
+const MONTHS = Array.from({ length: SEO_REPORT_MONTHS }, (_, index) => String(index + 1).padStart(2, "0"));
 
 // SEO & AEO page, "Set Up Once, Then Better Every Month" (the artboard's .s6-sc): the four steps rising like a
 // staircase, Audit and Fix once at the start, Build and Report every month, with the two spans under them.
@@ -55,6 +57,32 @@ export function SeoSteps() {
                     {step.you.what}
                   </span>
                 </div>
+                {index === 2 && (
+                  <div className="ad">
+                    <small>Added Monthly</small>
+                    <ul>
+                      {SEO_BUILD_ADDS.map((add) => (
+                        <li key={add}>{add}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {index === 3 && (
+                  // a year of monthly reports, a bar a month (the approval above already says it in words)
+                  <div className="mo" aria-hidden="true">
+                    <small>Month</small>
+                    <b>
+                      {MONTHS.map((month) => (
+                        <i key={month}>{month}</i>
+                      ))}
+                    </b>
+                    <span className="pp">
+                      {MONTHS.map((month, at) => (
+                        <i key={month} style={{ "--k": String(at) } as CSSProperties} />
+                      ))}
+                    </span>
+                  </div>
+                )}
                 <span className="nb" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
                 </span>
