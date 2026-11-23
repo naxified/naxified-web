@@ -298,20 +298,16 @@
 }
 
 /* ---------- The finished report: the corner folds and the report is stamped ----------
-   The client's addition: a "No Jargon" stamp, the section's promise, in the room the canvas leaves under the six
-   answers (side by side the paper is as tall as the tools card and its rows end well above its foot; stacked, the
-   stamp adds its own height). Once the last answer is written the corner folds down (--rf) and the stamp comes down
-   onto the paper, settling at a slight tilt (--rs). */
-.s6-rp .qs {
-  display: flex;
-  flex-direction: column;
-}
+   The client's addition: a "No Jargon" stamp, the section's promise, under the six answers: in the room the canvas
+   leaves at the paper's foot from 1280px (the paper is as tall as the tools card there), on a line of its own below
+   that. Once the last answer is written the corner folds down (--rf) and the stamp comes down onto the paper,
+   settling at a slight tilt (--rs). */
 .s6r-st {
-  display: inline-flex;
-  align-self: flex-end;
+  display: flex;
   align-items: center;
   gap: 7px;
-  margin: auto 0 18px;
+  width: max-content;
+  margin: 6px 0 14px auto;
   padding: 10px 15px 10px 12px;
   border: 1.5px solid currentColor;
   border-radius: 11px;
@@ -323,6 +319,15 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   rotate: -6deg;
+}
+/* from 1280px the paper, as tall as the tools card, leaves some 56px under its rows: the stamp sits in it */
+@media (min-width: 1280px) {
+  .s6r-st {
+    position: absolute;
+    right: 40px;
+    bottom: 18px;
+    margin: 0;
+  }
 }
 .s6r-st svg {
   width: 17px;
