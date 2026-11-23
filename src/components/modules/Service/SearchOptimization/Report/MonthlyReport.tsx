@@ -70,7 +70,7 @@ export function MonthlyReport() {
         </div>
         <RevealOnView items=".s6-rp .tl li" margin="-6%" />
         <div className="s6-rp">
-          <ReportWires traces={PLAN.traces} travel={REPORT_TIMING.travel} />
+          <ReportWires traces={PLAN.traces} travel={REPORT_TIMING.travel} end={PLAN.end} />
           <article className="tl n-r">
             <small>Measured With</small>
             <h3>Real Data, Not Guesses.</h3>

@@ -366,3 +366,35 @@
     opacity: 1;
   }
 }
+
+/* ---------- The data keeps flowing ----------
+   Once the report is written (--re), a fainter pulse keeps running along each wire, in the tools' order, every ten
+   seconds, as next month's data comes in. It pauses while the report is off screen (ReportWires marks it "on"). */
+.s6r-w .lp {
+  stroke-width: 2;
+  stroke-dasharray: 0.07 2;
+  stroke-dashoffset: 0.07;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s6-rp.run .s6r-w .lp {
+    animation: s6r-flow 10s linear calc(var(--re) + var(--rt)) infinite;
+  }
+  .s6-rp.run:not(.on) .s6r-w .lp {
+    animation-play-state: paused;
+  }
+}
+@keyframes s6r-flow {
+  0% {
+    opacity: 0.5;
+    stroke-dashoffset: 0.07;
+  }
+  9% {
+    opacity: 0.5;
+    stroke-dashoffset: -1;
+  }
+  9.1%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}

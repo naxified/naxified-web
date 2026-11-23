@@ -50,8 +50,8 @@ function measure(root: HTMLElement, traces: ReportTrace[]): Wires | null {
 // "run" once the paper is well into view, which starts the CSS timeline the server markup carries in its --r* times.
 // A paper the page has already scrolled past runs too, so nothing ever stays hidden. While the two cards stand side by
 // side it also draws the wires each tool's data travels along to the report (decoration, hidden from assistive
-// technology). Without JavaScript, or with reduced motion, it never arms and the report simply stands.
-export function ReportWires({ traces, travel }: { traces: ReportTrace[]; travel: number }) {
+// technology), and once the report is written it marks it "on" while on screen, where the data keeps flowing gently. Without JavaScript, or with reduced motion, it never arms and the report simply stands.
+export function ReportWires({ traces, travel, end }: { traces: ReportTrace[]; travel: number; end: number }) {
   const anchor = useRef<HTMLSpanElement>(null);
   const [wires, setWires] = useState<Wires | null>(null);
   const gradient = `s6r-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
@@ -84,13 +84,17 @@ export function ReportWires({ traces, travel }: { traces: ReportTrace[]; travel:
       if (!frame) frame = requestAnimationFrame(catchUp);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    // once played, the data keeps flowing gently, but only while the report is on screen
+    const onScreen = new IntersectionObserver(([entry]) => root.classList.toggle("on", Boolean(entry?.isIntersecting)));
+    onScreen.observe(root);
 
     return () => {
       resized.disconnect();
       seen.disconnect();
+      onScreen.disconnect();
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
-      root.classList.remove("armed", "run");
+      root.classList.remove("armed", "run", "on");
     };
   }, [traces]);
 
@@ -98,7 +102,13 @@ export function ReportWires({ traces, travel }: { traces: ReportTrace[]; travel:
     <>
       <span ref={anchor} hidden />
       {wires && (
-        <svg className="s6r-w" width={wires.width} height={wires.height} aria-hidden="true" style={{ "--rv": `${travel}s` } as CSSProperties}>
+        <svg
+          className="s6r-w"
+          width={wires.width}
+          height={wires.height}
+          aria-hidden="true"
+          style={{ "--rv": `${travel}s`, "--re": `${end}s` } as CSSProperties}
+        >
           <defs>
             <linearGradient id={gradient} gradientUnits="userSpaceOnUse" x1={wires.from} x2={wires.to} y1="0" y2="0">
               <stop offset="0" className="a" />
@@ -109,6 +119,7 @@ export function ReportWires({ traces, travel }: { traces: ReportTrace[]; travel:
             <g key={index} stroke={`url(#${gradient})`} style={{ "--rt": `${path.at}s` } as CSSProperties}>
               <path className="tr" d={path.d} pathLength={1} />
               <path className="pu" d={path.d} pathLength={1} />
+              <path className="lp" d={path.d} pathLength={1} />
             </g>
           ))}
         </svg>
