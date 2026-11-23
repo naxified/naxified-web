@@ -45,7 +45,7 @@
 
 /* ---------- The document: the contents held beside it, the text in a reading width ---------- */
 .lg-doc {
-  padding: 40px 0 120px;
+  padding: 40px 0 104px;
   background: #fff;
 }
 .lg-grid {
@@ -108,6 +108,31 @@
 }
 .lg-toc li a:hover {
   color: var(--forest);
+}
+/* the section being read, and the line that fills as the document is read (LegalContents sets --p, 0 to 1) */
+.lg-toc li a.on {
+  color: var(--forest);
+  font-weight: 500;
+}
+.lg-toc li a.on .n {
+  color: var(--emerald);
+}
+.lg-toc .tr {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgba(11, 61, 46, 0.1);
+}
+.lg-toc .tr i {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--p, 0) * 100%);
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--glow), var(--emerald));
+  box-shadow: 0 0 10px rgba(95, 217, 158, 0.55);
 }
 .lg-toc .rel {
   display: inline-flex;

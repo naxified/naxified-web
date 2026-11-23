@@ -14,7 +14,7 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
       <div className="lg-doc">
         <div className="zwrap lg-grid">
           <div className="lg-side">
-            <LegalContents doc={doc} />
+            <LegalContents sections={doc.sections.map(({ id, title }) => ({ id, title }))} related={doc.related} />
           </div>
           <LegalArticle doc={doc} />
         </div>

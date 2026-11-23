@@ -281,3 +281,22 @@ export function layerStack(progress: number, count: number, lead = 0.06, settle 
 export function layerProgressFor(index: number, count: number, lead = 0.06): number {
   return clamp(lead + ((1 - lead) * (index + 0.5)) / Math.max(1, count));
 }
+
+// Legal pages' contents: which section is being read. `tops` are the sections' tops relative to the viewport, in
+// order; the current one is the last whose top has risen past the reading line. Before the first, the first; once
+// the page has reached its end (`atEnd`), the last, which may be too short to ever reach the line.
+export function activeSection(tops: readonly number[], line: number, atEnd: boolean): number {
+  if (tops.length === 0) return -1;
+  if (atEnd) return tops.length - 1;
+  let current = 0;
+  tops.forEach((top, i) => {
+    if (top <= line) current = i;
+  });
+  return current;
+}
+
+// Legal pages' contents: how much of the document has been read, 0 while its top is still below the reading line
+// and 1 once its bottom is in view.
+export function documentProgress(top: number, height: number, line: number, viewportHeight: number): number {
+  return clamp((line - top) / Math.max(1, height - (viewportHeight - line)));
+}

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   layerStack,
   layerProgressFor,
+  activeSection,
+  documentProgress,
   trackPosition,
   checkAt,
   tabProgress,
@@ -495,5 +497,30 @@ describe("layerProgressFor", () => {
   it("takes a tab to the middle of its layer's share, where that layer is open", () => {
     for (const index of [0, 1, 2]) expect(layerStack(layerProgressFor(index, 3), 3)).toMatchObject({ laid: index + 1, open: index });
     expect(layerStack(layerProgressFor(2, 3), 3).built).toBe(true);
+  });
+});
+
+describe("activeSection", () => {
+  it("is the last section whose top has passed the reading line", () => {
+    expect(activeSection([200, 900, 1600], 160, false)).toBe(0);
+    expect(activeSection([-400, 120, 800], 160, false)).toBe(1);
+    expect(activeSection([-1400, -700, 150], 160, false)).toBe(2);
+  });
+
+  it("is the last section once the page has reached its end", () => {
+    expect(activeSection([-1400, -700, 400], 160, true)).toBe(2);
+  });
+
+  it("has nothing to show without sections", () => {
+    expect(activeSection([], 160, false)).toBe(-1);
+  });
+});
+
+describe("documentProgress", () => {
+  it("runs from the document's top at the reading line to its bottom in view", () => {
+    expect(documentProgress(500, 3000, 160, 900)).toBe(0);
+    expect(documentProgress(160, 3000, 160, 900)).toBe(0);
+    expect(documentProgress(160 - 1130, 3000, 160, 900)).toBeCloseTo(0.5);
+    expect(documentProgress(-3000, 3000, 160, 900)).toBe(1);
   });
 });
