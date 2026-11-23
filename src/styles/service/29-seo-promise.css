@@ -2,7 +2,8 @@
    A contract being written. When the promise card's list scrolls into view (RevealOnView marks the section .js and
    the list .in), the card writes its six promises one by one: the row's divider draws, its tick is written and its
    line is inked in from left to right. Then the card is signed at its foot (the signature line draws, "Naxified" is
-   written stroke by stroke, the date is inked in), and the "In Writing" seal comes down on it. When each part starts
+   written stroke by stroke, the date is inked in), and the "In Writing" seal comes down on it like a stamp, its ink
+   spreading, and keeps turning its ring slowly. When each part starts
    comes from promiseTimeline (src/lib/promiseTimeline.ts), written on each row as --t. Only opacity, position, scale,
    rotation, clipping and stroke drawing move, and every animation keeps only its starting point, so the section ends
    exactly as the canvas draws it, plus the signature field. Without JavaScript, or with reduced motion, it stands. */
@@ -32,6 +33,23 @@
   margin: 0;
   font: inherit;
   color: inherit;
+}
+
+/* The seal: the ring of words is a layer of its own, so it can turn without the tick and the circles. */
+.s6-pm .sl {
+  display: block;
+}
+.s6-pm .sl svg,
+.s6-pm .sl .ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.s6-pm .sl .ink {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px currentColor;
+  opacity: 0;
 }
 
 /* The signature field (client request): the promise card ended in empty space, so it is signed there, at the foot,
@@ -131,9 +149,16 @@
     animation: s6p-ink 0.6s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--t) * 1s + 0.7s) backwards;
   }
 
-  /* -- the seal comes down once they are written (moved here from 24-seo-aeo.css) -- */
+  /* -- stamped: the seal comes down, squashes, settles at its tilt; its ink spreads; then its ring turns -- */
   .js .s6-pm .ys:has(> ul.in) .sl {
-    animation: s6p-seal 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--seal) * 1s) backwards;
+    animation: s6p-stamp 0.6s calc(var(--seal) * 1s) backwards;
+  }
+  .js .s6-pm .ys:has(> ul.in) .sl .ink {
+    animation: s6p-spread 0.75s ease-out calc(var(--seal) * 1s + 0.32s) backwards;
+  }
+  .js .s6-pm .ys:has(> ul.in) .sl .rg {
+    will-change: transform;
+    animation: s6p-turn 48s linear calc(var(--seal) * 1s + 0.6s) infinite;
   }
 }
 
@@ -181,9 +206,38 @@
     transform: translateY(8px);
   }
 }
-@keyframes s6p-seal {
-  from {
+/* the seal falls from above, faster as it comes, lands squashed, springs back to the canvas's -14deg tilt */
+@keyframes s6p-stamp {
+  0% {
     opacity: 0;
-    transform: rotate(-50deg) scale(1.7);
+    transform: translate(-14px, -26px) rotate(-36deg) scale(1.9);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(-12deg) scale(0.9);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  78% {
+    transform: rotate(-15deg) scale(1.03);
+    animation-timing-function: ease-in-out;
+  }
+}
+@keyframes s6p-spread {
+  0% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes s6p-turn {
+  to {
+    transform: rotate(360deg);
   }
 }

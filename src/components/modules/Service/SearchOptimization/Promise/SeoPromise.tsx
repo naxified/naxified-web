@@ -20,7 +20,7 @@ function Tick() {
 // Writing" seal, and the claims nobody honest can promise, struck through, each with the truth under it. The promise
 // card plays once its list scrolls into view (asked by the client; RevealOnView marks the list "in"): it is written
 // like a contract, each promise in turn, its divider drawn, its tick written and its line inked left to right; then
-// the card is signed at its foot and the seal comes down on it. Each part's moment comes from promiseTimeline, written as --t. Without JavaScript, or
+// the card is signed at its foot and the "In Writing" seal comes down on it, its ring turning slowly afterwards. Each part's moment comes from promiseTimeline, written as --t. Without JavaScript, or
 // with reduced motion, the cards stand as drawn.
 export function SeoPromise() {
   return (
@@ -47,19 +47,24 @@ export function SeoPromise() {
         <RevealOnView items=".s6-pm .ys ul" margin="-30%" />
         <div className="s6-pm">
           <article className="ys n-r" style={{ "--seal": TIMELINE.seal } as CSSProperties}>
-            <svg className="sl" viewBox="0 0 132 132" aria-hidden="true">
-              <defs>
-                <path id="s6-sc" d="M66,66 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0" />
-              </defs>
-              <circle cx="66" cy="66" r="63" fill="none" stroke="currentColor" strokeWidth="1.4" />
-              <circle cx="66" cy="66" r="35" fill="none" stroke="currentColor" strokeWidth="1.4" />
-              <text fontSize="9.6" fontWeight="600" fill="currentColor">
-                <textPath href="#s6-sc" textLength="296" lengthAdjust="spacing">
-                  NAXIFIED · OUR PROMISE · IN WRITING ·
-                </textPath>
-              </text>
-              <path d="M53 66.5l9 9 18-19" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <span className="sl" aria-hidden="true">
+              <span className="ink" />
+              <svg className="rg" viewBox="0 0 132 132">
+                <defs>
+                  <path id="s6-sc" d="M66,66 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0" />
+                </defs>
+                <text fontSize="9.6" fontWeight="600" fill="currentColor">
+                  <textPath href="#s6-sc" textLength="296" lengthAdjust="spacing">
+                    NAXIFIED · OUR PROMISE · IN WRITING ·
+                  </textPath>
+                </text>
+              </svg>
+              <svg viewBox="0 0 132 132">
+                <circle cx="66" cy="66" r="63" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                <circle cx="66" cy="66" r="35" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                <path d="M53 66.5l9 9 18-19" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
             <div className="hh">
               <small>You Can Hold Us To</small>
               <h3>What We Promise.</h3>
