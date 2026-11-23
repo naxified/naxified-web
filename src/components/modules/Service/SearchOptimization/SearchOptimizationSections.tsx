@@ -965,6 +965,7 @@ export function SearchOptimizationSections() {
                 <p className="n-lead">SEO and AI search attract big promises. Here is what you can hold us to, and what no honest agency should guarantee.</p>
               </div>
             </div>
+            <RevealOnView items=".s6-pm .ys" margin="-20%" />
             <div className="s6-pm">
               <article className="ys n-r">
                 <svg className="sl" viewBox="0 0 132 132" aria-hidden="true">

@@ -219,3 +219,21 @@
 .s6-rp .q4 img:nth-child(4) {
   --i: 3;
 }
+
+/* ---------- "What We Promise": the seal stamps once seen (asked by the client) ----------
+   When the promise card scrolls into view, the "Our promise, in writing" seal comes down onto it like a stamp and
+   settles at the canvas's own tilt. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .s6-pm .ys:not(.in) .sl {
+    opacity: 0;
+  }
+  .js .s6-pm .ys.in .sl {
+    animation: s6-seal 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.35s backwards;
+  }
+}
+@keyframes s6-seal {
+  from {
+    opacity: 0;
+    transform: rotate(-50deg) scale(1.7);
+  }
+}
