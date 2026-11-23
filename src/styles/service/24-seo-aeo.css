@@ -9,3 +9,99 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
     0 30px 60px -34px rgba(47, 168, 114, 0.75);
 }
+
+/* ---------- "SEO, AEO Or Both": the sum plays once seen (asked by the client) ----------
+   When the three cards scroll into view (RevealOnView marks the section .js and .s6-eq .in): the SEO card's logos
+   pop in and its search types itself out, the + turns into place, the AEO card's logos pop in and its question
+   types itself out, the = turns into place, then the SEO & AEO card's logos slide together out of the two cards
+   before it, and the three things one plan covers tick in one by one. The cards themselves keep the canvas's own
+   rise. Every animation keeps only its starting point, so the section ends exactly as drawn. Reduced motion: it
+   stands. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .s6-eq:not(.in) :is(.op, .lo, .qy b, .cb li) {
+    opacity: 0;
+  }
+  .js .s6-eq.in .sa .lo {
+    animation: s6-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.1s + var(--i, 0) * 0.08s) backwards;
+  }
+  .js .s6-eq.in .sa .qy b {
+    animation: s6-type 0.7s steps(18, end) 0.35s backwards;
+  }
+  .js .s6-eq.in .op {
+    animation: s6-turn 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.75s backwards;
+  }
+  .js .s6-eq.in .ae .lo {
+    animation: s6-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.95s + var(--i, 0) * 0.08s) backwards;
+  }
+  .js .s6-eq.in .ae .qy b {
+    animation: s6-type 0.9s steps(28, end) 1.25s backwards;
+  }
+  .js .s6-eq.in .op ~ .op {
+    animation-delay: 1.75s;
+  }
+  /* Google and Maps come from the SEO card, ChatGPT and Claude from the AEO card */
+  .js .s6-eq.in .bt .lo {
+    animation: s6-join 0.75s var(--ease) calc(2s + var(--i, 0) * 0.07s) backwards;
+  }
+  .js .s6-eq.in .bt .lo:nth-child(-n + 2) {
+    --from: -180px;
+  }
+  /* stacked (tablet and phone), they come down from the cards above instead */
+  @media (max-width: 1100px) {
+    .js .s6-eq.in .bt .lo {
+      animation-name: s6-drop;
+    }
+  }
+  .js .s6-eq.in .bt .cb li {
+    animation: s6-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(2.55s + var(--i, 0) * 0.14s) backwards;
+  }
+  .js .s6-eq.in .bt .cb svg {
+    animation: s6-tick 0.4s ease-out calc(2.7s + var(--i, 0) * 0.14s) backwards;
+  }
+}
+.s6-eq .lo:nth-child(2),
+.s6-eq .cb li:nth-child(2) {
+  --i: 1;
+}
+.s6-eq .lo:nth-child(3),
+.s6-eq .cb li:nth-child(3) {
+  --i: 2;
+}
+.s6-eq .lo:nth-child(4) {
+  --i: 3;
+}
+@keyframes s6-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes s6-turn {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(0.5);
+  }
+}
+@keyframes s6-type {
+  from {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes s6-join {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, -110px)) scale(0.8);
+  }
+}
+@keyframes s6-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.8);
+  }
+}
+@keyframes s6-tick {
+  from {
+    transform: scale(0);
+  }
+}

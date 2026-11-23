@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SEO_FAQ } from "@/content/services/seoFaq";
@@ -323,6 +324,7 @@ export function SearchOptimizationSections() {
                 </p>
               </div>
             </div>
+            <RevealOnView items=".s6-eq" margin="-15%" />
             <div className="s6-eq">
               <article className="sa n-r" style={{ "--d": "0" } as CSSProperties}>
                 <div className="tp">
