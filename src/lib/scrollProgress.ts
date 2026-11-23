@@ -168,6 +168,12 @@ export function deskStep(position: number, steps: number): number {
   return Math.max(0, Math.min(steps - 1, Math.floor(position)));
 }
 
+// A story that repeats one motion every step (the SEO & AEO monthly loop): how far through the step under way it is,
+// 0 to 1, the last step staying at 1 once it is done.
+export function stepPhase(position: number, steps: number): number {
+  return clamp(position - deskStep(position, steps));
+}
+
 // Brand Identity design desk: how far one drawing on the pad has come (0 to 1). It runs from `from` to `to` of its
 // own step (each 0 to 1), so a step can draw several things one after another.
 export function deskStroke(position: number, step: number, from: number, to: number): number {

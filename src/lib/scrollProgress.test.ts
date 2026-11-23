@@ -13,6 +13,7 @@ import {
   deskClock,
   deskStep,
   deskStroke,
+  stepPhase,
   bandOpacity,
   collapseProgress,
   growScale,
@@ -329,6 +330,18 @@ describe("deskStep", () => {
     expect(deskStep(2.5, 8)).toBe(2);
     expect(deskStep(8, 8)).toBe(7);
     expect(deskStep(-1, 8)).toBe(0);
+  });
+});
+
+describe("stepPhase", () => {
+  it("is how far through the step under way the story is", () => {
+    expect(stepPhase(0, 12)).toBe(0);
+    expect(stepPhase(3.25, 12)).toBeCloseTo(0.25);
+    expect(stepPhase(11.5, 12)).toBeCloseTo(0.5);
+  });
+  it("stays at 1 once the last step is done, and at 0 before the first", () => {
+    expect(stepPhase(12, 12)).toBe(1);
+    expect(stepPhase(-1, 12)).toBe(0);
   });
 });
 

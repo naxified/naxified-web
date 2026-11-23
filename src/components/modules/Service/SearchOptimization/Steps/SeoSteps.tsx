@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import { AutoStory } from "@/components/shared/AutoStory/AutoStory";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { SEO_BUILD_ADDS, SEO_REPORT_MONTHS, SEO_STEPS } from "@/content/services/seoSteps";
 
@@ -31,7 +32,9 @@ export function SeoSteps() {
         </div>
         {/* the staircase plays as a whole (the list), two by two and on a phone card by card; then the spans */}
         <RevealOnView items=".s6-sc > ol, .s6-sc > ol > li, .s6-sc .bk" margin="-10%" />
-        <div className="s6-sc">
+        {/* then, while Report is on screen, the monthly loop: a month at a time, Build's work runs along the span to
+            Report, Report's month and bar come in, and the report's next priorities run back to Build */}
+        <AutoStory className="s6-sc" steps={SEO_REPORT_MONTHS} stepMs={3600} holdStart={2400} holdEnd={6000} watch=".c4">
           <ol>
             {SEO_STEPS.map((step, index) => (
               <li key={step.title} className={`c${index + 1} n-r`} style={{ "--d": String(index) } as CSSProperties}>
@@ -102,9 +105,13 @@ export function SeoSteps() {
                 <use href="#i-repeat" />
               </svg>
               Every Month, Each Report Sets The Next Priorities
+              <i className="lt" aria-hidden="true">
+                <b className="go" />
+                <b className="bc" />
+              </i>
             </span>
           </div>
-        </div>
+        </AutoStory>
       </div>
     </section>
   );
