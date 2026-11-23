@@ -1,5 +1,5 @@
-// Every page the site links to, in one place. Home, Services, About and Projects are built; the rest
-// follow the design canvas's "Naxified Website" artboards and will land at these paths.
+// Every page the site links to, in one place. Most follow the design canvas's "Naxified Website" artboards;
+// the two legal pages (privacy, terms) have no artboard and follow the inner pages' design.
 export const ROUTES = {
   home: "/",
   services: "/services",
@@ -11,6 +11,8 @@ export const ROUTES = {
   about: "/about",
   contact: "/contact",
   partners: "/partners",
+  privacy: "/privacy-policy",
+  terms: "/terms-of-use",
   service: {
     uiUx: "/services/website-ui-ux-design",
     development: "/services/website-development",
