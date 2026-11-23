@@ -80,11 +80,11 @@ export function ReportWires({ traces, travel, end }: { traces: ReportTrace[]; tr
       seen.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
-    const seen = new IntersectionObserver((entries) => entries.some((entry) => entry.isIntersecting) && run(), { rootMargin: "0px 0px -30% 0px" });
+    const seen = new IntersectionObserver((entries) => entries.some((entry) => entry.isIntersecting) && run(), { rootMargin: "0px 0px -42% 0px" });
     seen.observe(paper);
     const catchUp = () => {
       frame = 0;
-      if (paper.getBoundingClientRect().top < window.innerHeight * 0.7) run();
+      if (paper.getBoundingClientRect().top < window.innerHeight * 0.58) run();
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(catchUp);
