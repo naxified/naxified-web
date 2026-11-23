@@ -114,10 +114,7 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.service.seo}>SEO</Link>
-              </li>
-              <li>
-                <Link href={ROUTES.service.aeo}>Answer Engine Optimization</Link>
+                <Link href={ROUTES.service.seo}>SEO &amp; AEO</Link>
               </li>
               <li>
                 <Link href={ROUTES.service.automation}>AI Automation</Link>
