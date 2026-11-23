@@ -5,12 +5,16 @@ import avatarsA4 from "@/assets/home/avatars/a4.webp";
 import avatarsA5 from "@/assets/home/avatars/a5.webp";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { SITE } from "@/content/site";
 
-// 11 Closing CTA: contained Forest panel; heading, buttons and proof left, What Happens Next card right, contact strip below
+// 11 Closing CTA: contained Forest panel; heading, buttons and proof left, What Happens Next card right, contact strip below.
+// Once in view, the proof and the three next steps come in one after another, and a light keeps running along the
+// steps' divider (asked by the client; the CSS is in src/styles/home/11-animation-pass.css).
 export function StartProject() {
   return (
     <section className="g-cta2" id="start" aria-labelledby="cta-h">
+      <RevealOnView items=".nx, .pf" />
       <div className="wrap">
         <div className="pn ondark hz">
           <div className="hz-fx" aria-hidden="true">
@@ -82,6 +86,7 @@ export function StartProject() {
               </div>
             </div>
             <div className="nx">
+              <i className="cta-run" aria-hidden="true" />
               <span className="k">What Happens Next</span>
               <ol>
                 <li>
