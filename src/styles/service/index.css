@@ -30,3 +30,5 @@
 @import "./29-seo-promise.css";
 /* SEO & AEO, "Three Layers Of Work": the layer stack built with the scroll. */
 @import "./26-seo-layers.css";
+/* SEO & AEO's monthly report animation: last, as it builds on the shared rules and the page's own. */
+@import "./28-seo-report.css";

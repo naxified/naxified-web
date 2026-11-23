@@ -10,6 +10,7 @@ import { SeoPromise } from "./Promise/SeoPromise";
 import { SeoLayers } from "@/components/modules/Service/SearchOptimization/Layers/SeoLayers";
 import { SEO_FAQ } from "@/content/services/seoFaq";
 import { SeoSteps } from "./Steps/SeoSteps";
+import { MonthlyReport } from "@/components/modules/Service/SearchOptimization/Report/MonthlyReport";
 import { SITE } from "@/content/site";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
 import avatarsA2 from "@/assets/home/avatars/a2.webp";
@@ -23,15 +24,12 @@ import svcSceneEmpowered from "@/assets/services/pages/scene-empowered.webp";
 import svcSvcAutoB from "@/assets/services/pages/svc-auto-b.webp";
 import toolsClaude from "@/assets/tools/claude.svg";
 import toolsFacebook from "@/assets/tools/facebook.svg";
-import toolsGanalytics from "@/assets/tools/ganalytics.svg";
 import toolsGbp from "@/assets/tools/gbp.svg";
 import toolsGemini from "@/assets/tools/gemini.svg";
 import toolsGmaps from "@/assets/tools/gmaps.svg";
 import toolsGoogle from "@/assets/tools/google.svg";
-import toolsGooglesearchconsole from "@/assets/tools/googlesearchconsole.svg";
 import toolsOpenai from "@/assets/tools/openai.svg";
 import toolsPerplexity from "@/assets/tools/perplexity.svg";
-import toolsSemrush from "@/assets/tools/semrush.svg";
 import toolsYelp from "@/assets/tools/yelp.svg";
 
 // The "SearchOptimization" service page's sections, from its artboard on the design canvas (converted from the design's
@@ -521,131 +519,7 @@ export function SearchOptimizationSections() {
           </div>
         </section>
         <SeoSteps />
-        <section className="n-sec wh sx6" aria-label="Reporting">
-          <div className="n-w">
-            <div className="n-hd n-r">
-              <div>
-                <span className="s-tag">
-                  <i />
-                  Reporting
-                </span>
-                <h2 className="n-h2">
-                  One Report A Month,
-                  <br />
-                  <span className="n-mu" data-two>
-                    In Plain English.
-                  </span>
-                </h2>
-              </div>
-              <div className="rt">
-                <p className="n-lead">Every month you get one short report with the numbers that matter to your business. No jargon and no raw data exports.</p>
-              </div>
-            </div>
-            <RevealOnView items=".s6-rp .tl li" margin="-6%" />
-            <div className="s6-rp">
-              <article className="tl n-r">
-                <small>Measured With</small>
-                <h3>Real Data, Not Guesses.</h3>
-                <p>Rankings, visits and inquiries come from Google’s own tools and Semrush. AI answers come from asking the same questions every month.</p>
-                <ul>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsGooglesearchconsole} alt="" />
-                    </span>
-                    <div>
-                      <b>Google Search Console</b>
-                      <span>What you rank for, page by page.</span>
-                    </div>
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsGanalytics} alt="" />
-                    </span>
-                    <div>
-                      <b>Google Analytics</b>
-                      <span>Which visits become calls and form inquiries.</span>
-                    </div>
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsSemrush} alt="" />
-                    </span>
-                    <div>
-                      <b>Semrush</b>
-                      <span>Keyword research and position tracking.</span>
-                    </div>
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsGbp} alt="" />
-                    </span>
-                    <div>
-                      <b>Google Business Profile</b>
-                      <span>Views, calls and direction requests from your profile.</span>
-                    </div>
-                  </li>
-                  <li>
-                    <span className="lo q4">
-                      <Image src={toolsOpenai} alt="" />
-                      <Image src={toolsClaude} alt="" />
-                      <Image src={toolsGemini} alt="" />
-                      <Image src={toolsPerplexity} alt="" />
-                    </span>
-                    <div>
-                      <b>AI Answer Checks</b>
-                      <span>Your buyers’ questions, asked in ChatGPT, Claude, Gemini and Perplexity.</span>
-                    </div>
-                  </li>
-                </ul>
-              </article>
-              <div className="qs n-r" style={{ "--d": "1" } as CSSProperties}>
-                <div className="qh">
-                  <span className="ti" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-file-text" />
-                    </svg>
-                  </span>
-                  <div>
-                    <small>Your Monthly Report</small>
-                    <h3>Six Questions, Answered.</h3>
-                  </div>
-                </div>
-                <ol>
-                  <li>
-                    <em>01</em>
-                    <b>Where Do We Rank?</b>
-                    <span>Positions for the searches that matter to you, and how they moved.</span>
-                  </li>
-                  <li>
-                    <em>02</em>
-                    <b>Are More People Finding Us?</b>
-                    <span>Visits from Google search, and views of your profile on Maps.</span>
-                  </li>
-                  <li>
-                    <em>03</em>
-                    <b>Did It Bring Inquiries?</b>
-                    <span>Calls and form inquiries that came from search.</span>
-                  </li>
-                  <li>
-                    <em>04</em>
-                    <b>Do AI Tools Name Us?</b>
-                    <span>What ChatGPT, Claude, Gemini and Perplexity say when buyers ask.</span>
-                  </li>
-                  <li>
-                    <em>05</em>
-                    <b>What Did You Do This Month?</b>
-                    <span>Every fix, new page and mention, listed.</span>
-                  </li>
-                  <li>
-                    <em>06</em>
-                    <b>What Comes Next?</b>
-                    <span>Next month’s priorities, for you to approve.</span>
-                  </li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </section>
+        <MonthlyReport />
         <SeoPromise />
         <section className="n-sec wh" aria-label="Client reviews">
           <div className="n-w">
