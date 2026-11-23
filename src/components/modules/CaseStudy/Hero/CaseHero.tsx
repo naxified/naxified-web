@@ -17,7 +17,8 @@ export function CaseHero({ study }: { study: CaseStudy }) {
       lead={study.lead}
       actions={false}
     >
-      <dl className="p-facts" style={{ "--n": study.facts.length } as CSSProperties}>
+      {/* its rule draws in and the facts rise on load (05-animation-pass.css), so the scroll reveal leaves it */}
+      <dl className="p-facts" style={{ "--n": study.facts.length } as CSSProperties} data-no-reveal>
         {study.facts.map((fact) => (
           <div key={fact.label}>
             <dt>{fact.label}</dt>
