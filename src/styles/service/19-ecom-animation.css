@@ -1,0 +1,76 @@
+/* ---------- E-commerce: the animation pass (asked by the client) ----------
+   Every block below only runs once RevealOnView has marked its section .js and a part .in, and only with motion. The
+   keyframes move opacity, translate, scale, rotate, clip-path and glows, and keep only their starting point (fill
+   backwards), so once they finish the page is exactly as the artboard draws it; the loops start and end on the drawn
+   state. Without JavaScript, or with reduced motion, nothing here runs. Every selector goes through an .e5-* class,
+   which only the E-commerce page uses. The keyframes come first, shared by the blocks after them. */
+@keyframes e5-rise {
+  from {
+    opacity: 0;
+    translate: 0 56px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes e5-up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes e5-left {
+  from {
+    opacity: 0;
+    translate: -20px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes e5-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes e5-spring {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes e5-pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes e5-stamp {
+  from {
+    opacity: 0;
+    scale: 1.8;
+    rotate: -24deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
