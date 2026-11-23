@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  layerStack,
+  layerProgressFor,
   trackPosition,
   checkAt,
   tabProgress,
@@ -465,5 +467,33 @@ describe("trackPosition", () => {
   });
   it("copes with a single panel", () => {
     expect(trackPosition(0.7, 1)).toBe(0);
+  });
+});
+
+describe("layerStack", () => {
+  it("shows the empty plot first, then lays the layers one by one from the base", () => {
+    expect(layerStack(0, 3)).toEqual({ laid: 0, open: 0, within: 0, built: false });
+    expect(layerStack(0.05, 3).laid).toBe(0);
+    expect(layerStack(0.07, 3)).toMatchObject({ laid: 1, open: 0 });
+    expect(layerStack(0.4, 3)).toMatchObject({ laid: 2, open: 1 });
+    expect(layerStack(0.7, 3)).toMatchObject({ laid: 3, open: 2, built: false });
+  });
+  it("counts the stack as built a little into the last layer's share, and stays built", () => {
+    expect(layerStack(0.06 + 0.94 * ((2 + 0.36) / 3), 3).built).toBe(true);
+    expect(layerStack(1, 3)).toEqual({ laid: 3, open: 2, within: 1, built: true });
+    expect(layerStack(1.4, 3).built).toBe(true);
+  });
+  it("tells how far through the open layer's share the page is", () => {
+    expect(layerStack(0.06 + 0.94 / 6, 3).within).toBeCloseTo(0.5);
+  });
+  it("copes with no layers", () => {
+    expect(layerStack(0.5, 0)).toEqual({ laid: 0, open: 0, within: 0, built: false });
+  });
+});
+
+describe("layerProgressFor", () => {
+  it("takes a tab to the middle of its layer's share, where that layer is open", () => {
+    for (const index of [0, 1, 2]) expect(layerStack(layerProgressFor(index, 3), 3)).toMatchObject({ laid: index + 1, open: index });
+    expect(layerStack(layerProgressFor(2, 3), 3).built).toBe(true);
   });
 });

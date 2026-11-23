@@ -263,3 +263,21 @@ export function trackPosition(progress: number, count: number, rest = 0.55): num
   const t = clamp((within - rest / 2) / Math.max(0.0001, 1 - rest));
   return index + t * t * (3 - 2 * t);
 }
+
+// SEO & AEO layer stack: what the pinned scroll has built at a point of it (0 to 1). The first `lead` of the scroll
+// shows the empty plot; the rest is shared equally by the `count` layers, each laid at the start of its share and
+// open until the next one lands. `within` is how far through the open layer's share the page is (0 to 1), and the
+// stack counts as built (its results light up) once `settle` of the last layer's share has passed.
+export function layerStack(progress: number, count: number, lead = 0.06, settle = 0.35): { laid: number; open: number; within: number; built: boolean } {
+  const p = clamp(progress);
+  if (count <= 0 || p < lead) return { laid: 0, open: 0, within: 0, built: false };
+  const at = Math.min(count, ((p - lead) / Math.max(0.0001, 1 - lead)) * count);
+  const open = Math.min(count - 1, Math.floor(at));
+  return { laid: open + 1, open, within: clamp(at - open), built: at >= count - 1 + settle };
+}
+
+// SEO & AEO layer stack: where in the pinned scroll a layer's tab takes the page, the middle of its share, so the
+// layer has landed (and, for the last one, the stack is built).
+export function layerProgressFor(index: number, count: number, lead = 0.06): number {
+  return clamp(lead + ((1 - lead) * (index + 0.5)) / Math.max(1, count));
+}

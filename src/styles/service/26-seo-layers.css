@@ -277,3 +277,409 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
   color: #fff;
 }
+
+/* ---------- Built with the scroll ----------
+   On a laptop or larger LayerStack marks the run .live: the stage pins while the page scrolls through the room after
+   it, and the layers are laid from the base up, each dropping onto the one before with a little weight (the slab it
+   lands on gives a touch). Until a layer is laid, its place is drawn in dashes. Beside the stack, the open layer's
+   details, its checks ticking in. The stage's sizes are shares of its own width (cqw), so the parts line up. */
+section:has(> .n-w > .ly-run) {
+  /* clip, never hidden, or the stage stops pinning */
+  overflow: clip;
+}
+@media (min-width: 1024px) {
+  /* the room the stage is pinned through; a block after it, since padding on a pin's parent does not count */
+  .ly-run.live::after {
+    content: "";
+    display: block;
+    height: 180vh;
+  }
+  .ly-run.live .ly {
+    --h: 560px;
+    --cw: 42cqw;
+    --gap: 5cqw;
+    --fh: 92px;
+    --dp: 64px;
+    --b1: 26px;
+    --b2: calc(var(--b1) + var(--fh) - 14px);
+    --b3: calc(var(--b2) + var(--fh) - 14px);
+    position: sticky;
+    top: max(100px, calc(50vh - var(--h) / 2 + 40px));
+    height: var(--h);
+    container-type: inline-size;
+  }
+  .ly-run.live :is(.l1, .ly-gh .g1) {
+    --w: var(--cw);
+    --b: var(--b1);
+    --z: 1;
+  }
+  .ly-run.live :is(.l2, .ly-gh .g2) {
+    --w: calc(var(--cw) * 0.84);
+    --b: var(--b2);
+    --z: 2;
+  }
+  .ly-run.live :is(.l3, .ly-gh .g3) {
+    --w: calc(var(--cw) * 0.68);
+    --b: var(--b3);
+    --z: 3;
+  }
+
+  /* the results sit over the stack, the details beside it */
+  .ly-run.live .ly-oc {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--cw);
+    height: calc(var(--h) - var(--b3) - var(--fh) - 13px);
+    margin: 0;
+  }
+  .ly-run.live .ly-oc li {
+    gap: 10px;
+    padding: 11px 16px 11px 12px;
+    border-radius: 18px;
+    white-space: nowrap;
+  }
+  .ly-run.live .ly-oc .lo img {
+    width: 28px;
+    height: 28px;
+  }
+  .ly-run.live .ly-oc b {
+    font-size: 15px;
+  }
+  .ly-run.live .ly-oc .wr {
+    height: calc(100% - 52px);
+  }
+  .ly-run.live .ly-ls {
+    margin: 0;
+  }
+  .ly-run.live .ly-l {
+    position: static;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* where each layer goes, in dashes, on a soft shadow of ground */
+  .ly-run.live .ly-gh {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .ly-run.live .ly-gh::after {
+    content: "";
+    position: absolute;
+    left: -3cqw;
+    bottom: calc(var(--b1) - 22px);
+    width: calc(var(--cw) + 6cqw);
+    height: 44px;
+    background: radial-gradient(closest-side, rgba(11, 61, 46, 0.16), transparent);
+  }
+  .ly-run.live .ly-gh i {
+    position: absolute;
+    left: calc((var(--cw) - var(--w)) / 2);
+    bottom: var(--b);
+    width: var(--w);
+    height: var(--fh);
+    border: 1.5px dashed rgba(31, 122, 90, 0.3);
+    border-top: 0;
+    border-radius: 0 0 22px 22px;
+  }
+  .ly-run.live .ly-gh i::before {
+    content: "";
+    position: absolute;
+    left: -1.5px;
+    right: -1.5px;
+    bottom: 100%;
+    height: var(--dp);
+    border: 1.5px dashed rgba(31, 122, 90, 0.3);
+    border-radius: 22px 22px 0 0;
+    transform-origin: 50% 100%;
+    transform: perspective(380px) rotateX(64deg);
+  }
+
+  /* a layer: its front face, and its top drawn in perspective above it */
+  .ly-run.live .sl {
+    position: absolute;
+    z-index: var(--z);
+    left: calc((var(--cw) - var(--w)) / 2);
+    bottom: var(--b);
+    width: var(--w);
+    height: var(--fh);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 26px;
+    border-radius: 0 0 22px 22px;
+    background: var(--face);
+    box-shadow: 0 24px 30px -22px rgba(6, 18, 14, 0.55);
+    transform-origin: 50% 100%;
+  }
+  .ly-run.live .sl::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: var(--dp);
+    border-radius: 22px 22px 0 0;
+    background: var(--top);
+    transform-origin: 50% 100%;
+    transform: perspective(380px) rotateX(64deg);
+  }
+  .ly-run.live .l1 {
+    --face: linear-gradient(180deg, #0f2c22 0%, #06120e 100%);
+    --top: repeating-linear-gradient(90deg, rgba(127, 224, 174, 0.12) 0 1px, transparent 1px 30px), linear-gradient(0deg, #1b4637 0%, #123328 100%);
+  }
+  .ly-run.live .l2 {
+    --face: linear-gradient(180deg, #a6e7c7 0%, #82dab0 100%);
+    --top: linear-gradient(0deg, #d6f5e5 0%, #c2efd9 100%);
+  }
+  .ly-run.live .l3 {
+    --face: linear-gradient(180deg, #f7fbf9 0%, #e5eee9 100%);
+    --top: linear-gradient(0deg, #fff 0%, #f4f8f6 100%);
+  }
+  .ly-run.live .l3 .sl::before {
+    box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.1);
+  }
+  .ly-run.live .l3 .sl {
+    box-shadow:
+      inset 0 0 0 1px rgba(11, 61, 46, 0.1),
+      0 24px 30px -22px rgba(6, 18, 14, 0.45);
+  }
+  .ly-run.live .sl small {
+    font-size: 10px;
+  }
+  .ly-run.live .sl em {
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+  .ly-run.live .sl h3 {
+    margin-top: 8px;
+    font-size: 23px;
+  }
+  .ly-run.live .sl .tl {
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    display: flex;
+    transform: translateY(-50%);
+  }
+  .ly-run.live .sl .tl img {
+    width: 34px;
+    height: 34px;
+    padding: 8px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--bd);
+    box-sizing: border-box;
+  }
+  .ly-run.live .sl .tl img + img {
+    margin-left: -8px;
+  }
+
+  /* the open layer reaches over to its details */
+  .ly-run.live .on.laid .sl::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: calc((var(--cw) - var(--w)) / 2 + var(--gap));
+    height: 9px;
+    margin-top: -4.5px;
+    background:
+      radial-gradient(circle at calc(100% - 4.5px) 50%, #5fd99e 3.5px, transparent 4px),
+      linear-gradient(90deg, rgba(31, 122, 90, 0.5) 50%, transparent 0) 0 50% / 7px 1px repeat-x;
+  }
+
+  /* the open layer's details: a card in the layer's own colours */
+  .ly-run.live .dt {
+    position: absolute;
+    top: 76px;
+    left: calc(var(--cw) + var(--gap));
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 34px 38px 36px;
+    border-radius: 28px;
+    background: var(--pane);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+  .ly-run.live .on .dt {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.45s ease 0.15s,
+      transform 0.7s var(--ease) 0.15s,
+      visibility 0s;
+  }
+  .ly-run.live .l1 .dt {
+    --pane: #06120e;
+  }
+  .ly-run.live .l2 .dt {
+    --pane: var(--mg);
+  }
+  .ly-run.live .l3 .dt {
+    --pane: var(--mist);
+  }
+  .ly-run.live .ln {
+    margin: 0;
+    max-width: 26ch;
+    font: 500 26px/1.22 var(--sans);
+    letter-spacing: -0.02em;
+    color: var(--fo);
+  }
+  .ly-run.live .l1 .ln {
+    color: #fff;
+  }
+  .ly-run.live .ck {
+    gap: 16px;
+    padding: 0;
+  }
+  .ly-run.live .ch {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 28px;
+    padding: 22px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(11, 61, 46, 0.14);
+  }
+  .ly-run.live .l1 .ch {
+    border-top-color: rgba(255, 255, 255, 0.12);
+  }
+  .ly-run.live .cw {
+    margin-top: 0;
+  }
+  .ly-run.live .wc b {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  /* a layer not yet laid is lifted away; once laid it drops into place, and the one under it gives a touch */
+  .ly-run.live .l1 {
+    --lag: var(--g1, 0s);
+  }
+  .ly-run.live .l2 {
+    --lag: var(--g2, 0s);
+  }
+  .ly-run.live .l3 {
+    --lag: var(--g3, 0s);
+  }
+  .ly-run.live .ly-l .sl {
+    opacity: 0;
+    transform: translateY(-220px);
+    transition:
+      transform 0.5s cubic-bezier(0.5, 0, 0.75, 0) var(--lag),
+      opacity 0.25s ease calc(var(--lag) + 0.25s);
+  }
+  .ly-run.live .ly-l.laid .sl {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: ly-land 0.85s var(--lag) backwards;
+  }
+  .ly-run.live .ly-ls:has(.l2.laid) .l1.laid .sl {
+    animation:
+      ly-land 0.85s var(--lag) backwards,
+      ly-press 0.5s ease-out calc(var(--g2, 0s) + 0.44s);
+  }
+  .ly-run.live .ly-ls:has(.l3.laid) .l2.laid .sl {
+    animation:
+      ly-land 0.85s var(--lag) backwards,
+      ly-press 0.5s ease-out calc(var(--g3, 0s) + 0.44s);
+  }
+  .ly-run.live .ly-ls:has(.l3.laid) .l1.laid .sl {
+    animation:
+      ly-land 0.85s var(--lag) backwards,
+      ly-press 0.5s ease-out calc(var(--g2, 0s) + 0.44s),
+      ly-press-low 0.5s ease-out calc(var(--g3, 0s) + 0.46s);
+  }
+  .ly-run.live .on.laid .sl::after {
+    animation: ly-reach 0.6s var(--ease) calc(var(--lag) + 0.55s) backwards;
+  }
+  /* the details: the checks tick in one by one, then what it changes and the tools it is checked with */
+  .ly-run.live .on .ck li {
+    animation: ly-rise 0.55s var(--ease) calc(0.3s + var(--i, 0) * 0.12s) backwards;
+  }
+  .ly-run.live .on .ck svg {
+    animation: ly-tick 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.42s + var(--i, 0) * 0.12s) backwards;
+  }
+  .ly-run.live .on .ch {
+    animation: ly-rise 0.55s var(--ease) 0.7s backwards;
+  }
+  .ly-run.live .on .cw li {
+    animation: ly-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.85s + var(--i, 0) * 0.08s) backwards;
+  }
+}
+@keyframes ly-land {
+  0% {
+    opacity: 0;
+    transform: translateY(-220px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  20% {
+    opacity: 1;
+  }
+  52% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  64% {
+    transform: translateY(2px) scaleY(0.965);
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    transform: translateY(-1px) scaleY(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ly-press {
+  35% {
+    transform: translateY(3px);
+  }
+}
+@keyframes ly-press-low {
+  35% {
+    transform: translateY(1.5px);
+  }
+}
+@keyframes ly-reach {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes ly-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes ly-tick {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes ly-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
