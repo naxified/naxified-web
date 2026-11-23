@@ -44,8 +44,7 @@ export function SeoLayers() {
         <div className="ly-tabs" role="group" aria-label="Layers">
           {SEO_LAYERS.map((layer, index) => (
             <button key={layer.number} type="button" data-l={index} aria-pressed={index === 0} aria-controls={id(layer.number)}>
-              <span>{layer.number}</span>
-              {layer.title}
+              <span>{layer.number}</span> {layer.title}
               <i aria-hidden="true" />
             </button>
           ))}

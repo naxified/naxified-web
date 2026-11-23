@@ -289,6 +289,94 @@ test.describe("Service pages", () => {
     await context.close();
   });
 
+  test("lays the SEO layers from the base up as the page scrolls, then lights the two results", async ({ page }) => {
+    await page.goto("/services/seo");
+    const run = page.locator(".ly-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    const stage = page.locator(".ly-run .ly");
+    const { top, height } = await run.evaluate((el) => ({ top: el.getBoundingClientRect().top + window.scrollY, height: el.getBoundingClientRect().height }));
+    const { stickyTop, pinHeight } = await stage.evaluate((el) => ({
+      stickyTop: parseFloat(getComputedStyle(el).top),
+      pinHeight: el.getBoundingClientRect().height,
+    }));
+    const laid = () =>
+      page.locator(".ly-l.laid").evaluateAll((layers) =>
+        layers
+          .map((layer) => (layer as HTMLElement).dataset.l)
+          .sort()
+          .join(","),
+      );
+    const open = () => page.locator('.ly-tabs button[aria-pressed="true"]').getAttribute("data-l");
+    // nothing laid yet over the empty plot
+    expect(await laid()).toBe("");
+    for (const [share, layers, tab, built] of [
+      [0.2, "0", "0", false],
+      [0.45, "0,1", "1", false],
+      [0.95, "0,1,2", "2", true],
+    ] as const) {
+      await page.evaluate((y) => window.scrollTo(0, y), top - stickyTop + (height - pinHeight) * share);
+      await expect.poll(laid).toBe(layers);
+      await expect.poll(open).toBe(tab);
+      if (built) await expect(run).toHaveClass(/\bbuilt\b/);
+      else await expect(run).not.toHaveClass(/\bbuilt\b/);
+    }
+    // pinned: the stack stays on screen while it is built, the open layer's details beside it
+    const pinTop = await stage.evaluate((el) => el.getBoundingClientRect().top);
+    expect(pinTop).toBeGreaterThan(0);
+    expect(pinTop).toBeLessThan(400);
+    await expect(page.locator(".ly-l.on .dt")).toBeVisible();
+    await expect(page.locator(".ly-l.on h3")).toHaveText("Authority And Local");
+    // the two results settle fully lit
+    await expect
+      .poll(
+        () =>
+          page
+            .locator(".ly-oc li")
+            .last()
+            .evaluate((li) => getComputedStyle(li).opacity),
+        { timeout: 6000 },
+      )
+      .toBe("1");
+  });
+
+  test("jumps to a SEO layer from its tab", async ({ page }) => {
+    await page.goto("/services/seo");
+    const run = page.locator(".ly-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    await run.scrollIntoViewIfNeeded();
+    const laid = page.locator(".ly-l.laid");
+    await page.getByRole("button", { name: "03 Authority And Local" }).click();
+    await expect(laid).toHaveCount(3);
+    await expect(page.getByRole("button", { name: "03 Authority And Local" })).toHaveAttribute("aria-pressed", "true");
+    await expect(run).toHaveClass(/\bbuilt\b/);
+    await page.getByRole("button", { name: "01 Technical" }).click();
+    await expect(laid).toHaveCount(1);
+    await expect(page.getByRole("button", { name: "01 Technical" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".ly-l.on h3")).toHaveText("Technical");
+    await expect(run).not.toHaveClass(/\bbuilt\b/);
+  });
+
+  test("stands the three SEO layers complete without motion, the base at the bottom", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/services/seo");
+    const run = page.locator(".ly-run");
+    await run.scrollIntoViewIfNeeded();
+    await expect(run).not.toHaveClass(/\blive\b/);
+    await expect(page.locator(".ly-tabs")).toBeHidden();
+    const layers = page.locator(".ly-l");
+    await expect(layers.locator("h3")).toHaveText(["Authority And Local", "Content", "Technical"]);
+    for (const part of [".ly-l .ck li", ".ly-l .wc", ".ly-l .cw li", ".ly-oc li"]) {
+      for (const el of await page.locator(part).all()) await expect(el).toBeVisible();
+    }
+    expect(await layers.first().evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+    // stacked from the top layer down to the base
+    const tops = await layers.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+    expect(tops[0]).toBeLessThan(tops[1]!);
+    expect(tops[1]).toBeLessThan(tops[2]!);
+    await context.close();
+  });
+
   test("answers the AI Automation questions one at a time, from the footer's link", async ({ page }) => {
     await page.goto("/services");
     await page.locator("footer").getByRole("link", { name: "AI Automation" }).click();
