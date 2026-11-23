@@ -4,6 +4,7 @@ import { SEO_PLANS, type SeoPlan } from "@/content/services/seoPlans";
 import { ROUTES } from "@/lib/routes";
 import { PLAN_LOGOS } from "./logos";
 import { PlanPicker } from "./PlanPicker";
+import { SearchMock } from "./SearchMock";
 
 function Check() {
   return (
@@ -32,12 +33,18 @@ function PlanTab({ plan }: { plan: SeoPlan }) {
   );
 }
 
+// The example beside each plan: a search, an AI answer, or both with what one plan covers.
+function PlanStage({ plan }: { plan: SeoPlan }) {
+  return plan.id === "seo" ? <SearchMock /> : null;
+}
+
 // The chosen plan: its example on the left, what it is, who it is for and where it starts on the right.
 function PlanPanel({ plan }: { plan: SeoPlan }) {
   return (
     <div className={`sp-card sp-${plan.id}`}>
       <div className="sp-stage" aria-hidden="true">
         <span className="sp-ex">Example</span>
+        <PlanStage plan={plan} />
       </div>
       <div className="sp-info">
         <small className="sp-k">{plan.label}</small>
