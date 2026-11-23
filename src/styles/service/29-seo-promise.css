@@ -1,16 +1,20 @@
 /* ---------- SEO & AEO, "What We Promise, And What Nobody Can." (asked by the client) ----------
-   A contract being written. When the promise card's list scrolls into view (RevealOnView marks the section .js and
-   the list .in), the card writes its six promises one by one: the row's divider draws, its tick is written and its
-   line is inked in from left to right. Then the card is signed at its foot (the signature line draws, "Naxified" is
-   written stroke by stroke, the date is inked in), and the "In Writing" seal comes down on it like a stamp, its ink
-   spreading, and keeps turning its ring slowly. When each part starts
-   comes from promiseTimeline (src/lib/promiseTimeline.ts), written on each row as --t. Only opacity, position, scale,
+   A contract being signed beside empty promises being crossed out. When a card's list scrolls into view
+   (RevealOnView marks the section .js and the list .in), the promise card writes its six promises one by one: the
+   row's divider draws, its tick is written and its line is inked in from left to right. Then the card is signed at
+   its foot (the signature line draws, "Naxified" is written stroke by stroke, the date is inked in), and the "In
+   Writing" seal comes down on it like a stamp, its ink spreading, and keeps turning its ring slowly. The other card
+   makes each claim look like a promise first, ticked, then a pen strikes it through, the tick turns into a cross and
+   the truth comes up under it, one claim after another, answering the promises beside it. When each part starts comes
+   from promiseTimeline (src/lib/promiseTimeline.ts), written on each row as --t. Only opacity, position, scale,
    rotation, clipping and stroke drawing move, and every animation keeps only its starting point, so the section ends
    exactly as the canvas draws it, plus the signature field. Without JavaScript, or with reduced motion, it stands. */
 
 /* ---------- At rest ----------
-   Two things are drawn another way, so they can be drawn in, and look the same: the row dividers are a 1px line of
-   their own instead of the border, and the tick is a stroke. */
+   Three things are drawn another way, so they can be drawn in, and look the same: the row dividers are a 1px line of
+   their own instead of the border; the strike through each claim is a line behind the text, as thick as the browser
+   draws the canvas's 1.5px line-through and at the font's own line-through height (it runs on across a claim's lines,
+   as a pen would); and the tick is a stroke. */
 .s6-pm li {
   position: relative;
   border-top-color: transparent;
@@ -24,6 +28,17 @@
   height: 1px;
   background: rgba(11, 61, 46, 0.12);
   transform-origin: 0 50%;
+}
+.s6-pm s {
+  text-decoration: none;
+  background: linear-gradient(rgba(11, 61, 46, 0.5), rgba(11, 61, 46, 0.5)) 0 0.606em / 100% 2px no-repeat;
+}
+/* high contrast drops backgrounds: the strike goes back to the text's own */
+@media (forced-colors: active) {
+  .s6-pm s {
+    text-decoration: line-through;
+    background: none;
+  }
 }
 
 /* Each promise's words sit in an inline box of their own, so the ink can run along its lines (not the truth line
@@ -49,6 +64,19 @@
 .s6-pm .sl .ink {
   border-radius: 50%;
   box-shadow: 0 0 0 2px currentColor;
+  opacity: 0;
+}
+
+/* The tick each claim wears while it still looks like a promise: gone at rest. */
+.s6-pm .no i {
+  position: relative;
+}
+.s6-pm i .was {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
   opacity: 0;
 }
 
@@ -113,7 +141,7 @@
 /* ---------- The animation ---------- */
 @media (prefers-reduced-motion: no-preference) {
   /* waiting to be seen */
-  .js .s6-pm .ys ul:not(.in) > li,
+  .js .s6-pm ul:not(.in) > li,
   .js .s6-pm .ys:not(:has(> ul.in)) :is(.sl, .sg) {
     opacity: 0;
   }
@@ -159,6 +187,34 @@
   .js .s6-pm .ys:has(> ul.in) .sl .rg {
     will-change: transform;
     animation: s6p-turn 48s linear calc(var(--seal) * 1s + 0.6s) infinite;
+  }
+
+  /* -- what nobody can promise: each claim looks like a promise, then is struck out, one by one -- */
+  .s6-pm .no {
+    --lead: 0.9s;
+  }
+  .js .s6-pm .no ul.in > li::before {
+    animation-delay: calc(var(--lead) + var(--t) * 1s);
+  }
+  .js .s6-pm .no ul.in i {
+    animation: s6p-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--lead) + var(--t) * 1s + 0.05s) backwards;
+  }
+  .js .s6-pm .no ul.in i .was {
+    animation: s6p-was 0.3s ease-in calc(var(--lead) + var(--t) * 1s + 0.85s) backwards;
+  }
+  .js .s6-pm .no ul.in i > svg {
+    animation: s6p-cross 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--lead) + var(--t) * 1s + 0.92s) backwards;
+  }
+  .js .s6-pm .no ul.in b {
+    animation:
+      s6p-claim 0.45s var(--ease) calc(var(--lead) + var(--t) * 1s) backwards,
+      s6p-nope 0.4s ease-in-out calc(var(--lead) + var(--t) * 1s + 0.9s);
+  }
+  .js .s6-pm .no ul.in s {
+    animation: s6p-strike 0.42s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--lead) + var(--t) * 1s + 0.48s) backwards;
+  }
+  .js .s6-pm .no ul.in li span:not(.was) {
+    animation: s6p-up 0.5s var(--ease) calc(var(--lead) + var(--t) * 1s + 0.95s) backwards;
   }
 }
 
@@ -239,5 +295,44 @@
 @keyframes s6p-turn {
   to {
     transform: rotate(360deg);
+  }
+}
+@keyframes s6p-claim {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes s6p-strike {
+  from {
+    background-size: 0% 2px;
+  }
+}
+/* the tick a claim wore is shaken off, the cross takes its place, and the claim shakes its head once */
+@keyframes s6p-was {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.2);
+  }
+}
+@keyframes s6p-cross {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.2);
+  }
+}
+@keyframes s6p-nope {
+  20% {
+    transform: translateX(-3px);
+  }
+  45% {
+    transform: translateX(3px);
+  }
+  70% {
+    transform: translateX(-1.5px);
   }
 }

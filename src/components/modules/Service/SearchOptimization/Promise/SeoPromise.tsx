@@ -16,12 +16,13 @@ function Tick() {
   );
 }
 
-// SEO & AEO, "What We Promise, And What Nobody Can." The canvas's two cards: what the studio promises, under its "In
-// Writing" seal, and the claims nobody honest can promise, struck through, each with the truth under it. The promise
-// card plays once its list scrolls into view (asked by the client; RevealOnView marks the list "in"): it is written
-// like a contract, each promise in turn, its divider drawn, its tick written and its line inked left to right; then
-// the card is signed at its foot and the "In Writing" seal comes down on it, its ring turning slowly afterwards. Each part's moment comes from promiseTimeline, written as --t. Without JavaScript, or
-// with reduced motion, the cards stand as drawn.
+// SEO & AEO, "What We Promise, And What Nobody Can." The canvas's two cards, played once they scroll into view (asked
+// by the client; RevealOnView marks each list "in"). The promise card is written like a contract: each promise in
+// turn, its divider drawn, its tick written and its line inked left to right; then the card is signed at its foot
+// and the "In Writing" seal comes down on it, its ring turning slowly afterwards. The other card makes each claim
+// look like a promise, ticked, then strikes it through, turns the tick into a cross and brings up the truth under
+// it. Each part's moment comes from promiseTimeline, written as --t. Without JavaScript, or with reduced motion,
+// the cards stand as drawn.
 export function SeoPromise() {
   return (
     <section className="n-sec mi sx6" aria-label="Straight answers">
@@ -44,7 +45,7 @@ export function SeoPromise() {
             <p className="n-lead">SEO and AI search attract big promises. Here is what you can hold us to, and what no honest agency should guarantee.</p>
           </div>
         </div>
-        <RevealOnView items=".s6-pm .ys ul" margin="-30%" />
+        <RevealOnView items=".s6-pm ul" margin="-30%" />
         <div className="s6-pm">
           <article className="ys n-r" style={{ "--seal": TIMELINE.seal } as CSSProperties}>
             <span className="sl" aria-hidden="true">
@@ -100,9 +101,12 @@ export function SeoPromise() {
               <h3>What We Will Not Promise.</h3>
             </div>
             <ul>
-              {SEO_NON_PROMISES.map(({ claim, truth }) => (
-                <li key={claim}>
+              {SEO_NON_PROMISES.map(({ claim, truth }, index) => (
+                <li key={claim} style={at(TIMELINE.claims[index])}>
                   <i aria-hidden="true">
+                    <span className="was">
+                      <Tick />
+                    </span>
                     <svg aria-hidden="true">
                       <use href="#i-x" />
                     </svg>
