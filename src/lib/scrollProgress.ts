@@ -239,3 +239,9 @@ export function tabProgress(progress: number, count: number): number {
   const index = bookPage(progress, count);
   return index === count - 1 && progress >= 1 ? 1 : clamp(clamp(progress) * count - index);
 }
+
+// E-commerce store build: when the k-th of `count` test-order checks is ticked, as a share of the pinned scroll. The
+// checks run through the Build stage (from `from` to `to` of the whole scroll), one after another.
+export function checkAt(index: number, count: number, from: number, to: number): number {
+  return from + ((to - from) * (index + 1)) / Math.max(1, count + 1);
+}
