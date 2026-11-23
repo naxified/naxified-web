@@ -670,7 +670,7 @@ export function SearchOptimizationSections() {
                 </h2>
               </div>
               <div className="rt">
-                <p className="n-lead">SEO is steady work, not a one-time fix. The first two steps set the base. The last two repeat every month.</p>
+                <p className="n-lead">SEO and AEO are steady work, not a one-time fix. The first two steps set the base. The last two repeat every month.</p>
               </div>
             </div>
             <div className="s6-sc">
@@ -678,7 +678,7 @@ export function SearchOptimizationSections() {
                 <li className="c1 n-r" style={{ "--d": "0" } as CSSProperties}>
                   <div className="tx">
                     <h3>Audit</h3>
-                    <p>We review your site, your content and your competitors, then give you a priority list.</p>
+                    <p>We review your site, your rankings and what AI tools say about you today, then give you a priority list.</p>
                     <div className="us">
                       <small>Checked With</small>
                       <span>
@@ -686,10 +686,13 @@ export function SearchOptimizationSections() {
                           <Image src={toolsGooglesearchconsole} alt="" />
                         </i>
                         <i>
-                          <Image src={toolsPagespeed} alt="" />
+                          <Image src={toolsSemrush} alt="" />
                         </i>
                         <i>
-                          <Image src={toolsSemrush} alt="" />
+                          <Image src={toolsOpenai} alt="" />
+                        </i>
+                        <i>
+                          <Image src={toolsClaude} alt="" />
                         </i>
                       </span>
                     </div>
@@ -736,7 +739,7 @@ export function SearchOptimizationSections() {
                 <li className="c3 n-r" style={{ "--d": "2" } as CSSProperties}>
                   <div className="tx">
                     <h3>Build</h3>
-                    <p>New pages, local work and trusted mentions, added every month.</p>
+                    <p>New pages, answers, profiles and trusted mentions, added every month.</p>
                     <div className="us">
                       <small>Published To</small>
                       <span>
@@ -765,7 +768,7 @@ export function SearchOptimizationSections() {
                 <li className="c4 n-r" style={{ "--d": "3" } as CSSProperties}>
                   <div className="tx">
                     <h3>Report</h3>
-                    <p>What moved, what we did and what comes next, in plain English.</p>
+                    <p>What moved on Google, what AI tools now say and what comes next, in plain English.</p>
                     <div className="us">
                       <small>Data From</small>
                       <span>
@@ -776,7 +779,10 @@ export function SearchOptimizationSections() {
                           <Image src={toolsGanalytics} alt="" />
                         </i>
                         <i>
-                          <Image src={toolsGbp} alt="" />
+                          <Image src={toolsOpenai} alt="" />
+                        </i>
+                        <i>
+                          <Image src={toolsClaude} alt="" />
                         </i>
                       </span>
                     </div>
