@@ -32,3 +32,5 @@
 @import "./26-seo-layers.css";
 /* SEO & AEO's monthly report animation: last, as it builds on the shared rules and the page's own. */
 @import "./28-seo-report.css";
+/* SEO & AEO's plan picker ("SEO, AEO Or Both"). */
+@import "./25-seo-plans.css";
