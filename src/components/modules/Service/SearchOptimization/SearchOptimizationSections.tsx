@@ -138,6 +138,7 @@ export function SearchOptimizationSections() {
                 </p>
               </div>
             </div>
+            <RevealOnView items=".s6-wf article" margin="-12%" />
             <div className="s6-wf">
               <article className="gs n-r" style={{ "--d": "0" } as CSSProperties}>
                 <div className="tp">

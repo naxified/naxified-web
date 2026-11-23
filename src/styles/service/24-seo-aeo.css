@@ -105,3 +105,41 @@
     transform: scale(0);
   }
 }
+
+/* ---------- "Found On Google, And In AI Answers": each place lights up as it is seen (asked by the client) ----------
+   As each card scrolls into view (RevealOnView gives it .in): its logo pops in and its checks tick one by one. On
+   AI Assistants the four logos fan out of one stack, ChatGPT first, since one answer can come from any of them. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .s6-wf article:not(.in) :is(.lo, li svg) {
+    opacity: 0;
+  }
+  .js .s6-wf article.in .lo {
+    animation: s6-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.15s + var(--i, 0) * 0.08s) backwards;
+  }
+  .js .s6-wf .ai.in .lo {
+    animation: s6-fan 0.8s cubic-bezier(0.3, 1.3, 0.5, 1) calc(0.2s + var(--i, 0) * 0.06s) backwards;
+  }
+  .js .s6-wf .ai.in .lo:first-child {
+    animation-name: s6-pop;
+  }
+  .js .s6-wf article.in li svg {
+    animation: s6-tick 0.4s ease-out calc(0.5s + var(--i, 0) * 0.12s) backwards;
+  }
+}
+.s6-wf .lo:nth-child(2),
+.s6-wf li:nth-child(2) {
+  --i: 1;
+}
+.s6-wf .lo:nth-child(3),
+.s6-wf li:nth-child(3) {
+  --i: 2;
+}
+.s6-wf .lo:nth-child(4) {
+  --i: 3;
+}
+/* from behind the first logo: each sits 42px (52px less the 10px overlap) further along */
+@keyframes s6-fan {
+  from {
+    transform: translateX(calc(var(--i, 0) * -42px));
+  }
+}
