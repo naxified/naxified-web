@@ -10,7 +10,7 @@ import toolsPerplexity from "@/assets/tools/perplexity.svg";
 import toolsSemrush from "@/assets/tools/semrush.svg";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { REPORT_QUESTIONS, REPORT_TOOLS, type ReportTool } from "@/content/services/seoReport";
-import { reportSchedule } from "@/lib/reportFlow";
+import { REPORT_TIMING, reportSchedule, type ReportRow } from "@/lib/reportFlow";
 import { ReportWires } from "./ReportWires";
 
 const LOGOS: Record<ReportTool["tool"], StaticImageData[]> = {
@@ -27,10 +27,24 @@ const seconds = (value: number) => `${value}s`;
 // when each part plays, once the report comes into view
 const PLAN = reportSchedule(REPORT_QUESTIONS, REPORT_TOOLS.length);
 
+// a question's times: its head prints (--rh), its raw figure lands (--rc) and takes the rest of its data (--rb), and
+// its answer writes (--rx)
+function rowTimes(row: ReportRow | undefined): CSSProperties | undefined {
+  if (!row) return undefined;
+  return {
+    "--rh": seconds(row.head),
+    "--rx": seconds(row.write),
+    ...(row.chip === null ? {} : { "--rc": seconds(row.chip) }),
+    ...(row.bump === null ? {} : { "--rb": seconds(row.bump) }),
+  } as CSSProperties;
+}
+
 // SEO & AEO, "One Report A Month, In Plain English.": on the left the tools the numbers come from, on the right the
 // report, a sheet of paper with a folded corner that answers six questions. Once the paper is in view (ReportWires),
-// the tools light up one after another as each sends its data to the report. The times come from PLAN, written on
-// each part as --r* custom properties for 28-seo-report.css.
+// the report's icon prints and its six questions print in turn, then the tools light up one after another and each
+// sends its data along a wire to the questions it answers, where it lands as a raw figure (an example, shown only
+// while it plays) that gives way to the answer. The times come from PLAN, written on each part as --r* custom
+// properties for 28-seo-report.css.
 export function MonthlyReport() {
   return (
     <section className="n-sec wh sx6" aria-label="Reporting">
@@ -55,7 +69,7 @@ export function MonthlyReport() {
         </div>
         <RevealOnView items=".s6-rp .tl li" margin="-6%" />
         <div className="s6-rp">
-          <ReportWires />
+          <ReportWires traces={PLAN.traces} travel={REPORT_TIMING.travel} />
           <article className="tl n-r">
             <small>Measured With</small>
             <h3>Real Data, Not Guesses.</h3>
@@ -90,10 +104,15 @@ export function MonthlyReport() {
             </div>
             <ol>
               {REPORT_QUESTIONS.map((row, index) => (
-                <li key={row.question}>
+                <li key={row.question} style={rowTimes(PLAN.rows[index])}>
                   <em>{number(index)}</em>
                   <b>{row.question}</b>
                   <span>{row.answer}</span>
+                  {row.raw && (
+                    <i className="rw" aria-hidden="true">
+                      {row.raw}
+                    </i>
+                  )}
                 </li>
               ))}
             </ol>
