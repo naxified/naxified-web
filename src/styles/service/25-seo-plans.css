@@ -1009,6 +1009,366 @@
   color: var(--glow);
 }
 
+/* ---------- the play ----------
+   PlanPicker marks the picker "live" (JavaScript, motion allowed) and "run" while it is on screen. The chosen plan's
+   example then plays: SEO, the query types itself, the map pack comes in with the example business third, it
+   climbs to first and its result rises under the map; AEO, the question types itself, the assistant thinks, the
+   answer streams in word by word, its name marked, then the right details and the four AI tools tick; SEO & AEO,
+   the two slide in from either side and play in short, then what one plan covers ticks on. Meanwhile the line
+   under the tab fills, and the next plan follows. Every animation keeps only its starting point, so each example
+   ends exactly as drawn above, which is what reduced motion, and no JavaScript, show. */
+@media (prefers-reduced-motion: no-preference) {
+  .sp-pn {
+    transition:
+      opacity 0.45s ease,
+      translate 0.6s var(--ease),
+      visibility 0s linear 0.45s;
+  }
+  .sp-pn.on {
+    transition-delay: 0s;
+  }
+  .sp-pn:not(.on) {
+    translate: 0 12px;
+  }
+
+  /* the line under the playing tab: one plan's turn (PlanPicker moves on when it is full) */
+  .sp.live:not([data-picked]) .sp-tab.on::before,
+  .sp.live:not([data-picked]) .sp-tab.on .sp-bar {
+    opacity: 1;
+  }
+  .sp.live:not([data-picked]) .sp-tab.on .sp-bar {
+    animation: sp-fill var(--turn, 8s) linear both;
+  }
+  .sp-tab[aria-controls="sp-pn-aeo"] {
+    --turn: 9.5s;
+  }
+  /* it waits while off screen, while the pointer is on the tabs and while focus is inside */
+  .sp:not(.run) .sp-bar,
+  .sp-tabs:hover .sp-bar,
+  .sp:focus-within .sp-bar,
+  .sp.live:not(.run) .sp-pn.on *,
+  .sp.live:not(.run) .sp-pn.on ::before,
+  .sp.live:not(.run) .sp-pn.on ::after {
+    animation-play-state: paused !important;
+  }
+
+  .sp.live .sp-pn.on .sp-ex {
+    animation: sp-fade 0.5s ease 0.15s backwards;
+  }
+  .sp.live .sp-pn.on .sp-info > * {
+    animation: sp-fade 0.6s var(--ease) calc(0.05s + var(--k, 0) * 0.06s) backwards;
+  }
+
+  /* SEO */
+  .sp.live .sp-pn.on .sm {
+    animation: sp-rise 0.7s var(--ease) backwards;
+  }
+  .sp.live .sp-pn.on .sm-bar .ty i {
+    animation: sp-type 1.1s steps(26, end) 0.55s backwards;
+  }
+  .sp.live .sp-pn.on .sm::after {
+    animation: sp-load 2s ease 0s;
+  }
+  .sp.live .sp-pn.on .sm-pack {
+    animation: sp-fade 0.6s ease 1.75s backwards;
+  }
+  .sp.live .sp-pn.on .sm-map .pin {
+    animation: sp-drop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) calc(1.95s + var(--i, 0) * 0.1s) backwards;
+  }
+  .sp.live .sp-pn.on .sm-map .pin.me {
+    animation:
+      sp-drop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) 1.95s backwards,
+      sp-bump 0.5s ease 3.5s;
+  }
+  .sp.live .sp-pn.on .sm-map .pin.me::after {
+    animation: sp-ring 1.1s ease-out 3.5s 2;
+  }
+  .sp.live .sp-pn.on .sm-list .me {
+    animation: sp-climb 0.9s var(--ease) 2.85s backwards;
+  }
+  .sp.live .sp-pn.on .sm-list .ot {
+    animation: sp-sink 0.9s var(--ease) 2.85s backwards;
+  }
+  .sp.live .sp-pn.on .sm-list .up {
+    animation: sp-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 3.7s backwards;
+  }
+  .sp.live .sp-pn.on .sm-org {
+    animation: sp-rise 0.7s var(--ease) 3.95s backwards;
+  }
+
+  /* AEO */
+  .sp.live .sp-pn.on .am {
+    animation: sp-rise 0.7s var(--ease) backwards;
+  }
+  .sp.live .sp-pn.on .am-chk .lo {
+    animation: sp-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.3s + var(--i, 0) * 0.08s) backwards;
+  }
+  .sp.live .sp-pn.on .am-chk small {
+    animation: sp-fade 0.5s ease 5.45s backwards;
+  }
+  .sp.live .sp-pn.on .am-chk .lo svg {
+    animation: sp-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(5.6s + var(--i, 0) * 0.15s) backwards;
+  }
+  .sp.live .sp-pn.on .am-in {
+    animation: sp-fade 0.5s ease 0.35s backwards;
+  }
+  /* the question types itself into the box (its placeholder away meanwhile), then it is sent */
+  .sp.live .sp-pn.on .am-in .ty {
+    animation: sp-show 1.5s linear 0.65s;
+  }
+  .sp.live .sp-pn.on .am-in .ty i {
+    animation: sp-type 1.3s steps(40, end) 0.7s backwards;
+  }
+  .sp.live .sp-pn.on .am-in .ph {
+    animation: sp-hide 1.5s linear 0.65s;
+  }
+  .sp.live .sp-pn.on .am-in .sd {
+    animation: sp-bump 0.4s ease 2.05s;
+  }
+  .sp.live .sp-pn.on .am-hi {
+    animation: sp-load 2.3s ease;
+  }
+  .sp.live .sp-pn.on .am-q {
+    animation: sp-rise 0.55s var(--ease) 2.15s backwards;
+  }
+  .sp.live .sp-pn.on .am-a::before {
+    animation: sp-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 2.6s backwards;
+  }
+  .sp.live .sp-pn.on .am-dots {
+    animation: sp-show 0.95s linear 2.7s;
+  }
+  .sp.live .sp-pn.on .am-dots i {
+    animation: sp-bob 0.45s ease-in-out calc(2.7s + var(--i, 0) * 0.12s) 2;
+  }
+  .sp.live .sp-pn.on .am-txt > span {
+    animation: sp-word 0.5s ease calc(3.65s + var(--w) * 0.045s) backwards;
+  }
+  .sp.live .sp-pn.on .am-txt .nm {
+    animation: sp-mark 0.6s var(--ease) 4.1s backwards;
+  }
+  .sp.live .sp-pn.on .am-src {
+    animation: sp-rise 0.5s var(--ease) 4.85s backwards;
+  }
+  .sp.live .sp-pn.on .am-facts li {
+    animation: sp-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(5.05s + var(--i, 0) * 0.12s) backwards;
+  }
+  .sp.live .sp-pn.on .am-facts svg {
+    animation: sp-tick 0.35s ease-out calc(5.2s + var(--i, 0) * 0.12s) backwards;
+  }
+
+  /* SEO & AEO: the two, in short, then what one plan covers */
+  .sp.live .sp-pn.on .sp-two .sm {
+    animation: sp-from-l 0.8s var(--ease) backwards;
+  }
+  .sp.live .sp-pn.on .sp-two .am {
+    animation: sp-from-r 0.8s var(--ease) 0.15s backwards;
+  }
+  .sp.live .sp-pn.on .sp-two .sm-bar .ty i {
+    animation-duration: 0.9s;
+    animation-delay: 0.55s;
+  }
+  .sp.live .sp-pn.on .sp-two .sm::after {
+    animation-duration: 1.6s;
+  }
+  .sp.live .sp-pn.on .sp-two .sm-pack {
+    animation-delay: 1.35s;
+  }
+  .sp.live .sp-pn.on .sp-two .sm-map .pin {
+    animation-delay: calc(1.5s + var(--i, 0) * 0.1s);
+  }
+  .sp.live .sp-pn.on .sp-two .sm-map .pin.me {
+    animation-delay: 1.5s, 2.75s;
+  }
+  .sp.live .sp-pn.on .sp-two .sm-map .pin.me::after {
+    animation-delay: 2.75s;
+  }
+  .sp.live .sp-pn.on .sp-two .sm-list :is(.me, .ot) {
+    animation-delay: 2.1s;
+  }
+  .sp.live .sp-pn.on .sp-two .sm-list .up {
+    animation-delay: 2.95s;
+  }
+  .sp.live .sp-pn.on .sp-two .am-chk .lo {
+    animation-delay: calc(0.45s + var(--i, 0) * 0.08s);
+  }
+  .sp.live .sp-pn.on .sp-two .am-q {
+    animation-delay: 0.85s;
+  }
+  .sp.live .sp-pn.on .sp-two .am-dots {
+    animation-duration: 0.8s;
+    animation-delay: 1.5s;
+  }
+  .sp.live .sp-pn.on .sp-two .am-dots i {
+    animation-delay: calc(1.5s + var(--i, 0) * 0.12s);
+  }
+  .sp.live .sp-pn.on .sp-two .am-txt > span {
+    animation-delay: calc(2.35s + var(--w) * 0.035s);
+  }
+  .sp.live .sp-pn.on .sp-two .am-txt .nm {
+    animation-delay: 2.75s;
+  }
+  .sp.live .sp-pn.on .sp-covers {
+    animation: sp-rise 0.6s var(--ease) 3.85s backwards;
+  }
+  .sp.live .sp-pn.on .sp-covers li {
+    animation: sp-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(4.1s + var(--i, 0) * 0.18s) backwards;
+  }
+  .sp.live .sp-pn.on .sp-covers li > svg {
+    animation: sp-tick 0.35s ease-out calc(4.3s + var(--i, 0) * 0.18s) backwards;
+  }
+}
+.sp-info > :nth-child(2) {
+  --k: 1;
+}
+.sp-info > :nth-child(3),
+.sp-info > :nth-child(4) {
+  --k: 2;
+}
+.sp-info > :nth-child(5) {
+  --k: 3;
+}
+.sp-info > :nth-child(6) {
+  --k: 4;
+}
+.sp-info > :nth-child(7) {
+  --k: 5;
+}
+.am-dots i:nth-child(2) {
+  --i: 1;
+}
+.am-dots i:nth-child(3) {
+  --i: 2;
+}
+@keyframes sp-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes sp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes sp-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes sp-type {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
+@keyframes sp-drop {
+  from {
+    opacity: 0;
+    translate: -50% -200%;
+  }
+}
+@keyframes sp-bump {
+  50% {
+    scale: 1.22;
+  }
+}
+@keyframes sp-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+@keyframes sp-climb {
+  from {
+    transform: translateY(calc(2 * (var(--rh) + 6px)));
+  }
+  50% {
+    transform: translateY(calc(var(--rh) + 6px)) scale(1.03);
+  }
+}
+@keyframes sp-sink {
+  from {
+    transform: translateY(calc(-1 * (var(--rh) + 6px)));
+  }
+}
+@keyframes sp-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes sp-tick {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes sp-show {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sp-load {
+  0%,
+  30%,
+  70% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sp-hide {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sp-bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes sp-word {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(5px);
+  }
+}
+@keyframes sp-mark {
+  from {
+    background-size: 0% 100%;
+  }
+}
+@keyframes sp-from-l {
+  from {
+    opacity: 0;
+    transform: translateX(-56px) rotate(-2deg);
+  }
+}
+@keyframes sp-from-r {
+  from {
+    opacity: 0;
+    transform: translateX(56px) rotate(2deg);
+  }
+}
+
 /* ---------- without JavaScript: every plan, one under the other, its example finished ---------- */
 @media (scripting: none) {
   .sp-tabs {
