@@ -5,7 +5,7 @@ import svcKdCards from "@/assets/services/pages/kd-cards.webp";
 import svcKdCup from "@/assets/services/pages/kd-cup.webp";
 import svcKdTote from "@/assets/services/pages/kd-tote.webp";
 import { ECOM_RECOVERY, ECOM_STAGES, ECOM_TEST_ORDER } from "@/content/services/ecomProcess";
-import { StoreScroll } from "./StoreScroll";
+import { StepStack } from "@/components/modules/Service/StepStack/StepStack";
 
 function Icon({ name }: { name: string }) {
   return (
@@ -143,57 +143,56 @@ function Picture({ index }: { index: number }) {
   );
 }
 
-// E-commerce, "Four Steps To Your First Order" (asked by the client, in place of the artboard's list beside the
-// checklist): a sideways journey. On a laptop the section pins and the scroll moves a track of four stages across: Plan
-// (the store plan you approve), Design (the store's pages), Build (test orders run on a phone until every step is
-// checked) and Launch (the store goes live and the first order arrives). A rail along the top fills as you go. Below
-// 1024px, without JavaScript and with reduced motion, the four stages stand one under another, each complete.
+// E-commerce, "Four Steps To Your First Order" (asked by the client, after Website Design's stacked steps but richer):
+// a stack of stage cards. On a laptop each card pins near the top and the next slides up over it; the one behind settles
+// back, dims and is marked Done (StepStack writes --cover). As a card reaches its place it is marked "in": its picture
+// builds itself (the plan you approve, the store's pages, test orders on a phone, the live store and its first order)
+// and its approval is stamped. A large outline number sits behind each card's words. Below 1024px, without JavaScript
+// and with reduced motion, the stages stand one under another, each complete.
 export function StoreFlow() {
   return (
-    <StoreScroll stages={ECOM_STAGES.length}>
-      <div className="sj-rail" aria-hidden="true">
+    <StepStack className="sk-stack">
+      <div className="cs">
         {ECOM_STAGES.map((stage, index) => (
-          <span key={stage.name} className={`stop t${index}`}>
-            <i>
-              <b>{String(index + 1).padStart(2, "0")}</b>
+          <article key={stage.name} className={`cd p${index}`} style={{ "--k": index } as CSSProperties}>
+            <span className="big" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="dn" aria-hidden="true">
               <Tick />
-            </i>
-            {stage.name}
-          </span>
+              Done
+            </span>
+            <div className="tx">
+              <small className="sn">
+                Step {String(index + 1).padStart(2, "0")} <i>/ 04</i>
+              </small>
+              <h3>{stage.name}</h3>
+              <p>{stage.text}</p>
+              <div className="pt">
+                {stage.parts.map((part) => (
+                  <span key={part}>{part}</span>
+                ))}
+              </div>
+              <div className="gt">
+                <span className="ic">
+                  <Tick />
+                </span>
+                <span>
+                  <small>{stage.gate}</small>
+                  <b>{stage.gateValue}</b>
+                </span>
+                <span className="stamp" aria-hidden="true">
+                  {index === ECOM_STAGES.length - 1 ? "Live" : "Approved"}
+                </span>
+              </div>
+            </div>
+            <div className="vz" aria-hidden="true">
+              <Picture index={index} />
+            </div>
+          </article>
         ))}
-        <span className="line">
-          <span />
-        </span>
       </div>
-      <div className="sj-view">
-        <ol className="sj-track">
-          {ECOM_STAGES.map((stage, index) => (
-            <li key={stage.name} className={`sj-p p${index}`}>
-              <div className="tx">
-                <small className="sn">Step {String(index + 1).padStart(2, "0")} of 04</small>
-                <h3>{stage.name}</h3>
-                <p>{stage.text}</p>
-                <div className="pt">
-                  {stage.parts.map((part) => (
-                    <span key={part}>{part}</span>
-                  ))}
-                </div>
-                <div className="gt">
-                  <Icon name="badge-check" />
-                  <span>
-                    <small>{stage.gate}</small>
-                    <b>{stage.gateValue}</b>
-                  </span>
-                </div>
-              </div>
-              <div className="vz" aria-hidden="true">
-                <Picture index={index} />
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <p className="sj-ft">The store goes live only when every test order goes through.</p>
-    </StoreScroll>
+      <p className="sk-ft">The store goes live only when every test order goes through.</p>
+    </StepStack>
   );
 }
