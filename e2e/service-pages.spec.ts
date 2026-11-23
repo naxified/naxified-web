@@ -62,34 +62,71 @@ test.describe("Service pages", () => {
     expect(faq.mainEntity[1].name).toBe("What is the difference between SEO and AEO?");
   });
 
-  test("plays the SEO plus AEO sum once it scrolls into view, ending as drawn", async ({ page }) => {
+  test("switches the SEO, AEO or both plans with its tabs and the arrow keys", async ({ page }) => {
     await page.goto("/services/seo");
-    const sum = page.locator(".s6-eq");
-    await expect(sum).not.toHaveClass(/\bin\b/);
-    await sum.scrollIntoViewIfNeeded();
-    await expect(sum).toHaveClass(/\bin\b/);
-    await expect(sum.locator(".op")).toHaveText(["+", "="]);
-    // the last step, the plan's three chips, settles fully drawn
-    const chips = sum.locator(".bt .cb li");
-    await expect(chips).toHaveText(["Google Search", "Google Maps", "AI Answers"]);
-    await expect.poll(() => chips.last().evaluate((li) => getComputedStyle(li).opacity), { timeout: 6000 }).toBe("1");
-    await expect
-      .poll(
-        () =>
-          sum
-            .locator(".bt .lo")
-            .last()
-            .evaluate((el) => getComputedStyle(el).transform),
-        { timeout: 6000 },
-      )
-      .toBe("none");
+    const picker = page.locator(".sp");
+    const tabs = picker.getByRole("tablist", { name: "SEO, AEO or both" }).getByRole("tab");
+    await expect(tabs).toHaveCount(3);
+    await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator(".sp-tabs .op")).toHaveText(["+", "="]);
+
+    await page.locator("#sp-tab-aeo").click();
+    await expect(page.locator("#sp-tab-aeo")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#sp-tab-seo")).toHaveAttribute("aria-selected", "false");
+    const aeo = page.locator("#sp-pn-aeo");
+    await expect(aeo).toBeVisible();
+    await expect(aeo.getByRole("heading", { level: 3 })).toHaveText("Named In AI Answers.");
+    await expect(aeo.getByRole("link", { name: /Ask For Your AI Visibility Check/ })).toHaveAttribute("href", "/contact");
+    await expect(page.locator("#sp-pn-seo")).toBeHidden();
+    // the visitor's pick stops the play
+    await expect(picker).toHaveAttribute("data-picked", "true");
+
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator("#sp-tab-both")).toBeFocused();
+    await expect(page.locator("#sp-pn-both")).toBeVisible();
+    await expect(page.locator("#sp-pn-both .sp-covers li")).toHaveText(["Google Search", "Google Maps", "AI Answers"]);
+    await page.keyboard.press("Home");
+    await expect(page.locator("#sp-tab-seo")).toBeFocused();
+    await expect(page.locator("#sp-pn-seo").getByRole("heading", { level: 3 })).toHaveText("Found On Google.");
+  });
+
+  test("plays the plans on their own while on screen, and waits off it", async ({ page }) => {
+    await page.goto("/services/seo");
+    const picker = page.locator(".sp");
+    await expect(picker).toHaveClass(/\blive\b/);
+    await expect(picker).not.toHaveClass(/\brun\b/);
+    await page.mouse.move(2, 2);
+    await picker.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(picker).toHaveClass(/\brun\b/);
+    // the example business climbs to first and is marked No. 1
+    const first = page.locator("#sp-pn-seo .sm-list .me");
+    await expect.poll(() => first.locator(".up").evaluate((el) => getComputedStyle(el).opacity), { timeout: 8000 }).toBe("1");
+    await expect.poll(() => first.evaluate((el) => getComputedStyle(el).transform), { timeout: 8000 }).toBe("none");
+    // when the line under SEO is full, AEO follows on its own, and its answer names the business
+    await expect(page.locator("#sp-tab-aeo")).toHaveAttribute("aria-selected", "true", { timeout: 12_000 });
+    await expect(page.locator("#sp-pn-aeo")).toBeVisible();
+    const name = page.locator("#sp-pn-aeo .am-txt .nm");
+    await expect.poll(() => name.evaluate((el) => getComputedStyle(el.parentElement!).opacity), { timeout: 8000 }).toBe("1");
+    await expect(page.locator("#sp-pn-aeo .am-txt")).toContainText("Kordal Plumbing.");
+    // off screen it waits
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(picker).not.toHaveClass(/\brun\b/);
+  });
+
+  test("shows every plan without JavaScript", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto("/services/seo");
+    await expect(page.locator(".sp-tabs")).toBeHidden();
+    for (const id of ["seo", "aeo", "both"]) await expect(page.locator(`#sp-pn-${id}`)).toBeVisible();
+    await context.close();
   });
 
   test("shows the SEO & AEO page whole without motion", async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.goto("/services/seo");
-    for (const part of [".s6-eq .op", ".s6-eq .bt .cb li", ".s6-wf .ai .lo", ".s6-pm .sl", ".s6-rp .q4 img"]) {
+    for (const part of [".sp-pn.on .sm-list .up", ".sp-pn.on .sm-org", ".s6-wf .ai .lo", ".s6-pm .sl", ".s6-rp .q4 img"]) {
       await page.locator(part).first().scrollIntoViewIfNeeded();
       expect(
         await page
@@ -99,6 +136,13 @@ test.describe("Service pages", () => {
       ).toBe("none");
       await expect(page.locator(part).first()).toBeVisible();
     }
+    // the plan picker does not play: its examples stand finished, and its tabs still switch them
+    await expect(page.locator(".sp")).not.toHaveClass(/\blive\b/);
+    await page.locator("#sp-tab-both").click();
+    const chip = page.locator("#sp-pn-both .sp-covers li").last();
+    await expect(chip).toBeVisible();
+    expect(await chip.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+    await expect(page.locator("#sp-pn-both .am-txt .nm")).toBeVisible();
     await context.close();
   });
 
