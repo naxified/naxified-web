@@ -783,6 +783,454 @@ export function AutomationSections() {
             </div>
           </div>
         </section>
+        <section className="n-sec mi sx7" aria-label="Workflows we build">
+          <div className="n-w">
+            <div className="n-hd n-r">
+              <div>
+                <span className="s-tag">
+                  <i />
+                  Workflows We Build
+                </span>
+                <h2 className="n-h2">
+                  Eight Workflows,
+                  <br />
+                  <span className="n-mu" data-two>
+                    That Do The Chasing For You.
+                  </span>
+                </h2>
+              </div>
+              <div className="rt">
+                <p className="n-lead">
+                  Each stage of the journey runs on one or two of these. Every one is set up with your wording, your calendar and your tools.
+                </p>
+              </div>
+            </div>
+            <div className="a7-wk">
+              <article className="n-r" style={{ "--d": "0" } as CSSProperties}>
+                <div className="tp">
+                  <span className="ti">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-zap" />
+                    </svg>
+                  </span>
+                  <small>
+                    <b>01</b>Capture
+                  </small>
+                </div>
+                <h3>Speed To Lead</h3>
+                <dl>
+                  <dt>When</dt>
+                  <dd>A form, ad or chat lead comes in.</dd>
+                  <dt>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-down" />
+                    </svg>
+                    Then
+                  </dt>
+                  <dd>The lead is saved and tagged in your CRM, gets an instant reply, and your team is alerted.</dd>
+                </dl>
+              </article>
+              <article className="n-r" style={{ "--d": "1" } as CSSProperties}>
+                <div className="tp">
+                  <span className="ti">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m16 2 6 6" />
+                      <path d="m22 2-6 6" />
+                      <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+                    </svg>
+                  </span>
+                  <small>
+                    <b>02</b>Reply
+                  </small>
+                </div>
+                <h3>Missed-Call Text Back</h3>
+                <dl>
+                  <dt>When</dt>
+                  <dd>A call goes unanswered.</dd>
+                  <dt>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-down" />
+                    </svg>
+                    Then
+                  </dt>
+                  <dd>The caller gets a text right away, with a link to book.</dd>
+                </dl>
+              </article>
+              <article className="ai n-r" style={{ "--d": "2" } as CSSProperties}>
+                <div className="tp">
+                  <span className="ti">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-bot" />
+                    </svg>
+                  </span>
+                  <small>
+                    <b>02</b>Reply
+                  </small>
+                </div>
+                <h3>AI Assistant</h3>
+                <dl>
+                  <dt>When</dt>
+                  <dd>Someone messages your website chat, Facebook, Instagram or WhatsApp.</dd>
+                  <dt>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-down" />
+                    </svg>
+                    Then
+                  </dt>
+                  <dd>
+                    It answers from your business brain, asks questions, offers the right service and books the appointment. Your team can take over at any
+                    point.
+                  </dd>
+                </dl>
+              </article>
+              <article className="n-r" style={{ "--d": "3" } as CSSProperties}>
+                <div className="tp">
+                  <span className="ti">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-message-circle" />
+                    </svg>
+                  </span>
+                  <small>
+                    <b>03</b>Follow Up
+                  </small>
+                </div>
+                <h3>Lead Nurture</h3>
+                <dl>
+                  <dt>When</dt>
+                  <dd>A lead has not booked yet.</dd>
+                  <dt>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-down" />
+                    </svg>
+                    Then
+                  </dt>
+                  <dd>Helpful follow-ups by text and email, stopped the moment they reply.</dd>
+                </dl>
+              </article>
+              <article className="n-r" style={{ "--d": "0" } as CSSProperties}>
+                <div className="tp">
+                  <span className="ti">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-calendar-check" />
+                    </svg>
+                  </span>
+                  <small>
+                    <b>04</b>Book
+                  </small>
+                </div>
+                <h3>Reminders And Rebooking</h3>
+                <dl>
+                  <dt>When</dt>
+                  <dd>A call or visit is booked.</dd>
+                  <dt>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-down" />
+                    </svg>
+                    Then
+                  </dt>
+                  <dd>Reminders before it starts, and a rebooking link if they miss it.</dd>
+                </dl>
+              </article>
+              <article className="n-r" style={{ "--d": "1" } as CSSProperties}>
+                <div className="tp">
+                  <span className="ti">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+                      <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+                      <path d="M12 17.5v-11" />
+                    </svg>
+                  </span>
+                  <small>
+                    <b>05</b>Close
+                  </small>
+                </div>
+                <h3>Quotes And Invoices</h3>
+                <dl>
+                  <dt>When</dt>
+                  <dd>A quote or invoice goes quiet.</dd>
+                  <dt>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-down" />
+                    </svg>
+                    Then
+                  </dt>
+                  <dd>Reminders until the quote is answered or the invoice is paid, and your pipeline updates itself.</dd>
+                </dl>
+              </article>
+              <article className="n-r" style={{ "--d": "2" } as CSSProperties}>
+                <div className="tp">
+                  <span className="ti">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-star" />
+                    </svg>
+                  </span>
+                  <small>
+                    <b>06</b>Review
+                  </small>
+                </div>
+                <h3>Review Requests</h3>
+                <dl>
+                  <dt>When</dt>
+                  <dd>A job is marked done.</dd>
+                  <dt>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-down" />
+                    </svg>
+                    Then
+                  </dt>
+                  <dd>A thank-you message with a link to leave a Google review, and a gentle reminder if they have not left one yet.</dd>
+                </dl>
+              </article>
+              <article className="n-r" style={{ "--d": "3" } as CSSProperties}>
+                <div className="tp">
+                  <span className="ti">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-repeat" />
+                    </svg>
+                  </span>
+                  <small>
+                    <b>06</b>Return
+                  </small>
+                </div>
+                <h3>Win-Back Campaigns</h3>
+                <dl>
+                  <dt>When</dt>
+                  <dd>A customer has been quiet for months.</dd>
+                  <dt>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-down" />
+                    </svg>
+                    Then
+                  </dt>
+                  <dd>A check-in or an offer that brings them back.</dd>
+                </dl>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section className="n-sec wh sx7" aria-label="Inside a workflow">
+          <div className="n-w">
+            <div className="n-hd n-r">
+              <div>
+                <span className="s-tag">
+                  <i />
+                  Inside A Workflow
+                </span>
+                <h2 className="n-h2">
+                  Simple Rules,
+                  <br />
+                  <span className="n-mu" data-two>
+                    Running Day And Night.
+                  </span>
+                </h2>
+              </div>
+              <div className="rt">
+                <p className="n-lead">
+                  Every workflow above is built from four parts. Here they are, with one real example: what happens when a new lead does not reply.
+                </p>
+              </div>
+            </div>
+            <div className="a7-in">
+              <ul className="pt n-r">
+                <li>
+                  <span className="ti tg">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-zap" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>
+                      <em>01</em>Trigger
+                    </h3>
+                    <p>The event that starts it. A form is sent, a call is missed, a booking is made.</p>
+                  </div>
+                </li>
+                <li>
+                  <span className="ti ac">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-send" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>
+                      <em>02</em>Action
+                    </h3>
+                    <p>What happens next. A text, an email, a task for your team or a CRM update.</p>
+                  </div>
+                </li>
+                <li>
+                  <span className="ti wt">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-clock" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>
+                      <em>03</em>Wait
+                    </h3>
+                    <p>A pause before the next step. Ten minutes, one day, or until they reply.</p>
+                  </div>
+                </li>
+                <li>
+                  <span className="ti cd">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-git-branch" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3>
+                      <em>04</em>Condition
+                    </h3>
+                    <p>A fork in the road. Did they reply? Did they book? Each answer gets its own path.</p>
+                  </div>
+                </li>
+                <li className="ch">
+                  <span className="ti">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-workflow" />
+                    </svg>
+                  </span>
+                  <div>
+                    <small>Chained Together</small>
+                    <p>One workflow can start the next. Linked together, they run the whole journey, from the first message to the repeat booking.</p>
+                  </div>
+                </li>
+              </ul>
+              <div className="ex n-r" style={{ "--d": "1" } as CSSProperties}>
+                <div className="eh">
+                  <small>Example Workflow</small>
+                  <h3>New Lead Follow-Up</h3>
+                </div>
+                <div className="tr">
+                  <div className="nd tg">
+                    <small>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-zap" />
+                      </svg>
+                      Trigger
+                    </small>
+                    <b>A new form is submitted</b>
+                  </div>
+                  <i className="v" />
+                  <div className="nd ac">
+                    <small>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-send" />
+                      </svg>
+                      Action
+                    </small>
+                    <b>Send an instant text and email</b>
+                  </div>
+                  <i className="v" />
+                  <div className="nd wt">
+                    <small>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-clock" />
+                      </svg>
+                      Wait
+                    </small>
+                    <b>Wait up to one hour for a reply</b>
+                  </div>
+                  <i className="v" />
+                  <div className="nd cd">
+                    <small>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-git-branch" />
+                      </svg>
+                      Condition
+                    </small>
+                    <b>Did they reply?</b>
+                  </div>
+                  <div className="br">
+                    <div className="y">
+                      <span className="pl">Yes</span>
+                      <div className="nd ac">
+                        <small>
+                          <svg className="" aria-hidden="true">
+                            <use href="#i-calendar-check" />
+                          </svg>
+                          Action
+                        </small>
+                        <b>Send the booking link</b>
+                      </div>
+                      <i className="v" />
+                      <div className="nd ac">
+                        <small>
+                          <svg className="" aria-hidden="true">
+                            <use href="#i-bell" />
+                          </svg>
+                          Action
+                        </small>
+                        <b>Alert your team</b>
+                      </div>
+                      <span className="en">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                          <line x1="4" x2="4" y1="22" y2="15" />
+                        </svg>
+                      </span>
+                    </div>
+                    <div className="n">
+                      <span className="pl">No</span>
+                      <div className="nd ac">
+                        <small>
+                          <svg className="" aria-hidden="true">
+                            <use href="#i-phone" />
+                          </svg>
+                          Action
+                        </small>
+                        <b>Ask your team to call</b>
+                      </div>
+                      <i className="v" />
+                      <div className="nd wt">
+                        <small>
+                          <svg className="" aria-hidden="true">
+                            <use href="#i-clock" />
+                          </svg>
+                          Wait
+                        </small>
+                        <b>Wait one day</b>
+                      </div>
+                      <i className="v" />
+                      <div className="nd ac">
+                        <small>
+                          <svg className="" aria-hidden="true">
+                            <use href="#i-message-circle" />
+                          </svg>
+                          Action
+                        </small>
+                        <b>Send a friendly follow-up</b>
+                      </div>
+                      <span className="en">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                          <line x1="4" x2="4" y1="22" y2="15" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <p className="nt">An example. Your workflows follow how your business runs.</p>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </>
   );
