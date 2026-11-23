@@ -34,3 +34,82 @@
     transform: scale(0.4);
   }
 }
+
+/* ---------- The tools light up one after another ----------
+   Side by side, the five rows usually come into view together, so their logos pop in one after another. Once the
+   paper is in view (ReportWires marks .s6-rp "run"), each tool lights up at its own time (--rt) as it sends its data:
+   a ring pings out of its logo and its row glows for a moment. The ring and the glow start and end unseen. */
+.s6-rp .tl li {
+  position: relative;
+  isolation: isolate;
+}
+.s6-rp .tl li::before,
+.s6-rp .tl .lo::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.s6-rp .tl li::before {
+  z-index: -1;
+  inset: 0 -16px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(95, 217, 158, 0.16), rgba(95, 217, 158, 0) 75%);
+}
+.s6-rp .tl .lo {
+  position: relative;
+}
+.s6-rp .tl .lo::after {
+  inset: -1px;
+  border-radius: 14px;
+  border: 1.5px solid var(--glow);
+  box-shadow: 0 0 18px rgba(95, 217, 158, 0.55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 1101px) {
+    .js .s6-rp .tl li.in .lo {
+      animation-delay: calc(0.1s + var(--n, 0) * 0.12s);
+    }
+  }
+  .s6-rp.run .tl li::before {
+    animation: s6r-lit 1.3s ease-out var(--rt) both;
+  }
+  .s6-rp.run .tl .lo::after {
+    animation: s6r-ping 1s ease-out var(--rt) both;
+  }
+}
+.s6-rp .tl li:nth-child(2) {
+  --n: 1;
+}
+.s6-rp .tl li:nth-child(3) {
+  --n: 2;
+}
+.s6-rp .tl li:nth-child(4) {
+  --n: 3;
+}
+.s6-rp .tl li:nth-child(5) {
+  --n: 4;
+}
+@keyframes s6r-lit {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  25%,
+  55% {
+    opacity: 1;
+  }
+}
+@keyframes s6r-ping {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}

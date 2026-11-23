@@ -10,6 +10,8 @@ import toolsPerplexity from "@/assets/tools/perplexity.svg";
 import toolsSemrush from "@/assets/tools/semrush.svg";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { REPORT_QUESTIONS, REPORT_TOOLS, type ReportTool } from "@/content/services/seoReport";
+import { reportSchedule } from "@/lib/reportFlow";
+import { ReportWires } from "./ReportWires";
 
 const LOGOS: Record<ReportTool["tool"], StaticImageData[]> = {
   searchconsole: [toolsGooglesearchconsole],
@@ -20,9 +22,15 @@ const LOGOS: Record<ReportTool["tool"], StaticImageData[]> = {
 };
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
+const seconds = (value: number) => `${value}s`;
+
+// when each part plays, once the report comes into view
+const PLAN = reportSchedule(REPORT_QUESTIONS, REPORT_TOOLS.length);
 
 // SEO & AEO, "One Report A Month, In Plain English.": on the left the tools the numbers come from, on the right the
-// report, a sheet of paper with a folded corner that answers six questions.
+// report, a sheet of paper with a folded corner that answers six questions. Once the paper is in view (ReportWires),
+// the tools light up one after another as each sends its data to the report. The times come from PLAN, written on
+// each part as --r* custom properties for 28-seo-report.css.
 export function MonthlyReport() {
   return (
     <section className="n-sec wh sx6" aria-label="Reporting">
@@ -47,13 +55,14 @@ export function MonthlyReport() {
         </div>
         <RevealOnView items=".s6-rp .tl li" margin="-6%" />
         <div className="s6-rp">
+          <ReportWires />
           <article className="tl n-r">
             <small>Measured With</small>
             <h3>Real Data, Not Guesses.</h3>
             <p>Rankings, visits and inquiries come from Google’s own tools and Semrush. AI answers come from asking the same questions every month.</p>
             <ul>
-              {REPORT_TOOLS.map((tool) => (
-                <li key={tool.tool}>
+              {REPORT_TOOLS.map((tool, index) => (
+                <li key={tool.tool} style={{ "--rt": seconds(PLAN.tools[index] ?? 0) } as CSSProperties}>
                   <span className={LOGOS[tool.tool].length > 1 ? "lo q4" : "lo"}>
                     {LOGOS[tool.tool].map((logo) => (
                       <Image key={logo.src} src={logo} alt="" />
