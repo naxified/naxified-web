@@ -1,0 +1,11 @@
+/* SEO & AEO: what the page needs on top of the shared service rules (its sections are the .sx6 ones). */
+
+/* Client reviews: the 130+ card's green ground. The canvas gives every page's 130+ card this ground (.hp .n-c.gl);
+   the shared service rules never had it, so, as on AI Automation, it is held to this page. */
+.hp:has(.sx6) .n-c.gl {
+  background: radial-gradient(420px 260px at 90% 0%, rgba(255, 255, 255, 0.5), transparent 62%), linear-gradient(165deg, #93f0c4 0%, #5fd99e 54%, #47c686 100%);
+  color: var(--forest);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 30px 60px -34px rgba(47, 168, 114, 0.75);
+}
