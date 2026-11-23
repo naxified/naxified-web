@@ -217,6 +217,18 @@ test.describe("Service pages", () => {
     await expect(run.locator(".wh-list > li.cur")).toContainText("GoHighLevel");
   });
 
+  test("plays Built In The Open as a multi-step panel, ticking each step", async ({ page }) => {
+    await page.goto("/services/website-development");
+    const run = page.locator(".ms-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    await run.locator(".ms-card").scrollIntoViewIfNeeded();
+    await expect(run).toHaveAttribute("data-step", "0");
+    await expect(run.locator(".ms-p.p0")).toBeVisible();
+    await expect(run).toHaveAttribute("data-step", "1", { timeout: 8000 });
+    await expect(run.locator(".ms-bar > li").first()).toHaveClass(/\bdone\b/);
+    await expect(run.locator(".ms-p.p1")).toBeVisible();
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();

@@ -2,10 +2,10 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
-import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ScrollTabs } from "@/components/shared/ScrollTabs/ScrollTabs";
 import { CodeBuild } from "./Build/CodeBuild";
 import { WireHub } from "./Wire/WireHub";
+import { BuildSteps } from "./Steps/BuildSteps";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
@@ -449,122 +449,7 @@ export function WebsiteDevelopmentSections() {
                 </p>
               </div>
             </div>
-            <RevealOnView items=".d4-run" margin="-15%" />
-            <div className="d4-run">
-              <div className="lbs" aria-hidden="true">
-                <span className="h" />
-                <span className="lb">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-code-xml" />
-                  </svg>
-                  We Do
-                </span>
-                <span className="lb">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-monitor" />
-                  </svg>
-                  You See
-                </span>
-                <span className="lb">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-badge-check" />
-                  </svg>
-                  You Decide
-                </span>
-              </div>
-              <div className="col">
-                <div className="h">
-                  <span className="dot">01</span>
-                  <b>Plan</b>
-                </div>
-                <div className="c">
-                  <small>We Do</small>
-                  <p>We agree the platform, pages and integrations with you.</p>
-                </div>
-                <div className="c">
-                  <small>You See</small>
-                  <p>A build plan with a fixed quote.</p>
-                </div>
-                <div className="c dc">
-                  <small>You Decide</small>
-                  <em>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    Approve the plan and price
-                  </em>
-                </div>
-              </div>
-              <div className="col">
-                <div className="h">
-                  <span className="dot">02</span>
-                  <b>Build</b>
-                </div>
-                <div className="c">
-                  <small>We Do</small>
-                  <p>We build page by page on a private staging link.</p>
-                </div>
-                <div className="c">
-                  <small>You See</small>
-                  <p>The staging link, updated as we go.</p>
-                </div>
-                <div className="c dc">
-                  <small>You Decide</small>
-                  <em>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    Comment on any page, any time
-                  </em>
-                </div>
-              </div>
-              <div className="col">
-                <div className="h">
-                  <span className="dot">03</span>
-                  <b>Test</b>
-                </div>
-                <div className="c">
-                  <small>We Do</small>
-                  <p>We check every page on phones, tablets and desktops.</p>
-                </div>
-                <div className="c">
-                  <small>You See</small>
-                  <p>The launch checklist, ticked off.</p>
-                </div>
-                <div className="c dc">
-                  <small>You Decide</small>
-                  <em>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    Approve the site for launch
-                  </em>
-                </div>
-              </div>
-              <div className="col last">
-                <div className="h">
-                  <span className="dot">04</span>
-                  <b>Launch</b>
-                </div>
-                <div className="c">
-                  <small>We Do</small>
-                  <p>We go live with every redirect in place.</p>
-                </div>
-                <div className="c">
-                  <small>You See</small>
-                  <p>Training and a guide you keep.</p>
-                </div>
-                <div className="c dc">
-                  <small>You Decide</small>
-                  <em>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    Own every account and login
-                  </em>
-                </div>
-              </div>
-            </div>
+            <BuildSteps />
           </div>
         </section>
         <section className="n-sec mi d4" aria-label="Built right">
