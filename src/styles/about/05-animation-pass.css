@@ -144,3 +144,39 @@
     animation: ap-rise 0.7s var(--ease) calc(var(--d) + 0.44s) backwards;
   }
 }
+
+/* ---------- Trusted By Clients In Six Countries: the country list (asked by the client) ----------
+   While the globe starts its calls, the six countries slide in from the left one after another, each flag popping
+   in with a small spring and its region following. The globe keeps its own motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .xa-mp.js .cl li:not(.in) {
+    opacity: 0;
+  }
+  .xa-mp.js .cl li {
+    --d: 0s;
+  }
+  .xa-mp.js .cl li:nth-child(2) {
+    --d: 0.08s;
+  }
+  .xa-mp.js .cl li:nth-child(3) {
+    --d: 0.16s;
+  }
+  .xa-mp.js .cl li:nth-child(4) {
+    --d: 0.24s;
+  }
+  .xa-mp.js .cl li:nth-child(5) {
+    --d: 0.32s;
+  }
+  .xa-mp.js .cl li:nth-child(6) {
+    --d: 0.4s;
+  }
+  .xa-mp.js .cl li.in {
+    animation: ap-left 0.7s var(--ease) var(--d) backwards;
+  }
+  .xa-mp.js .cl li.in img {
+    animation: ap-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d) + 0.18s) backwards;
+  }
+  .xa-mp.js .cl li.in span {
+    animation: ap-fade 0.6s ease calc(var(--d) + 0.35s) backwards;
+  }
+}
