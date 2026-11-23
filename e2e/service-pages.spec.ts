@@ -377,6 +377,48 @@ test.describe("Service pages", () => {
     await context.close();
   });
 
+  test("writes the monthly report as each tool's data arrives, ending with all six answers", async ({ page }) => {
+    await page.goto("/services/seo");
+    const report = page.locator(".s6-rp");
+    await expect(report).toHaveClass(/\barmed\b/);
+    await expect(report).not.toHaveClass(/\brun\b/);
+    await report.locator(".qs").scrollIntoViewIfNeeded();
+    await expect(report).toHaveClass(/\brun\b/);
+    // side by side, one wire for each tool and question it answers
+    await expect(report.locator(".s6r-w g")).toHaveCount(7);
+    const rows = report.locator("ol > li");
+    await expect(rows.locator("b")).toHaveText(REPORT_QUESTIONS);
+    await expect(rows.first().locator("> span")).toHaveText("Positions for the searches that matter to you, and how they moved.");
+    // the last answer's last word and the stamp settle fully drawn
+    const opacity = (element: HTMLElement | SVGElement) => getComputedStyle(element).opacity;
+    await expect.poll(() => rows.last().locator(".wd").last().evaluate(opacity), { timeout: 15_000 }).toBe("1");
+    await expect.poll(() => report.locator(".s6r-st").evaluate(opacity), { timeout: 5000 }).toBe("1");
+    await expect(report.locator(".s6r-st")).toHaveText("No Jargon");
+    // the raw figures were only the data on its way: none is left showing
+    for (const figure of await report.locator(".rw").all()) expect(await figure.evaluate(opacity)).toBe("0");
+    for (const word of await report.locator(".wd").all()) expect(await word.evaluate(opacity)).toBe("1");
+  });
+
+  test("shows the monthly report whole without motion", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/services/seo");
+    const report = page.locator(".s6-rp");
+    await report.locator(".qs").scrollIntoViewIfNeeded();
+    await expect(report.locator("ol > li b")).toHaveText(REPORT_QUESTIONS);
+    await expect(report).not.toHaveClass(/\barmed\b/);
+    await expect(report.locator(".s6r-w")).toHaveCount(0);
+    await expect(report.locator("ol > li").last().locator("> span")).toBeVisible();
+    await expect(report.locator(".s6r-st")).toBeVisible();
+    expect(
+      await report
+        .locator(".rw")
+        .first()
+        .evaluate((el) => getComputedStyle(el).opacity),
+    ).toBe("0");
+    await context.close();
+  });
+
   test("answers the AI Automation questions one at a time, from the footer's link", async ({ page }) => {
     await page.goto("/services");
     await page.locator("footer").getByRole("link", { name: "AI Automation" }).click();
