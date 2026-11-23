@@ -2,6 +2,12 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { ScrollTabs } from "@/components/shared/ScrollTabs/ScrollTabs";
+import { CodeBuild } from "./Build/CodeBuild";
+import { WireHub } from "./Wire/WireHub";
+import { BuildSteps } from "./Steps/BuildSteps";
+import { LaunchControl } from "./Launch/LaunchControl";
+import { AfterLaunch } from "./After/AfterLaunch";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
@@ -19,17 +25,9 @@ import svcEcomWide from "@/assets/services/pages/ecom-wide.webp";
 import svcSceneAgg from "@/assets/services/pages/scene-agg.webp";
 import svcSvcSeoB from "@/assets/services/pages/svc-seo-b.webp";
 import toolsFramer from "@/assets/tools/framer.svg";
-import toolsGanalytics from "@/assets/tools/ganalytics.svg";
-import toolsGohighlevel from "@/assets/tools/gohighlevel.svg";
-import toolsGooglesearchconsole from "@/assets/tools/googlesearchconsole.svg";
-import toolsHubspot from "@/assets/tools/hubspot.svg";
-import toolsMake from "@/assets/tools/make.svg";
-import toolsN8n from "@/assets/tools/n8n.svg";
 import toolsNextjs from "@/assets/tools/nextjs.svg";
-import toolsSemrush from "@/assets/tools/semrush.svg";
 import toolsShopify from "@/assets/tools/shopify.svg";
 import toolsWebflow from "@/assets/tools/webflow.svg";
-import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
 import toolsWooMark from "@/assets/tools/woo-mark.svg";
 import toolsWordpress from "@/assets/tools/wordpress.svg";
 
@@ -132,252 +130,278 @@ export function WebsiteDevelopmentSections() {
                 <p className="n-lead">We are not tied to one tool. Select a platform to see where it fits, what your team edits and what we take care of.</p>
               </div>
             </div>
-            <div className="n-plat n-r">
-              <div className="tabs">
-                <div className="on" data-tc="pv:0">
-                  <button type="button" data-tt="pv:0" aria-pressed="true" data-te="pv:0">
-                    <span className="lg">
-                      <Image src={toolsWordpress} alt="" />
-                    </span>
-                    <span>
-                      <b>WordPress</b>
-                      <small>Content-heavy sites and blogs</small>
-                    </span>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="" data-tc="pv:1">
-                  <button type="button" data-tt="pv:1" aria-pressed="false" data-te="pv:1">
-                    <span className="lg">
-                      <Image src={toolsWebflow} alt="" />
-                    </span>
-                    <span>
-                      <b>Webflow</b>
-                      <small>Marketing sites that change often</small>
-                    </span>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="" data-tc="pv:2">
-                  <button type="button" data-tt="pv:2" aria-pressed="false" data-te="pv:2">
-                    <span className="lg">
-                      <Image src={toolsFramer} alt="" />
-                    </span>
-                    <span>
-                      <b>Framer</b>
-                      <small>Design-led sites that launch fast</small>
-                    </span>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="" data-tc="pv:3">
-                  <button type="button" data-tt="pv:3" aria-pressed="false" data-te="pv:3">
-                    <span className="lg">
-                      <Image src={toolsShopify} alt="" />
-                    </span>
-                    <span>
-                      <b>Shopify</b>
-                      <small>Stores that need reliable checkout</small>
-                    </span>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="" data-tc="pv:4">
-                  <button type="button" data-tt="pv:4" aria-pressed="false" data-te="pv:4">
-                    <span className="lg">
-                      <Image src={toolsWooMark} alt="" />
-                    </span>
-                    <span>
-                      <b>WooCommerce</b>
-                      <small>A store inside WordPress</small>
-                    </span>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="" data-tc="pv:5">
-                  <button type="button" data-tt="pv:5" aria-pressed="false" data-te="pv:5">
-                    <span className="lg">
-                      <Image src={toolsNextjs} alt="" />
-                    </span>
-                    <span>
-                      <b>Next.js</b>
-                      <small>Custom features and portals</small>
-                    </span>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <div className="n-c pn d4-hz">
-                <div className="sv-if" data-to="pv:0">
-                  <div className="pi">
-                    <Image className="wm" src={toolsWordpress} alt="" />
-                    <div className="hd2">
-                      <span>
+            <ScrollTabs group="pv" className="pv-run">
+              <div className="n-plat">
+                <div className="tabs">
+                  <div className="on" data-tc="pv:0">
+                    <button type="button" data-tt="pv:0" aria-pressed="true" data-te="pv:0">
+                      <span className="lg">
                         <Image src={toolsWordpress} alt="" />
                       </span>
-                      <h3>WordPress</h3>
-                    </div>
-                    <p className="bf">The right fit when you publish often and your team already knows the dashboard.</p>
-                    <dl>
-                      <div>
-                        <dt>You Edit</dt>
-                        <dd>Pages, posts, menus and images from a familiar editor.</dd>
-                      </div>
-                      <div>
-                        <dt>We Handle</dt>
-                        <dd>A custom theme, lean plugins, speed and security setup.</dd>
-                      </div>
-                      <div>
-                        <dt>Good To Know</dt>
-                        <dd>A huge plugin library for bookings, forms and memberships.</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-                <div className="sv-if" data-to="pv:1" data-off="">
-                  <div className="pi">
-                    <Image className="wm" src={toolsWebflow} alt="" />
-                    <div className="hd2">
                       <span>
+                        <b>WordPress</b>
+                        <small>Content-heavy sites and blogs</small>
+                      </span>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="" data-tc="pv:1">
+                    <button type="button" data-tt="pv:1" aria-pressed="false" data-te="pv:1">
+                      <span className="lg">
                         <Image src={toolsWebflow} alt="" />
                       </span>
-                      <h3>Webflow</h3>
-                    </div>
-                    <p className="bf">The right fit for polished marketing sites your team updates without a developer.</p>
-                    <dl>
-                      <div>
-                        <dt>You Edit</dt>
-                        <dd>Text, images and CMS items, right on the page.</dd>
-                      </div>
-                      <div>
-                        <dt>We Handle</dt>
-                        <dd>A clean class system, CMS structure, interactions and hosting.</dd>
-                      </div>
-                      <div>
-                        <dt>Good To Know</dt>
-                        <dd>Hosting, backups and SSL are part of the platform.</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-                <div className="sv-if" data-to="pv:2" data-off="">
-                  <div className="pi">
-                    <Image className="wm" src={toolsFramer} alt="" />
-                    <div className="hd2">
                       <span>
+                        <b>Webflow</b>
+                        <small>Marketing sites that change often</small>
+                      </span>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="" data-tc="pv:2">
+                    <button type="button" data-tt="pv:2" aria-pressed="false" data-te="pv:2">
+                      <span className="lg">
                         <Image src={toolsFramer} alt="" />
                       </span>
-                      <h3>Framer</h3>
-                    </div>
-                    <p className="bf">The right fit for design-led marketing sites and landing pages your team edits visually.</p>
-                    <dl>
-                      <div>
-                        <dt>You Edit</dt>
-                        <dd>Text, images and CMS items in a visual editor.</dd>
-                      </div>
-                      <div>
-                        <dt>We Handle</dt>
-                        <dd>Responsive layouts, CMS collections, animations and domain setup.</dd>
-                      </div>
-                      <div>
-                        <dt>Good To Know</dt>
-                        <dd>Hosting and SSL come with the platform.</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-                <div className="sv-if" data-to="pv:3" data-off="">
-                  <div className="pi">
-                    <Image className="wm" src={toolsShopify} alt="" />
-                    <div className="hd2">
                       <span>
+                        <b>Framer</b>
+                        <small>Design-led sites that launch fast</small>
+                      </span>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="" data-tc="pv:3">
+                    <button type="button" data-tt="pv:3" aria-pressed="false" data-te="pv:3">
+                      <span className="lg">
                         <Image src={toolsShopify} alt="" />
                       </span>
-                      <h3>Shopify</h3>
-                    </div>
-                    <p className="bf">The right fit when selling online is the main job of the site.</p>
-                    <dl>
-                      <div>
-                        <dt>You Edit</dt>
-                        <dd>Products, prices, collections and discounts.</dd>
-                      </div>
-                      <div>
-                        <dt>We Handle</dt>
-                        <dd>Theme build, apps, payments, shipping and tax setup.</dd>
-                      </div>
-                      <div>
-                        <dt>Good To Know</dt>
-                        <dd>Checkout, security and updates are handled by the platform.</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-                <div className="sv-if" data-to="pv:4" data-off="">
-                  <div className="pi">
-                    <Image className="wm" src={toolsWooMark} alt="" />
-                    <div className="hd2">
                       <span>
+                        <b>Shopify</b>
+                        <small>Stores that need reliable checkout</small>
+                      </span>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="" data-tc="pv:4">
+                    <button type="button" data-tt="pv:4" aria-pressed="false" data-te="pv:4">
+                      <span className="lg">
                         <Image src={toolsWooMark} alt="" />
                       </span>
-                      <h3>WooCommerce</h3>
-                    </div>
-                    <p className="bf">The right fit when you want your store and your content site in one WordPress dashboard.</p>
-                    <dl>
-                      <div>
-                        <dt>You Edit</dt>
-                        <dd>Products, orders, coupons and pages in WordPress.</dd>
-                      </div>
-                      <div>
-                        <dt>We Handle</dt>
-                        <dd>Store setup, payments, shipping, tax and a custom theme.</dd>
-                      </div>
-                      <div>
-                        <dt>Good To Know</dt>
-                        <dd>You own the store and its data, with extensions for subscriptions, bookings and more.</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-                <div className="sv-if" data-to="pv:5" data-off="">
-                  <div className="pi">
-                    <Image className="wm" src={toolsNextjs} alt="" />
-                    <div className="hd2">
                       <span>
+                        <b>WooCommerce</b>
+                        <small>A store inside WordPress</small>
+                      </span>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="" data-tc="pv:5">
+                    <button type="button" data-tt="pv:5" aria-pressed="false" data-te="pv:5">
+                      <span className="lg">
                         <Image src={toolsNextjs} alt="" />
                       </span>
-                      <h3>Next.js</h3>
+                      <span>
+                        <b>Next.js</b>
+                        <small>Custom features and portals</small>
+                      </span>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div className="n-c pn d4-hz">
+                  <div className="sv-if" data-to="pv:0">
+                    <div className="pi">
+                      <Image className="wm" src={toolsWordpress} alt="" />
+                      <div className="hd2">
+                        <span>
+                          <Image src={toolsWordpress} alt="" />
+                        </span>
+                        <h3>WordPress</h3>
+                      </div>
+                      <p className="bf">The right fit when you publish often and your team already knows the dashboard.</p>
+                      <dl>
+                        <div>
+                          <dt>You Edit</dt>
+                          <dd>Pages, posts, menus and images from a familiar editor.</dd>
+                        </div>
+                        <div>
+                          <dt>We Handle</dt>
+                          <dd>A custom theme, lean plugins, speed and security setup.</dd>
+                        </div>
+                        <div>
+                          <dt>Good To Know</dt>
+                          <dd>A huge plugin library for bookings, forms and memberships.</dd>
+                        </div>
+                      </dl>
                     </div>
-                    <p className="bf">The right fit when you need custom features, logins or the fastest possible pages.</p>
-                    <dl>
-                      <div>
-                        <dt>You Edit</dt>
-                        <dd>Content through a simple CMS connected to the site.</dd>
+                  </div>
+                  <div className="sv-if" data-to="pv:1" data-off="">
+                    <div className="pi">
+                      <Image className="wm" src={toolsWebflow} alt="" />
+                      <div className="hd2">
+                        <span>
+                          <Image src={toolsWebflow} alt="" />
+                        </span>
+                        <h3>Webflow</h3>
                       </div>
-                      <div>
-                        <dt>We Handle</dt>
-                        <dd>Custom build, hosting, integrations and performance.</dd>
+                      <p className="bf">The right fit for polished marketing sites your team updates without a developer.</p>
+                      <dl>
+                        <div>
+                          <dt>You Edit</dt>
+                          <dd>Text, images and CMS items, right on the page.</dd>
+                        </div>
+                        <div>
+                          <dt>We Handle</dt>
+                          <dd>A clean class system, CMS structure, interactions and hosting.</dd>
+                        </div>
+                        <div>
+                          <dt>Good To Know</dt>
+                          <dd>Hosting, backups and SSL are part of the platform.</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                  <div className="sv-if" data-to="pv:2" data-off="">
+                    <div className="pi">
+                      <Image className="wm" src={toolsFramer} alt="" />
+                      <div className="hd2">
+                        <span>
+                          <Image src={toolsFramer} alt="" />
+                        </span>
+                        <h3>Framer</h3>
                       </div>
-                      <div>
-                        <dt>Good To Know</dt>
-                        <dd>Built for your exact needs, with nothing you will not use.</dd>
+                      <p className="bf">The right fit for design-led marketing sites and landing pages your team edits visually.</p>
+                      <dl>
+                        <div>
+                          <dt>You Edit</dt>
+                          <dd>Text, images and CMS items in a visual editor.</dd>
+                        </div>
+                        <div>
+                          <dt>We Handle</dt>
+                          <dd>Responsive layouts, CMS collections, animations and domain setup.</dd>
+                        </div>
+                        <div>
+                          <dt>Good To Know</dt>
+                          <dd>Hosting and SSL come with the platform.</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                  <div className="sv-if" data-to="pv:3" data-off="">
+                    <div className="pi">
+                      <Image className="wm" src={toolsShopify} alt="" />
+                      <div className="hd2">
+                        <span>
+                          <Image src={toolsShopify} alt="" />
+                        </span>
+                        <h3>Shopify</h3>
                       </div>
-                    </dl>
+                      <p className="bf">The right fit when selling online is the main job of the site.</p>
+                      <dl>
+                        <div>
+                          <dt>You Edit</dt>
+                          <dd>Products, prices, collections and discounts.</dd>
+                        </div>
+                        <div>
+                          <dt>We Handle</dt>
+                          <dd>Theme build, apps, payments, shipping and tax setup.</dd>
+                        </div>
+                        <div>
+                          <dt>Good To Know</dt>
+                          <dd>Checkout, security and updates are handled by the platform.</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                  <div className="sv-if" data-to="pv:4" data-off="">
+                    <div className="pi">
+                      <Image className="wm" src={toolsWooMark} alt="" />
+                      <div className="hd2">
+                        <span>
+                          <Image src={toolsWooMark} alt="" />
+                        </span>
+                        <h3>WooCommerce</h3>
+                      </div>
+                      <p className="bf">The right fit when you want your store and your content site in one WordPress dashboard.</p>
+                      <dl>
+                        <div>
+                          <dt>You Edit</dt>
+                          <dd>Products, orders, coupons and pages in WordPress.</dd>
+                        </div>
+                        <div>
+                          <dt>We Handle</dt>
+                          <dd>Store setup, payments, shipping, tax and a custom theme.</dd>
+                        </div>
+                        <div>
+                          <dt>Good To Know</dt>
+                          <dd>You own the store and its data, with extensions for subscriptions, bookings and more.</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                  <div className="sv-if" data-to="pv:5" data-off="">
+                    <div className="pi">
+                      <Image className="wm" src={toolsNextjs} alt="" />
+                      <div className="hd2">
+                        <span>
+                          <Image src={toolsNextjs} alt="" />
+                        </span>
+                        <h3>Next.js</h3>
+                      </div>
+                      <p className="bf">The right fit when you need custom features, logins or the fastest possible pages.</p>
+                      <dl>
+                        <div>
+                          <dt>You Edit</dt>
+                          <dd>Content through a simple CMS connected to the site.</dd>
+                        </div>
+                        <div>
+                          <dt>We Handle</dt>
+                          <dd>Custom build, hosting, integrations and performance.</dd>
+                        </div>
+                        <div>
+                          <dt>Good To Know</dt>
+                          <dd>Built for your exact needs, with nothing you will not use.</dd>
+                        </div>
+                      </dl>
+                    </div>
                   </div>
                 </div>
               </div>
+            </ScrollTabs>
+          </div>
+        </section>
+        <section className="n-sec fgx" aria-label="Inside the code">
+          <div className="n-w">
+            <div className="n-hd n-r">
+              <div>
+                <span className="s-tag">
+                  <i />
+                  Inside The Code
+                </span>
+                <h2 className="n-h2">
+                  Watch A Site
+                  <br />
+                  <span className="n-mu">Get Built.</span>
+                </h2>
+              </div>
+              <div className="rt">
+                <p className="n-lead">
+                  Every site we build is written by hand, page by page. Here is the Kordal homepage going from an empty project to a live site: the code, the
+                  content from your CMS, the checks on every screen and the launch.
+                </p>
+              </div>
             </div>
+            <CodeBuild />
           </div>
         </section>
         <section className="n-sec mi d4" aria-label="Integrations">
@@ -398,121 +422,8 @@ export function WebsiteDevelopmentSections() {
                 <p className="n-lead">Forms, bookings, chat and analytics are connected during the build, then tested end to end before launch.</p>
               </div>
             </div>
-            <div className="d4-wire n-r">
-              <div className="cols" aria-hidden="true">
-                <small>On Your Website</small>
-                <small>Lands In</small>
-              </div>
-              <div className="row" style={{ "--i": "0" } as CSSProperties}>
-                <div className="ev">
-                  <b>Contact Form</b>
-                  <small>A visitor sends an enquiry</small>
-                </div>
-                <span className="ln" aria-hidden="true">
-                  <i />
-                </span>
-                <div className="to">
-                  <span className="lgs">
-                    <span>
-                      <Image src={toolsHubspot} alt="" />
-                    </span>
-                  </span>
-                  <span className="tx">
-                    <b>HubSpot</b>
-                    <small>Saved as a new contact in your CRM</small>
-                  </span>
-                  <span className="ok">Tested</span>
-                </div>
-              </div>
-              <div className="row" style={{ "--i": "1" } as CSSProperties}>
-                <div className="ev">
-                  <b>Booking Request</b>
-                  <small>A visitor picks a time</small>
-                </div>
-                <span className="ln" aria-hidden="true">
-                  <i />
-                </span>
-                <div className="to">
-                  <span className="lgs">
-                    <span>
-                      <Image src={toolsGohighlevel} alt="" />
-                    </span>
-                  </span>
-                  <span className="tx">
-                    <b>GoHighLevel</b>
-                    <small>Added to your calendar and pipeline</small>
-                  </span>
-                  <span className="ok">Tested</span>
-                </div>
-              </div>
-              <div className="row" style={{ "--i": "2" } as CSSProperties}>
-                <div className="ev">
-                  <b>Chat Button</b>
-                  <small>A visitor taps to message you</small>
-                </div>
-                <span className="ln" aria-hidden="true">
-                  <i />
-                </span>
-                <div className="to">
-                  <span className="lgs">
-                    <span>
-                      <Image src={toolsWhatsapp} alt="" />
-                    </span>
-                  </span>
-                  <span className="tx">
-                    <b>WhatsApp</b>
-                    <small>Opens a chat with your team</small>
-                  </span>
-                  <span className="ok">Tested</span>
-                </div>
-              </div>
-              <div className="row" style={{ "--i": "3" } as CSSProperties}>
-                <div className="ev">
-                  <b>Every Page Visit</b>
-                  <small>Someone browses your site</small>
-                </div>
-                <span className="ln" aria-hidden="true">
-                  <i />
-                </span>
-                <div className="to">
-                  <span className="lgs">
-                    <span>
-                      <Image src={toolsGanalytics} alt="" />
-                    </span>
-                  </span>
-                  <span className="tx">
-                    <b>Google Analytics</b>
-                    <small>Visits and form sends tracked as events</small>
-                  </span>
-                  <span className="ok">Tested</span>
-                </div>
-              </div>
-              <div className="row" style={{ "--i": "4" } as CSSProperties}>
-                <div className="ev">
-                  <b>Anything Else</b>
-                  <small>The rest of your tools</small>
-                </div>
-                <span className="ln" aria-hidden="true">
-                  <i />
-                </span>
-                <div className="to">
-                  <span className="lgs">
-                    <span>
-                      <Image src={toolsMake} alt="" />
-                    </span>
-                    <span>
-                      <Image src={toolsN8n} alt="" />
-                    </span>
-                  </span>
-                  <span className="tx">
-                    <b>Make And n8n</b>
-                    <small>Linked to the rest of your apps</small>
-                  </span>
-                  <span className="ok">Tested</span>
-                </div>
-              </div>
-              <p className="nt">Examples shown. Tell us the tools you use and we plan each connection into the build.</p>
-            </div>
+            <WireHub />
+            <p className="wh-note">Examples shown. Tell us the tools you use and we plan each connection into the build.</p>
           </div>
         </section>
         <section className="n-sec wh d4" aria-label="How it works">
@@ -537,121 +448,7 @@ export function WebsiteDevelopmentSections() {
                 </p>
               </div>
             </div>
-            <div className="d4-run n-r">
-              <div className="lbs" aria-hidden="true">
-                <span className="h" />
-                <span className="lb">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-code-xml" />
-                  </svg>
-                  We Do
-                </span>
-                <span className="lb">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-monitor" />
-                  </svg>
-                  You See
-                </span>
-                <span className="lb">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-badge-check" />
-                  </svg>
-                  You Decide
-                </span>
-              </div>
-              <div className="col">
-                <div className="h">
-                  <span className="dot">01</span>
-                  <b>Plan</b>
-                </div>
-                <div className="c">
-                  <small>We Do</small>
-                  <p>We agree the platform, pages and integrations with you.</p>
-                </div>
-                <div className="c">
-                  <small>You See</small>
-                  <p>A build plan with a fixed quote.</p>
-                </div>
-                <div className="c dc">
-                  <small>You Decide</small>
-                  <em>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    Approve the plan and price
-                  </em>
-                </div>
-              </div>
-              <div className="col">
-                <div className="h">
-                  <span className="dot">02</span>
-                  <b>Build</b>
-                </div>
-                <div className="c">
-                  <small>We Do</small>
-                  <p>We build page by page on a private staging link.</p>
-                </div>
-                <div className="c">
-                  <small>You See</small>
-                  <p>The staging link, updated as we go.</p>
-                </div>
-                <div className="c dc">
-                  <small>You Decide</small>
-                  <em>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    Comment on any page, any time
-                  </em>
-                </div>
-              </div>
-              <div className="col">
-                <div className="h">
-                  <span className="dot">03</span>
-                  <b>Test</b>
-                </div>
-                <div className="c">
-                  <small>We Do</small>
-                  <p>We check every page on phones, tablets and desktops.</p>
-                </div>
-                <div className="c">
-                  <small>You See</small>
-                  <p>The launch checklist, ticked off.</p>
-                </div>
-                <div className="c dc">
-                  <small>You Decide</small>
-                  <em>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    Approve the site for launch
-                  </em>
-                </div>
-              </div>
-              <div className="col last">
-                <div className="h">
-                  <span className="dot">04</span>
-                  <b>Launch</b>
-                </div>
-                <div className="c">
-                  <small>We Do</small>
-                  <p>We go live with every redirect in place.</p>
-                </div>
-                <div className="c">
-                  <small>You See</small>
-                  <p>Training and a guide you keep.</p>
-                </div>
-                <div className="c dc">
-                  <small>You Decide</small>
-                  <em>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    Own every account and login
-                  </em>
-                </div>
-              </div>
-            </div>
+            <BuildSteps />
           </div>
         </section>
         <section className="n-sec mi d4" aria-label="Built right">
@@ -676,218 +473,7 @@ export function WebsiteDevelopmentSections() {
                 </p>
               </div>
             </div>
-            <div className="d4-lc n-r">
-              <div className="ps">
-                <small className="lb">Launch Checklist</small>
-                <div className="big" aria-hidden="true">
-                  08
-                </div>
-                <h3>Checks On Every Page Before It Goes Live.</h3>
-                <div className="rdy">
-                  <div className="rt">
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-rocket" />
-                      </svg>
-                    </span>
-                    <b>Ready For Launch</b>
-                    <em>8 of 8</em>
-                  </div>
-                  <span className="br" aria-hidden="true">
-                    <i />
-                  </span>
-                  <small>The site goes live only when every box is ticked.</small>
-                </div>
-                <div className="ms">
-                  <small>Measured with</small>
-                  <div>
-                    <span>
-                      <Image src={toolsGooglesearchconsole} alt="" />
-                      Search Console
-                    </span>
-                    <span>
-                      <Image src={toolsGanalytics} alt="" />
-                      Analytics
-                    </span>
-                    <span>
-                      <Image src={toolsSemrush} alt="" />
-                      Semrush
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <ol className="gr">
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-smartphone" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">01</span>
-                  </div>
-                  <b>Every Screen Size</b>
-                  <ul>
-                    <li>Phones</li>
-                    <li>Tablets</li>
-                    <li>Desktops</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-gauge" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">02</span>
-                  </div>
-                  <b>Speed</b>
-                  <ul>
-                    <li>Core Web Vitals</li>
-                    <li>Images</li>
-                    <li>Caching</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-search" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">03</span>
-                  </div>
-                  <b>SEO Foundations</b>
-                  <ul>
-                    <li>Metadata</li>
-                    <li>Schema</li>
-                    <li>Sitemap</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-workflow" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">04</span>
-                  </div>
-                  <b>Forms And Integrations</b>
-                  <ul>
-                    <li>Forms</li>
-                    <li>Bookings</li>
-                    <li>CRM</li>
-                    <li>Analytics</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-hand-heart" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">05</span>
-                  </div>
-                  <b>Accessibility Basics</b>
-                  <ul>
-                    <li>Contrast</li>
-                    <li>Keyboard</li>
-                    <li>Alt text</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-repeat" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">06</span>
-                  </div>
-                  <b>Content Migration</b>
-                  <ul>
-                    <li>Pages</li>
-                    <li>Media</li>
-                    <li>Redirects</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-database" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">07</span>
-                  </div>
-                  <b>CMS Setup</b>
-                  <ul>
-                    <li>Pages</li>
-                    <li>Posts</li>
-                    <li>Collections</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-users" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">08</span>
-                  </div>
-                  <b>Training And Handover</b>
-                  <ul>
-                    <li>Walkthrough</li>
-                    <li>Guide</li>
-                    <li>Logins</li>
-                  </ul>
-                </li>
-              </ol>
-            </div>
+            <LaunchControl />
           </div>
         </section>
         <section className="n-sec wh d4" aria-label="Built and live">
@@ -914,7 +500,8 @@ export function WebsiteDevelopmentSections() {
                 </Link>
               </div>
             </div>
-            <div className="d4-live n-r">
+            <ScrollPile list=".d4-live" item=".d4-live > .lv" anchor="first" peek={{ x: 28, y: -24 }} />
+            <div className="d4-live">
               <Link className="lv" href={ROUTES.projects} style={{ "--t": "30s", "--dl": "0s" } as CSSProperties}>
                 <span className="lh">
                   <span className="no">01</span>
@@ -1035,167 +622,7 @@ export function WebsiteDevelopmentSections() {
                 </p>
               </div>
             </div>
-            <div className="d4-aft">
-              <div className="ho n-r">
-                <span className="cn" aria-hidden="true">
-                  <i>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-badge-check" />
-                    </svg>
-                  </i>
-                </span>
-                <div className="hh">
-                  <small>Handover</small>
-                  <h3>Handed Over In Your Name.</h3>
-                </div>
-                <div className="own">
-                  <span className="oi" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-badge-check" />
-                    </svg>
-                  </span>
-                  <span className="ot">
-                    <small>Registered to</small>
-                    <b>Your Business</b>
-                  </span>
-                  <em>5 of 5 handed over</em>
-                </div>
-                <div className="kg">
-                  <div className="k">
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-globe" />
-                      </svg>
-                    </span>
-                    <b>Domain</b>
-                    <small>
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                      In your name
-                    </small>
-                  </div>
-                  <div className="k">
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-database" />
-                      </svg>
-                    </span>
-                    <b>Hosting</b>
-                    <small>
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                      In your name
-                    </small>
-                  </div>
-                  <div className="k">
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-shield-check" />
-                      </svg>
-                    </span>
-                    <b>SSL Certificate</b>
-                    <small>
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                      In your name
-                    </small>
-                  </div>
-                  <div className="k w">
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-layout-template" />
-                      </svg>
-                    </span>
-                    <b>CMS Admin Login</b>
-                    <small>
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                      Full access
-                    </small>
-                  </div>
-                  <div className="k w">
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-file-text" />
-                      </svg>
-                    </span>
-                    <b>Site Guide</b>
-                    <small>
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                      Yours to keep
-                    </small>
-                  </div>
-                </div>
-              </div>
-              <div className="cr n-r" style={{ "--d": "1" } as CSSProperties}>
-                <span className="cn" aria-hidden="true">
-                  <i>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-message-circle" />
-                    </svg>
-                  </i>
-                </span>
-                <div className="hh">
-                  <small>After Go-Live</small>
-                  <h3>We Stay Available.</h3>
-                </div>
-                <div className="cg">
-                  <div className="it">
-                    <span className="ci" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-shield-check" />
-                      </svg>
-                    </span>
-                    <span className="tx">
-                      <b>Fixes</b>
-                      <p>Something not working as it should? We fix it.</p>
-                    </span>
-                    <span className="nn">01</span>
-                  </div>
-                  <div className="it">
-                    <span className="ci" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-repeat" />
-                      </svg>
-                    </span>
-                    <span className="tx">
-                      <b>Updates</b>
-                      <p>Content, design and platform changes when you need them.</p>
-                    </span>
-                    <span className="nn">02</span>
-                  </div>
-                  <div className="it">
-                    <span className="ci" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-rocket" />
-                      </svg>
-                    </span>
-                    <span className="tx">
-                      <b>New Features</b>
-                      <p>New pages, sections and integrations as you grow.</p>
-                    </span>
-                    <span className="nn">03</span>
-                  </div>
-                </div>
-                <Link className="ft" href={ROUTES.contact}>
-                  <span>
-                    <small>Need a change?</small>
-                    <b>Talk To Us About Aftercare</b>
-                  </span>
-                  <span className="n-go" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-up-right" />
-                    </svg>
-                  </span>
-                </Link>
-              </div>
-            </div>
+            <AfterLaunch />
           </div>
         </section>
         <section className="n-sec wh" aria-label="Client reviews">

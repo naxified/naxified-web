@@ -5,10 +5,57 @@ import svcKdCards from "@/assets/services/pages/kd-cards.webp";
 import svcKdCup from "@/assets/services/pages/kd-cup.webp";
 import { KORDAL_WORD, KORDAL_WORD_BEAN } from "@/components/modules/Service/BrandIdentity/Desk/kordal";
 import { FIGMA_STEPS } from "@/content/services/figmaSteps";
-import { FigmaPlay } from "./FigmaPlay";
+import { AutoStory } from "@/components/shared/AutoStory/AutoStory";
 
 // When something on the board happens: during step `step` (0 to 7), from `from` to `to` of that step.
 const k = (step: number, from: number, to: number) => `${step}:${from}:${to}`;
+
+// Where the designer's cursor goes, in the window's units (1280 × 760), `at` being the step plus how far into it.
+const PATH = [
+  { at: 0, x: 104, y: 24 },
+  { at: 0.1, x: 280, y: 112 },
+  { at: 0.28, x: 800, y: 672 },
+  { at: 0.36, x: 280, y: 112 },
+  { at: 0.45, x: 800, y: 156 },
+  { at: 0.52, x: 304, y: 208 },
+  { at: 0.62, x: 504, y: 292 },
+  { at: 0.66, x: 550, y: 176 },
+  { at: 0.76, x: 780, y: 402 },
+  { at: 0.8, x: 304, y: 456 },
+  { at: 0.95, x: 776, y: 652 },
+  { at: 1.1, x: 1180, y: 160 },
+  { at: 1.4, x: 1180, y: 160 },
+  { at: 1.62, x: 482, y: 418 },
+  { at: 1.9, x: 300, y: 300 },
+  { at: 2.05, x: 196, y: 24 },
+  { at: 2.15, x: 304, y: 210 },
+  { at: 2.65, x: 520, y: 290 },
+  { at: 2.8, x: 304, y: 434 },
+  { at: 2.95, x: 1150, y: 200 },
+  { at: 3.12, x: 1110, y: 170 },
+  { at: 3.3, x: 370, y: 380 },
+  { at: 3.45, x: 1110, y: 230 },
+  { at: 3.6, x: 660, y: 290 },
+  { at: 3.75, x: 1110, y: 290 },
+  { at: 3.9, x: 700, y: 140 },
+  { at: 4.1, x: 370, y: 380 },
+  { at: 4.3, x: 1150, y: 150 },
+  { at: 4.5, x: 352, y: 631 },
+  { at: 4.63, x: 516, y: 631 },
+  { at: 4.76, x: 680, y: 631 },
+  { at: 4.95, x: 760, y: 560 },
+  { at: 5.12, x: 660, y: 290 },
+  { at: 5.45, x: 376, y: 519 },
+  { at: 5.65, x: 540, y: 519 },
+  { at: 5.85, x: 704, y: 519 },
+  { at: 6.05, x: 840, y: 112 },
+  { at: 6.25, x: 1010, y: 472 },
+  { at: 6.9, x: 930, y: 320 },
+  { at: 7.08, x: 420, y: 371 },
+  { at: 7.45, x: 838, y: 264 },
+  { at: 7.65, x: 1140, y: 24 },
+  { at: 8, x: 1140, y: 24 },
+];
 
 type BoxProps = {
   // place and size in the board's units (the window is 1280 × 760), relative to the box it sits in
@@ -57,7 +104,7 @@ function Wordmark({ className }: { className: string }) {
 // is. The board itself is decoration. Without JavaScript, or with reduced motion, it shows the finished file.
 export function FigmaBoard() {
   return (
-    <FigmaPlay>
+    <AutoStory className="fg-run" steps={FIGMA_STEPS.length} stepMs={2800} watch=".fg-win" path={PATH}>
       <div className="fg-win" aria-hidden="true">
         {/* the toolbar: tools, the file's name, who is in the file */}
         <div className="fg-bar">
@@ -118,7 +165,7 @@ export function FigmaBoard() {
         {/* left: the file's pages (the eight steps) and the layers as they are made */}
         <div className="fg-left">
           <span className="fg-h">Pages</span>
-          <ol className="fg-pages">
+          <ol className="fg-pages" data-steps="">
             {FIGMA_STEPS.map((step, index) => (
               <li key={step.page}>
                 <i>{String(index + 1).padStart(2, "0")}</i>
@@ -454,7 +501,7 @@ export function FigmaBoard() {
       </div>
 
       {/* what each step is, the one playing shown */}
-      <ol className="fg-cap">
+      <ol className="fg-cap" data-caps="">
         {FIGMA_STEPS.map((step, index) => (
           <li key={step.page}>
             <span className="n">{String(index + 1).padStart(2, "0")}</span>
@@ -463,6 +510,6 @@ export function FigmaBoard() {
           </li>
         ))}
       </ol>
-    </FigmaPlay>
+    </AutoStory>
   );
 }

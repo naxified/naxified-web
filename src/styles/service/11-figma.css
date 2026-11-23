@@ -1,5 +1,5 @@
 /* ---------- Website Design, "Watch A Page Come Together": the Figma board (asked by the client) ----------
-   A Figma window that designs the Kordal homepage on its own (FigmaPlay). The window is one container and every size
+   A Figma window that designs the Kordal homepage on its own (AutoStory). The window is one container and every size
    in it is in its own units (--px, 1/1280 of its width), so the whole board scales like a picture. Every value
    defaults to the finished file: without JavaScript, and with reduced motion, it shows the design as it ends. */
 .n-sec.fgx {

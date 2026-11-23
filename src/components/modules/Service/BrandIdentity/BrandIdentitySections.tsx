@@ -5,9 +5,9 @@ import { ROUTES } from "@/lib/routes";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
+import { ScrollTabs } from "@/components/shared/ScrollTabs/ScrollTabs";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { CellLight } from "@/components/modules/Service/CellLight/CellLight";
-import { BookScroll } from "./Book/BookScroll";
 import { BrandDesk } from "./Desk/BrandDesk";
 import { SITE } from "@/content/site";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
@@ -230,7 +230,7 @@ export function BrandIdentitySections() {
                 </p>
               </div>
             </div>
-            <BookScroll>
+            <ScrollTabs group="bk" className="gd-run" back=".bk">
               <div className="k3-gd">
                 <div className="tb">
                   <div className="on" data-tc="bk:0">
@@ -826,7 +826,7 @@ export function BrandIdentitySections() {
                   </div>
                 </div>
               </div>
-            </BookScroll>
+            </ScrollTabs>
           </div>
         </section>
         <section className="n-sec mi" aria-label="Identity in use">

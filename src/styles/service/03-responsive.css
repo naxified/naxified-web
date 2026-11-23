@@ -104,38 +104,10 @@
   .svp .k3-kt .fl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .svp .d4-run {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .d4-live {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .svp .d4 .n-plat .tabs button {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .svp .d4-wire .cols,
-  .svp .d4-wire .row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .svp .d4-wire .to {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .svp .d4-lc .big {
-    font-size: 130px;
-  }
-  .svp .d4-lc .tp {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .svp .d4-lc .big {
-    font-size: 158px;
-  }
-  .svp .d4-aft .ho .own {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .svp .d4-aft .ho .kg {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .svp .d4-aft .cr .it {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .svp .e5-rc {
@@ -307,65 +279,10 @@
   .svp .k3-kt .fl {
     grid-template-columns: minmax(0, 1fr);
   }
-  .svp .d4-run {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .svp .d4-live {
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .d4 .n-plat .tabs button {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-wire .cols,
-  .svp .d4-wire .row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-wire .to {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-aft {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-aft h3 {
-    font-size: 27px;
-  }
-  .svp .d4-aft .cr .it {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-lc {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-lc .big {
-    font-size: 99px;
-  }
-  .svp .d4-lc .gr {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-lc .tp {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-lc {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-lc .nn {
-    font-size: 24px;
-  }
-  .svp .d4-lc .big {
-    font-size: 120px;
-  }
-  .svp .d4-lc h3 {
-    font-size: 25px;
-  }
-  .svp .d4-aft h3 {
-    font-size: 26px;
-  }
-  .svp .d4-aft .ho .own {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-aft .ho .kg {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-aft .cr .it {
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .e5-rc {

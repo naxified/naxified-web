@@ -1,0 +1,515 @@
+/* ---------- Website Development, "Built In The Open": the four steps as a multi-step panel (asked by the client) ----------
+   In place of the artboard's table. A stepper along the top and one step at a time under it (BuildSteps, played by
+   AutoStory): the step's words on the left, what you see drawn on the right as it arrives, then the decision that is
+   yours is pressed and ticked, the line to the next step fills and the stepper moves on; the steps behind keep a
+   tick. Every value defaults to rest: without JavaScript, and with reduced motion, the four steps stand one under
+   another, each with its picture whole. */
+.ms-run {
+  --u: 1;
+}
+.ms-run [data-k] {
+  --u: 1;
+}
+.ms-card {
+  padding: 30px;
+  border-radius: 34px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(11, 61, 46, 0.06),
+    0 40px 70px -56px rgba(11, 61, 46, 0.45);
+}
+
+/* the stepper */
+.ms-bar {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 4px 6px 26px;
+  border-bottom: 1px solid rgba(11, 61, 46, 0.08);
+}
+.ms-bar li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ms-bar .dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f2f7f4;
+  box-shadow: inset 0 0 0 1px rgba(31, 122, 90, 0.22);
+  color: #1f7a5a;
+  font: 600 14px/1 var(--sans);
+  transition:
+    background 0.45s ease,
+    box-shadow 0.45s ease,
+    color 0.45s ease;
+}
+.ms-bar .dot b,
+.ms-bar .dot svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s ease,
+    scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ms-bar .dot svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  scale: 0.4;
+}
+.ms-bar .nm {
+  display: grid;
+  font: 500 22px/1.1 var(--sans);
+  letter-spacing: -0.02em;
+  color: #0b3d2e;
+}
+.ms-bar .nm small {
+  font: 600 11px/1.4 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+/* the line to the next step: a track, filling as the step ends */
+.ms-bar li:not(:last-child)::after,
+.ms-bar .fill {
+  content: "";
+  position: absolute;
+  left: 140px;
+  right: 18px;
+  top: 50%;
+  height: 3px;
+  border-radius: 2px;
+}
+.ms-bar li:not(:last-child)::after {
+  background: rgba(11, 61, 46, 0.1);
+}
+.ms-bar .fill {
+  z-index: 1;
+  background: linear-gradient(90deg, #1f7a5a, #5fd99e);
+  transform-origin: 0 50%;
+  scale: var(--u) 1;
+}
+.ms-run.live .ms-bar li.cur .dot {
+  background: #1f7a5a;
+  color: #fff;
+  box-shadow: 0 0 0 6px rgba(31, 122, 90, 0.16);
+}
+.ms-run.live .ms-bar li.done .dot,
+.ms-run:not(.live) .ms-bar .dot {
+  background: #0b3d2e;
+  color: #8bf0c0;
+  box-shadow: none;
+}
+.ms-run.live .ms-bar li.done .dot b,
+.ms-run:not(.live) .ms-bar .dot b {
+  opacity: 0;
+  scale: 0.4;
+}
+.ms-run.live .ms-bar li.done .dot svg,
+.ms-run:not(.live) .ms-bar .dot svg {
+  opacity: 1;
+  scale: 1;
+}
+.ms-run.live .ms-bar li:not(.cur):not(.done) .nm {
+  color: rgba(11, 61, 46, 0.45);
+}
+
+/* the panel: one step at a time */
+.ms-panels {
+  display: grid;
+  padding-top: 26px;
+}
+.ms-p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 40px;
+  align-items: center;
+}
+.ms-run.live .ms-p {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  /* the step leaving only fades, quickly and in place, so nothing crosses */
+  transition:
+    opacity 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+.ms-run.live[data-step="0"] .p0,
+.ms-run.live[data-step="1"] .p1,
+.ms-run.live[data-step="2"] .p2,
+.ms-run.live[data-step="3"] .p3 {
+  visibility: visible;
+  opacity: 1;
+  /* the step arriving fades in once the last has gone, rising a little */
+  transition: opacity 0.45s ease 0.2s;
+  animation: ms-rise 0.6s var(--ease) 0.2s backwards;
+}
+/* every step's picture takes the same box, so the panel never changes size between steps */
+.ms-run.live .ms-p .vz {
+  height: 380px;
+}
+.ms-run:not(.live) .ms-p + .ms-p {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(11, 61, 46, 0.08);
+}
+.ms-p .tx {
+  padding: 10px 0 10px 8px;
+}
+.ms-p .k {
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.ms-p h3 {
+  margin: 16px 0 0;
+  font: 500 32px/1.15 var(--sans);
+  letter-spacing: -0.025em;
+  color: #0b3d2e;
+}
+.ms-p p {
+  margin-top: 16px;
+  font: 400 17px/1.5 var(--sans);
+  color: #4a5f57;
+}
+.ms-p p b {
+  display: block;
+  margin-bottom: 2px;
+  font: 600 11px/1.4 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.ms-p .dec {
+  display: grid;
+  gap: 8px;
+  margin-top: 26px;
+}
+.ms-p .dec small {
+  font: 600 11px/1.4 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+/* the decision: pressed, then ticked */
+.ms-p .go {
+  position: relative;
+  display: inline-grid;
+  justify-self: start;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #eef8f3, #bfebd7 60%, #90e1ba);
+  font: 600 16px/1.2 var(--sans);
+  color: #0b3d2e;
+  transition:
+    scale 0.15s ease,
+    box-shadow 0.3s ease;
+}
+.ms-p.p3 .go {
+  background: linear-gradient(135deg, #0b3d2e, #1f7a5a);
+  color: #fff;
+}
+.ms-p .go > * {
+  grid-area: 1 / 1;
+}
+.ms-p .go.on {
+  scale: 0.97;
+  box-shadow: 0 0 0 6px rgba(31, 122, 90, 0.18);
+}
+.ms-p .go .lb {
+  opacity: calc(1 - var(--u, 1));
+}
+.ms-run:not(.live) .ms-p .go .lb {
+  opacity: 1;
+}
+.ms-p .go .ok {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: var(--u);
+  scale: calc(0.7 + var(--u) * 0.3);
+}
+.ms-run:not(.live) .ms-p .go .ok {
+  display: none;
+}
+.ms-p .go .ok svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* what you see, drawn as it arrives */
+.ms-p .vz {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  padding: 28px;
+  border-radius: 26px;
+  background:
+    radial-gradient(rgba(11, 61, 46, 0.07) 1px, transparent 1.3px) 0 0 / 18px 18px,
+    linear-gradient(135deg, #eef8f3 0%, #bfebd7 55%, #90e1ba 100%);
+  overflow: hidden;
+}
+.ms-in {
+  display: block;
+  opacity: var(--u);
+  translate: 0 calc((1 - var(--u)) * 14px);
+}
+.ms-doc,
+.ms-chk,
+.ms-live,
+.ms-stg {
+  width: min(100%, 380px);
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 30px 50px -30px rgba(11, 61, 46, 0.6);
+  font-family: var(--sans);
+  color: #0b3d2e;
+}
+.ms-doc .hd,
+.ms-chk .hd {
+  margin-bottom: 12px;
+  font: 600 16px/1.2 var(--sans);
+}
+.ms-doc .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(11, 61, 46, 0.08);
+  font-size: 14px;
+}
+.ms-doc .row small {
+  color: var(--slate);
+  font-size: 13px;
+}
+.ms-doc .quote {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #0b3d2e;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+}
+.ms-doc .quote b {
+  color: #8bf0c0;
+}
+.ms-stg {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px;
+}
+.ms-stg .url {
+  grid-column: 1 / -1;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: #f1f4f3;
+  text-align: center;
+  font-size: 12px;
+  color: #4c5754;
+}
+.ms-stg .blk {
+  height: 28px;
+  border-radius: 8px;
+  background: #e7efe9;
+}
+.ms-stg .b1 {
+  grid-column: 1 / -1;
+  height: 20px;
+  width: 40%;
+  background: #0b3d2e;
+}
+.ms-stg .b2 {
+  grid-column: 1 / -1;
+  height: 70px;
+  background: linear-gradient(135deg, #c9a47a, #b4572e);
+}
+.ms-stg .b3,
+.ms-stg .b4 {
+  height: 60px;
+}
+.ms-stg .b5,
+.ms-stg .b6 {
+  height: 16px;
+}
+.ms-stg .pin {
+  position: absolute;
+  right: -6px;
+  top: 74px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 220px;
+}
+.ms-stg .pin i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 4px;
+  background: #f24822;
+  color: #fff;
+  font: 700 12px/1 var(--sans);
+  font-style: normal;
+}
+.ms-stg .pin span {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.ms-chk .it {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(11, 61, 46, 0.08);
+  font-size: 14px;
+}
+.ms-chk .it i {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #1f7a5a;
+  color: #fff;
+  scale: calc(0.4 + var(--u) * 0.6);
+}
+.ms-chk .it svg {
+  width: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ms-live .hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #0b3d2e;
+  color: #fff;
+  font: 600 15px/1.2 var(--sans);
+}
+.ms-live .hd i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #5fd99e;
+  box-shadow: 0 0 0 4px rgba(95, 217, 158, 0.3);
+}
+.ms-live .acc {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 2px;
+  border-top: 1px solid rgba(11, 61, 46, 0.08);
+  font-size: 14px;
+}
+.ms-live .acc b {
+  color: var(--emerald);
+  font-weight: 600;
+}
+.ms-live .guide {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f2f7f4;
+  font-size: 13px;
+  color: #4a5f57;
+}
+
+@media (max-width: 1023px) {
+  .ms-run.live .ms-p .vz {
+    height: 340px;
+  }
+  .ms-card {
+    padding: 22px;
+  }
+  .ms-bar {
+    gap: 8px;
+  }
+  .ms-bar li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .ms-bar li:not(:last-child)::after,
+  .ms-bar .fill {
+    left: 58px;
+    right: 6px;
+    top: 24px;
+  }
+  .ms-bar .nm {
+    font-size: 17px;
+  }
+  .ms-p {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .ms-p h3 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 640px) {
+  .ms-bar .nm small {
+    display: none;
+  }
+  .ms-bar .dot {
+    width: 40px;
+    height: 40px;
+  }
+  .ms-bar li:not(:last-child)::after,
+  .ms-bar .fill {
+    left: 48px;
+    top: 20px;
+  }
+  .ms-p .vz {
+    min-height: 0;
+    padding: 18px;
+  }
+}
+.ms-p .tx > p {
+  margin-top: 24px;
+}
+@keyframes ms-rise {
+  from {
+    translate: 0 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-run .ms-p {
+    animation: none;
+  }
+}

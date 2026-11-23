@@ -1,0 +1,448 @@
+/* ---------- Website Development, "Checked Before Launch": the launch control (asked by the client) ----------
+   In place of the artboard's card grid. LaunchControl (played by AutoStory) runs the eight checks one after another:
+   the check running is scanned, its items tick, its bar fills and it is marked Passed; the meter fills an arc and its
+   count goes up; once all eight have passed (step 8) the locked Launch button opens and lights up. Every value
+   defaults to rest: without JavaScript, and with reduced motion, every check stands passed and the launch is ready. */
+.ck-run [data-k] {
+  --u: 1;
+}
+.ck-wrap {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px;
+  border-radius: 34px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(11, 61, 46, 0.06),
+    0 40px 70px -56px rgba(11, 61, 46, 0.45);
+}
+
+/* the panel on the left */
+.ck-ps {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 30px 26px;
+  border-radius: 24px;
+  background: radial-gradient(420px 300px at 50% 0%, rgba(95, 217, 158, 0.22), transparent 70%), linear-gradient(160deg, #0f4a37, #082a20);
+  color: #fff;
+}
+.ck-ps .lb {
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--glow);
+}
+.ck-meter {
+  position: relative;
+  width: 230px;
+  margin: 26px auto 0;
+}
+.ck-meter svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.ck-meter path {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.ck-meter .tr {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+.ck-meter .fl {
+  stroke: #5fd99e;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--u));
+  filter: drop-shadow(0 0 6px rgba(95, 217, 158, 0.6));
+}
+.ck-meter .ct {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+}
+.ck-meter .dg {
+  grid-area: 1 / 1;
+  font: 600 84px/1 var(--sans);
+  letter-spacing: -0.05em;
+  color: #fff;
+  opacity: 0;
+  translate: 0 10px;
+  transition:
+    opacity 0.3s ease,
+    translate 0.35s var(--ease);
+}
+.ck-meter small {
+  margin-top: 4px;
+  font: 500 13px/1 var(--sans);
+  color: rgba(255, 255, 255, 0.6);
+}
+.ck-run[data-step="0"] .dg0,
+.ck-run[data-step="1"] .dg1,
+.ck-run[data-step="2"] .dg2,
+.ck-run[data-step="3"] .dg3,
+.ck-run[data-step="4"] .dg4,
+.ck-run[data-step="5"] .dg5,
+.ck-run[data-step="6"] .dg6,
+.ck-run[data-step="7"] .dg7,
+.ck-run[data-step="8"] .dg8 {
+  opacity: 1;
+  translate: 0 0;
+}
+.ck-ps h3 {
+  margin: 26px 0 0;
+  font: 500 26px/1.15 var(--sans);
+  letter-spacing: -0.022em;
+  color: #fff;
+  text-align: center;
+}
+.ck-now {
+  list-style: none;
+  display: grid;
+  min-height: 26px;
+  margin: 14px 0 0;
+  padding: 0;
+  justify-items: center;
+}
+.ck-now li {
+  grid-area: 1 / 1;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font: 500 14px/1.3 var(--sans);
+  color: rgba(255, 255, 255, 0.75);
+}
+.ck-now li.cur,
+.ck-run:not(.live) .ck-now li.all {
+  display: flex;
+  animation: fg-panel 0.35s ease both;
+}
+.ck-now li i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(95, 217, 158, 0.35);
+  border-top-color: #5fd99e;
+  animation: ck-spin 0.8s linear infinite;
+}
+.ck-now li.all {
+  color: var(--glow);
+}
+.ck-now li.all i {
+  border: 0;
+  background: #5fd99e;
+  box-shadow: 0 0 0 4px rgba(95, 217, 158, 0.25);
+  animation: none;
+}
+
+/* the launch button: locked until every check has passed */
+.ck-launch {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  align-items: center;
+  margin-top: auto;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition:
+    background 0.6s ease,
+    box-shadow 0.6s ease;
+}
+.ck-launch .lk,
+.ck-launch .rk {
+  grid-area: 1 / 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  transition:
+    opacity 0.4s ease,
+    scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ck-launch .lk {
+  background: rgba(255, 255, 255, 0.08);
+}
+.ck-launch .lk svg {
+  width: 20px;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 2;
+}
+.ck-launch .rk {
+  background: #5fd99e;
+  color: #0b3d2e;
+  opacity: 0;
+  scale: 0.5;
+}
+.ck-launch .rk .ico {
+  width: 20px;
+  height: 20px;
+}
+.ck-launch b {
+  font: 600 17px/1.2 var(--sans);
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.5s ease;
+}
+.ck-launch small {
+  grid-column: 2;
+  margin-top: 3px;
+  font: 400 12.5px/1.4 var(--sans);
+  color: rgba(255, 255, 255, 0.55);
+}
+.ck-run[data-step="8"] .ck-launch {
+  background: rgba(95, 217, 158, 0.14);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(95, 217, 158, 0.7),
+    0 0 40px -6px rgba(95, 217, 158, 0.55);
+}
+.ck-run[data-step="8"] .ck-launch .lk {
+  opacity: 0;
+  scale: 0.5;
+}
+.ck-run[data-step="8"] .ck-launch .rk {
+  opacity: 1;
+  scale: 1;
+}
+.ck-run[data-step="8"] .ck-launch b {
+  color: #fff;
+}
+.ck-ms {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+.ck-ms small {
+  font: 600 11px/1.3 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+.ck-ms span {
+  display: flex;
+  gap: 8px;
+}
+.ck-ms img {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 9px;
+  background: #fff;
+  object-fit: contain;
+}
+
+/* the eight checks */
+.ck-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+.ck-grid > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px 24px;
+  border-radius: 22px;
+  background: #f3f8f5;
+  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.05);
+  overflow: hidden;
+  transition:
+    background 0.45s ease,
+    box-shadow 0.45s ease,
+    opacity 0.45s ease;
+}
+.ck-grid .tp {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+.ck-grid .ic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--emerald);
+  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.08);
+}
+.ck-grid .ic .ico {
+  width: 20px;
+  height: 20px;
+}
+.ck-grid .ic .ok {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1f7a5a;
+  color: #fff;
+  box-shadow: 0 0 0 2px #f3f8f5;
+  transition:
+    opacity 0.3s ease,
+    scale 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ck-grid svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ck-grid .ok svg {
+  width: 12px;
+}
+.ck-grid .nn,
+.ck-grid .ps {
+  grid-area: 1 / 2;
+  justify-self: end;
+  transition:
+    opacity 0.35s ease,
+    scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.ck-grid .nn {
+  font: 500 26px/1 var(--sans);
+  letter-spacing: -0.03em;
+  color: rgba(11, 61, 46, 0.22);
+}
+.ck-grid .ps {
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: #0b3d2e;
+  color: #8bf0c0;
+  font: 600 11px/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ck-grid b {
+  font: 500 20px/1.2 var(--sans);
+  letter-spacing: -0.018em;
+  color: #0b3d2e;
+}
+.ck-grid ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+.ck-grid ul li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 7px;
+  border-radius: 99px;
+  background: #fff;
+  font: 500 13px/1.2 var(--sans);
+  color: #3d5a4f;
+  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.08);
+}
+.ck-grid ul li i {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(31, 122, 90, calc(0.15 + var(--u) * 0.85));
+  color: #fff;
+}
+.ck-grid ul li svg {
+  width: 10px;
+  opacity: var(--u);
+}
+.ck-grid .bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: calc(var(--u) * 100%);
+  background: linear-gradient(90deg, #1f7a5a, #5fd99e);
+}
+
+/* states while it runs: pending checks wait quietly, the running one is scanned, a passed one is marked */
+.ck-run.live .ck-grid > li:not(.cur):not(.done) {
+  opacity: 0.5;
+}
+.ck-run.live .ck-grid > li:not(.cur):not(.done) .bar {
+  opacity: 0;
+}
+.ck-run.live .ck-grid > li.cur {
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(31, 122, 90, 0.55),
+    0 20px 36px -22px rgba(11, 61, 46, 0.55);
+}
+.ck-run.live .ck-grid > li.cur::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(95, 217, 158, 0), rgba(95, 217, 158, 0.22) 85%, rgba(95, 217, 158, 0.6));
+  pointer-events: none;
+  animation: ck-scan 1.4s ease-in-out infinite;
+}
+.ck-run.live .ck-grid > li:not(.done) .ok,
+.ck-run.live .ck-grid > li:not(.done) .ps {
+  opacity: 0;
+  scale: 0.4;
+}
+.ck-run.live .ck-grid > li.done .nn,
+.ck-run:not(.live) .ck-grid .nn {
+  opacity: 0;
+  scale: 0.6;
+}
+.ck-run.live .ck-grid > li.done {
+  background: #f3f8f5;
+}
+.ck-run.live .ck-grid > li.done .bar {
+  opacity: 0;
+  transition: opacity 0.6s ease 0.4s;
+}
+.ck-run:not(.live) .ck-grid .bar {
+  display: none;
+}
+
+@keyframes ck-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes ck-scan {
+  from {
+    translate: 0 -100%;
+  }
+  to {
+    translate: 0 260%;
+  }
+}
+@media (max-width: 1023px) {
+  .ck-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .ck-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ck-ps {
+    padding: 24px 20px;
+  }
+}

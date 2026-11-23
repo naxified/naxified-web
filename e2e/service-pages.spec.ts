@@ -118,7 +118,7 @@ test.describe("Service pages", () => {
       await expect.poll(open).toBe(tab);
     }
     // pinned: the book stays on screen while its pages turn
-    const pinTop = await page.locator(".gd-pin").evaluate((el) => el.getBoundingClientRect().top);
+    const pinTop = await page.locator(".gd-run .st-pin").evaluate((el) => el.getBoundingClientRect().top);
     expect(pinTop).toBeGreaterThan(0);
     expect(pinTop).toBeLessThan(400);
   });
@@ -180,6 +180,77 @@ test.describe("Service pages", () => {
     await expect(board).toHaveAttribute("data-step", "1", { timeout: 8000 });
     await expect(board.locator(".fg-pages > li").nth(1)).toHaveClass(/\bcur\b/);
     await expect(board.locator(".fg-cap > li.cur")).toContainText("Twelve-Column Grid");
+  });
+
+  test("builds the Kordal site in the code editor on its own, step by step", async ({ page }) => {
+    await page.goto("/services/website-development");
+    const run = page.locator(".cb-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    await run.locator(".cb-win").scrollIntoViewIfNeeded();
+    await expect(run).toHaveAttribute("data-step", "0");
+    await expect(run).toHaveAttribute("data-step", "1", { timeout: 8000 });
+    await expect(run.locator(".cb-cap > li.cur")).toContainText("The Page Frame");
+  });
+
+  test("turns the development platforms with the scroll", async ({ page }) => {
+    await page.goto("/services/website-development");
+    const run = page.locator(".pv-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    const { top, height } = await run.evaluate((el) => ({ top: el.getBoundingClientRect().top + window.scrollY, height: el.getBoundingClientRect().height }));
+    const pin = await run.locator(".st-pin").evaluate((el) => el.getBoundingClientRect().height);
+    const open = () => page.locator('[data-tt^="pv:"][aria-pressed="true"]').getAttribute("data-tt");
+    await page.evaluate((y) => window.scrollTo(0, y), top - 200 + (height - pin) * 0.05);
+    await expect.poll(open).toBe("pv:0");
+    await page.evaluate((y) => window.scrollTo(0, y), top - 200 + (height - pin) * 0.95);
+    await expect.poll(open).toBe("pv:5");
+  });
+
+  test("plays the integrations hub on its own, tool by tool", async ({ page }) => {
+    await page.goto("/services/website-development");
+    const run = page.locator(".wh-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    await expect(run.locator(".wh-list > li")).toHaveCount(5);
+    await run.locator(".wh-stage").scrollIntoViewIfNeeded();
+    await expect(run).toHaveAttribute("data-step", "0");
+    await expect(run.locator(".wh-tool.on")).toContainText("HubSpot", { timeout: 6000 });
+    await expect(run).toHaveAttribute("data-step", "1", { timeout: 6000 });
+    await expect(run.locator(".wh-list > li.cur")).toContainText("GoHighLevel");
+  });
+
+  test("plays Built In The Open as a multi-step panel, ticking each step", async ({ page }) => {
+    await page.goto("/services/website-development");
+    const run = page.locator(".ms-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    await run.locator(".ms-card").scrollIntoViewIfNeeded();
+    await expect(run).toHaveAttribute("data-step", "0");
+    await expect(run.locator(".ms-p.p0")).toBeVisible();
+    await expect(run).toHaveAttribute("data-step", "1", { timeout: 8000 });
+    await expect(run.locator(".ms-bar > li").first()).toHaveClass(/\bdone\b/);
+    await expect(run.locator(".ms-p.p1")).toBeVisible();
+  });
+
+  test("runs the launch checks one by one and counts them", async ({ page }) => {
+    await page.goto("/services/website-development");
+    const run = page.locator(".ck-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    await expect(run.locator(".ck-grid > li")).toHaveCount(8);
+    await run.locator(".ck-wrap").scrollIntoViewIfNeeded();
+    await expect(run).toHaveAttribute("data-step", "0");
+    await expect(run).toHaveAttribute("data-step", "2", { timeout: 8000 });
+    await expect(run.locator(".ck-grid > li.done")).toHaveCount(2);
+    await expect(run.locator(".ck-meter .dg2")).toHaveCSS("opacity", "1");
+  });
+
+  test("hands the accounts over one by one and feeds in aftercare requests", async ({ page }) => {
+    await page.goto("/services/website-development");
+    const handover = page.locator(".af-ho");
+    const care = page.locator(".af-cr");
+    await expect(handover).toHaveClass(/\blive\b/);
+    await handover.locator(".af-rows").scrollIntoViewIfNeeded();
+    await expect(handover).toHaveAttribute("data-step", "2", { timeout: 8000 });
+    await expect(handover.locator(".af-rows > li.done")).toHaveCount(2);
+    await expect(care).toHaveAttribute("data-step", "1", { timeout: 8000 });
+    await expect(page.locator(".af-cta")).toHaveAttribute("href", "/contact");
   });
 
   test("switches the platform panel on the development page", async ({ page }) => {
