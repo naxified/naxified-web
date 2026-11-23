@@ -203,3 +203,39 @@
       0 0 0 11px rgba(95, 217, 158, 0);
   }
 }
+
+/* ---------- 4 Questions, "Questions Before You Write?" (asked by the client) ----------
+   Once it scrolls into view (RevealOnView): the label, the line and the WhatsApp button rise in under the
+   heading, and the questions come in one after another down the list, each plus springing in. Then, whenever
+   a question opens, its answer fades in and settles under it instead of appearing at once. The list is what
+   gets .in, never a question: React rewrites a question's class as it opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .xc-faq.js .lt:not(.in) :is(.xc-lb, p, .btn),
+  .js .xc-acc:not(.in) .qi {
+    opacity: 0;
+  }
+  .xc-faq.js .lt.in .xc-lb {
+    animation: xca-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  }
+  .xc-faq.js .lt.in p {
+    animation: xca-up 0.7s var(--ease) 0.3s backwards;
+  }
+  .xc-faq.js .lt.in .btn {
+    animation: xca-up 0.7s var(--ease) 0.45s backwards;
+  }
+  .js .xc-acc.in .qi {
+    animation: xca-up 0.7s var(--ease) calc(var(--k, 0) * 0.08s) backwards;
+  }
+  .js .xc-acc.in .qi .pm {
+    animation: xca-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.2s + var(--k, 0) * 0.08s) backwards;
+  }
+  .js .xc-acc.in .qi.on .qa {
+    animation: xca-open 0.5s var(--ease) backwards;
+  }
+}
+@keyframes xca-open {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
