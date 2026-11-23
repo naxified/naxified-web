@@ -192,3 +192,30 @@
     transform: rotate(-360deg);
   }
 }
+
+/* ---------- "One Report A Month": the AI answer checks fill in (asked by the client) ----------
+   As each measuring tool scrolls into view its logo pops in; the four AI assistants of AI Answer Checks fill their
+   small grid one by one. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .s6-rp .tl li:not(.in) .lo {
+    opacity: 0;
+  }
+  .js .s6-rp .tl li.in .lo {
+    animation: s6-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) 0.1s backwards;
+  }
+  .js .s6-rp .tl li:not(.in) .q4 img {
+    opacity: 0;
+  }
+  .js .s6-rp .tl li.in .q4 img {
+    animation: s6-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.35s + var(--i, 0) * 0.12s) backwards;
+  }
+}
+.s6-rp .q4 img:nth-child(2) {
+  --i: 1;
+}
+.s6-rp .q4 img:nth-child(3) {
+  --i: 2;
+}
+.s6-rp .q4 img:nth-child(4) {
+  --i: 3;
+}

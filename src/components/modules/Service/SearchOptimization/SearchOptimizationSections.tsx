@@ -840,6 +840,7 @@ export function SearchOptimizationSections() {
                 <p className="n-lead">Every month you get one short report with the numbers that matter to your business. No jargon and no raw data exports.</p>
               </div>
             </div>
+            <RevealOnView items=".s6-rp .tl li" margin="-6%" />
             <div className="s6-rp">
               <article className="tl n-r">
                 <small>Measured With</small>
