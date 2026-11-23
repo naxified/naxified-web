@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PartnersHero } from "@/components/modules/Partners/Hero/PartnersHero";
 import { ProgramPaths } from "@/components/modules/Partners/Paths/ProgramPaths";
+import { ProgramCompare } from "@/components/modules/Partners/Compare/ProgramCompare";
 import { IconSprite } from "@/components/shared/IconSprite/IconSprite";
 import { JsonLd } from "@/components/shared/JsonLd/JsonLd";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
@@ -40,6 +41,7 @@ export default function PartnersPage() {
       <main id="main">
         <PartnersHero />
         <ProgramPaths />
+        <ProgramCompare />
       </main>
       <SiteFooter />
       <IconSprite />
