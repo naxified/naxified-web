@@ -202,9 +202,6 @@
   .s6-rp.run ol li > :is(em, b) {
     animation: s6r-rise 0.5s var(--ease) var(--rh) backwards;
   }
-  .s6-rp.run ol li > span {
-    animation: s6r-rise 0.5s var(--ease) var(--rx) backwards;
-  }
   .s6-rp.run .s6r-w .tr {
     animation:
       s6r-draw var(--rv) cubic-bezier(0.45, 0, 0.55, 1) var(--rt) backwards,
@@ -217,7 +214,7 @@
     animation:
       s6r-land 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) var(--rc) forwards,
       s6r-bump 0.4s ease-out var(--rb, var(--rc)),
-      s6r-leave 0.35s ease-in var(--rx) forwards;
+      s6r-leave 0.3s ease-in var(--rx) forwards;
   }
 }
 @keyframes s6r-print {
@@ -277,6 +274,25 @@
   to {
     opacity: 0;
     transform: translateY(-6px);
+    filter: blur(3px);
+  }
+}
+
+/* ---------- The answers write themselves in plain English ----------
+   As a raw figure gives way (--rx), its answer writes in over it word by word (--w), each word rising out of a blur;
+   the two answers the team writes itself (05 and 06) need no data and simply write in after the rest. */
+.s6-rp ol .wd {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s6-rp.run ol .wd {
+    animation: s6r-word 0.45s var(--ease) calc(var(--rx) + 0.18s + var(--w, 0) * 0.04s) backwards;
+  }
+}
+@keyframes s6r-word {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
     filter: blur(3px);
   }
 }

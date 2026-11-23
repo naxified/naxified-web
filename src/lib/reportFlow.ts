@@ -18,7 +18,7 @@ export const REPORT_TIMING = {
   rowGap: 0.15,
   ownGap: 0.75,
   // the last answer takes `write` to finish, then the corner folds, and the stamp comes `stamp` after it
-  write: 0.8,
+  write: 1,
   stamp: 0.35,
   tail: 0.6,
 };

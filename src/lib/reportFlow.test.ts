@@ -45,8 +45,8 @@ describe("reportSchedule", () => {
 
   it("folds the corner after the last answer, then stamps it", () => {
     expect(plan.fold).toBeCloseTo(7.45 + REPORT_TIMING.write, 6);
-    expect(plan.stamp).toBe(8.6);
-    expect(plan.end).toBe(9.2);
+    expect(plan.stamp).toBe(8.8);
+    expect(plan.end).toBe(9.4);
   });
 
   it("copes with a report that has no data at all", () => {

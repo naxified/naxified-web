@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Image, { type StaticImageData } from "next/image";
 import toolsClaude from "@/assets/tools/claude.svg";
 import toolsGanalytics from "@/assets/tools/ganalytics.svg";
@@ -43,7 +43,7 @@ function rowTimes(row: ReportRow | undefined): CSSProperties | undefined {
 // report, a sheet of paper with a folded corner that answers six questions. Once the paper is in view (ReportWires),
 // the report's icon prints and its six questions print in turn, then the tools light up one after another and each
 // sends its data along a wire to the questions it answers, where it lands as a raw figure (an example, shown only
-// while it plays) that gives way to the answer. The times come from PLAN, written on each part as --r* custom
+// while it plays) that gives way to the answer, written in word by word. The times come from PLAN, written on each part as --r* custom
 // properties for 28-seo-report.css.
 export function MonthlyReport() {
   return (
@@ -107,7 +107,16 @@ export function MonthlyReport() {
                 <li key={row.question} style={rowTimes(PLAN.rows[index])}>
                   <em>{number(index)}</em>
                   <b>{row.question}</b>
-                  <span>{row.answer}</span>
+                  <span>
+                    {row.answer.split(" ").map((word, at) => (
+                      <Fragment key={at}>
+                        {at > 0 && " "}
+                        <span className="wd" style={{ "--w": at } as CSSProperties}>
+                          {word}
+                        </span>
+                      </Fragment>
+                    ))}
+                  </span>
                   {row.raw && (
                     <i className="rw" aria-hidden="true">
                       {row.raw}
