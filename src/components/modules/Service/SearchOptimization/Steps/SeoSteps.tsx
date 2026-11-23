@@ -37,7 +37,7 @@ export function SeoSteps() {
         <AutoStory className="s6-sc" steps={SEO_REPORT_MONTHS} stepMs={3600} holdStart={2400} holdEnd={6000} watch=".c4">
           <ol>
             {SEO_STEPS.map((step, index) => (
-              <li key={step.title} className={`c${index + 1} n-r`} style={{ "--d": String(index) } as CSSProperties}>
+              <li key={step.title} className={`c${index + 1}`} style={{ "--d": String(index) } as CSSProperties}>
                 <div className="tx">
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
