@@ -174,12 +174,8 @@ export function SiteFooter() {
         <div className="legal">
           <span>© 2026 Naxified LLC. All Rights Reserved.</span>
           <span>
-            <a href={SITE.links.privacy} target="_blank" rel="noopener">
-              Privacy Policy
-            </a>
-            <a href={SITE.links.terms} target="_blank" rel="noopener">
-              Terms Of Use
-            </a>
+            <Link href={ROUTES.privacy}>Privacy Policy</Link>
+            <Link href={ROUTES.terms}>Terms Of Use</Link>
           </span>
         </div>
       </div>

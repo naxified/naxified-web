@@ -13,8 +13,6 @@ export const SITE = {
     phone: "tel:+14786549481",
     whatsapp: "https://wa.me/14786549481?text=Hi%20Habib%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20project.",
     bookCall: "https://cal.com/heyhabib/naxified",
-    privacy: "https://naxified.com/privacy-policy/",
-    terms: "https://naxified.com/terms-of-use/",
   },
   social: {
     linkedin: "https://www.linkedin.com/company/naxified",
