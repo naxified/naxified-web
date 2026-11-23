@@ -37,9 +37,11 @@ const PATH = [
   { at: 1.15, x: 324, y: 211 },
   { at: 1.26, x: 242, y: 321 },
   { at: 1.38, x: 160, y: 391 },
-  { at: 2.08, x: 420, y: 500 },
-  { at: 2.22, x: 420, y: 500 },
-  { at: 2.38, x: 431, y: 455 },
+  { at: 2.04, x: 420, y: 500 },
+  { at: 2.12, x: 420, y: 500 },
+  { at: 2.22, x: 320, y: 432 },
+  { at: 2.36, x: 422, y: 432 },
+  { at: 2.9, x: 422, y: 432 },
   { at: 3.08, x: 250, y: 330 },
   { at: 3.5, x: 250, y: 330 },
   { at: 4.1, x: 190, y: 251 },
@@ -47,22 +49,22 @@ const PATH = [
   { at: 5, x: 385, y: 251 },
 ];
 
-type BoxProps = { x: number; y: number; w?: number; h?: number; className?: string; at?: string; on?: string; children?: ReactNode };
+type BoxProps = { x: number; y: number; w?: number; h?: number; className?: string; at?: string; on?: string; out?: string; children?: ReactNode };
 
 // One positioned piece of the stage, in its units.
-function Box({ x, y, w, h, className = "", at, on, children }: BoxProps) {
+function Box({ x, y, w, h, className = "", at, on, out, children }: BoxProps) {
   const place = { "--x": x, "--y": y, ...(w === undefined ? {} : { "--w": w }), ...(h === undefined ? {} : { "--h": h }) } as CSSProperties;
   return (
-    <span className={`wh-a ${className}`} style={place} data-k={at} data-on={on}>
+    <span className={`wh-a ${className}`} style={place} data-k={at} data-on={on} data-x={out}>
       {children}
     </span>
   );
 }
 
 // Typed text: it writes itself over its share of the step.
-function Typed({ x, y, at, children }: { x: number; y: number; at: string; children: ReactNode }) {
+function Typed({ x, y, at, out, children }: { x: number; y: number; at: string; out?: string; children: ReactNode }) {
   return (
-    <Box x={x} y={y} className="typed" at={at} on={at}>
+    <Box x={x} y={y} className="typed" at={at} on={at} out={out}>
       {children}
     </Box>
   );
@@ -114,7 +116,7 @@ export function WireHub() {
           <Typed x={76} y={322} at={k(0, 0.26, 0.38)}>
             Do you do wholesale orders?
           </Typed>
-          <Box x={60} y={410} w={170} h={42} className="btn" on={k(0, 0.38, 0.48)}>
+          <Box x={60} y={410} w={170} h={42} className="go" on={k(0, 0.38, 0.48)}>
             Send Enquiry
           </Box>
         </span>
@@ -150,27 +152,55 @@ export function WireHub() {
               {time}
             </Box>
           ))}
-          <Box x={60} y={370} w={200} h={42} className="btn" on={k(1, 0.38, 0.48)}>
+          <Box x={60} y={370} w={200} h={42} className="go" on={k(1, 0.38, 0.48)}>
             Confirm Booking
           </Box>
         </span>
 
-        {/* 3: the chat */}
+        {/* 3: the chat, a small assistant on the site */}
         <span className="wh-p p2">
           <Box x={60} y={146} w={200} h={26} className="ghost" />
-          <Box x={60} y={182} w={160} h={26} className="ghost" />
-          <Box x={60} y={230} w={150} h={150} className="ph">
-            <Image src={svcKdCup} alt="" fill sizes="(max-width: 1023px) 15vw, 160px" />
+          <Box x={60} y={182} w={130} h={26} className="ghost" />
+          <Box x={60} y={230} w={130} h={150} className="ph">
+            <Image src={svcKdCup} alt="" fill sizes="(max-width: 1023px) 15vw, 140px" />
           </Box>
-          <Box x={230} y={240} w={220} h={232} className="chat" at={k(2, 0.1, 0.2)}>
-            <b>Kordal</b>
-            <small>Usually replies in minutes</small>
+          <Box x={204} y={140} w={246} h={322} className="chat" at={k(2, 0.08, 0.18)}>
+            <span className="top">
+              <i className="av">K</i>
+              <span>
+                <b>Kordal Assistant</b>
+                <small>Online</small>
+              </span>
+            </span>
           </Box>
-          <Typed x={246} y={330} at={k(2, 0.22, 0.36)}>
+          <Box x={216} y={204} w={176} className="msg bot" at={k(2, 0.16, 0.24)}>
+            Hi! Looking for beans or a gift?
+          </Box>
+          <Box x={268} y={262} w={170} className="msg me" at={k(2, 0.4, 0.46)}>
+            Do you ship to Edmonton?
+          </Box>
+          <Box x={216} y={312} w={52} h={30} className="msg bot dots" on={k(2, 0.48, 0.64)}>
+            <i />
+            <i />
+            <i />
+          </Box>
+          <Box x={216} y={312} w={196} className="msg bot" at={k(2, 0.64, 0.72)}>
+            Yes, across Canada. Our team will message you on WhatsApp.
+          </Box>
+          <Box x={216} y={414} w={222} h={36} className="input" />
+          <Typed x={230} y={424} at={k(2, 0.22, 0.36)} out={k(2, 0.38, 0.42)}>
             Do you ship to Edmonton?
           </Typed>
-          <Box x={410} y={436} w={34} h={34} className="send" on={k(2, 0.36, 0.46)} />
-          <Box x={398} y={478} w={44} h={44} className="bubble" on={k(2, 0.02, 0.12)} />
+          <Box x={408} y={418} w={28} h={28} className="send" on={k(2, 0.36, 0.44)}>
+            <svg viewBox="0 0 24 24">
+              <path d="M4 12 20 4l-6 16-2.5-6.5z" />
+            </svg>
+          </Box>
+          <Box x={398} y={478} w={44} h={44} className="bubble" on={k(2, 0.02, 0.1)}>
+            <svg viewBox="0 0 24 24">
+              <path d="M4 5h16v11H9l-5 4z" />
+            </svg>
+          </Box>
         </span>
 
         {/* 4: a visit */}
@@ -202,7 +232,7 @@ export function WireHub() {
           <Typed x={76} y={242} at={k(4, 0.08, 0.3)}>
             sam@email.com
           </Typed>
-          <Box x={330} y={230} w={110} h={42} className="btn" on={k(4, 0.38, 0.48)}>
+          <Box x={330} y={230} w={110} h={42} className="go" on={k(4, 0.38, 0.48)}>
             Subscribe
           </Box>
           <Box x={60} y={300} w={380} h={180} className="ghost" />

@@ -418,7 +418,7 @@
   line-height: 1.5;
   color: #6b5a4f;
 }
-.cb-site .btn {
+.cb-site .cta {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
@@ -631,66 +631,6 @@
   opacity: calc(min(1, var(--u) * 40) * (1 - var(--end)));
 }
 
-/* each save refreshes the browser: a light crosses from the code into the page, with a label */
-.cb-hmr {
-  display: none;
-  position: absolute;
-  z-index: 4;
-  left: calc(var(--px) * 560);
-  top: calc(var(--px) * 320);
-  align-items: center;
-  gap: calc(var(--px) * 8);
-  pointer-events: none;
-}
-.cb-hmr.on {
-  display: flex;
-}
-.cb-hmr i {
-  width: calc(var(--px) * 150);
-  height: calc(var(--px) * 3);
-  border-radius: 2px;
-  background: linear-gradient(90deg, rgba(95, 217, 158, 0), #5fd99e 70%, #e3fff1);
-  box-shadow: 0 0 calc(var(--px) * 14) rgba(95, 217, 158, 0.9);
-  animation: cb-beam 0.7s ease-in both;
-}
-.cb-hmr b {
-  padding: calc(var(--px) * 5) calc(var(--px) * 10);
-  border-radius: 99px;
-  background: #0b3d2e;
-  color: #8bf0c0;
-  font-size: calc(var(--px) * 11);
-  font-weight: 600;
-  box-shadow: 0 0 0 1px rgba(95, 217, 158, 0.5);
-  animation: cb-pill 0.9s ease both;
-}
-@keyframes cb-beam {
-  from {
-    translate: calc(var(--px) * -260) 0;
-    opacity: 0;
-  }
-  40% {
-    opacity: 1;
-  }
-  to {
-    translate: calc(var(--px) * 40) 0;
-    opacity: 0;
-  }
-}
-@keyframes cb-pill {
-  0% {
-    opacity: 0;
-    scale: 0.7;
-  }
-  25%,
-  75% {
-    opacity: 1;
-    scale: 1;
-  }
-  100% {
-    opacity: 0;
-    scale: 0.95;
-  }
-}
 /* what just arrived in the browser flashes a green outline, as a dev tool highlights it */
 .cb-run.live .cb-in {
   outline: calc(var(--px) * 2) solid rgba(95, 217, 158, calc(var(--u) * (1 - var(--u)) * 3.6));

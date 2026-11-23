@@ -134,6 +134,7 @@
   font-size: calc(var(--px) * 13);
   white-space: nowrap;
   clip-path: inset(0 calc((1 - var(--u)) * 100%) 0 0);
+  opacity: calc(1 - var(--o, 0));
 }
 .wh-p .typed.on::after {
   content: "";
@@ -144,7 +145,7 @@
   vertical-align: -0.2em;
   background: #b4572e;
 }
-.wh-p .btn,
+.wh-p .go,
 .wh-p .chip {
   display: grid;
   place-items: center;
@@ -152,12 +153,12 @@
   font-size: calc(var(--px) * 12.5);
   font-weight: 600;
 }
-.wh-p .btn {
+.wh-p .go {
   background: #b4572e;
   color: #f7f1e6;
   transition: scale 0.15s ease;
 }
-.wh-p .btn.on {
+.wh-p .go.on {
   scale: 0.94;
   box-shadow: 0 0 0 calc(var(--px) * 5) rgba(180, 87, 46, 0.25);
 }
@@ -184,37 +185,119 @@
   object-fit: cover;
 }
 .wh-p .chat {
-  display: grid;
-  align-content: start;
-  gap: calc(var(--px) * 2);
-  padding: calc(var(--px) * 14) calc(var(--px) * 16);
   border-radius: calc(var(--px) * 16);
   background: #fff;
-  box-shadow: 0 calc(var(--px) * 18) calc(var(--px) * 30) calc(var(--px) * -14) rgba(43, 24, 16, 0.5);
+  box-shadow: 0 calc(var(--px) * 18) calc(var(--px) * 34) calc(var(--px) * -14) rgba(43, 24, 16, 0.5);
   opacity: var(--u);
   translate: 0 calc((1 - var(--u)) * var(--px) * 24);
-  transform-origin: 100% 100%;
+  overflow: hidden;
+}
+.wh-p .chat .top {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 9);
+  height: calc(var(--px) * 52);
+  padding: 0 calc(var(--px) * 12);
+  background: #0b3d2e;
+  color: #fff;
+}
+.wh-p .chat .av {
+  display: grid;
+  place-items: center;
+  width: calc(var(--px) * 30);
+  height: calc(var(--px) * 30);
+  border-radius: 50%;
+  background: #f7f1e6;
+  color: #2b1810;
+  font:
+    700 calc(var(--px) * 13) / 1 Georgia,
+    serif;
+  font-style: normal;
 }
 .wh-p .chat b {
-  font-size: calc(var(--px) * 13);
+  display: block;
+  font-size: calc(var(--px) * 12.5);
 }
 .wh-p .chat small {
-  font-size: calc(var(--px) * 10.5);
-  color: #25a85a;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 5);
+  font-size: calc(var(--px) * 10);
+  color: #8bf0c0;
 }
-.wh-p .send {
+.wh-p .chat small::before {
+  content: "";
+  width: calc(var(--px) * 6);
+  height: calc(var(--px) * 6);
   border-radius: 50%;
-  background: #25d366;
+  background: #5fd99e;
+}
+.wh-p .msg {
+  padding: calc(var(--px) * 8) calc(var(--px) * 11);
+  border-radius: calc(var(--px) * 12);
+  font-size: calc(var(--px) * 11.5);
+  line-height: 1.4;
+  opacity: var(--u);
+  translate: 0 calc((1 - var(--u)) * var(--px) * 10);
+}
+.wh-p .msg.bot {
+  border-bottom-left-radius: calc(var(--px) * 3);
+  background: #f1f4f3;
+  color: #2b1810;
+}
+.wh-p .msg.me {
+  border-bottom-right-radius: calc(var(--px) * 3);
+  background: #1f7a5a;
+  color: #fff;
+}
+.wh-p .msg.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--px) * 4);
+  padding: 0;
+  opacity: 0;
+}
+.wh-p .msg.dots.on {
+  opacity: 1;
+}
+.wh-p .msg.dots i {
+  width: calc(var(--px) * 6);
+  height: calc(var(--px) * 6);
+  border-radius: 50%;
+  background: #8a9a94;
+  animation: wh-dot 0.9s ease-in-out infinite;
+}
+.wh-p .msg.dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.wh-p .msg.dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.wh-p .input {
+  border-radius: 99px;
+  background: #f7f7f5;
+  box-shadow: inset 0 0 0 1px rgba(43, 24, 16, 0.1);
+}
+.wh-p .send,
+.wh-p .bubble {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #1f7a5a;
+  transition: scale 0.15s ease;
+}
+.wh-p .bubble {
+  box-shadow: 0 calc(var(--px) * 10) calc(var(--px) * 20) calc(var(--px) * -8) rgba(11, 61, 46, 0.7);
+}
+.wh-p .send svg,
+.wh-p .bubble svg {
+  width: 50%;
+  fill: #fff;
 }
 .wh-p .send.on,
 .wh-p .bubble.on {
-  scale: 0.88;
-}
-.wh-p .bubble {
-  border-radius: 50%;
-  background: #25d366;
-  box-shadow: 0 calc(var(--px) * 10) calc(var(--px) * 20) calc(var(--px) * -8) rgba(37, 211, 102, 0.8);
-  transition: scale 0.15s ease;
+  scale: 0.86;
 }
 .wh-p .scroll {
   position: absolute;
@@ -443,6 +526,17 @@
 }
 .wh-list li.cur small {
   color: rgba(255, 255, 255, 0.72);
+}
+@keyframes wh-dot {
+  0%,
+  100% {
+    translate: 0 0;
+    opacity: 0.5;
+  }
+  40% {
+    translate: 0 calc(var(--px) * -3);
+    opacity: 1;
+  }
 }
 @keyframes wh-panel {
   from {

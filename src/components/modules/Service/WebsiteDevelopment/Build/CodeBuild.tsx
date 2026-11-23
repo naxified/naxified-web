@@ -113,17 +113,6 @@ const STATUS = [
   "Live on kordal.com",
 ];
 
-// when the browser refreshes with what was just written: [step, from, to]
-const REFRESH: [number, number, number][] = [
-  [1, 0.62, 0.8],
-  [2, 0.66, 0.84],
-  [3, 0.52, 0.7],
-  [4, 0.64, 0.82],
-  [5, 0.02, 0.2],
-  [6, 0.44, 0.62],
-  [7, 0.36, 0.54],
-];
-
 // The code lines of one file, each typed over its share of its step, with line numbers.
 function Lines({ lines }: { lines: [number, string][] }) {
   const counts = new Map<number, number>();
@@ -222,14 +211,6 @@ export function CodeBuild() {
           </div>
         </div>
 
-        {/* each save refreshes the browser: a light crosses from the code into the page */}
-        {REFRESH.map(([step, from, to]) => (
-          <span key={step} className="cb-hmr" data-on={k(step, from, to)}>
-            <i />
-            <b>⚡ Fast Refresh</b>
-          </span>
-        ))}
-
         <div className="cb-status">
           <span className="br">⎇ main</span>
           <span className="pb">✓ 0 problems</span>
@@ -278,7 +259,7 @@ export function CodeBuild() {
                   <In at={k(2, 0.78, 0.9)} className="p">
                     Small-batch beans, roasted every Tuesday and at your door by Friday.
                   </In>
-                  <In at={k(2, 0.85, 0.97)} className="btn">
+                  <In at={k(2, 0.85, 0.97)} className="cta">
                     Shop The Roast
                   </In>
                 </div>
