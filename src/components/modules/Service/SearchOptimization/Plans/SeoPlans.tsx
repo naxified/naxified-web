@@ -1,11 +1,15 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { SEO_PLANS, type SeoPlan } from "@/content/services/seoPlans";
+import { SEO_PLANS, type SeoPlan, type SeoPlanLogo } from "@/content/services/seoPlans";
 import { ROUTES } from "@/lib/routes";
 import { AnswerMock } from "./AnswerMock";
 import { PLAN_LOGOS } from "./logos";
 import { PlanPicker } from "./PlanPicker";
 import { SearchMock } from "./SearchMock";
+
+// the logos on each of the things one plan covers (Google Search, Google Maps, AI Answers)
+const COVER_LOGOS: SeoPlanLogo[][] = [["google"], ["gmaps"], ["openai", "claude", "gemini"]];
 
 function Check() {
   return (
@@ -37,7 +41,31 @@ function PlanTab({ plan }: { plan: SeoPlan }) {
 // The example beside each plan: a search, an AI answer, or both with what one plan covers.
 function PlanStage({ plan }: { plan: SeoPlan }) {
   if (plan.id === "seo") return <SearchMock />;
-  return plan.id === "aeo" ? <AnswerMock /> : null;
+  if (plan.id === "aeo") return <AnswerMock />;
+  return (
+    <>
+      <div className="sp-two">
+        <SearchMock compact />
+        <AnswerMock compact />
+      </div>
+      <div className="sp-covers">
+        <small>{plan.lookLabel}</small>
+        <ul>
+          {plan.look.map((item, index) => (
+            <li key={item} style={{ "--i": index } as CSSProperties}>
+              <span className="lg">
+                {(COVER_LOGOS[index] ?? []).map((logo) => (
+                  <Image key={logo} src={PLAN_LOGOS[logo].src} alt="" />
+                ))}
+              </span>
+              {item}
+              <Check />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
 }
 
 // The chosen plan: its example on the left, what it is, who it is for and where it starts on the right.

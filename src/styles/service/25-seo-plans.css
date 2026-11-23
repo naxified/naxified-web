@@ -867,6 +867,148 @@
   height: 15px;
 }
 
+/* ---------- both: the two side by side, and what one plan covers ---------- */
+.sp-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+}
+.sp-two .sm,
+.sp-two .am {
+  --rh: 46px;
+  width: 100%;
+}
+.sm-c {
+  padding: 12px;
+}
+.sm-c .sm-bar {
+  height: 42px;
+  gap: 9px;
+  padding-right: 14px;
+}
+.sm-c .sm-g {
+  width: 28px;
+  height: 28px;
+}
+.sm-c .sm-g img {
+  width: 16px;
+  height: 16px;
+}
+.sm-c .sm-q {
+  font-size: 14px;
+}
+.sm-c .sm-pack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.sm-c .sm-map {
+  min-height: 104px;
+}
+.sm-c .pin.me {
+  width: 30px;
+  height: 30px;
+}
+.sm-c .pin.me img {
+  width: 15px;
+  height: 15px;
+}
+.sm-c .sm-list .hr {
+  display: none;
+}
+.am-c {
+  margin-top: 34px;
+}
+.am-c .am-top {
+  padding: 12px 14px;
+}
+.am-c .am-ai {
+  width: 28px;
+  height: 28px;
+}
+.am-c .am-chk {
+  gap: 5px;
+}
+.am-c .am-chk .lo {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+.am-c .am-chk .lo img {
+  width: 14px;
+  height: 14px;
+}
+.am-c .am-chk .lo svg {
+  display: none;
+}
+.am-c .am-body {
+  gap: 14px;
+  padding: 18px 14px;
+}
+.am-c .am-q {
+  font-size: 14px;
+}
+.am-c .am-a {
+  padding-left: 0;
+}
+.am-c .am-a::before {
+  display: none;
+}
+.am-c .am-dots {
+  left: 0;
+}
+.am-c .am-txt {
+  font-size: 14.5px;
+}
+.sp-covers {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 9px 9px 9px 20px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 0 0 1px rgba(11, 61, 46, 0.08),
+    0 20px 40px -28px rgba(11, 61, 46, 0.55);
+}
+.sp-covers ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sp-covers li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px 9px 10px;
+  border-radius: 99px;
+  background: var(--night);
+  font: 500 13.5px/1 var(--sans);
+  color: #fff;
+}
+.sp-covers .lg {
+  display: flex;
+}
+.sp-covers .lg img {
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #fff;
+}
+.sp-covers .lg img + img {
+  margin-left: -5px;
+}
+.sp-covers li > svg {
+  width: 14px;
+  height: 14px;
+  color: var(--glow);
+}
+
 /* ---------- without JavaScript: every plan, one under the other, its example finished ---------- */
 @media (scripting: none) {
   .sp-tabs {
