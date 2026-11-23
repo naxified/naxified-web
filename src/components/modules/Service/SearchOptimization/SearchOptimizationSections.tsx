@@ -13,8 +13,8 @@ import avatarsA5 from "@/assets/home/avatars/a5.webp";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import reviewersAhmedKhalaf from "@/assets/home/reviewers/ahmed-khalaf.webp";
 import reviewersAnamariasavin from "@/assets/home/reviewers/anamariasavin.webp";
+import svcSceneAgg from "@/assets/services/pages/scene-agg.webp";
 import svcSceneEmpowered from "@/assets/services/pages/scene-empowered.webp";
-import svcSvcAeoB from "@/assets/services/pages/svc-aeo-b.webp";
 import svcSvcAutoB from "@/assets/services/pages/svc-auto-b.webp";
 import toolsClaude from "@/assets/tools/claude.svg";
 import toolsFacebook from "@/assets/tools/facebook.svg";
@@ -1292,35 +1292,11 @@ export function SearchOptimizationSections() {
                 </h2>
               </div>
               <div className="rt">
-                <p className="n-lead">SEO pairs especially well with Answer Engine Optimization, so you show up on Google and in AI answers.</p>
+                <p className="n-lead">SEO and AEO pair especially well with Website Development, so your site is fast, clear and ready to rank from launch.</p>
               </div>
             </div>
             <ScrollPile list=".n-rel" item=".n-rl" anchor="last" peek={{ x: 44, y: 34 }} />
             <div className="n-rel">
-              <Link className="n-c n-rl" href={ROUTES.service.aeo}>
-                <span className="n-fr">
-                  <Image src={svcSvcAeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
-                  <span className="n-tab mi">
-                    <span className="n-ic sm" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-message-circle" />
-                      </svg>
-                    </span>
-                    <span>Growth</span>
-                  </span>
-                </span>
-                <span className="tx">
-                  <span>
-                    <h3>Answer Engine Optimization</h3>
-                    <p>Named when people ask ChatGPT or Google AI.</p>
-                  </span>
-                  <span className="n-go" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-up-right" />
-                    </svg>
-                  </span>
-                </span>
-              </Link>
               <Link className="n-c n-rl" href={ROUTES.service.development}>
                 <span className="n-fr">
                   <Image src={svcSceneEmpowered} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
@@ -1337,6 +1313,30 @@ export function SearchOptimizationSections() {
                   <span>
                     <h3>Website Development</h3>
                     <p>Fast websites your team can edit.</p>
+                  </span>
+                  <span className="n-go" aria-hidden="true">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-up-right" />
+                    </svg>
+                  </span>
+                </span>
+              </Link>
+              <Link className="n-c n-rl" href={ROUTES.service.uiUx}>
+                <span className="n-fr">
+                  <Image src={svcSceneAgg} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
+                  <span className="n-tab mi">
+                    <span className="n-ic sm" aria-hidden="true">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-pen-tool" />
+                      </svg>
+                    </span>
+                    <span>Design</span>
+                  </span>
+                </span>
+                <span className="tx">
+                  <span>
+                    <h3>Website Design</h3>
+                    <p>Strategic website design &amp; UI/UX.</p>
                   </span>
                   <span className="n-go" aria-hidden="true">
                     <svg className="" aria-hidden="true">
