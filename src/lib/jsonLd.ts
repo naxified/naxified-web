@@ -141,6 +141,22 @@ export function contactPageJsonLd(origin: string, path: string, offices: Readonl
   };
 }
 
+// A plain page with no richer type, such as the Privacy Policy and the Terms Of Use: its name, summary and the
+// date it last changed, as the page shows them, published by Naxified on its website.
+export function webPageJsonLd(origin: string, page: { path: string; name: string; description: string; dateModified: string }): Thing {
+  return {
+    "@type": "WebPage",
+    "@id": `${origin}${page.path}#page`,
+    url: `${origin}${page.path}`,
+    name: page.name,
+    description: page.description,
+    dateModified: page.dateModified,
+    isPartOf: { "@id": `${origin}/#website` },
+    publisher: { "@id": `${origin}/#organization` },
+    inLanguage: "en",
+  };
+}
+
 // A service page: the service Naxified provides, and who provides it.
 export function serviceJsonLd(origin: string, service: { name: string; description: string; path: string }): Thing {
   return {
