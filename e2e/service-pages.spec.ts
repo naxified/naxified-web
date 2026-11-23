@@ -198,6 +198,97 @@ test.describe("Service pages", () => {
     await context.close();
   });
 
+  test("writes the promises in, signs and stamps them, and crosses out what nobody can promise, ending as drawn", async ({ page }) => {
+    await page.goto("/services/seo");
+    const promises = page.locator(".s6-pm .ys ul");
+    const claims = page.locator(".s6-pm .no ul");
+    await expect(promises).not.toHaveClass(/\bin\b/);
+    await promises.evaluate((list) => list.scrollIntoView({ block: "center" }));
+    await expect(promises).toHaveClass(/\bin\b/);
+    await expect(claims).toHaveClass(/\bin\b/);
+    await expect(promises.locator("li")).toHaveCount(6);
+    await expect(promises.locator("li").first()).toHaveText("A clear priority list before any work starts.");
+    await expect(claims.locator("s")).toHaveText([
+      "First place on Google.",
+      "Results in the first week.",
+      "A set number of new customers.",
+      "A guaranteed mention in AI answers.",
+      "Rankings that never change.",
+    ]);
+    const card = page.locator(".s6-pm .ys");
+    await expect(card.locator(".sg")).toContainText("Signed, Naxified");
+    await expect(card.locator(".sg")).toContainText("Every month");
+    // while the promises are written, the seal waits to come down
+    expect(await card.locator(".sl").evaluate((seal) => seal.getAnimations().map((animation) => (animation as CSSAnimation).animationName))).toEqual([
+      "s6p-stamp",
+    ]);
+    // it ends as drawn: the last truth up, every claim struck through, the seal at the canvas's tilt with its ring
+    // still turning, and nothing else moving
+    await expect
+      .poll(
+        () =>
+          claims
+            .locator("li span:not(.was)")
+            .last()
+            .evaluate((span) => getComputedStyle(span).opacity),
+        { timeout: 9000 },
+      )
+      .toBe("1");
+    await expect
+      .poll(
+        () =>
+          page
+            .locator(".s6-pm")
+            .evaluate(
+              (cards) =>
+                [...cards.querySelectorAll("ul, .sl, .sg")]
+                  .flatMap((part) => part.getAnimations({ subtree: true }))
+                  .filter((animation) => !(animation.effect as KeyframeEffect).target?.matches(".rg")).length,
+            ),
+        { timeout: 9000 },
+      )
+      .toBe(0);
+    const seal = await card.locator(".sl").evaluate((el) => ({ opacity: getComputedStyle(el).opacity, transform: getComputedStyle(el).transform }));
+    expect(seal.opacity).toBe("0.88");
+    const [a, b] = seal.transform
+      .replace(/^matrix\(|\)$/g, "")
+      .split(",")
+      .map(Number);
+    expect((Math.atan2(b!, a!) * 180) / Math.PI).toBeCloseTo(-14, 1);
+    expect(await card.locator(".sl .rg").evaluate((ring) => ring.getAnimations().length)).toBe(1);
+    expect(await card.locator(".sig").evaluate((sig) => sig.getAnimations({ subtree: true }).length)).toBe(0);
+    for (const strike of await claims.locator("s").all()) {
+      expect(await strike.evaluate((s) => getComputedStyle(s).backgroundSize)).toBe("100% 2px");
+    }
+    expect(
+      await claims
+        .locator(".was")
+        .first()
+        .evaluate((tick) => getComputedStyle(tick).opacity),
+    ).toBe("0");
+  });
+
+  test("shows the promises signed, stamped and crossed out without motion", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/services/seo");
+    const cards = page.locator(".s6-pm");
+    await cards.locator(".ys ul").evaluate((list) => list.scrollIntoView({ block: "center" }));
+    await expect(cards.locator(".ys ul")).toHaveClass(/\bin\b/);
+    expect(await cards.evaluate((el) => [...el.querySelectorAll("ul, .sl, .sg")].flatMap((part) => part.getAnimations({ subtree: true })).length)).toBe(0);
+    for (const part of [".ys li", ".no li span:not(.was)", ".sg", ".sl"]) {
+      for (const el of await cards.locator(part).all()) await expect(el).toBeVisible();
+    }
+    expect(await cards.locator(".sl").evaluate((seal) => getComputedStyle(seal).opacity)).toBe("0.88");
+    expect(
+      await cards
+        .locator(".no s")
+        .first()
+        .evaluate((s) => getComputedStyle(s).backgroundSize),
+    ).toBe("100% 2px");
+    await context.close();
+  });
+
   test("answers the AI Automation questions one at a time, from the footer's link", async ({ page }) => {
     await page.goto("/services");
     await page.locator("footer").getByRole("link", { name: "AI Automation" }).click();
