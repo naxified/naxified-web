@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import { ScrollTabs } from "@/components/shared/ScrollTabs/ScrollTabs";
+import { CodeBuild } from "./Build/CodeBuild";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
@@ -381,6 +382,30 @@ export function WebsiteDevelopmentSections() {
                 </div>
               </div>
             </ScrollTabs>
+          </div>
+        </section>
+        <section className="n-sec fgx" aria-label="Inside the code">
+          <div className="n-w">
+            <div className="n-hd n-r">
+              <div>
+                <span className="s-tag">
+                  <i />
+                  Inside The Code
+                </span>
+                <h2 className="n-h2">
+                  Watch A Site
+                  <br />
+                  <span className="n-mu">Get Built.</span>
+                </h2>
+              </div>
+              <div className="rt">
+                <p className="n-lead">
+                  Every site we build is written by hand, page by page. Here is the Kordal homepage going from an empty project to a live site: the code, the
+                  content from your CMS, the checks on every screen and the launch.
+                </p>
+              </div>
+            </div>
+            <CodeBuild />
           </div>
         </section>
         <section className="n-sec mi d4" aria-label="Integrations">

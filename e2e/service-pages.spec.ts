@@ -182,6 +182,29 @@ test.describe("Service pages", () => {
     await expect(board.locator(".fg-cap > li.cur")).toContainText("Twelve-Column Grid");
   });
 
+  test("builds the Kordal site in the code editor on its own, step by step", async ({ page }) => {
+    await page.goto("/services/website-development");
+    const run = page.locator(".cb-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    await run.locator(".cb-win").scrollIntoViewIfNeeded();
+    await expect(run).toHaveAttribute("data-step", "0");
+    await expect(run).toHaveAttribute("data-step", "1", { timeout: 8000 });
+    await expect(run.locator(".cb-cap > li.cur")).toContainText("The Page Frame");
+  });
+
+  test("turns the development platforms with the scroll", async ({ page }) => {
+    await page.goto("/services/website-development");
+    const run = page.locator(".pv-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    const { top, height } = await run.evaluate((el) => ({ top: el.getBoundingClientRect().top + window.scrollY, height: el.getBoundingClientRect().height }));
+    const pin = await run.locator(".st-pin").evaluate((el) => el.getBoundingClientRect().height);
+    const open = () => page.locator('[data-tt^="pv:"][aria-pressed="true"]').getAttribute("data-tt");
+    await page.evaluate((y) => window.scrollTo(0, y), top - 200 + (height - pin) * 0.05);
+    await expect.poll(open).toBe("pv:0");
+    await page.evaluate((y) => window.scrollTo(0, y), top - 200 + (height - pin) * 0.95);
+    await expect.poll(open).toBe("pv:5");
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();
