@@ -110,15 +110,6 @@
   .svp .d4 .n-plat .tabs button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .svp .d4-lc .big {
-    font-size: 130px;
-  }
-  .svp .d4-lc .tp {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .svp .d4-lc .big {
-    font-size: 158px;
-  }
   .svp .d4-aft .ho .own {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -311,30 +302,6 @@
   }
   .svp .d4-aft .cr .it {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-lc {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-lc .big {
-    font-size: 99px;
-  }
-  .svp .d4-lc .gr {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-lc .tp {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-lc {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-lc .nn {
-    font-size: 24px;
-  }
-  .svp .d4-lc .big {
-    font-size: 120px;
-  }
-  .svp .d4-lc h3 {
-    font-size: 25px;
   }
   .svp .d4-aft h3 {
     font-size: 26px;

@@ -6,6 +6,7 @@ import { ScrollTabs } from "@/components/shared/ScrollTabs/ScrollTabs";
 import { CodeBuild } from "./Build/CodeBuild";
 import { WireHub } from "./Wire/WireHub";
 import { BuildSteps } from "./Steps/BuildSteps";
+import { LaunchControl } from "./Launch/LaunchControl";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
@@ -23,10 +24,7 @@ import svcEcomWide from "@/assets/services/pages/ecom-wide.webp";
 import svcSceneAgg from "@/assets/services/pages/scene-agg.webp";
 import svcSvcSeoB from "@/assets/services/pages/svc-seo-b.webp";
 import toolsFramer from "@/assets/tools/framer.svg";
-import toolsGanalytics from "@/assets/tools/ganalytics.svg";
-import toolsGooglesearchconsole from "@/assets/tools/googlesearchconsole.svg";
 import toolsNextjs from "@/assets/tools/nextjs.svg";
-import toolsSemrush from "@/assets/tools/semrush.svg";
 import toolsShopify from "@/assets/tools/shopify.svg";
 import toolsWebflow from "@/assets/tools/webflow.svg";
 import toolsWooMark from "@/assets/tools/woo-mark.svg";
@@ -474,218 +472,7 @@ export function WebsiteDevelopmentSections() {
                 </p>
               </div>
             </div>
-            <div className="d4-lc n-r">
-              <div className="ps">
-                <small className="lb">Launch Checklist</small>
-                <div className="big" aria-hidden="true">
-                  08
-                </div>
-                <h3>Checks On Every Page Before It Goes Live.</h3>
-                <div className="rdy">
-                  <div className="rt">
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-rocket" />
-                      </svg>
-                    </span>
-                    <b>Ready For Launch</b>
-                    <em>8 of 8</em>
-                  </div>
-                  <span className="br" aria-hidden="true">
-                    <i />
-                  </span>
-                  <small>The site goes live only when every box is ticked.</small>
-                </div>
-                <div className="ms">
-                  <small>Measured with</small>
-                  <div>
-                    <span>
-                      <Image src={toolsGooglesearchconsole} alt="" />
-                      Search Console
-                    </span>
-                    <span>
-                      <Image src={toolsGanalytics} alt="" />
-                      Analytics
-                    </span>
-                    <span>
-                      <Image src={toolsSemrush} alt="" />
-                      Semrush
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <ol className="gr">
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-smartphone" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">01</span>
-                  </div>
-                  <b>Every Screen Size</b>
-                  <ul>
-                    <li>Phones</li>
-                    <li>Tablets</li>
-                    <li>Desktops</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-gauge" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">02</span>
-                  </div>
-                  <b>Speed</b>
-                  <ul>
-                    <li>Core Web Vitals</li>
-                    <li>Images</li>
-                    <li>Caching</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-search" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">03</span>
-                  </div>
-                  <b>SEO Foundations</b>
-                  <ul>
-                    <li>Metadata</li>
-                    <li>Schema</li>
-                    <li>Sitemap</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-workflow" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">04</span>
-                  </div>
-                  <b>Forms And Integrations</b>
-                  <ul>
-                    <li>Forms</li>
-                    <li>Bookings</li>
-                    <li>CRM</li>
-                    <li>Analytics</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-hand-heart" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">05</span>
-                  </div>
-                  <b>Accessibility Basics</b>
-                  <ul>
-                    <li>Contrast</li>
-                    <li>Keyboard</li>
-                    <li>Alt text</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-repeat" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">06</span>
-                  </div>
-                  <b>Content Migration</b>
-                  <ul>
-                    <li>Pages</li>
-                    <li>Media</li>
-                    <li>Redirects</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-database" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">07</span>
-                  </div>
-                  <b>CMS Setup</b>
-                  <ul>
-                    <li>Pages</li>
-                    <li>Posts</li>
-                    <li>Collections</li>
-                  </ul>
-                </li>
-                <li>
-                  <div className="tp">
-                    <span className="ic" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-users" />
-                      </svg>
-                      <span className="cb">
-                        <svg className="" aria-hidden="true">
-                          <use href="#i-check" />
-                        </svg>
-                      </span>
-                    </span>
-                    <span className="nn">08</span>
-                  </div>
-                  <b>Training And Handover</b>
-                  <ul>
-                    <li>Walkthrough</li>
-                    <li>Guide</li>
-                    <li>Logins</li>
-                  </ul>
-                </li>
-              </ol>
-            </div>
+            <LaunchControl />
           </div>
         </section>
         <section className="n-sec wh d4" aria-label="Built and live">

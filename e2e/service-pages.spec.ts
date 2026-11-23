@@ -229,6 +229,18 @@ test.describe("Service pages", () => {
     await expect(run.locator(".ms-p.p1")).toBeVisible();
   });
 
+  test("runs the launch checks one by one and counts them", async ({ page }) => {
+    await page.goto("/services/website-development");
+    const run = page.locator(".ck-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    await expect(run.locator(".ck-grid > li")).toHaveCount(8);
+    await run.locator(".ck-wrap").scrollIntoViewIfNeeded();
+    await expect(run).toHaveAttribute("data-step", "0");
+    await expect(run).toHaveAttribute("data-step", "2", { timeout: 8000 });
+    await expect(run.locator(".ck-grid > li.done")).toHaveCount(2);
+    await expect(run.locator(".ck-meter .dg2")).toHaveCSS("opacity", "1");
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();
