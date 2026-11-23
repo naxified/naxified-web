@@ -1,0 +1,13 @@
+/* The Partnership page's corrections and additions on top of its canvas rules. */
+
+/* The site's base (Tailwind's preflight) lifts every sup by half an em and sets its line height to 0, and makes
+   every svg a block; the canvas had neither. The % of the 20 and the + of 130+ sit where the artboard draws
+   them, and the review's five stars stay in a row. */
+.pt-tn sup,
+.pt-stats b sup {
+  top: 0;
+  line-height: inherit;
+}
+.pt-q .n-stars svg {
+  display: inline;
+}

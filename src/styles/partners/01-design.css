@@ -2234,3 +2234,114 @@
     display: none;
   }
 }
+
+/* A Real Team Behind Your Clients: the faces, the four figures and the review. */
+.pt-team {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 640px;
+  gap: 80px;
+  align-items: center;
+}
+.pt-team .n-lead {
+  margin-top: 24px;
+  max-width: 520px;
+}
+.pt-faces {
+  display: flex;
+  margin-top: 34px;
+}
+.pt-faces img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  margin-left: -14px;
+  box-shadow: 0 10px 20px -12px rgba(11, 61, 46, 0.6);
+}
+.pt-faces img:first-child {
+  margin-left: 0;
+}
+.pt-team .n-link {
+  margin-top: 30px;
+}
+.pt-team .n-link svg {
+  width: 16px;
+  height: 16px;
+}
+.pt-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.pt-stats > div {
+  padding: 26px 28px;
+  border-radius: 24px;
+  background: var(--mist);
+  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.06);
+}
+.pt-stats b {
+  display: block;
+  font: 600 52px/0.9 var(--sans);
+  letter-spacing: -0.05em;
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+.pt-stats b sup {
+  font-size: 0.5em;
+  vertical-align: 0.7em;
+}
+.pt-stats span {
+  display: block;
+  margin-top: 12px;
+  font: 400 15px/1.4 var(--sans);
+  color: var(--slate);
+}
+.pt-q {
+  grid-column: 1/-1;
+  margin: 0;
+  padding: 28px;
+  border-radius: 24px;
+  background: #0e1a16;
+  color: #fff;
+}
+.pt-q .n-stars {
+  color: var(--glow);
+}
+.pt-q blockquote {
+  margin: 14px 0 0;
+  font: 500 19px/1.45 var(--sans);
+  letter-spacing: -0.01em;
+}
+.pt-q figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.pt-q figcaption img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.pt-q figcaption b {
+  display: block;
+  color: #fff;
+  font: 600 14.5px/1.2 var(--sans);
+}
+.pt-q figcaption small {
+  display: block;
+  margin-top: 3px;
+  font: 400 13px/1.2 var(--sans);
+  color: rgba(255, 255, 255, 0.55);
+}
+@media (max-width: 1100px) {
+  .pt-team {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .pt-stats {
+    grid-template-columns: 1fr;
+  }
+}
