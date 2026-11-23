@@ -17,7 +17,7 @@ import toolsWebflow from "@/assets/tools/webflow.svg";
 import toolsWordpress from "@/assets/tools/wordpress.svg";
 import { ROUTES } from "@/lib/routes";
 
-// The About page's seven services in their three groups: each group's promise, a picture of the work, its
+// The About page's six services in their three groups: each group's promise, a picture of the work, its
 // services (with the short name some carry) and the tools behind it.
 export type ServiceGroup = {
   name: string;
@@ -68,8 +68,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     image: servicesSeo,
     imageAlt: "A business ranking first on Google search and Google Maps",
     services: [
-      { name: "Search Engine Optimization", short: "SEO", text: "Found on Google by the right customers.", href: ROUTES.service.seo },
-      { name: "Answer Engine Optimization", short: "AEO", text: "Show up when people ask ChatGPT or Google AI.", href: ROUTES.service.aeo },
+      { name: "SEO & AEO", text: "Found on Google and in AI answers.", href: ROUTES.service.seo },
       { name: "AI Automation", text: "Every lead answered, day and night.", href: ROUTES.service.automation },
     ],
     tools: [

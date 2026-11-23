@@ -3,7 +3,7 @@ import { SERVICE_GROUPS } from "@/content/about/serviceGroups";
 import { ROUTES } from "@/lib/routes";
 import { ServiceRows } from "./ServiceRows";
 
-// 5 What we do: the seven services in their three groups, as rows that open one at a time to show each group's
+// 5 What we do: the six services in their three groups, as rows that open one at a time to show each group's
 // services and a picture of the work (asked by the client, in place of the canvas's three columns), and a link
 // to the work.
 export function AboutServices() {
@@ -17,7 +17,7 @@ export function AboutServices() {
               What We Do
             </span>
             <h2 className="g-h2">
-              Seven Services,
+              Six Services,
               <br />
               <span className="it" data-two="">
                 From Brand To Growth.
