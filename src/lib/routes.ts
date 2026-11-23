@@ -10,6 +10,7 @@ export const ROUTES = {
   reviews: "/reviews",
   about: "/about",
   contact: "/contact",
+  partners: "/partners",
   service: {
     uiUx: "/services/website-ui-ux-design",
     development: "/services/website-development",

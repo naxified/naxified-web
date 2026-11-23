@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { PartnersHero } from "@/components/modules/Partners/Hero/PartnersHero";
+import { IconSprite } from "@/components/shared/IconSprite/IconSprite";
+import { JsonLd } from "@/components/shared/JsonLd/JsonLd";
+import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
+import { SiteHeader } from "@/components/shared/SiteHeader/SiteHeader";
+import { getEnv } from "@/env";
+import { breadcrumbJsonLd, graph } from "@/lib/jsonLd";
+import { ROUTES } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
+import "@/styles/home/index.css";
+import "@/styles/partners/index.css";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Partnership: White Label & Affiliate Programs",
+  description:
+    "Resell Naxified's design, development and growth work under your own brand, or refer a business and earn 20% of its first project. Both are free to join.",
+  path: ROUTES.partners,
+});
+
+// Partnership (White Label & Affiliate), section by section in the order of its artboard on the design canvas.
+export default function PartnersPage() {
+  const origin = getEnv().SITE_URL;
+
+  return (
+    <div className="hp g site ptp" id="top">
+      <JsonLd
+        data={graph(
+          breadcrumbJsonLd(origin, [
+            { name: "Home", path: ROUTES.home },
+            { name: "Partnership", path: ROUTES.partners },
+          ]),
+        )}
+      />
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main">
+        <PartnersHero />
+      </main>
+      <SiteFooter />
+      <IconSprite />
+    </div>
+  );
+}

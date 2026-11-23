@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${origin}${ROUTES.about}`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${origin}${ROUTES.reviews}`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${origin}${ROUTES.contact}`, changeFrequency: "yearly", priority: 0.8 },
+    { url: `${origin}${ROUTES.partners}`, changeFrequency: "yearly", priority: 0.6 },
     ...CASE_STUDIES.map((study) => ({ url: `${origin}${ROUTES.projects}/${study.slug}`, changeFrequency: "yearly" as const, priority: 0.7 })),
   ];
 }
