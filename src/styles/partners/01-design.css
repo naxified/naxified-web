@@ -1828,3 +1828,199 @@
     align-items: flex-start;
   }
 }
+
+/* Refer A Client: the three steps and the earnings calculator. */
+.pt-af {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 560px;
+  gap: 64px;
+  align-items: center;
+}
+.pt-as {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.pt-as li {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  padding: 28px 0;
+}
+.pt-as li + li {
+  border-top: 1px solid var(--line);
+}
+.pt-as em {
+  font: 600 12px/1 var(--sans);
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.pt-as h3 {
+  margin-top: 10px;
+  font: 600 26px/1.15 var(--sans);
+  letter-spacing: -0.025em;
+  color: var(--forest);
+}
+.pt-as p {
+  margin-top: 8px;
+  max-width: 520px;
+  font: 400 16.5px/1.55 var(--sans);
+  color: var(--slate);
+}
+.pt-calc {
+  position: relative;
+  border-radius: 32px;
+  padding: 36px;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(600px 320px at 100% 112%, rgba(31, 122, 90, 0.9), transparent 62%),
+    radial-gradient(320px 170px at 96% 104%, rgba(191, 235, 215, 0.3), transparent 66%), #0e1a16;
+  box-shadow: 0 40px 70px -40px rgba(6, 18, 14, 0.9);
+}
+.pt-ct {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pt-calc .n-k {
+  color: var(--glow);
+}
+.pt-calc h3 {
+  margin-top: 18px;
+  font: 600 34px/1.08 var(--sans);
+  letter-spacing: -0.03em;
+}
+.pt-rg {
+  margin-top: 28px;
+}
+.pt-rl {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.pt-rl label {
+  font: 500 15px/1 var(--sans);
+  color: rgba(255, 255, 255, 0.75);
+}
+.pt-rl b {
+  font: 600 22px/1 var(--sans);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.pt-rg input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  margin: 16px 0 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2fa872 0%, #8defc0 var(--p, 20%), rgba(255, 255, 255, 0.12) var(--p, 20%), rgba(255, 255, 255, 0.12) 100%);
+  outline: none;
+  cursor: pointer;
+}
+.pt-rg input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 6px rgba(95, 217, 158, 0.3),
+    0 6px 16px rgba(0, 0, 0, 0.4);
+  cursor: grab;
+}
+.pt-rg input[type="range"]::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 6px rgba(95, 217, 158, 0.3),
+    0 6px 16px rgba(0, 0, 0, 0.4);
+}
+.pt-rg input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px var(--glow);
+}
+.pt-rs {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font: 400 12.5px/1 var(--sans);
+  color: rgba(255, 255, 255, 0.45);
+}
+.pt-out {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 10px;
+}
+.pt-out > div {
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.pt-out small {
+  display: block;
+  font: 600 11.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.pt-out b {
+  display: block;
+  margin-top: 10px;
+  font: 600 34px/1 var(--sans);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.pt-out .big {
+  background: radial-gradient(200px 120px at 80% 0%, rgba(255, 255, 255, 0.5), transparent 70%), linear-gradient(165deg, #93f0c4, #5fd99e 55%, #47c686);
+  color: var(--forest);
+  box-shadow: 0 20px 40px -20px rgba(95, 217, 158, 0.8);
+}
+.pt-out .big b {
+  font-size: 42px;
+}
+.pt-out .mo {
+  display: block;
+  margin-top: 8px;
+  font: 500 13px/1.2 var(--sans);
+  color: rgba(11, 61, 46, 0.72);
+}
+.pt-note {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  font: 400 13.5px/1.5 var(--sans);
+  color: rgba(255, 255, 255, 0.6);
+}
+.pt-note svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin-top: 1px;
+  color: var(--glow);
+}
+@media (max-width: 1100px) {
+  .pt-af {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .pt-out {
+    grid-template-columns: 1fr;
+  }
+  .pt-calc {
+    padding: 26px;
+  }
+}
