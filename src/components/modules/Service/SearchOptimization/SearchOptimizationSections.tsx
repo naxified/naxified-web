@@ -499,15 +499,18 @@ export function SearchOptimizationSections() {
                   What We Do
                 </span>
                 <h2 className="n-h2">
-                  Three Layers Of Search,
+                  Three Layers Of Work,
                   <br />
                   <span className="n-mu" data-two>
-                    Built From The Ground Up.
+                    One Base For Google And AI.
                   </span>
                 </h2>
               </div>
               <div className="rt">
-                <p className="n-lead">Rankings hold when the foundation is right. We fix the technical base first, then add content, then build authority.</p>
+                <p className="n-lead">
+                  SEO and AEO are built on the same work. We fix the technical base first, then add content, then build authority. Each layer helps you rank on
+                  Google and get named in AI answers.
+                </p>
               </div>
             </div>
             <div className="s6-ly">
@@ -529,13 +532,20 @@ export function SearchOptimizationSections() {
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
                     </svg>
-                    <b>Authority Building</b>
-                    <span>Links and mentions from relevant, trusted sites.</span>
+                    <b>Consistent Profiles</b>
+                    <span>The same facts on your site, profiles and directories.</span>
+                  </li>
+                  <li>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-check" />
+                    </svg>
+                    <b>Trusted Mentions</b>
+                    <span>Links and mentions on sites that Google and AI tools rely on.</span>
                   </li>
                 </ul>
                 <div className="ch">
                   <small>What It Changes</small>
-                  <b>Google trusts you enough to rank you above competitors, on Maps and in search.</b>
+                  <b>Google and AI tools trust you enough to rank you and name you above competitors.</b>
                   <div className="cw">
                     <small>Checked With</small>
                     <ul>
@@ -555,15 +565,15 @@ export function SearchOptimizationSections() {
                 <div className="nm">
                   <small>Layer 02</small>
                   <h3>Content</h3>
-                  <p>Pages built around what your buyers search.</p>
+                  <p>Pages built around what your buyers search and ask.</p>
                 </div>
                 <ul>
                   <li>
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
                     </svg>
-                    <b>Keyword Strategy</b>
-                    <span>Search terms mapped to the pages that should rank.</span>
+                    <b>Keyword And Question Research</b>
+                    <span>What buyers type into Google and ask AI tools, mapped to your pages.</span>
                   </li>
                   <li>
                     <svg className="" aria-hidden="true">
@@ -576,13 +586,13 @@ export function SearchOptimizationSections() {
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
                     </svg>
-                    <b>Content Writing</b>
-                    <span>New pages and articles that answer real searches.</span>
+                    <b>Answer-Ready Content</b>
+                    <span>Pages and FAQs that answer real questions plainly, easy to rank and to quote.</span>
                   </li>
                 </ul>
                 <div className="ch">
                   <small>What It Changes</small>
-                  <b>You show up for the searches your buyers actually make.</b>
+                  <b>You show up for what buyers search, and AI tools can quote your answers.</b>
                   <div className="cw">
                     <small>Checked With</small>
                     <ul>
@@ -604,7 +614,7 @@ export function SearchOptimizationSections() {
                     Layer 01<em>Start Here</em>
                   </small>
                   <h3>Technical</h3>
-                  <p>A site search engines can crawl and understand.</p>
+                  <p>A site that search engines and AI tools can read.</p>
                 </div>
                 <ul>
                   <li>
@@ -618,13 +628,13 @@ export function SearchOptimizationSections() {
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
                     </svg>
-                    <b>Schema Markup</b>
-                    <span>Structured data that helps search engines understand you.</span>
+                    <b>Schema And Entities</b>
+                    <span>Structured data that tells Google and AI tools who you are, what you do and where.</span>
                   </li>
                 </ul>
                 <div className="ch">
                   <small>What It Changes</small>
-                  <b>Google can find, load and understand every page.</b>
+                  <b>Google and AI tools can find, read and understand every page.</b>
                   <div className="cw">
                     <small>Checked With</small>
                     <ul>
