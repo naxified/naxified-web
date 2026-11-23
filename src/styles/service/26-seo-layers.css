@@ -333,6 +333,8 @@ section:has(> .n-w > .ly-run) {
     width: var(--cw);
     height: calc(var(--h) - var(--b3) - var(--fh) - 13px);
     margin: 0;
+    display: flex;
+    flex-direction: column;
   }
   .ly-run.live .ly-oc li {
     gap: 10px;
@@ -348,7 +350,8 @@ section:has(> .n-w > .ly-run) {
     font-size: 15px;
   }
   .ly-run.live .ly-oc .wr {
-    height: calc(100% - 52px);
+    flex: 1 1 auto;
+    height: auto;
   }
   .ly-run.live .ly-ls {
     margin: 0;
@@ -861,5 +864,123 @@ section:has(> .n-w > .ly-run) {
   from {
     opacity: 0;
     transform: scale(0.6);
+  }
+}
+
+/* a narrower stage (a small laptop): the results' logos over their names, the layers' names a size smaller and
+   their tools left to the details */
+@container (max-width: 1140px) {
+  .ly-run.live .ly-oc li {
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 14px;
+  }
+  .ly-run.live .ly-oc b {
+    font-size: 14px;
+  }
+  .ly-run.live .sl .tl {
+    display: none;
+  }
+  .ly-run.live .sl h3 {
+    font-size: 20px;
+  }
+  .ly-run.live .ly-tabs button {
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+}
+
+/* ---------- Standing, on tablets and phones ----------
+   Below 1024px the layers stand complete one on top of another, still stepped (narrower towards the top) and the
+   base still at the bottom; each card folds to two columns, then one. With motion they rise into view as the page
+   scrolls, like the canvas's cards. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html:not(.still) .ly-run:not(.live) :is(.ly-oc ul, .ly-l) {
+      animation: n-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@media (max-width: 1100px) {
+  .ly-oc {
+    margin: 0 60px;
+  }
+  .ly .l3 {
+    margin: 0 40px;
+  }
+  .ly .l2 {
+    margin: 0 20px;
+  }
+  .ly-l {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+  }
+  .ly-l .ch {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 28px;
+    margin-top: 24px;
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(11, 61, 46, 0.14);
+  }
+  .ly .l1 .ch {
+    border-top-color: rgba(255, 255, 255, 0.12);
+  }
+  .ly-l .cw {
+    margin-top: 0;
+  }
+}
+@media (max-width: 760px) {
+  .ly-oc {
+    margin: 0;
+  }
+  .ly .l3 {
+    margin: 0 16px;
+  }
+  .ly .l2 {
+    margin: 0 8px;
+  }
+  .ly-l {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 24px 30px;
+    border-radius: 26px;
+  }
+  .ly-l .ck {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: 22px;
+  }
+  .ly-l .ch {
+    grid-row: 4;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .ly-l h3 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 640px) {
+  /* the two results side by side, each its logos over its name */
+  .ly-oc ul {
+    gap: 10px;
+  }
+  .ly-oc li {
+    justify-self: stretch;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .ly-oc b {
+    font-size: 14.5px;
+  }
+  .ly-oc .lo img {
+    width: 28px;
+    height: 28px;
   }
 }
