@@ -31,7 +31,7 @@ export function PlanPicker({ ids, tabs, panels }: PlanPickerProps) {
       box.classList.add("run");
       return;
     }
-    const seen = new IntersectionObserver(([entry]) => box.classList.toggle("run", Boolean(entry?.isIntersecting)), { threshold: 0.3 });
+    const seen = new IntersectionObserver(([entry]) => box.classList.toggle("run", Boolean(entry?.isIntersecting)), { threshold: 0.12 });
     seen.observe(box);
     return () => {
       seen.disconnect();
