@@ -363,6 +363,77 @@ section:has(> .n-w > .ly-run) {
     box-shadow: none;
   }
 
+  /* the tabs over the details: the open layer pressed, a line filling as the page scrolls through it, full on the
+     layers already laid under it */
+  .ly-run.live .ly-tabs {
+    position: absolute;
+    top: 0;
+    left: calc(var(--cw) + var(--gap));
+    right: 0;
+    display: flex;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 99px;
+    background: var(--mist);
+    box-shadow: inset 0 0 0 1px var(--bd);
+  }
+  .ly-run.live .ly-tabs button {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 99px;
+    font: 500 14.5px/1 var(--sans);
+    color: var(--tx);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      color 0.3s ease;
+  }
+  .ly-run.live .ly-tabs button:hover {
+    color: var(--fo);
+  }
+  .ly-run.live .ly-tabs button span {
+    font: 600 11px/1 var(--sans);
+    letter-spacing: 0.08em;
+    color: var(--gr);
+  }
+  .ly-run.live .ly-tabs button[aria-pressed="true"] {
+    background: #fff;
+    color: var(--fo);
+    box-shadow:
+      0 1px 2px rgba(11, 61, 46, 0.08),
+      0 8px 18px -10px rgba(11, 61, 46, 0.4);
+  }
+  .ly-run.live .ly-tabs button i {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 5px;
+    height: 2px;
+    border-radius: 2px;
+    background: #5fd99e;
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  .ly-run.live .ly-tabs button[data-done] i {
+    transform: scaleX(1);
+    opacity: 0.5;
+  }
+  .ly-run.live .ly-tabs button[aria-pressed="true"] i {
+    transform: scaleX(var(--tp, 0));
+  }
+  .ly-run.live .ly-tabs button:focus-visible {
+    outline: 2px solid var(--emerald);
+    outline-offset: 2px;
+  }
+
   /* where each layer goes, in dashes, on a soft shadow of ground */
   .ly-run.live .ly-gh {
     display: block;
