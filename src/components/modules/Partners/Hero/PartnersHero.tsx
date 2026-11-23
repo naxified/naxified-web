@@ -9,12 +9,7 @@ import projectCohen from "@/assets/projects/cohen.webp";
 import { EARNINGS_EXAMPLE, REPORT_EXAMPLE } from "@/content/partners/example";
 import { SITE } from "@/content/site";
 import { ROUTES } from "@/lib/routes";
-
-const Icon = ({ name }: { name: string }) => (
-  <svg aria-hidden="true">
-    <use href={`#i-${name}`} />
-  </svg>
-);
+import { Icon } from "../Icon";
 
 const height = (h: number) => ({ "--h": `${h}%` }) as CSSProperties;
 
