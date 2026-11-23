@@ -74,7 +74,7 @@
   position: absolute;
   left: 0;
   top: calc(var(--px) * 36);
-  bottom: 0;
+  bottom: calc(var(--px) * 24);
   width: calc(var(--px) * 180);
   padding: calc(var(--px) * 12) calc(var(--px) * 10);
   background: #21252b;
@@ -132,7 +132,7 @@
   position: absolute;
   left: calc(var(--px) * 180);
   top: calc(var(--px) * 36);
-  bottom: 0;
+  bottom: calc(var(--px) * 24);
   width: calc(var(--px) * 520);
   background: #282c34;
 }
@@ -163,7 +163,7 @@
   left: 0;
   right: 0;
   top: calc(var(--px) * 34);
-  height: calc(var(--px) * 400);
+  height: calc(var(--px) * 392);
   padding: calc(var(--px) * 12) 0;
   overflow: hidden;
 }
@@ -207,6 +207,7 @@
 }
 .cb-lines code {
   display: inline-block;
+  margin-left: calc(var(--px) * 9);
   height: 100%;
   line-height: calc(var(--px) * 21.5);
   clip-path: inset(0 calc((1 - var(--u)) * 100%) 0 0);
@@ -246,7 +247,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: calc(var(--px) * 216);
+  height: calc(var(--px) * 200);
   display: flex;
   flex-direction: column;
   padding: calc(var(--px) * 10) calc(var(--px) * 16);
@@ -293,7 +294,7 @@
   left: calc(var(--px) * 700);
   right: 0;
   top: calc(var(--px) * 36);
-  bottom: 0;
+  bottom: calc(var(--px) * 24);
   background: #eef1f0;
   border-left: 1px solid #181a1f;
 }
@@ -418,7 +419,10 @@
   color: #6b5a4f;
 }
 .cb-site .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  line-height: 1;
   margin-top: calc(var(--px) * 16);
   padding: calc(var(--px) * 9) calc(var(--px) * 16);
   border-radius: calc(var(--px) * 8);
@@ -570,6 +574,127 @@
 /* launched: the browser glows */
 .cb-br {
   box-shadow: inset 0 0 0 calc(var(--px) * 2 * var(--hl)) rgba(95, 217, 158, calc(0.9 * var(--hl)));
+}
+
+/* the status bar, in the brand green */
+.cb-status {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: calc(var(--px) * 24);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 18);
+  padding: 0 calc(var(--px) * 12);
+  background: #1f7a5a;
+  color: #e9fff4;
+  font-size: calc(var(--px) * 11);
+  white-space: nowrap;
+  z-index: 3;
+}
+.cb-status .st {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+.cb-status .st li {
+  display: none;
+}
+.cb-status .st li.cur,
+.cb-run:not(.live) .cb-status .st li:last-child {
+  display: block;
+  animation: fg-panel 0.35s ease both;
+}
+.cb-status .st li::before {
+  content: "";
+  display: inline-block;
+  width: calc(var(--px) * 7);
+  height: calc(var(--px) * 7);
+  margin-right: calc(var(--px) * 7);
+  border-radius: 50%;
+  background: #8bf0c0;
+  box-shadow: 0 0 calc(var(--px) * 6) #8bf0c0;
+}
+.cb-status .ln {
+  opacity: 0.75;
+}
+
+/* the lines just written carry a green mark in the gutter, as in git */
+.cb-lines li::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--px) * 41);
+  top: calc(var(--px) * 3);
+  bottom: calc(var(--px) * 3);
+  width: calc(var(--px) * 2.5);
+  background: #3fb950;
+  opacity: calc(min(1, var(--u) * 40) * (1 - var(--end)));
+}
+
+/* each save refreshes the browser: a light crosses from the code into the page, with a label */
+.cb-hmr {
+  display: none;
+  position: absolute;
+  z-index: 4;
+  left: calc(var(--px) * 560);
+  top: calc(var(--px) * 320);
+  align-items: center;
+  gap: calc(var(--px) * 8);
+  pointer-events: none;
+}
+.cb-hmr.on {
+  display: flex;
+}
+.cb-hmr i {
+  width: calc(var(--px) * 150);
+  height: calc(var(--px) * 3);
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(95, 217, 158, 0), #5fd99e 70%, #e3fff1);
+  box-shadow: 0 0 calc(var(--px) * 14) rgba(95, 217, 158, 0.9);
+  animation: cb-beam 0.7s ease-in both;
+}
+.cb-hmr b {
+  padding: calc(var(--px) * 5) calc(var(--px) * 10);
+  border-radius: 99px;
+  background: #0b3d2e;
+  color: #8bf0c0;
+  font-size: calc(var(--px) * 11);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(95, 217, 158, 0.5);
+  animation: cb-pill 0.9s ease both;
+}
+@keyframes cb-beam {
+  from {
+    translate: calc(var(--px) * -260) 0;
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    translate: calc(var(--px) * 40) 0;
+    opacity: 0;
+  }
+}
+@keyframes cb-pill {
+  0% {
+    opacity: 0;
+    scale: 0.7;
+  }
+  25%,
+  75% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+/* what just arrived in the browser flashes a green outline, as a dev tool highlights it */
+.cb-run.live .cb-in {
+  outline: calc(var(--px) * 2) solid rgba(95, 217, 158, calc(var(--u) * (1 - var(--u)) * 3.6));
+  outline-offset: calc(var(--px) * 3);
 }
 
 /* starting over: the build clears with a short fade */

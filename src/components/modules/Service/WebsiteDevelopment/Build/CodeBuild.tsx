@@ -101,6 +101,29 @@ const CARDS = [
 
 const SCORES = ["Performance", "Accessibility", "Best Practices", "SEO"];
 
+// the status bar's message for each step
+const STATUS = [
+  "Creating kordal…",
+  "Writing page.tsx",
+  "Writing the hero",
+  "Mapping products",
+  "Fetching from Sanity",
+  "Testing 390 · 768 · 1440",
+  "Building · Lighthouse 100",
+  "Live on kordal.com",
+];
+
+// when the browser refreshes with what was just written: [step, from, to]
+const REFRESH: [number, number, number][] = [
+  [1, 0.62, 0.8],
+  [2, 0.66, 0.84],
+  [3, 0.52, 0.7],
+  [4, 0.64, 0.82],
+  [5, 0.02, 0.2],
+  [6, 0.44, 0.62],
+  [7, 0.36, 0.54],
+];
+
 // The code lines of one file, each typed over its share of its step, with line numbers.
 function Lines({ lines }: { lines: [number, string][] }) {
   const counts = new Map<number, number>();
@@ -197,6 +220,25 @@ export function CodeBuild() {
               ))}
             </ol>
           </div>
+        </div>
+
+        {/* each save refreshes the browser: a light crosses from the code into the page */}
+        {REFRESH.map(([step, from, to]) => (
+          <span key={step} className="cb-hmr" data-on={k(step, from, to)}>
+            <i />
+            <b>⚡ Fast Refresh</b>
+          </span>
+        ))}
+
+        <div className="cb-status">
+          <span className="br">⎇ main</span>
+          <span className="pb">✓ 0 problems</span>
+          <ol className="st" data-steps="">
+            {STATUS.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ol>
+          <span className="ln">TypeScript · Prettier</span>
         </div>
 
         <div className="cb-br">
