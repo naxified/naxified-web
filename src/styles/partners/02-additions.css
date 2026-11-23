@@ -12,6 +12,15 @@
   display: inline;
 }
 
+/* The figures count up (CountUp, with the real figure for screen readers beside it): the digits are spans inside
+   the figure, which the canvas's rule for the label under it (.pt-stats span) must leave as they are. */
+.pt-stats b span {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
 /* The application form's parts the artboard does not draw: the hidden field only bots fill in, the notice when
    the application cannot be sent (with WhatsApp and email instead, as on the contact form), and the button
    while it sends. */

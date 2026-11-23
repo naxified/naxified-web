@@ -1,11 +1,13 @@
 import type { CSSProperties } from "react";
+import { CountUp } from "@/components/shared/CountUp/CountUp";
 import { COMMISSION_HEADLINE, COMMISSION_RATE, COMMISSION_TERMS, PAYOUT_JOURNEY } from "@/content/partners/affiliate";
 import { Icon } from "../Icon";
 
-// Clear Rules, No Surprises: the commission in five terms (the rate itself large, in Glow) and the referral's
-// journey from introduction to payout, the last stop lit.
+// Clear Rules, No Surprises: the commission in five terms (the rate itself large, in Glow, counting up as it
+// comes into view) and the referral's journey from introduction to payout, the last stop lit.
 export function CommissionTerms() {
   const last = PAYOUT_JOURNEY.length - 1;
+  const rate = Math.round(COMMISSION_RATE * 100);
   return (
     <section className="n-sec mi" aria-label="How commission works">
       <div className="n-w">
@@ -32,8 +34,9 @@ export function CommissionTerms() {
         <div className="pt-terms">
           <div className="pt-t hi n-r" style={{ "--d": 0 } as CSSProperties}>
             <span className="pt-tn">
-              {Math.round(COMMISSION_RATE * 100)}
-              <sup>%</sup>
+              <span className="sr-only">{rate}%</span>
+              <CountUp value={rate} />
+              <sup aria-hidden="true">%</sup>
             </span>
             <div className="pt-eg">
               <span>{COMMISSION_HEADLINE.example.project}</span>

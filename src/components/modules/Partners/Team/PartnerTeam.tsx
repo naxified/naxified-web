@@ -1,11 +1,13 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { CountUp } from "@/components/shared/CountUp/CountUp";
 import { PARTNER_FACES, PARTNER_REVIEW, PARTNER_STATS } from "@/content/partners/team";
 import { ROUTES } from "@/lib/routes";
 import { Icon } from "../Icon";
 
-// A Real Team Behind Your Clients: the team's faces and a link to meet them, beside four figures and a review.
+// A Real Team Behind Your Clients: the team's faces and a link to meet them, beside four figures (counting up
+// as they come into view) and a review.
 export function PartnerTeam() {
   return (
     <section className="n-sec wh" aria-label="Who you partner with">
@@ -40,8 +42,13 @@ export function PartnerTeam() {
             {PARTNER_STATS.map((stat, i) => (
               <div key={stat.label} className="n-r" style={{ "--d": i } as CSSProperties}>
                 <b>
-                  {stat.value}
-                  {stat.plus && <sup>+</sup>}
+                  {/* the real figure for screen readers; the counting digits are decoration */}
+                  <span className="sr-only">
+                    {stat.value}
+                    {stat.plus && "+"}
+                  </span>
+                  <CountUp value={stat.value} from={stat.from} />
+                  {stat.plus && <sup aria-hidden="true">+</sup>}
                 </b>
                 <span>{stat.label}</span>
               </div>

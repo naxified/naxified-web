@@ -18,12 +18,13 @@ const FACE_ORDER = [
 
 export const PARTNER_FACES = FACE_ORDER.flatMap((name) => TEAM.filter((member) => member.name === name));
 
-// `plus` marks an "at least" figure (130+).
-export const PARTNER_STATS: { value: string; plus?: boolean; label: string }[] = [
-  { value: "2020", label: "Building brands and websites since" },
-  { value: "130", plus: true, label: "Five-star reviews from clients" },
-  { value: "6", label: "Countries our clients work from" },
-  { value: "7", label: "Services under one roof" },
+// `from` is where the count starts (a year counts up from a nearby year, not from zero); `plus` marks an "at
+// least" figure (130+).
+export const PARTNER_STATS: { value: number; from: number; plus?: boolean; label: string }[] = [
+  { value: 2020, from: 2000, label: "Building brands and websites since" },
+  { value: 130, from: 0, plus: true, label: "Five-star reviews from clients" },
+  { value: 6, from: 0, label: "Countries our clients work from" },
+  { value: 7, from: 0, label: "Services under one roof" },
 ];
 
 export const PARTNER_REVIEW: { quote: string; name: string; photo: StaticImageData } = {
