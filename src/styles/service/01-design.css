@@ -4698,6 +4698,18 @@ a.n-c:hover .n-go,
   font: 400 13.5px/1.4 var(--sans);
   color: rgba(255, 255, 255, 0.6);
 }
+.s6-rp .tl li .lo.q4 {
+  display: grid;
+  margin-top: 0;
+  grid-template-columns: 15px 15px;
+  grid-template-rows: 15px 15px;
+  gap: 4px;
+  place-content: center;
+}
+.s6-rp .lo.q4 img {
+  width: 15px;
+  height: 15px;
+}
 .s6-rp .qs {
   position: relative;
   padding: 34px 40px 16px;

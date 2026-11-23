@@ -838,8 +838,8 @@ export function SearchOptimizationSections() {
             <div className="s6-rp">
               <article className="tl n-r">
                 <small>Measured With</small>
-                <h3>Google’s Own Data.</h3>
-                <p>Rankings, visits and inquiries come straight from the tools Google and Semrush give us, never from guesses.</p>
+                <h3>Real Data, Not Guesses.</h3>
+                <p>Rankings, visits and inquiries come from Google’s own tools and Semrush. AI answers come from asking the same questions every month.</p>
                 <ul>
                   <li>
                     <span className="lo">
@@ -877,6 +877,18 @@ export function SearchOptimizationSections() {
                       <span>Views, calls and direction requests from your profile.</span>
                     </div>
                   </li>
+                  <li>
+                    <span className="lo q4">
+                      <Image src={toolsOpenai} alt="" />
+                      <Image src={toolsClaude} alt="" />
+                      <Image src={toolsGemini} alt="" />
+                      <Image src={toolsPerplexity} alt="" />
+                    </span>
+                    <div>
+                      <b>AI Answer Checks</b>
+                      <span>Your buyers’ questions, asked in ChatGPT, Claude, Gemini and Perplexity.</span>
+                    </div>
+                  </li>
                 </ul>
               </article>
               <div className="qs n-r" style={{ "--d": "1" } as CSSProperties}>
@@ -900,7 +912,7 @@ export function SearchOptimizationSections() {
                   <li>
                     <em>02</em>
                     <b>Are More People Finding Us?</b>
-                    <span>Visits from Google search, page by page.</span>
+                    <span>Visits from Google search, and views of your profile on Maps.</span>
                   </li>
                   <li>
                     <em>03</em>
@@ -909,8 +921,8 @@ export function SearchOptimizationSections() {
                   </li>
                   <li>
                     <em>04</em>
-                    <b>Are We Seen On Google Maps?</b>
-                    <span>Map views, calls and direction requests.</span>
+                    <b>Do AI Tools Name Us?</b>
+                    <span>What ChatGPT, Claude, Gemini and Perplexity say when buyers ask.</span>
                   </li>
                   <li>
                     <em>05</em>
