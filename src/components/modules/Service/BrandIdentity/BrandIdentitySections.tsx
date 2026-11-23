@@ -1993,8 +1993,8 @@ export function BrandIdentitySections() {
                 </span>
                 <span className="tx">
                   <span>
-                    <h3>Search Engine Optimization</h3>
-                    <p>Found on Google by the right customers.</p>
+                    <h3>SEO &amp; AEO</h3>
+                    <p>Found on Google and in AI answers.</p>
                   </span>
                   <span className="n-go" aria-hidden="true">
                     <svg className="" aria-hidden="true">

@@ -887,7 +887,7 @@ export function WebsiteDevelopmentSections() {
                 </h2>
               </div>
               <div className="rt">
-                <p className="n-lead">Development pairs especially well with Search Engine Optimization, so the new site is found from the day it launches.</p>
+                <p className="n-lead">Development pairs especially well with SEO &amp; AEO, so the new site is found from the day it launches.</p>
               </div>
             </div>
             <ScrollPile list=".n-rel" item=".n-rl" anchor="last" peek={{ x: 44, y: 34 }} />
@@ -930,8 +930,8 @@ export function WebsiteDevelopmentSections() {
                 </span>
                 <span className="tx">
                   <span>
-                    <h3>Search Engine Optimization</h3>
-                    <p>Found on Google by the right customers.</p>
+                    <h3>SEO &amp; AEO</h3>
+                    <p>Found on Google and in AI answers.</p>
                   </span>
                   <span className="n-go" aria-hidden="true">
                     <svg className="" aria-hidden="true">

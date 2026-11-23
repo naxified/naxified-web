@@ -1017,7 +1017,7 @@ export function EcommerceSections() {
                 </h2>
               </div>
               <div className="rt">
-                <p className="n-lead">E-commerce pairs especially well with Search Engine Optimization, so shoppers find your products on Google.</p>
+                <p className="n-lead">E-commerce pairs especially well with SEO &amp; AEO, so shoppers find your products on Google and in AI answers.</p>
               </div>
             </div>
             <ScrollPile list=".n-rel" item=".n-rl" anchor="last" peek={{ x: 44, y: 34 }} />
@@ -1036,8 +1036,8 @@ export function EcommerceSections() {
                 </span>
                 <span className="tx">
                   <span>
-                    <h3>Search Engine Optimization</h3>
-                    <p>Found on Google by the right customers.</p>
+                    <h3>SEO &amp; AEO</h3>
+                    <p>Found on Google and in AI answers.</p>
                   </span>
                   <span className="n-go" aria-hidden="true">
                     <svg className="" aria-hidden="true">
