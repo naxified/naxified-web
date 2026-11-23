@@ -5,6 +5,7 @@ import { ProgramCompare } from "@/components/modules/Partners/Compare/ProgramCom
 import { WhiteLabel } from "@/components/modules/Partners/WhiteLabel/WhiteLabel";
 import { WhiteLabelSteps } from "@/components/modules/Partners/HowItWorks/WhiteLabelSteps";
 import { Affiliate } from "@/components/modules/Partners/Affiliate/Affiliate";
+import { CommissionTerms } from "@/components/modules/Partners/Commission/CommissionTerms";
 import { IconSprite } from "@/components/shared/IconSprite/IconSprite";
 import { JsonLd } from "@/components/shared/JsonLd/JsonLd";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
@@ -48,6 +49,7 @@ export default function PartnersPage() {
         <WhiteLabel />
         <WhiteLabelSteps />
         <Affiliate />
+        <CommissionTerms />
       </main>
       <SiteFooter />
       <IconSprite />
