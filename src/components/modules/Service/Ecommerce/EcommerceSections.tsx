@@ -2,6 +2,9 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
+import { AutoStory } from "@/components/shared/AutoStory/AutoStory";
+import { StoreFlow } from "./Flow/StoreFlow";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
@@ -337,7 +340,8 @@ export function EcommerceSections() {
                 </p>
               </div>
             </div>
-            <div className="e5-pt n-r">
+            <RevealOnView items=".e5-pt" margin="-15%" />
+            <div className="e5-pt">
               <span className="hl" aria-hidden="true" />
               <div className="rw hd">
                 <span className="k">Compare</span>
@@ -485,8 +489,8 @@ export function EcommerceSections() {
                 </p>
               </div>
             </div>
-            <div className="e5-sy">
-              <article className="or n-r">
+            <AutoStory className="e5-sy" steps={6} stepMs={1500} holdStart={500} holdEnd={3500}>
+              <article className="or">
                 <span className="ti" aria-hidden="true">
                   <svg className="" aria-hidden="true">
                     <use href="#i-cart" />
@@ -495,6 +499,34 @@ export function EcommerceSections() {
                 <small>Starts With</small>
                 <h3>A Shopper Pays.</h3>
                 <p>An order comes in on your store. Every step after it runs on its own.</p>
+                <span className="tk" aria-hidden="true">
+                  <span className="tn">
+                    <small>Order #1042</small>
+                    <b>$42.00</b>
+                  </span>
+                  <span className="pd">
+                    <svg viewBox="0 0 24 24">
+                      <path d="m5 12.5 4.5 4.5L19 7.5" />
+                    </svg>
+                    Paid
+                  </span>
+                </span>
+                <span className="pg" aria-hidden="true">
+                  <span className="pl">
+                    <small>Apps updated</small>
+                    <b>
+                      {[0, 1, 2, 3, 4, 5].map((n) => (
+                        <i key={n} className={`c c${n}`}>
+                          {n}
+                        </i>
+                      ))}
+                      <span className="of">of 5</span>
+                    </b>
+                  </span>
+                  <span className="bar">
+                    <i />
+                  </span>
+                </span>
                 <p className="ck">
                   <svg className="" aria-hidden="true">
                     <use href="#i-check" />
@@ -502,12 +534,25 @@ export function EcommerceSections() {
                   Each connection checked with a test order.
                 </p>
               </article>
-              <article className="cd n-r" style={{ "--d": "1" } as CSSProperties}>
+              <article className="cd" style={{ "--k": 1 } as CSSProperties}>
                 <div className="tp">
                   <span className="ti" aria-hidden="true">
                     <svg className="" aria-hidden="true">
                       <use href="#i-database" />
                     </svg>
+                  </span>
+                  <span className="st" aria-hidden="true">
+                    <span className="w">Waiting</span>
+                    <span className="s">
+                      <i />
+                      Syncing
+                    </span>
+                    <span className="d">
+                      <svg viewBox="0 0 24 24">
+                        <path d="m5 12.5 4.5 4.5L19 7.5" />
+                      </svg>
+                      Synced
+                    </span>
                   </span>
                   <em>01</em>
                 </div>
@@ -518,12 +563,25 @@ export function EcommerceSections() {
                   <b>Amazon, eBay, Etsy</b>
                 </div>
               </article>
-              <article className="cd n-r" style={{ "--d": "2" } as CSSProperties}>
+              <article className="cd" style={{ "--k": 2 } as CSSProperties}>
                 <div className="tp">
                   <span className="ti" aria-hidden="true">
                     <svg className="" aria-hidden="true">
                       <use href="#i-navigation" />
                     </svg>
+                  </span>
+                  <span className="st" aria-hidden="true">
+                    <span className="w">Waiting</span>
+                    <span className="s">
+                      <i />
+                      Syncing
+                    </span>
+                    <span className="d">
+                      <svg viewBox="0 0 24 24">
+                        <path d="m5 12.5 4.5 4.5L19 7.5" />
+                      </svg>
+                      Synced
+                    </span>
                   </span>
                   <em>02</em>
                 </div>
@@ -534,12 +592,25 @@ export function EcommerceSections() {
                   <b>ShipStation, Shippo</b>
                 </div>
               </article>
-              <article className="cd n-r" style={{ "--d": "3" } as CSSProperties}>
+              <article className="cd" style={{ "--k": 3 } as CSSProperties}>
                 <div className="tp">
                   <span className="ti" aria-hidden="true">
                     <svg className="" aria-hidden="true">
                       <use href="#i-file-text" />
                     </svg>
+                  </span>
+                  <span className="st" aria-hidden="true">
+                    <span className="w">Waiting</span>
+                    <span className="s">
+                      <i />
+                      Syncing
+                    </span>
+                    <span className="d">
+                      <svg viewBox="0 0 24 24">
+                        <path d="m5 12.5 4.5 4.5L19 7.5" />
+                      </svg>
+                      Synced
+                    </span>
                   </span>
                   <em>03</em>
                 </div>
@@ -550,12 +621,25 @@ export function EcommerceSections() {
                   <b>QuickBooks, Xero</b>
                 </div>
               </article>
-              <article className="cd n-r" style={{ "--d": "4" } as CSSProperties}>
+              <article className="cd" style={{ "--k": 4 } as CSSProperties}>
                 <div className="tp">
                   <span className="ti" aria-hidden="true">
                     <svg className="" aria-hidden="true">
                       <use href="#i-mail" />
                     </svg>
+                  </span>
+                  <span className="st" aria-hidden="true">
+                    <span className="w">Waiting</span>
+                    <span className="s">
+                      <i />
+                      Syncing
+                    </span>
+                    <span className="d">
+                      <svg viewBox="0 0 24 24">
+                        <path d="m5 12.5 4.5 4.5L19 7.5" />
+                      </svg>
+                      Synced
+                    </span>
                   </span>
                   <em>04</em>
                 </div>
@@ -566,12 +650,25 @@ export function EcommerceSections() {
                   <b>Klaviyo, Mailchimp</b>
                 </div>
               </article>
-              <article className="cd n-r" style={{ "--d": "5" } as CSSProperties}>
+              <article className="cd" style={{ "--k": 5 } as CSSProperties}>
                 <div className="tp">
                   <span className="ti" aria-hidden="true">
                     <svg className="" aria-hidden="true">
                       <use href="#i-star" />
                     </svg>
+                  </span>
+                  <span className="st" aria-hidden="true">
+                    <span className="w">Waiting</span>
+                    <span className="s">
+                      <i />
+                      Syncing
+                    </span>
+                    <span className="d">
+                      <svg viewBox="0 0 24 24">
+                        <path d="m5 12.5 4.5 4.5L19 7.5" />
+                      </svg>
+                      Synced
+                    </span>
                   </span>
                   <em>05</em>
                 </div>
@@ -582,7 +679,7 @@ export function EcommerceSections() {
                   <b>Judge.me, Yotpo</b>
                 </div>
               </article>
-            </div>
+            </AutoStory>
             <p className="e5-syn">These are examples. Tell us the apps you use, and we plan each connection before the build starts.</p>
           </div>
         </section>
@@ -604,216 +701,7 @@ export function EcommerceSections() {
                 <p className="n-lead">You follow the build on a staging store the whole way and sign off each stage before we move on.</p>
               </div>
             </div>
-            <div className="e5-hw">
-              <ol className="tk n-r">
-                <li className="">
-                  <span className="nd" aria-hidden="true">
-                    01
-                  </span>
-                  <div className="bx">
-                    <small className="sn">Step 01</small>
-                    <h3>Plan</h3>
-                    <p>Catalog, platform and payments agreed, with one fixed price.</p>
-                    <div className="pt">
-                      <span>Catalog Setup</span>
-                    </div>
-                    <div className="gt">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-badge-check" />
-                      </svg>
-                      <small>You Approve</small>
-                      <b>Platform And Price</b>
-                    </div>
-                  </div>
-                </li>
-                <li className="">
-                  <span className="nd" aria-hidden="true">
-                    02
-                  </span>
-                  <div className="bx">
-                    <small className="sn">Step 02</small>
-                    <h3>Design</h3>
-                    <p>Home, collection, product and cart pages designed around your products.</p>
-                    <div className="pt">
-                      <span>Store Design</span>
-                      <span>Search And Filters</span>
-                    </div>
-                    <div className="gt">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-badge-check" />
-                      </svg>
-                      <small>You Approve</small>
-                      <b>Every Store Page</b>
-                    </div>
-                  </div>
-                </li>
-                <li className="">
-                  <span className="nd" aria-hidden="true">
-                    03
-                  </span>
-                  <div className="bx">
-                    <small className="sn">Step 03</small>
-                    <h3>Build</h3>
-                    <p>Products, checkout and shipping set up on a staging store you can follow.</p>
-                    <div className="pt">
-                      <span>Payments And Checkout</span>
-                      <span>Shipping And Taxes</span>
-                      <span>Cart Recovery</span>
-                    </div>
-                    <div className="gt">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-badge-check" />
-                      </svg>
-                      <small>You Review</small>
-                      <b>Test Orders On Staging</b>
-                    </div>
-                  </div>
-                </li>
-                <li className="ls">
-                  <span className="nd" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                  </span>
-                  <div className="bx">
-                    <small className="sn">Step 04</small>
-                    <h3>Launch</h3>
-                    <p>The store goes live after the final test orders, then we train your team.</p>
-                    <div className="pt">
-                      <span>Analytics</span>
-                      <span>Training</span>
-                    </div>
-                    <div className="gt">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-badge-check" />
-                      </svg>
-                      <small>You Receive</small>
-                      <b>Your Store And Accounts</b>
-                    </div>
-                  </div>
-                </li>
-              </ol>
-              <aside className="to n-r" style={{ "--d": "1" } as CSSProperties}>
-                <small className="lb">Before Launch</small>
-                <h3>Test Orders, Start To Finish.</h3>
-                <p>We place test orders on the staging store and check every step your customer goes through.</p>
-                <ol>
-                  <li>
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-cart" />
-                      </svg>
-                    </span>
-                    <small className="sn">01</small>
-                    <b>Add To Cart</b>
-                    <em>
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                      Checked
-                    </em>
-                  </li>
-                  <li>
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-navigation" />
-                      </svg>
-                    </span>
-                    <small className="sn">02</small>
-                    <b>Shipping Rate</b>
-                    <em>
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                      Checked
-                    </em>
-                  </li>
-                  <li>
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-file-text" />
-                      </svg>
-                    </span>
-                    <small className="sn">03</small>
-                    <b>Tax At Checkout</b>
-                    <em>
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                      Checked
-                    </em>
-                  </li>
-                  <li>
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-shield-check" />
-                      </svg>
-                    </span>
-                    <small className="sn">04</small>
-                    <b>Card Or Wallet Payment</b>
-                    <em>
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                      Checked
-                    </em>
-                  </li>
-                  <li>
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-mail" />
-                      </svg>
-                    </span>
-                    <small className="sn">05</small>
-                    <b>Order Confirmation Email</b>
-                    <em>
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                      Checked
-                    </em>
-                  </li>
-                  <li>
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-chart-no-axes-column-increasing" />
-                      </svg>
-                    </span>
-                    <small className="sn">06</small>
-                    <b>Sale Tracked In Analytics</b>
-                    <em>
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                      Checked
-                    </em>
-                  </li>
-                </ol>
-                <small className="lv">If A Shopper Leaves</small>
-                <ul>
-                  <li>
-                    <span className="ti" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-repeat" />
-                      </svg>
-                    </span>
-                    <b>Cart Recovery Email</b>
-                    <em>
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                      Checked
-                    </em>
-                  </li>
-                </ul>
-                <p className="ft">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-rocket" />
-                  </svg>
-                  The store goes live only when every test order goes through.
-                </p>
-              </aside>
-            </div>
+            <StoreFlow />
           </div>
         </section>
         <section className="n-sec wh" aria-label="Client reviews">

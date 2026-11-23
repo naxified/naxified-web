@@ -291,15 +291,6 @@
   .svp .e5-pt .rw {
     grid-template-columns: minmax(0, 1fr);
   }
-  .svp .e5-hw {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .e5-hw .tk li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .e5-hw .to h3 {
-    font-size: 25px;
-  }
   .svp .e5-sy {
     grid-template-columns: minmax(0, 1fr);
   }

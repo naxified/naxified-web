@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AutomationSections } from "@/components/modules/Service/Automation/AutomationSections";
 import { BrandIdentitySections } from "@/components/modules/Service/BrandIdentity/BrandIdentitySections";
 import { EcommerceSections } from "@/components/modules/Service/Ecommerce/EcommerceSections";
 import { SearchOptimizationSections } from "@/components/modules/Service/SearchOptimization/SearchOptimizationSections";
@@ -25,6 +26,7 @@ const SECTIONS: Record<ServicePage["key"], ComponentType> = {
   development: WebsiteDevelopmentSections,
   seo: SearchOptimizationSections,
   ecommerce: EcommerceSections,
+  automation: AutomationSections,
 };
 
 // Only the service pages that exist; any other /services/<slug> is a 404.

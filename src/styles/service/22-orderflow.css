@@ -1,0 +1,296 @@
+/* ---------- E-commerce, "One Order Placed, Every App Updated": the order runs through the apps (asked by the client) ----------
+   AutoStory plays it while on screen (data-step and --step on .e5-sy): step 0, an order ticket arrives in the dark
+   card and is paid; steps 1 to 5, each app card in turn syncs (Waiting → Syncing → Synced), lights up and is
+   counted, the progress bar filling. Then it rests and runs again. Every value defaults to rest: without JavaScript,
+   and with reduced motion, the order is paid and every app stands Synced. */
+.e5-sy {
+  --st: 5;
+}
+.e5-sy.live {
+  --st: var(--step, 0);
+}
+
+/* the order ticket and the progress in the dark card */
+.e5-sy .or .tk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.e5-sy .or .tn {
+  display: grid;
+  gap: 2px;
+}
+.e5-sy .or .tn small {
+  margin: 0;
+  font: 500 12px/1.2 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.6);
+}
+.e5-sy .or .tn b {
+  font: 600 18px/1.2 var(--sans);
+  color: #fff;
+}
+.e5-sy .or .pd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: #5fd99e;
+  color: #06120e;
+  font: 700 12px/1 var(--sans);
+}
+.e5-sy svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.e5-sy .or .pd svg {
+  width: 13px;
+}
+.e5-sy .or .pg {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.e5-sy .or .pl {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.e5-sy .or .pl small {
+  margin: 0;
+  font: 500 12px/1.2 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.6);
+}
+.e5-sy .or .pl b {
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: baseline;
+  font: 600 13px/1 var(--sans);
+  color: #fff;
+}
+.e5-sy .or .pl .of {
+  margin-left: 4px;
+}
+.e5-sy .or .pl .c {
+  grid-area: 1 / 1;
+  font-style: normal;
+  color: #5fd99e;
+  opacity: 0;
+}
+.e5-sy:not(.live) .or .pl .c5,
+.e5-sy.live[data-step="0"] .or .pl .c0,
+.e5-sy.live[data-step="1"] .or .pl .c1,
+.e5-sy.live[data-step="2"] .or .pl .c2,
+.e5-sy.live[data-step="3"] .or .pl .c3,
+.e5-sy.live[data-step="4"] .or .pl .c4,
+.e5-sy.live[data-step="5"] .or .pl .c5 {
+  opacity: 1;
+}
+.e5-sy .or .bar {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.e5-sy .or .bar i {
+  display: block;
+  height: 100%;
+  width: calc(var(--st) / 5 * 100%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, #1f7a5a, #5fd99e);
+  box-shadow: 0 0 10px rgba(95, 217, 158, 0.7);
+  transition: width 0.7s var(--ease);
+}
+
+/* each app's status: Waiting, Syncing (its own step), Synced (after) */
+.e5-sy .tp {
+  align-items: center;
+}
+.e5-sy .tp .st {
+  display: grid;
+  margin-left: auto;
+  margin-right: 12px;
+}
+.e5-sy .st > span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  font: 600 11.5px/1 var(--sans);
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.85;
+  transition:
+    opacity 0.3s ease,
+    scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.e5-sy .st .w {
+  background: rgba(11, 61, 46, 0.06);
+  color: var(--slate);
+}
+.e5-sy .st .s {
+  background: #fff6e0;
+  color: #9a6b00;
+}
+.e5-sy .st .s i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid rgba(154, 107, 0, 0.3);
+  border-top-color: #9a6b00;
+  animation: ck-spin 0.8s linear infinite;
+}
+.e5-sy .st .d {
+  background: #0b3d2e;
+  color: #8bf0c0;
+}
+.e5-sy .st .d svg {
+  width: 12px;
+}
+/* synced once the story has passed the card (and at rest) */
+.e5-sy .cd {
+  --on: clamp(0, calc(var(--st) - var(--k) + 1), 1);
+  position: relative;
+  transition:
+    background 0.5s ease,
+    box-shadow 0.5s ease;
+}
+.e5-sy .cd .st .d {
+  opacity: var(--on);
+  scale: calc(0.85 + var(--on) * 0.15);
+}
+.e5-sy.live .cd .st .w {
+  opacity: calc(1 - var(--on));
+  scale: 1;
+}
+.e5-sy .cd .ti {
+  transition:
+    background 0.45s ease,
+    color 0.45s ease,
+    scale 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+/* the card syncing now */
+.e5-sy.live[data-step="1"] .cd:nth-child(2),
+.e5-sy.live[data-step="2"] .cd:nth-child(3),
+.e5-sy.live[data-step="3"] .cd:nth-child(4),
+.e5-sy.live[data-step="4"] .cd:nth-child(5),
+.e5-sy.live[data-step="5"] .cd:nth-child(6) {
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(31, 122, 90, 0.55),
+    0 24px 44px -28px rgba(11, 61, 46, 0.6);
+}
+.e5-sy.live[data-step="1"] .cd:nth-child(2) .ti,
+.e5-sy.live[data-step="2"] .cd:nth-child(3) .ti,
+.e5-sy.live[data-step="3"] .cd:nth-child(4) .ti,
+.e5-sy.live[data-step="4"] .cd:nth-child(5) .ti,
+.e5-sy.live[data-step="5"] .cd:nth-child(6) .ti {
+  background: #0b3d2e;
+  color: #8bf0c0;
+  scale: 1.08;
+}
+.e5-sy.live[data-step="1"] .cd:nth-child(2) .st .s,
+.e5-sy.live[data-step="2"] .cd:nth-child(3) .st .s,
+.e5-sy.live[data-step="3"] .cd:nth-child(4) .st .s,
+.e5-sy.live[data-step="4"] .cd:nth-child(5) .st .s,
+.e5-sy.live[data-step="5"] .cd:nth-child(6) .st .s {
+  opacity: 1;
+  scale: 1;
+}
+.e5-sy.live[data-step="1"] .cd:nth-child(2) .st .d,
+.e5-sy.live[data-step="2"] .cd:nth-child(3) .st .d,
+.e5-sy.live[data-step="3"] .cd:nth-child(4) .st .d,
+.e5-sy.live[data-step="4"] .cd:nth-child(5) .st .d,
+.e5-sy.live[data-step="5"] .cd:nth-child(6) .st .d,
+.e5-sy.live[data-step="1"] .cd:nth-child(2) .st .w,
+.e5-sy.live[data-step="2"] .cd:nth-child(3) .st .w,
+.e5-sy.live[data-step="3"] .cd:nth-child(4) .st .w,
+.e5-sy.live[data-step="4"] .cd:nth-child(5) .st .w,
+.e5-sy.live[data-step="5"] .cd:nth-child(6) .st .w {
+  opacity: 0;
+}
+/* a light sweeps across the card syncing now */
+.e5-sy.live .cd::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 35%, rgba(95, 217, 158, 0.22) 50%, transparent 65%);
+  translate: -100% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.e5-sy.live[data-step="1"] .cd:nth-child(2)::after,
+.e5-sy.live[data-step="2"] .cd:nth-child(3)::after,
+.e5-sy.live[data-step="3"] .cd:nth-child(4)::after,
+.e5-sy.live[data-step="4"] .cd:nth-child(5)::after,
+.e5-sy.live[data-step="5"] .cd:nth-child(6)::after {
+  animation: of-sweep 1.4s ease-in-out both;
+}
+.e5-sy .cd {
+  overflow: hidden;
+}
+
+/* step 0: the order arrives in the dark card, the cart pulses */
+.e5-sy.live[data-step="0"] .or .tk {
+  animation: of-in 0.6s var(--ease) both;
+}
+.e5-sy.live[data-step="0"] .or .pd {
+  animation: of-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.7s both;
+}
+.e5-sy.live[data-step="0"] .or .ti {
+  animation: of-pulse 1.4s ease-out both;
+}
+.e5-sy.live.wipe :is(.cd, .st > span) {
+  transition-duration: 0.5s;
+}
+@keyframes of-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes of-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes of-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 18px rgba(95, 217, 158, 0);
+  }
+}
+@keyframes of-sweep {
+  0% {
+    translate: -100% 0;
+    opacity: 1;
+  }
+  100% {
+    translate: 100% 0;
+    opacity: 1;
+  }
+}
+@media (max-width: 640px) {
+  .e5-sy .tp .st {
+    margin-right: 8px;
+  }
+}

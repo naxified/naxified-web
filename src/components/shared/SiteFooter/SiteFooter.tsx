@@ -120,7 +120,7 @@ export function SiteFooter() {
                 <Link href={ROUTES.service.aeo}>Answer Engine Optimization</Link>
               </li>
               <li>
-                <Link href={ROUTES.services}>AI Automation</Link>
+                <Link href={ROUTES.service.automation}>AI Automation</Link>
               </li>
             </ul>
           </div>

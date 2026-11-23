@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  trackPosition,
+  checkAt,
   tabProgress,
   cursorAt,
   coverAmount,
@@ -429,5 +431,26 @@ describe("tabProgress", () => {
     expect(tabProgress(0.125, 4)).toBeCloseTo(0.5);
     expect(tabProgress(0.3, 4)).toBeCloseTo(0.2);
     expect(tabProgress(1, 4)).toBe(1);
+  });
+});
+
+describe("checkAt", () => {
+  it("spreads the checks evenly inside their stretch, none at its very ends", () => {
+    expect(checkAt(0, 3, 0.5, 0.9)).toBeCloseTo(0.6);
+    expect(checkAt(2, 3, 0.5, 0.9)).toBeCloseTo(0.8);
+    expect(checkAt(0, 1, 0, 1)).toBeCloseTo(0.5);
+  });
+});
+
+describe("trackPosition", () => {
+  it("rests on each panel, then slides to the next", () => {
+    expect(trackPosition(0, 4)).toBe(0);
+    expect(trackPosition(0.05, 4)).toBe(0);
+    expect(trackPosition(1 / 6, 4)).toBeCloseTo(0.5);
+    expect(trackPosition(1 / 3, 4)).toBeCloseTo(1);
+    expect(trackPosition(1, 4)).toBe(3);
+  });
+  it("copes with a single panel", () => {
+    expect(trackPosition(0.7, 1)).toBe(0);
   });
 });
