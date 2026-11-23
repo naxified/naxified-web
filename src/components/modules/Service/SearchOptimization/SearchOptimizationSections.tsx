@@ -7,6 +7,7 @@ import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SEO_FAQ } from "@/content/services/seoFaq";
+import { SeoSteps } from "./Steps/SeoSteps";
 import { SITE } from "@/content/site";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
 import avatarsA2 from "@/assets/home/avatars/a2.webp";
@@ -30,9 +31,6 @@ import toolsOpenai from "@/assets/tools/openai.svg";
 import toolsPagespeed from "@/assets/tools/pagespeed.svg";
 import toolsPerplexity from "@/assets/tools/perplexity.svg";
 import toolsSemrush from "@/assets/tools/semrush.svg";
-import toolsShopify from "@/assets/tools/shopify.svg";
-import toolsWebflow from "@/assets/tools/webflow.svg";
-import toolsWordpress from "@/assets/tools/wordpress.svg";
 import toolsYelp from "@/assets/tools/yelp.svg";
 
 // The "SearchOptimization" service page's sections, from its artboard on the design canvas (converted from the design's
@@ -658,169 +656,7 @@ export function SearchOptimizationSections() {
             </div>
           </div>
         </section>
-        <section className="n-sec mi sx6" aria-label="How it works">
-          <div className="n-w">
-            <div className="n-hd n-r">
-              <div>
-                <span className="s-tag">
-                  <i />
-                  How It Works
-                </span>
-                <h2 className="n-h2">
-                  Set Up Once,
-                  <br />
-                  <span className="n-mu" data-two>
-                    Then Better Every Month.
-                  </span>
-                </h2>
-              </div>
-              <div className="rt">
-                <p className="n-lead">SEO and AEO are steady work, not a one-time fix. The first two steps set the base. The last two repeat every month.</p>
-              </div>
-            </div>
-            <RevealOnView items=".s6-sc .gt, .s6-sc .bk" margin="-10%" />
-            <div className="s6-sc">
-              <ol>
-                <li className="c1 n-r" style={{ "--d": "0" } as CSSProperties}>
-                  <div className="tx">
-                    <h3>Audit</h3>
-                    <p>We review your site, your rankings and what AI tools say about you today, then give you a priority list.</p>
-                    <div className="us">
-                      <small>Checked With</small>
-                      <span>
-                        <i>
-                          <Image src={toolsGooglesearchconsole} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsSemrush} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsOpenai} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsClaude} alt="" />
-                        </i>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="gt">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-badge-check" />
-                    </svg>
-                    <span>
-                      <small>You Approve</small>The Priority List
-                    </span>
-                  </div>
-                  <span className="nb">01</span>
-                </li>
-                <li className="c2 n-r" style={{ "--d": "1" } as CSSProperties}>
-                  <div className="tx">
-                    <h3>Fix</h3>
-                    <p>Technical issues and on-page basics are fixed first, most important first.</p>
-                    <div className="us">
-                      <small>On Your Current Site</small>
-                      <span>
-                        <i>
-                          <Image src={toolsWordpress} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsWebflow} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsShopify} alt="" />
-                        </i>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="gt">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-badge-check" />
-                    </svg>
-                    <span>
-                      <small>You Review</small>Every Change Made
-                    </span>
-                  </div>
-                  <span className="nb">02</span>
-                </li>
-                <li className="c3 n-r" style={{ "--d": "2" } as CSSProperties}>
-                  <div className="tx">
-                    <h3>Build</h3>
-                    <p>New pages, answers, profiles and trusted mentions, added every month.</p>
-                    <div className="us">
-                      <small>Published To</small>
-                      <span>
-                        <i>
-                          <Image src={toolsGoogle} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsGbp} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsGmaps} alt="" />
-                        </i>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="gt">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-badge-check" />
-                    </svg>
-                    <span>
-                      <small>You Approve</small>Every New Page
-                    </span>
-                  </div>
-                  <span className="nb">03</span>
-                </li>
-                <li className="c4 n-r" style={{ "--d": "3" } as CSSProperties}>
-                  <div className="tx">
-                    <h3>Report</h3>
-                    <p>What moved on Google, what AI tools now say and what comes next, in plain English.</p>
-                    <div className="us">
-                      <small>Data From</small>
-                      <span>
-                        <i>
-                          <Image src={toolsGooglesearchconsole} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsGanalytics} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsOpenai} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsClaude} alt="" />
-                        </i>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="gt">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-badge-check" />
-                    </svg>
-                    <span>
-                      <small>You Receive</small>A Report Every Month
-                    </span>
-                  </div>
-                  <span className="nb">04</span>
-                </li>
-              </ol>
-              <div className="bk">
-                <span className="o">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-rocket" />
-                  </svg>
-                  Once, At The Start
-                </span>
-                <span className="m">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-repeat" />
-                  </svg>
-                  Every Month, Each Report Sets The Next Priorities
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
+        <SeoSteps />
         <section className="n-sec wh sx6" aria-label="Reporting">
           <div className="n-w">
             <div className="n-hd n-r">

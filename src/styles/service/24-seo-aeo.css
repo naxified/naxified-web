@@ -144,55 +144,6 @@
   }
 }
 
-/* ---------- "Set Up Once, Then Better Every Month": the approvals stamp and the two spans draw (asked by the client) ----------
-   As each step's approval scrolls into view its badge stamps in, and under the cards the two brackets draw out
-   from their middle, "Once, At The Start" first, then "Every Month", whose repeat arrows turn once. */
-@media (prefers-reduced-motion: no-preference) {
-  .js .s6-sc .gt:not(.in) svg,
-  .js .s6-sc .bk:not(.in) span {
-    opacity: 0;
-  }
-  .js .s6-sc .gt.in svg {
-    animation: s6-stamp 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.25s backwards;
-  }
-  .js .s6-sc .bk.in span {
-    animation: s6-rise 0.5s var(--ease) 0.35s backwards;
-  }
-  .js .s6-sc .bk.in span::before {
-    animation: s6-span 0.7s var(--ease) 0.15s backwards;
-  }
-  .js .s6-sc .bk.in .m,
-  .js .s6-sc .bk.in .m::before {
-    animation-delay: 0.6s;
-  }
-  .js .s6-sc .bk.in .m svg {
-    animation: s6-spin 0.9s var(--ease) 0.9s backwards;
-  }
-}
-
-@keyframes s6-stamp {
-  from {
-    opacity: 0;
-    transform: scale(1.8) rotate(-20deg);
-  }
-}
-@keyframes s6-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-@keyframes s6-span {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes s6-spin {
-  from {
-    transform: rotate(-360deg);
-  }
-}
-
 /* ---------- "One Report A Month": the AI answer checks fill in (asked by the client) ----------
    As each measuring tool scrolls into view its logo pops in; the four AI assistants of AI Answer Checks fill their
    small grid one by one. */
