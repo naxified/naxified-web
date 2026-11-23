@@ -36,6 +36,10 @@
   .svp .n-faq {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* stacked over the questions, the sticky side column would ride down over them as the page scrolls */
+  .svp .n-faq .lf {
+    position: static;
+  }
   .svp .n-rel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
