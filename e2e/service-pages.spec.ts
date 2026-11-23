@@ -102,6 +102,102 @@ test.describe("Service pages", () => {
     await context.close();
   });
 
+  test("raises the four SEO steps onto their stairs in order, ending exactly as drawn", async ({ page }) => {
+    await page.goto("/services/seo");
+    const steps = page.locator(".s6-sc");
+    const cards = steps.locator(":scope > ol > li");
+    await expect(cards).toHaveCount(4);
+    await expect(cards).toHaveText([/Audit/, /Fix/, /Build/, /Report/]);
+    // waiting below the screen: every card held on its first frame, still under the floor
+    await expect(steps.locator(":scope > ol")).not.toHaveClass(/\bin\b/);
+    expect(await cards.nth(3).evaluate((el) => getComputedStyle(el).animationPlayState)).toBe("paused");
+    await steps.locator(":scope > ol").scrollIntoViewIfNeeded();
+    await expect(steps.locator(":scope > ol")).toHaveClass(/\bin\b/);
+    // 01 rises first and 04 last
+    const delays = await cards.evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).animationDelay)));
+    expect(delays).toEqual([...delays].sort((a, b) => a - b));
+    expect(delays[3]).toBeGreaterThan(delays[0]!);
+    // once played, every card, number, logo, approval and span stands where the canvas draws it (04 is drawn at 0.9)
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector(".s6-sc")!
+          .getAnimations({ subtree: true })
+          .every((animation) => animation.playState === "finished"),
+      undefined,
+      { timeout: 8000 },
+    );
+    const rest = await steps.evaluate((root) =>
+      [...root.querySelectorAll<HTMLElement>("ol > li, ol > li .nb, ol > li .us i, ol > li .gt, .bk span")].map((el) => {
+        const style = getComputedStyle(el);
+        return `${Number(style.opacity) >= 0.9} ${style.translate} ${style.scale} ${style.clipPath}`;
+      }),
+    );
+    expect(new Set(rest)).toEqual(new Set(["true none none none"]));
+    // the staircase rises from Audit to Report
+    const heights = await cards.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
+    expect(heights).toEqual([...heights].sort((a, b) => a - b));
+  });
+
+  test("runs the SEO steps' monthly loop between Build and Report, counting the months", async ({ page }) => {
+    await page.goto("/services/seo");
+    const steps = page.locator(".s6-sc");
+    await expect(steps).toHaveClass(/\blive\b/);
+    await steps.locator(".c4").scrollIntoViewIfNeeded();
+    // the year starts at month 1, with no report in yet
+    await expect(steps).toHaveAttribute("data-step", "0");
+    // the work runs along the span from Build to Report, then the month's bar fills and the next month begins
+    await expect.poll(() => steps.locator(".bk .lt .go").evaluate((el) => Number(getComputedStyle(el).opacity)), { timeout: 8000 }).toBeGreaterThan(0.5);
+    await expect
+      .poll(
+        () =>
+          steps
+            .locator(".mo .pp i")
+            .first()
+            .evaluate((el) => getComputedStyle(el, "::after").scale),
+        { timeout: 8000 },
+      )
+      .toBe("1");
+    await expect(steps).toHaveAttribute("data-step", "1", { timeout: 8000 });
+    await expect(steps.locator(".mo .pp i").nth(5)).toBeVisible();
+    expect(
+      await steps
+        .locator(".mo .pp i")
+        .nth(5)
+        .evaluate((el) => getComputedStyle(el, "::after").scale),
+    ).toBe("1 0");
+  });
+
+  test("shows the four SEO steps whole without motion: month 12, every bar lit, no light", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/services/seo");
+    const steps = page.locator(".s6-sc");
+    await steps.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    await expect(steps).not.toHaveClass(/\blive\b/);
+    for (const part of [":scope > ol > li", ".nb", ".us i", ".gt svg", ".ad li", ".mo .pp i", ".bk span"]) {
+      expect(
+        await steps
+          .locator(part)
+          .last()
+          .evaluate((el) => getComputedStyle(el).animationName),
+      ).toBe("none");
+      await expect(steps.locator(part).last()).toBeVisible();
+    }
+    // the counter rests on 12 (its strip moved up eleven months) and every bar is lit
+    expect(
+      await steps
+        .locator(".mo b i")
+        .first()
+        .evaluate((el) => getComputedStyle(el).translate),
+    ).toBe("0px -220px");
+    const bars = await steps.locator(".mo .pp i").evaluateAll((els) => els.map((el) => getComputedStyle(el, "::after").scale));
+    expect(new Set(bars)).toEqual(new Set(["1"]));
+    expect(await steps.locator(".bk .lt .go").evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
+    await context.close();
+  });
+
   test("answers the AI Automation questions one at a time, from the footer's link", async ({ page }) => {
     await page.goto("/services");
     await page.locator("footer").getByRole("link", { name: "AI Automation" }).click();
