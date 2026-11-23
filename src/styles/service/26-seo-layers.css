@@ -1,0 +1,279 @@
+/* ---------- SEO & AEO, "Three Layers Of Work, One Base For Google And AI.": the layer stack (asked by the client) ----------
+   In place of the artboard's three stacked cards. As drawn here (and below 1024px, without JavaScript and with
+   reduced motion) the three layers stand complete one on top of another, the technical base at the bottom and widest,
+   holding up the two results on top: ranking on Google and being named in AI answers. */
+.ly {
+  --e1: #06120e;
+  --e2: #79d3a8;
+  --e3: #dbe7e1;
+}
+
+/* the two results, resting on the top layer */
+.ly-oc {
+  position: relative;
+  margin: 0 200px;
+}
+.ly-oc ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ly-oc li {
+  position: relative;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--bd),
+    0 18px 34px -24px rgba(11, 61, 46, 0.4);
+}
+.ly-oc .lo {
+  display: flex;
+  flex: none;
+}
+.ly-oc .lo img {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--bd),
+    0 0 0 3px #fff;
+  box-sizing: border-box;
+}
+.ly-oc .lo img + img {
+  margin-left: -7px;
+}
+.ly-oc b {
+  font: 600 16px/1.2 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--fo);
+}
+.ly-oc .wr {
+  display: block;
+  width: 100%;
+  height: 46px;
+  overflow: visible;
+}
+.ly-oc .wr path {
+  fill: none;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.ly-oc .gh {
+  display: none;
+}
+.ly-oc .dr {
+  stroke: rgba(31, 122, 90, 0.45);
+}
+.ly-oc .fl {
+  display: none;
+}
+.ly-oc .nd {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: #5fd99e;
+  box-shadow: 0 0 0 4px rgba(95, 217, 158, 0.22);
+}
+
+/* the tabs and the empty places only come into play while the stack is built with the scroll */
+.ly-tabs,
+.ly-gh {
+  display: none;
+}
+
+/* the three layers, the top one first */
+.ly-ls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+.ly-l {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr) minmax(0, 1.1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 44px;
+  padding: 34px 40px 36px;
+  border-radius: 30px;
+}
+.ly-l .dt {
+  display: contents;
+}
+.ly-l .sl {
+  grid-column: 1;
+  grid-row: 1;
+}
+.ly-l .ln {
+  grid-column: 1;
+  grid-row: 2;
+}
+.ly-l .ck {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.ly-l .ch {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+/* each a little narrower than the one under it, with an edge that gives it its thickness */
+.ly .l3 {
+  margin: 0 80px;
+  background: var(--mist);
+  box-shadow: 0 7px 0 var(--e3);
+}
+.ly .l2 {
+  margin: 0 40px;
+  background: var(--mg);
+  box-shadow: 0 7px 0 var(--e2);
+}
+.ly .l1 {
+  background: #06120e;
+  box-shadow: 0 7px 0 #0b3d2e;
+  color: #fff;
+}
+
+.ly-l .sl small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gr);
+}
+.ly-l .sl em {
+  padding: 5px 9px;
+  border-radius: 99px;
+  background: rgba(127, 224, 174, 0.14);
+  font: 600 10px/1 var(--sans);
+  font-style: normal;
+  letter-spacing: 0.1em;
+  color: #7fe0ae;
+}
+.ly-l h3 {
+  margin-top: 14px;
+  font: 600 30px/1.1 var(--sans);
+  letter-spacing: -0.025em;
+  color: var(--fo);
+}
+.ly-l .tl {
+  display: none;
+}
+.ly-l .ln {
+  margin-top: 10px;
+  font: 400 15.5px/1.5 var(--sans);
+  color: var(--tx);
+}
+.ly-l .ck {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
+}
+.ly-l .ck li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 3px;
+}
+.ly-l .ck svg {
+  grid-row: span 2;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--gr);
+}
+.ly-l .ck b {
+  font: 600 16px/1.3 var(--sans);
+  color: var(--fo);
+}
+.ly-l .ck span {
+  font: 400 14.5px/1.45 var(--sans);
+  color: var(--tx);
+}
+.ly-l .ch {
+  padding-left: 28px;
+  border-left: 1px solid rgba(11, 61, 46, 0.14);
+}
+.ly-l .ch small {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.ly-l .wc b {
+  display: block;
+  margin-top: 10px;
+  font: 600 17px/1.4 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--fo);
+}
+.ly-l .cw {
+  margin-top: 22px;
+}
+.ly-l .cw ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.ly-l .cw li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px 7px 8px;
+  border-radius: 99px;
+  background: #fff;
+  font: 500 13px/1 var(--sans);
+  color: var(--fo);
+}
+.ly-l .cw img {
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  border-radius: 5px;
+  background: #fff;
+  box-sizing: content-box;
+}
+.ly .l2 .cw li {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* the base: dark, the green brightened to read on it */
+.ly .l1 :is(.sl small, .ck svg) {
+  color: #7fe0ae;
+}
+.ly .l1 :is(h3, .ck b, .wc b) {
+  color: #fff;
+}
+.ly .l1 :is(.ln, .ck span) {
+  color: rgba(255, 255, 255, 0.68);
+}
+.ly .l1 .ch {
+  border-left-color: rgba(255, 255, 255, 0.12);
+}
+.ly .l1 .ch small {
+  color: rgba(255, 255, 255, 0.5);
+}
+.ly .l1 .cw li {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #fff;
+}

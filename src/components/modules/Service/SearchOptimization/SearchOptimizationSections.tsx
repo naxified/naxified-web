@@ -7,6 +7,7 @@ import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SeoPromise } from "./Promise/SeoPromise";
+import { SeoLayers } from "@/components/modules/Service/SearchOptimization/Layers/SeoLayers";
 import { SEO_FAQ } from "@/content/services/seoFaq";
 import { SeoSteps } from "./Steps/SeoSteps";
 import { SITE } from "@/content/site";
@@ -29,7 +30,6 @@ import toolsGmaps from "@/assets/tools/gmaps.svg";
 import toolsGoogle from "@/assets/tools/google.svg";
 import toolsGooglesearchconsole from "@/assets/tools/googlesearchconsole.svg";
 import toolsOpenai from "@/assets/tools/openai.svg";
-import toolsPagespeed from "@/assets/tools/pagespeed.svg";
 import toolsPerplexity from "@/assets/tools/perplexity.svg";
 import toolsSemrush from "@/assets/tools/semrush.svg";
 import toolsYelp from "@/assets/tools/yelp.svg";
@@ -517,144 +517,7 @@ export function SearchOptimizationSections() {
                 </p>
               </div>
             </div>
-            <div className="s6-ly">
-              <article className="ba b3 n-r" style={{ "--d": "0" } as CSSProperties}>
-                <div className="nm">
-                  <small>Layer 03</small>
-                  <h3>Authority And Local</h3>
-                  <p>Proof that others trust you, nearby and beyond.</p>
-                </div>
-                <ul>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Local Presence</b>
-                    <span>Google Business Profile and citations, where relevant.</span>
-                  </li>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Consistent Profiles</b>
-                    <span>The same facts on your site, profiles and directories.</span>
-                  </li>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Trusted Mentions</b>
-                    <span>Links and mentions on sites that Google and AI tools rely on.</span>
-                  </li>
-                </ul>
-                <div className="ch">
-                  <small>What It Changes</small>
-                  <b>Google and AI tools trust you enough to rank you and name you above competitors.</b>
-                  <div className="cw">
-                    <small>Checked With</small>
-                    <ul>
-                      <li>
-                        <Image src={toolsGbp} alt="" />
-                        Business Profile
-                      </li>
-                      <li>
-                        <Image src={toolsGmaps} alt="" />
-                        Google Maps
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-              <article className="ba b2 n-r" style={{ "--d": "1" } as CSSProperties}>
-                <div className="nm">
-                  <small>Layer 02</small>
-                  <h3>Content</h3>
-                  <p>Pages built around what your buyers search and ask.</p>
-                </div>
-                <ul>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Keyword And Question Research</b>
-                    <span>What buyers type into Google and ask AI tools, mapped to your pages.</span>
-                  </li>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>On-Page Optimization</b>
-                    <span>Titles, headings, copy and internal links.</span>
-                  </li>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Answer-Ready Content</b>
-                    <span>Pages and FAQs that answer real questions plainly, easy to rank and to quote.</span>
-                  </li>
-                </ul>
-                <div className="ch">
-                  <small>What It Changes</small>
-                  <b>You show up for what buyers search, and AI tools can quote your answers.</b>
-                  <div className="cw">
-                    <small>Checked With</small>
-                    <ul>
-                      <li>
-                        <Image src={toolsSemrush} alt="" />
-                        Semrush
-                      </li>
-                      <li>
-                        <Image src={toolsGanalytics} alt="" />
-                        Analytics
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-              <article className="ba b1 n-r" style={{ "--d": "2" } as CSSProperties}>
-                <div className="nm">
-                  <small>
-                    Layer 01<em>Start Here</em>
-                  </small>
-                  <h3>Technical</h3>
-                  <p>A site that search engines and AI tools can read.</p>
-                </div>
-                <ul>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Technical Audit</b>
-                    <span>Speed, indexing, structure and errors, fixed in order.</span>
-                  </li>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Schema And Entities</b>
-                    <span>Structured data that tells Google and AI tools who you are, what you do and where.</span>
-                  </li>
-                </ul>
-                <div className="ch">
-                  <small>What It Changes</small>
-                  <b>Google and AI tools can find, read and understand every page.</b>
-                  <div className="cw">
-                    <small>Checked With</small>
-                    <ul>
-                      <li>
-                        <Image src={toolsGooglesearchconsole} alt="" />
-                        Search Console
-                      </li>
-                      <li>
-                        <Image src={toolsPagespeed} alt="" />
-                        PageSpeed Insights
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            </div>
+            <SeoLayers />
           </div>
         </section>
         <SeoSteps />
