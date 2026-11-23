@@ -5,9 +5,10 @@ import { layerStack, stickyProgress } from "@/lib/scrollProgress";
 
 // The SEO & AEO layer stack built with the scroll (asked by the client): on a laptop or larger the stack pins while
 // the page scrolls and the layers are laid from the base up, each one landing on the one before; beside the stack,
-// the open layer's details. It only marks the server-rendered markup: the run gets "live" (and how far through the
-// open layer the page is, --tp), each laid layer "laid" and the open one "on"; layers that land or lift together go
-// one after another (--g1, --g2… on the run). Below 1024px, and with reduced motion, the layers stand as drawn.
+// the open layer's details, and once all three stand the two results on top light up. It only marks the
+// server-rendered markup: the run gets "live" (and how far through the open layer the page is, --tp) and "built" once
+// the stack is, each laid layer "laid" and the open one "on"; layers that land or lift together go one after another
+// (--g1, --g2… on the run). Below 1024px, and with reduced motion, the layers stand as drawn.
 export function LayerStack({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -21,7 +22,7 @@ export function LayerStack({ children }: { children: ReactNode }) {
     if (count < 2) return;
 
     let laid = 0;
-    const show = (next: { laid: number; open: number }) => {
+    const show = (next: { laid: number; open: number; built: boolean }) => {
       if (next.laid !== laid) {
         const from = Math.min(laid, next.laid);
         const to = Math.max(laid, next.laid);
@@ -36,6 +37,7 @@ export function LayerStack({ children }: { children: ReactNode }) {
         layer.classList.toggle("laid", k < next.laid);
         layer.classList.toggle("on", k === next.open);
       });
+      run.classList.toggle("built", next.built);
     };
 
     let frame = 0;
@@ -43,7 +45,7 @@ export function LayerStack({ children }: { children: ReactNode }) {
       frame = 0;
       run.classList.toggle("live", wide.matches);
       if (!wide.matches) {
-        show({ laid: 0, open: -1 });
+        show({ laid: 0, open: -1, built: false });
         return;
       }
       const box = run.getBoundingClientRect();
@@ -63,7 +65,7 @@ export function LayerStack({ children }: { children: ReactNode }) {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
-      run.classList.remove("live");
+      run.classList.remove("live", "built");
       layers.forEach((layer) => layer.classList.remove("laid", "on"));
     };
   }, []);

@@ -57,23 +57,24 @@
   color: var(--fo);
 }
 .ly-oc .wr {
+  position: relative;
   display: block;
-  width: 100%;
   height: 46px;
+}
+.ly-oc .wr svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
 }
 .ly-oc .wr path {
   fill: none;
+  stroke: rgba(31, 122, 90, 0.45);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
-.ly-oc .gh {
-  display: none;
-}
-.ly-oc .dr {
-  stroke: rgba(31, 122, 90, 0.45);
-}
-.ly-oc .fl {
+.ly-oc .wr :is(.gh, .fx) {
   display: none;
 }
 .ly-oc .nd {
@@ -621,6 +622,114 @@ section:has(> .n-w > .ly-run) {
   }
   .ly-run.live .on .cw li {
     animation: ly-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.85s + var(--i, 0) * 0.08s) backwards;
+  }
+
+  /* the two results wait, faint, over the empty plot; once the third layer has landed (LayerStack marks the run
+     .built) the lines draw up from the top of the stack, the results light in turn, their logos popping in, and a
+     light keeps running up the lines. Scrolling back down the stack puts them out again. */
+  .ly-run.live .ly-oc .gh {
+    display: block;
+  }
+  .ly-run.live .ly-oc .gh path {
+    stroke: rgba(31, 122, 90, 0.24);
+    stroke-dasharray: 3 5;
+  }
+  /* drawn from the bottom up */
+  .ly-run.live .ly-oc .dw {
+    clip-path: inset(100% -10px 0 -10px);
+    transition: clip-path 0.3s ease;
+  }
+  .ly-run.live.built .ly-oc .dw {
+    clip-path: inset(-10px -10px 0 -10px);
+    transition: clip-path 0.8s var(--ease) 0.25s;
+  }
+  .ly-run.live .ly-oc .dw path {
+    stroke: rgba(31, 122, 90, 0.6);
+  }
+  .ly-run.live .ly-oc li {
+    opacity: 0.45;
+    transform: translateY(8px) scale(0.97);
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s ease;
+  }
+  .ly-run.live.built .ly-oc li {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s ease calc(0.85s + var(--i, 0) * 0.18s),
+      transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.85s + var(--i, 0) * 0.18s);
+  }
+  .ly-run.live .ly-oc li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+      0 0 0 1.5px #5fd99e,
+      0 0 28px -4px rgba(95, 217, 158, 0.75);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .ly-run.live.built .ly-oc li::before {
+    opacity: 1;
+    transition: opacity 0.6s ease calc(1s + var(--i, 0) * 0.18s);
+  }
+  .ly-run.live.built .ly-oc .lo img {
+    animation: ly-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.95s + var(--i, 0) * 0.18s + var(--k, 0) * 0.07s) backwards;
+  }
+  /* the light: the lines drawn bright, seen through a short band that runs up them */
+  .ly-run.live.built .ly-oc .fx {
+    display: block;
+    filter: drop-shadow(0 0 4px rgba(95, 217, 158, 0.9));
+    mask: linear-gradient(to top, transparent 44%, #000 48%, #000 52%, transparent 56%) 0 0 / 100% 300% no-repeat;
+    animation: ly-flow 3.6s linear 1.4s infinite backwards;
+  }
+  .ly-run.live.built .ly-oc .fx path {
+    stroke: #8bf0c0;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .ly-run.live .ly-oc .nd {
+    opacity: 0.4;
+    transform: scale(0.6);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+  .ly-run.live.built .ly-oc .nd {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease 0.15s,
+      transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s;
+    animation: ly-beat 3.6s ease-in-out 1.4s infinite;
+  }
+}
+.ly-oc .lo img:nth-child(2) {
+  --k: 1;
+}
+.ly-oc .lo img:nth-child(3) {
+  --k: 2;
+}
+.ly-oc .lo img:nth-child(4) {
+  --k: 3;
+}
+@keyframes ly-flow {
+  from {
+    mask-position: 0 0%;
+  }
+  to {
+    mask-position: 0 100%;
+  }
+}
+@keyframes ly-beat {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(95, 217, 158, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(95, 217, 158, 0);
   }
 }
 @keyframes ly-land {

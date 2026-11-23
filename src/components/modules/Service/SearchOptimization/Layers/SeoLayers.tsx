@@ -8,6 +8,7 @@ import { LayerStack } from "./LayerStack";
 // drawn here, and below 1024px, without JavaScript or with reduced motion, the three layers stand complete one on top
 // of another, the base at the bottom; on a laptop LayerStack builds the stack with the scroll.
 const id = (number: string) => `seo-layer-${number}`;
+const WIRES = ["gh", "dw", "fx"] as const;
 
 export function SeoLayers() {
   // drawn from the top down: the last layer laid is the one on top
@@ -28,15 +29,16 @@ export function SeoLayers() {
               </li>
             ))}
           </ul>
-          {/* the two results rest on the top of the stack */}
-          <svg className="wr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path className="gh" d="M50 100 C50 52 25 48 25 0" />
-            <path className="gh" d="M50 100 C50 52 75 48 75 0" />
-            <path className="dr" pathLength={1} d="M50 100 C50 52 25 48 25 0" />
-            <path className="dr" pathLength={1} d="M50 100 C50 52 75 48 75 0" />
-            <path className="fl" pathLength={1} d="M50 100 C50 52 25 48 25 0" />
-            <path className="fl" pathLength={1} d="M50 100 C50 52 75 48 75 0" />
-          </svg>
+          {/* the two results rest on the top of the stack: the lines in dashes until it is built, drawn, and a light
+              running up them */}
+          <span className="wr" aria-hidden="true">
+            {WIRES.map((kind) => (
+              <svg key={kind} className={kind} viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M50 100 C50 52 25 48 25 0" />
+                <path d="M50 100 C50 52 75 48 75 0" />
+              </svg>
+            ))}
+          </span>
           <i className="nd" aria-hidden="true" />
         </div>
         <div className="ly-tabs" role="group" aria-label="Layers">
