@@ -253,6 +253,19 @@ test.describe("Service pages", () => {
     await expect(page.locator(".af-cta")).toHaveAttribute("href", "/contact");
   });
 
+  test("walks the store build with the scroll and ticks the test orders", async ({ page }) => {
+    await page.goto("/services/ecommerce-development");
+    const run = page.locator(".sf-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    const { top, height } = await run.evaluate((el) => ({ top: el.getBoundingClientRect().top + window.scrollY, height: el.getBoundingClientRect().height }));
+    const pin = await run.locator(".sf-pin").evaluate((el) => el.getBoundingClientRect().height);
+    await page.evaluate((y) => window.scrollTo(0, y), top - 150 + (height - pin) * 0.1);
+    await expect(run).toHaveAttribute("data-stage", "0");
+    await page.evaluate((y) => window.scrollTo(0, y), top - 150 + (height - pin) * 0.95);
+    await expect(run).toHaveAttribute("data-stage", "3");
+    await expect(run.locator(".chk li").last().locator(".ok")).toHaveCSS("opacity", "1");
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();
