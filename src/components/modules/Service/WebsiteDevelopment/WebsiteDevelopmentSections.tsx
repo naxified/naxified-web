@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ScrollTabs } from "@/components/shared/ScrollTabs/ScrollTabs";
 import { CodeBuild } from "./Build/CodeBuild";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
@@ -565,7 +566,8 @@ export function WebsiteDevelopmentSections() {
                 </p>
               </div>
             </div>
-            <div className="d4-run n-r">
+            <RevealOnView items=".d4-run" margin="-15%" />
+            <div className="d4-run">
               <div className="lbs" aria-hidden="true">
                 <span className="h" />
                 <span className="lb">

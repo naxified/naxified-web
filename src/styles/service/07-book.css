@@ -76,10 +76,25 @@ section:has(> .n-w > .pv-run) {
   overflow: clip;
 }
 @media (min-width: 1024px) {
+  /* a good stretch of scroll for each platform, so they change calmly */
   .pv-run.live::after {
     content: "";
     display: block;
-    height: 240vh;
+    height: 360vh;
+  }
+  /* the open platform's tab fills as the page scrolls through it */
+  .pv-run.live .n-plat .tabs > .on button {
+    position: relative;
+    overflow: hidden;
+  }
+  .pv-run.live .n-plat .tabs > .on button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: calc(var(--tp, 0) * 100%);
+    background: linear-gradient(90deg, rgba(11, 61, 46, 0.25), #0b3d2e);
   }
   .pv-run.live .st-pin {
     position: sticky;
@@ -88,13 +103,30 @@ section:has(> .n-w > .pv-run) {
 }
 @media (prefers-reduced-motion: no-preference) {
   .pv-run .n-plat .sv-if:not([data-off]) .pn {
-    animation: pv-in 0.6s var(--ease) backwards;
+    animation: pv-fade 0.5s ease backwards;
   }
   .pv-run .n-plat .sv-if:not([data-off]) .pn .hd2 {
-    animation: pv-in 0.6s var(--ease) 0.08s backwards;
+    animation: pv-in 0.8s var(--ease) 0.05s backwards;
+  }
+  .pv-run .n-plat .sv-if:not([data-off]) .pn .hd2 ~ * {
+    animation: pv-in 0.8s var(--ease) 0.15s backwards;
   }
   .pv-run .n-plat .sv-if:not([data-off]) .pn dl > * {
-    animation: pv-in 0.6s var(--ease) 0.2s backwards;
+    animation: pv-in 0.8s var(--ease) 0.28s backwards;
+  }
+  .pv-run .n-plat .sv-if:not([data-off]) .pn dl > :nth-child(2) {
+    animation-delay: 0.36s;
+  }
+  .pv-run .n-plat .sv-if:not([data-off]) .pn dl > :nth-child(3) {
+    animation-delay: 0.44s;
+  }
+  /* the tabs: the one opening eases into its colour rather than snapping */
+  .pv-run .n-plat .tabs button {
+    transition:
+      background 0.45s ease,
+      color 0.45s ease,
+      box-shadow 0.45s ease,
+      transform 0.45s var(--ease);
   }
   .pv-run .n-plat .sv-if:not([data-off]) .pn .wm {
     animation: pv-mark 0.9s var(--ease) 0.1s backwards;
@@ -108,6 +140,11 @@ section:has(> .n-w > .pv-run) {
   to {
     opacity: 1;
     translate: 0 0;
+  }
+}
+@keyframes pv-fade {
+  from {
+    opacity: 0.4;
   }
 }
 @keyframes pv-mark {

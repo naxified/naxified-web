@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  tabProgress,
   cursorAt,
   coverAmount,
   easeToward,
@@ -419,5 +420,14 @@ describe("cursorAt", () => {
   });
   it("copes with no waypoints", () => {
     expect(cursorAt(1, [])).toEqual({ x: 0, y: 0 });
+  });
+});
+
+describe("tabProgress", () => {
+  it("runs from 0 to 1 within each tab's share", () => {
+    expect(tabProgress(0, 4)).toBe(0);
+    expect(tabProgress(0.125, 4)).toBeCloseTo(0.5);
+    expect(tabProgress(0.3, 4)).toBeCloseTo(0.2);
+    expect(tabProgress(1, 4)).toBe(1);
   });
 });

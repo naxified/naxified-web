@@ -231,3 +231,11 @@ export function cursorAt(position: number, waypoints: { at: number; x: number; y
   const last = waypoints[waypoints.length - 1]!;
   return { x: last.x, y: last.y };
 }
+
+// Tabs turned by the scroll: how far through the open tab's own share the page has scrolled (0 to 1), so the open
+// tab can show its progress; the last tab stays full once it is reached.
+export function tabProgress(progress: number, count: number): number {
+  if (count <= 0) return 0;
+  const index = bookPage(progress, count);
+  return index === count - 1 && progress >= 1 ? 1 : clamp(clamp(progress) * count - index);
+}

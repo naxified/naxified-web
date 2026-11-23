@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { bookPage, bookProgressFor, stickyProgress } from "@/lib/scrollProgress";
+import { bookPage, bookProgressFor, stickyProgress, tabProgress } from "@/lib/scrollProgress";
 
 type ScrollTabsProps = {
   // the toggle group whose tabs the scroll turns (the tabs carry data-tt="<group>:<index>")
@@ -16,7 +16,7 @@ type ScrollTabsProps = {
 // platforms): on a laptop or larger the block pins while the page scrolls, opens each tab in turn, and the page
 // moves on after the last one. It turns a tab by pressing it, so ServiceToggles keeps doing the showing and the tabs
 // stay in step; a click on a tab scrolls to that tab's place. The `back` element gets "back" while turning backwards,
-// so a page can turn the other way. Below 1024px, and with reduced motion, the tabs work as the artboard draws them.
+// so a page can turn the other way, and the wrapper gets how far through the open tab the scroll is (--tp, 0 to 1). Below 1024px, and with reduced motion, the tabs work as the artboard draws them.
 export function ScrollTabs({ group, className, back, children }: ScrollTabsProps) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -50,7 +50,9 @@ export function ScrollTabs({ group, className, back, children }: ScrollTabsProps
       run.classList.toggle("live", wide.matches);
       if (!wide.matches) return;
       const { top, stickyTop, travel } = place();
-      turnTo(bookPage(stickyProgress(top, stickyTop, travel), count));
+      const progress = stickyProgress(top, stickyTop, travel);
+      run.style.setProperty("--tp", tabProgress(progress, count).toFixed(4));
+      turnTo(bookPage(progress, count));
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure);
