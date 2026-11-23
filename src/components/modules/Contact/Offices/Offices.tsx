@@ -1,8 +1,10 @@
 import Image from "next/image";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { OFFICES } from "@/content/contact/contact";
 import { LocalTime } from "./LocalTime";
 
-// 3 Where to find us: the two offices, each with its local time and directions.
+// 3 Where to find us: the two offices, each with its local time and directions. The head and both cards
+// animate in once in view (RevealOnView; the styles in 04-animation-pass.css).
 export function Offices() {
   return (
     <section className="xc-off" aria-labelledby="xc-off-h">
@@ -50,6 +52,7 @@ export function Offices() {
           ))}
         </div>
       </div>
+      <RevealOnView items=".hd, article" />
     </section>
   );
 }
