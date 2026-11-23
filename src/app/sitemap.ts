@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getEnv } from "@/env";
+import { PRIVACY_POLICY } from "@/content/legal/privacy";
+import { TERMS_OF_USE } from "@/content/legal/terms";
 import { CASE_STUDIES } from "@/content/projects/caseStudies";
 import { SERVICE_PAGES } from "@/content/services/pages";
 import { ROUTES } from "@/lib/routes";
@@ -17,5 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${origin}${ROUTES.contact}`, changeFrequency: "yearly", priority: 0.8 },
     { url: `${origin}${ROUTES.partners}`, changeFrequency: "yearly", priority: 0.6 },
     ...CASE_STUDIES.map((study) => ({ url: `${origin}${ROUTES.projects}/${study.slug}`, changeFrequency: "yearly" as const, priority: 0.7 })),
+    { url: `${origin}${ROUTES.privacy}`, lastModified: PRIVACY_POLICY.updated.iso, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${origin}${ROUTES.terms}`, lastModified: TERMS_OF_USE.updated.iso, changeFrequency: "yearly", priority: 0.3 },
   ];
 }
