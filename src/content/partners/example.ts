@@ -14,7 +14,7 @@ export type ExampleReferral = { icon: string; service: string; source: string; s
 // The affiliate earnings card: the year's total, the month bars (height in %; "now" is this month, "next" the
 // months to come) and the three referrals behind it.
 export const EARNINGS_EXAMPLE: {
-  total: string;
+  total: number;
   note: string;
   link: string;
   months: string[];
@@ -22,7 +22,7 @@ export const EARNINGS_EXAMPLE: {
   now: number;
   referrals: ExampleReferral[];
 } = {
-  total: "4,240",
+  total: 4240,
   note: "Commission from three referred clients this year, paid and pending.",
   link: "naxified.com/r/youragency",
   months: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],

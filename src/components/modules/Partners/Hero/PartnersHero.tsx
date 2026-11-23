@@ -6,19 +6,28 @@ import avatarsA2 from "@/assets/home/avatars/a2.webp";
 import avatarsA4 from "@/assets/home/avatars/a4.webp";
 import avatarsA5 from "@/assets/home/avatars/a5.webp";
 import projectCohen from "@/assets/projects/cohen.webp";
+import { CountUp } from "@/components/shared/CountUp/CountUp";
+import { HeroLight } from "@/components/shared/PageHero/HeroLight";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { EARNINGS_EXAMPLE, REPORT_EXAMPLE } from "@/content/partners/example";
 import { SITE } from "@/content/site";
 import { ROUTES } from "@/lib/routes";
 import { Icon } from "../Icon";
 
-const height = (h: number) => ({ "--h": `${h}%` }) as CSSProperties;
+// a bar's height, and its place in the row (for the order the bars fill up in)
+const bar = (h: number, i: number) => ({ "--h": `${h}%`, "--i": i }) as CSSProperties;
 
 // Partner With Us: the artboard's banner (.n-sh), with the two programs side by side underneath: a client
-// website previewed under the partner's own brand, and an example of a year's affiliate earnings.
+// website previewed under the partner's own brand, and an example of a year's affiliate earnings. The banner
+// keeps the service pages' moving light (HeroLight); the two pictures come to life once seen (RevealOnView marks
+// them "in"): the bars fill up, the year's total counts up and the referrals slide in. With a mouse, the client
+// website scrolls down while the pointer rests on it.
 export function PartnersHero() {
   const e = EARNINGS_EXAMPLE;
   return (
     <section className="n-sh n-shx pt-hero" aria-labelledby="h1">
+      <HeroLight />
+      <RevealOnView items=".pt-hw, .pt-ha" margin="-4%" />
       <div className="n-w">
         <nav className="n-crumb" aria-label="Breadcrumb">
           <Link href={ROUTES.home}>Home</Link>
@@ -128,7 +137,7 @@ export function PartnersHero() {
               </div>
               <div className="pt-spark" aria-hidden="true">
                 {REPORT_EXAMPLE.spark.map((h, i) => (
-                  <i key={i} style={height(h)} />
+                  <i key={i} style={bar(h, i)} />
                 ))}
               </div>
               <em>Prepared by Your Agency</em>
@@ -150,7 +159,8 @@ export function PartnersHero() {
             </div>
             <div className="pt-ha-n">
               <span className="cur">$</span>
-              {e.total}
+              <span className="sr-only">{e.total.toLocaleString("en-US")}</span>
+              <CountUp value={e.total} grouped />
             </div>
             <p>{e.note}</p>
             <div className="pt-ref">
@@ -160,7 +170,7 @@ export function PartnersHero() {
             </div>
             <div className="pt-bars" aria-hidden="true">
               {e.bars.map((h, i) => (
-                <i key={i} className={i === e.now ? "on" : i > e.now ? "nx" : undefined} style={height(h)} />
+                <i key={i} className={i === e.now ? "on" : i > e.now ? "nx" : undefined} style={bar(h, i)} />
               ))}
             </div>
             <div className="pt-mo" aria-hidden="true">
@@ -169,8 +179,8 @@ export function PartnersHero() {
               ))}
             </div>
             <ul className="pt-refs">
-              {e.referrals.map((r) => (
-                <li key={r.service}>
+              {e.referrals.map((r, i) => (
+                <li key={r.service} style={{ "--i": i } as CSSProperties}>
                   <span className="n-ic sm dk">
                     <Icon name={r.icon} />
                   </span>
