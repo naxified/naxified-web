@@ -1,7 +1,8 @@
 import { ROUTES } from "@/lib/routes";
 
 // The service pages built so far, from the service artboards on the design canvas: each one's address, its page
-// title and its description for search and sharing. Answer Engine Optimization follows when its artboard is ready.
+// title and its description for search and sharing. SEO and AEO (answer engine optimization) are one service and
+// one page, at the SEO address.
 export type ServicePage = {
   key: "uiUx" | "brand" | "development" | "seo" | "ecommerce" | "automation";
   slug: string;
@@ -40,10 +41,10 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     key: "seo",
     slug: slugOf(ROUTES.service.seo),
-    name: "Search Engine Optimization",
-    title: "SEO Services",
+    name: "SEO & AEO",
+    title: "SEO & AEO Optimization",
     description:
-      "Technical fixes, pages built around what your buyers search and authority that moves you up on Google, with a plain-English report every month.",
+      "SEO and AEO in one plan: found on Google, on Google Maps and in AI answers from ChatGPT, Claude, Gemini and Perplexity, with one report a month.",
   },
   {
     key: "ecommerce",
