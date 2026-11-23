@@ -128,8 +128,17 @@
   .svp .s6-sc .nb {
     font-size: 83px;
   }
+  /* two by two, the cards no longer sit over the two spans: the brackets go and the two labels stay, in order */
+  .svp .s6-sc .bk span {
+    padding-top: 4px;
+  }
+  .svp .s6-sc .bk span::before {
+    display: none;
+  }
+  /* the number, the question and its answer stay on one row, as on the canvas: two equal columns put the number
+     alone above the answer */
   .svp .s6-rp ol li {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.15fr);
   }
   .svp .s6-wf {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -321,8 +330,21 @@
   .svp .s6-rp .tl h3 {
     font-size: 24px;
   }
+  /* the number keeps a narrow column of its own: with one column the canvas's answer (column 2) made a second,
+     zero-wide one, and the numbers spilled under the questions */
   .svp .s6-rp ol li {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  /* the layers keep their stepped widths, but a phone cannot spare 80px a side for the top one */
+  .svp .s6-ly .b3 {
+    margin: 0 24px;
+  }
+  .svp .s6-ly .b2 {
+    margin: 0 12px;
+  }
+  .svp .s6-sc .bk span {
+    text-align: center;
   }
   .svp .s6-pm {
     grid-template-columns: minmax(0, 1fr);
