@@ -1,3 +1,5 @@
+import type { FaqItem } from "@/content/home/faq";
+import { SEO_FAQ } from "@/content/services/seoFaq";
 import { ROUTES } from "@/lib/routes";
 
 // The service pages built so far, from the service artboards on the design canvas: each one's address, its page
@@ -9,6 +11,8 @@ export type ServicePage = {
   name: string;
   title: string;
   description: string;
+  // the questions the page shows, when they live in content, for its FAQPage structured data
+  faq?: FaqItem[];
 };
 
 const slugOf = (path: string) => path.replace(`${ROUTES.services}/`, "");
@@ -45,6 +49,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "SEO & AEO Optimization",
     description:
       "SEO and AEO in one plan: found on Google, on Google Maps and in AI answers from ChatGPT, Claude, Gemini and Perplexity, with one report a month.",
+    faq: SEO_FAQ,
   },
   {
     key: "ecommerce",

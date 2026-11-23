@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
+import { SEO_FAQ } from "@/content/services/seoFaq";
 import { SITE } from "@/content/site";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
 import avatarsA2 from "@/assets/home/avatars/a2.webp";
@@ -1234,7 +1235,7 @@ export function SearchOptimizationSections() {
               <h2 className="n-h2">
                 Questions About
                 <br />
-                <span className="n-mu">SEO.</span>
+                <span className="n-mu">SEO &amp; AEO.</span>
               </h2>
               <div className="n-c wh">
                 <span className="n-avs">
@@ -1253,154 +1254,26 @@ export function SearchOptimizationSections() {
               </div>
             </div>
             <div className="n-r">
-              <div className="n-fq on" data-tc="sq:0">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:0" aria-expanded="true" data-te="sq:0">
-                    How long does SEO take to work?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:0">
-                  <div className="qa">Technical fixes can show results within weeks. Content and authority usually take a few months to build momentum.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:1">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:1" aria-expanded="false" data-te="sq:1">
-                    How much does SEO cost?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:1" data-off="">
-                  <div className="qa">
-                    It depends on how competitive your market is, how many pages you need and whether you need local, nationwide or both. After the first call
-                    you get one monthly price, so you know the full cost before work starts.
+              {SEO_FAQ.map((item, index) => {
+                const open = index === 0;
+                return (
+                  <div key={item.question} className={open ? "n-fq on" : "n-fq"} data-tc={`sq:${index}`}>
+                    <h3 style={{ margin: "0" }}>
+                      <button type="button" data-tt={`sq:${index}`} aria-expanded={open} data-te={`sq:${index}`}>
+                        {item.question}
+                        <span className="pm">
+                          <svg className="" aria-hidden="true">
+                            <use href="#i-plus" />
+                          </svg>
+                        </span>
+                      </button>
+                    </h3>
+                    <div className="sv-if" data-to={`sq:${index}`} data-off={open ? undefined : ""}>
+                      <div className="qa">{item.answer}</div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:2">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:2" aria-expanded="false" data-te="sq:2">
-                    Is SEO a one-time job or ongoing?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:2" data-off="">
-                  <div className="qa">
-                    Both. The audit and technical fixes happen once, at the start. Content and authority are built month by month, because competitors keep
-                    publishing and Google keeps updating.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:3">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:3" aria-expanded="false" data-te="sq:3">
-                    Do you do local SEO or nationwide SEO?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:3" data-off="">
-                  <div className="qa">
-                    Both. Local SEO focuses on Google Maps and your Business Profile. Nationwide SEO focuses on pages that rank across the country. Many
-                    businesses need some of each.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:4">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:4" aria-expanded="false" data-te="sq:4">
-                    Do you write the content?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:4" data-off="">
-                  <div className="qa">Yes. We write pages and articles in your voice, and you approve everything before it goes live.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:5">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:5" aria-expanded="false" data-te="sq:5">
-                    Can you work on our current website?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:5" data-off="">
-                  <div className="qa">Yes. We work on WordPress, Webflow and Shopify sites, and most fixes happen inside the site you already have.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:6">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:6" aria-expanded="false" data-te="sq:6">
-                    Can you fix rankings lost after a redesign?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:6" data-off="">
-                  <div className="qa">Often, yes. We map old URLs, restore redirects and recover pages that should still rank.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:7">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:7" aria-expanded="false" data-te="sq:7">
-                    Does SEO help with AI search too?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:7" data-off="">
-                  <div className="qa">
-                    Partly, since AI tools also read search results. To be named in ChatGPT, Gemini and Perplexity answers, pair SEO with our AI Search service.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:8">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:8" aria-expanded="false" data-te="sq:8">
-                    What do you need from us to start?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:8" data-off="">
-                  <div className="qa">
-                    Access to your website, Google Search Console and Google Business Profile, plus a short call about your services and the areas you serve.
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </section>

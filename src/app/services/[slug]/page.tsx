@@ -14,7 +14,7 @@ import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader/SiteHeader";
 import { getServicePage, SERVICE_PAGES, type ServicePage } from "@/content/services/pages";
 import { getEnv } from "@/env";
-import { breadcrumbJsonLd, graph, serviceJsonLd } from "@/lib/jsonLd";
+import { breadcrumbJsonLd, faqJsonLd, graph, serviceJsonLd } from "@/lib/jsonLd";
 import { ROUTES } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import "@/styles/home/index.css";
@@ -62,6 +62,7 @@ export default async function ServicePageRoute(props: PageProps<"/services/[slug
             { name: page.name, path },
           ]),
           serviceJsonLd(origin, { name: page.name, description: page.description, path }),
+          ...(page.faq ? [faqJsonLd(page.faq)] : []),
         )}
       />
       <a className="skip" href="#main">
