@@ -956,7 +956,7 @@ export function SearchOptimizationSections() {
                 </h2>
               </div>
               <div className="rt">
-                <p className="n-lead">SEO attracts big promises. Here is what you can hold us to, and what no honest agency should guarantee.</p>
+                <p className="n-lead">SEO and AI search attract big promises. Here is what you can hold us to, and what no honest agency should guarantee.</p>
               </div>
             </div>
             <div className="s6-pm">
@@ -1019,6 +1019,14 @@ export function SearchOptimizationSections() {
                     </i>
                     <b>Your website, profiles and data stay in your name.</b>
                   </li>
+                  <li>
+                    <i aria-hidden="true">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-check" />
+                      </svg>
+                    </i>
+                    <b>The same AI questions checked every month, so changes are easy to see.</b>
+                  </li>
                 </ul>
               </article>
               <article className="no n-r" style={{ "--d": "1" } as CSSProperties}>
@@ -1064,6 +1072,19 @@ export function SearchOptimizationSections() {
                         <s>A set number of new customers.</s>
                       </b>
                       <span>Rankings bring visits. Your offer and your follow-up turn them into customers.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <i aria-hidden="true">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-x" />
+                      </svg>
+                    </i>
+                    <div>
+                      <b>
+                        <s>A guaranteed mention in AI answers.</s>
+                      </b>
+                      <span>AI tools decide what they say. We make your facts clear and track what changes.</span>
                     </div>
                   </li>
                   <li>
