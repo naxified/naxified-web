@@ -4,7 +4,7 @@ const PAGES = [
   { slug: "website-ui-ux-design", h1: "Website UI/UX Design" },
   { slug: "brand-identity-design", h1: "Brand Identity Design" },
   { slug: "website-development", h1: "Website Development" },
-  { slug: "seo", h1: "Search Engine" },
+  { slug: "seo", h1: "SEO & AEO" },
   { slug: "ecommerce-development", h1: "E-commerce Website" },
   { slug: "ai-automation", h1: "AI Automation" },
 ];

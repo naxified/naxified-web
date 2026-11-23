@@ -45,21 +45,21 @@ export function SearchOptimizationSections() {
               <i aria-hidden="true" />
               <Link href={ROUTES.services}>Services</Link>
               <i aria-hidden="true" />
-              <b aria-current="page">SEO</b>
+              <b aria-current="page">SEO &amp; AEO</b>
             </nav>
             <span className="s-tag">
               <i />
-              Technical, Content &amp; Local SEO
+              Google, Maps &amp; AI Search
             </span>
             <h1 className="n-h1" id="h1">
-              Search Engine
+              SEO &amp; AEO
               <br />
               <span className="n-mu">Optimization.</span>
             </h1>
             <div className="rw">
               <p className="n-lead">
-                We fix what holds your site back, build pages around what your buyers search and earn the authority that moves you up, with a clear report every
-                month.
+                We help your business show up on Google, on Google Maps and in AI answers from ChatGPT, Claude, Gemini and Perplexity. Take SEO, AEO or both,
+                with one clear report every month.
               </p>
               <div className="rt">
                 <div className="n-acts">
