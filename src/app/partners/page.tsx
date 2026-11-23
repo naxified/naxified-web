@@ -8,6 +8,7 @@ import { Affiliate } from "@/components/modules/Partners/Affiliate/Affiliate";
 import { CommissionTerms } from "@/components/modules/Partners/Commission/CommissionTerms";
 import { PartnerTeam } from "@/components/modules/Partners/Team/PartnerTeam";
 import { PartnerQuestions } from "@/components/modules/Partners/Faq/PartnerQuestions";
+import { Apply } from "@/components/modules/Partners/Apply/Apply";
 import { IconSprite } from "@/components/shared/IconSprite/IconSprite";
 import { JsonLd } from "@/components/shared/JsonLd/JsonLd";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
@@ -56,6 +57,7 @@ export default function PartnersPage() {
         <CommissionTerms />
         <PartnerTeam />
         <PartnerQuestions />
+        <Apply />
       </main>
       <SiteFooter />
       <IconSprite />

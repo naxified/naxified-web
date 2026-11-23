@@ -56,6 +56,11 @@ export const PARTNER_PROGRAMS: [PartnerProgram, PartnerProgram] = [
   },
 ];
 
+// A program's name from its key, as the page and the application's email name it.
+export function programName(key: ProgramKey): string {
+  return PARTNER_PROGRAMS.find((program) => program.key === key)?.name ?? key;
+}
+
 // The services strip under the cards: all seven are open to both programs.
 export const PARTNER_SERVICES: { name: string; icon: string; href: string }[] = [
   { name: "Brand Identity Design", icon: "palette", href: ROUTES.service.brand },

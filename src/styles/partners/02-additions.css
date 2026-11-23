@@ -11,3 +11,32 @@
 .pt-q .n-stars svg {
   display: inline;
 }
+
+/* The application form's parts the artboard does not draw: the hidden field only bots fill in, the notice when
+   the application cannot be sent (with WhatsApp and email instead, as on the contact form), and the button
+   while it sends. */
+.pt-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.pt-fail {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fdf1ee;
+  font: 400 15px/1.5 var(--sans);
+  color: #8a3323;
+}
+.pt-fail a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pt-sb .btn[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
