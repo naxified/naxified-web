@@ -4,7 +4,7 @@
 export const PARTNER_ROLES = ["Agency", "Freelancer", "Consultant", "Coach Or Creator", "Past Client", "Other"] as const;
 
 // White label: the services they want to resell, any number, and how many projects a quarter they expect.
-export const PARTNER_OFFER_SERVICES = ["Brand Identity", "Website Design", "Website Development", "E-commerce", "SEO", "AEO", "AI Automation"] as const;
+export const PARTNER_OFFER_SERVICES = ["Brand Identity", "Website Design", "Website Development", "E-commerce", "SEO & AEO", "AI Automation"] as const;
 export const PARTNER_VOLUMES = ["1 to 2", "3 to 5", "6 to 10", "More than 10"] as const;
 
 // Affiliate: how they will refer clients, any number.

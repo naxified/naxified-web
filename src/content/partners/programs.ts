@@ -61,13 +61,12 @@ export function programName(key: ProgramKey): string {
   return PARTNER_PROGRAMS.find((program) => program.key === key)?.name ?? key;
 }
 
-// The services strip under the cards: all seven are open to both programs.
+// The services strip under the cards: all six are open to both programs (SEO and AEO are one service).
 export const PARTNER_SERVICES: { name: string; icon: string; href: string }[] = [
   { name: "Brand Identity Design", icon: "palette", href: ROUTES.service.brand },
   { name: "Website Design", icon: "pen-tool", href: ROUTES.service.uiUx },
   { name: "Website Development", icon: "code-xml", href: ROUTES.service.development },
   { name: "E-commerce Development", icon: "cart", href: ROUTES.service.ecommerce },
-  { name: "Search Engine Optimization", icon: "search", href: ROUTES.service.seo },
-  { name: "Answer Engine Optimization", icon: "message-circle", href: ROUTES.service.aeo },
+  { name: "SEO & AEO", icon: "search", href: ROUTES.service.seo },
   { name: "AI Automation", icon: "bot", href: ROUTES.service.automation },
 ];

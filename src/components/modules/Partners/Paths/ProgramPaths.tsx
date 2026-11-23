@@ -4,7 +4,7 @@ import { PARTNER_PROGRAMS, PARTNER_SERVICES } from "@/content/partners/programs"
 import { Icon } from "../Icon";
 
 // Pick The Way That Fits How You Work: the two programs as cards (white label on Ink, affiliate on Mist), and
-// the seven services both programs cover. Each card's button scrolls to the application with its program
+// the six services both programs cover. Each card's button scrolls to the application with its program
 // chosen (ApplyForm reads data-program).
 export function ProgramPaths() {
   return (
@@ -79,7 +79,7 @@ export function ProgramPaths() {
         <div className="pt-svcs n-r">
           <div className="pt-svcs-t">
             <span className="n-k">Ready To Resell Or Refer</span>
-            <p>All seven services are open to both programs.</p>
+            <p>All six services are open to both programs.</p>
           </div>
           <div className="pt-sl">
             {PARTNER_SERVICES.map((service) => (

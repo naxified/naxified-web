@@ -15,7 +15,7 @@ describe("isPartnerApplication", () => {
 
 describe("partnerSchema", () => {
   it("accepts a full application and trims it", () => {
-    const a = partnerSchema.parse({ ...base, role: "Agency", services: ["SEO", "Website Design"], volume: "3 to 5", message: " Hi " });
+    const a = partnerSchema.parse({ ...base, role: "Agency", services: ["SEO & AEO", "Website Design"], volume: "3 to 5", message: " Hi " });
     expect(a).toMatchObject({ name: "Jane Carter", site: "", role: "Agency", channels: [], message: "Hi", company: "" });
   });
 
@@ -40,11 +40,11 @@ describe("programName", () => {
 
 describe("partnerEmail", () => {
   it("names the applicant and program, and lists the white label answers", () => {
-    const { subject, text } = partnerEmail(partnerSchema.parse({ ...base, role: "Agency", services: ["SEO"], volume: "3 to 5", channels: ["Events"] }));
+    const { subject, text } = partnerEmail(partnerSchema.parse({ ...base, role: "Agency", services: ["SEO & AEO"], volume: "3 to 5", channels: ["Events"] }));
     expect(subject).toBe("Partner application: Jane Carter (White Label Partner)");
     expect(text).toContain("Program:   White Label Partner");
     expect(text).toContain("You are a: Agency");
-    expect(text).toContain("Services:  SEO");
+    expect(text).toContain("Services:  SEO & AEO");
     expect(text).toContain("Projects:  3 to 5 a quarter");
     expect(text).not.toContain("Referring");
     expect(text).toContain("(No message)");

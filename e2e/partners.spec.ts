@@ -127,11 +127,11 @@ test.describe("Partnership", () => {
     const form = page.getByRole("form", { name: "Partner application" });
     await form.getByLabel("Your Name").fill("Sam Lee");
     await form.getByLabel("Email", { exact: true }).fill("sam@studio.com");
-    await form.getByRole("button", { name: "SEO", exact: true }).click();
+    await form.getByRole("button", { name: "SEO & AEO", exact: true }).click();
     await form.getByRole("button", { name: "3 to 5" }).click();
     await form.getByRole("button", { name: /Send Application/ }).click();
     await expect(page.getByRole("status")).toContainText("White Label Partner");
-    expect(sent).toMatchObject({ kind: "partner", program: "white-label", services: ["SEO"], volume: "3 to 5", channels: [] });
+    expect(sent).toMatchObject({ kind: "partner", program: "white-label", services: ["SEO & AEO"], volume: "3 to 5", channels: [] });
   });
 
   test("offers WhatsApp when the application cannot go out", async ({ page }) => {
