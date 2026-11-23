@@ -8,9 +8,17 @@ import avatarsA1 from "@/assets/home/avatars/a1.webp";
 import avatarsA2 from "@/assets/home/avatars/a2.webp";
 import avatarsA4 from "@/assets/home/avatars/a4.webp";
 import avatarsA5 from "@/assets/home/avatars/a5.webp";
+import toolsClaude from "@/assets/tools/claude.svg";
 import toolsFacebook from "@/assets/tools/facebook.svg";
 import toolsGbp from "@/assets/tools/gbp.svg";
+import toolsGemini from "@/assets/tools/gemini.svg";
+import toolsGoogle from "@/assets/tools/google.svg";
+import toolsHubspot from "@/assets/tools/hubspot.svg";
+import toolsMake from "@/assets/tools/make.svg";
+import toolsN8n from "@/assets/tools/n8n.svg";
+import toolsOpenai from "@/assets/tools/openai.svg";
 import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
+import toolsZapier from "@/assets/tools/zapier.svg";
 
 // The "AI Automation" service page's sections, from its artboard on the design canvas (converted from the design's
 // markup; the questions carry data-t* attributes that ServiceToggles drives).
@@ -1228,6 +1236,232 @@ export function AutomationSections() {
                 </div>
                 <p className="nt">An example. Your workflows follow how your business runs.</p>
               </div>
+            </div>
+          </div>
+        </section>
+        <section className="n-sec mi sx7" aria-label="How it works">
+          <div className="n-w">
+            <div className="n-hd n-r">
+              <div>
+                <span className="s-tag">
+                  <i />
+                  How It Works
+                </span>
+                <h2 className="n-h2">
+                  Mapped, Built And Tested,
+                  <br />
+                  <span className="n-mu" data-two>
+                    Before Anything Goes Live.
+                  </span>
+                </h2>
+              </div>
+              <div className="rt">
+                <p className="n-lead">
+                  You approve the plan, the business brain and the wording of every message before a customer sees anything. After launch, we keep watching
+                  every workflow.
+                </p>
+              </div>
+            </div>
+            <div className="a7-hw n-r">
+              <ol>
+                <li className="">
+                  <em>01</em>
+                  <h3>Map</h3>
+                  <p>We trace how leads reach you today and where they slip away.</p>
+                  <div className="yg">
+                    <small>You Get</small>
+                    <b>A journey map</b>
+                  </div>
+                </li>
+                <li className="">
+                  <em>02</em>
+                  <h3>Teach And Write</h3>
+                  <p>We build your business brain and write every text and email in your voice.</p>
+                  <div className="yg">
+                    <small>You Get</small>
+                    <b>Your brain and messages</b>
+                  </div>
+                </li>
+                <li className="">
+                  <em>03</em>
+                  <h3>Build And Test</h3>
+                  <p>We connect your tools and run test leads through every path.</p>
+                  <div className="yg">
+                    <small>You Get</small>
+                    <b>A working system to try</b>
+                  </div>
+                </li>
+                <li className="lv">
+                  <em>04</em>
+                  <h3>Launch And Watch</h3>
+                  <p>We go live, watch the first weeks and adjust. Alerts tell us if a step fails.</p>
+                  <div className="yg">
+                    <small>You Get</small>
+                    <b>Documentation and training</b>
+                  </div>
+                </li>
+              </ol>
+              <div className="tk">
+                <i aria-hidden="true" />
+                <span className="sd" aria-hidden="true" />
+                <span className="gt g1">
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-shield-check" />
+                  </svg>
+                  You Approve The Map
+                </span>
+                <span className="gt g2">
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-shield-check" />
+                  </svg>
+                  You Approve The Brain And Wording
+                </span>
+                <span className="gt g3">
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-shield-check" />
+                  </svg>
+                  You Test It Yourself
+                </span>
+                <span className="fl">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                    <line x1="4" x2="4" y1="22" y2="15" />
+                  </svg>
+                  Live
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="n-sec wh sx7" aria-label="Tools we connect">
+          <div className="n-w">
+            <div className="n-hd n-r">
+              <div>
+                <span className="s-tag">
+                  <i />
+                  Tools We Connect
+                </span>
+                <h2 className="n-h2">
+                  Built On Tools You Trust,
+                  <br />
+                  <span className="n-mu" data-two>
+                    Connected To The Ones You Use.
+                  </span>
+                </h2>
+              </div>
+              <div className="rt">
+                <p className="n-lead">We build on proven automation platforms and connect the apps you already run, so you keep the tools your team knows.</p>
+              </div>
+            </div>
+            <div className="a7-tg">
+              <article className="n-r" style={{ "--d": "0" } as CSSProperties}>
+                <small>Automation Platforms</small>
+                <ul>
+                  <li>
+                    <span className="lo">
+                      <Image src={toolsN8n} alt="" />
+                    </span>
+                    n8n
+                  </li>
+                  <li>
+                    <span className="lo">
+                      <Image src={toolsMake} alt="" />
+                    </span>
+                    Make
+                  </li>
+                  <li>
+                    <span className="lo">
+                      <Image src={toolsZapier} alt="" />
+                    </span>
+                    Zapier
+                  </li>
+                </ul>
+                <p>We pick one based on your tools and who will run it.</p>
+              </article>
+              <article className="n-r" style={{ "--d": "1" } as CSSProperties}>
+                <small>CRM And Calendars</small>
+                <ul>
+                  <li>
+                    <span className="lo">
+                      <Image src={toolsHubspot} alt="" />
+                    </span>
+                    HubSpot
+                  </li>
+                  <li>
+                    <span className="lo">
+                      <Image src={toolsGoogle} alt="" />
+                    </span>
+                    Google Workspace
+                  </li>
+                  <li>
+                    <span className="lo">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-database" />
+                      </svg>
+                    </span>
+                    Your Current CRM
+                  </li>
+                </ul>
+                <p>We start with the CRM you have, and suggest a change only when it helps.</p>
+              </article>
+              <article className="n-r" style={{ "--d": "2" } as CSSProperties}>
+                <small>Messages</small>
+                <ul>
+                  <li>
+                    <span className="lo">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-message-circle" />
+                      </svg>
+                    </span>
+                    Text Messages
+                  </li>
+                  <li>
+                    <span className="lo">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-mail" />
+                      </svg>
+                    </span>
+                    Email
+                  </li>
+                  <li>
+                    <span className="lo">
+                      <Image src={toolsWhatsapp} alt="" />
+                    </span>
+                    WhatsApp
+                  </li>
+                  <li>
+                    <span className="lo">
+                      <Image src={toolsFacebook} alt="" />
+                    </span>
+                    Facebook And Instagram
+                  </li>
+                </ul>
+                <p>Your assistant and your team answer on the same channels.</p>
+              </article>
+              <article className="n-r" style={{ "--d": "3" } as CSSProperties}>
+                <small>AI Models</small>
+                <ul>
+                  <li>
+                    <span className="lo">
+                      <Image src={toolsClaude} alt="" />
+                    </span>
+                    Claude
+                  </li>
+                  <li>
+                    <span className="lo">
+                      <Image src={toolsOpenai} alt="" />
+                    </span>
+                    ChatGPT
+                  </li>
+                  <li>
+                    <span className="lo">
+                      <Image src={toolsGemini} alt="" />
+                    </span>
+                    Gemini
+                  </li>
+                </ul>
+                <p>The engine behind your assistant, working from your business brain.</p>
+              </article>
             </div>
           </div>
         </section>

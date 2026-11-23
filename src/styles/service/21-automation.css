@@ -1253,3 +1253,232 @@
 .a7-in .pt li.ch .ti {
   background: #fff;
 }
+
+/* How It Works: the four steps and the approval track. */
+.a7-hw small {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.a7-hw ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.a7-hw li {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 26px;
+  border-radius: 28px;
+  background: var(--mist);
+}
+.a7-hw li.lv {
+  background: var(--mg);
+}
+.a7-hw em {
+  align-self: flex-start;
+  padding: 7px 11px;
+  border-radius: 99px;
+  background: #fff;
+  font: 600 12.5px/1 var(--sans);
+  font-style: normal;
+  color: var(--gr);
+}
+.a7-hw h3 {
+  margin-top: 22px;
+  font: 600 22px/1.15 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--fo);
+}
+.a7-hw p {
+  margin-top: 9px;
+  font: 400 15px/1.5 var(--sans);
+  color: var(--tx);
+}
+.a7-hw .yg {
+  margin-top: auto;
+  padding-top: 20px;
+}
+.a7-hw .yg small {
+  padding-top: 18px;
+  border-top: 1px dashed var(--ln);
+}
+.a7-hw .yg b {
+  display: block;
+  margin-top: 9px;
+  font: 600 15.5px/1.35 var(--sans);
+  color: var(--fo);
+}
+.a7-hw .tk {
+  position: relative;
+  height: 40px;
+  margin-top: 20px;
+}
+.a7-hw .tk i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 56px;
+  height: 2px;
+  background: var(--ln);
+}
+.a7-hw .gt,
+.a7-hw .fl {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 99px;
+  font: 600 13px/1 var(--sans);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+.a7-hw .gt {
+  background: var(--nt);
+  color: #fff;
+}
+.a7-hw .gt svg {
+  width: 15px;
+  height: 15px;
+  color: var(--mt);
+}
+.a7-hw .g1 {
+  left: calc(25% - 4px);
+}
+.a7-hw .g2 {
+  left: 50%;
+}
+.a7-hw .g3 {
+  left: calc(75% + 4px);
+}
+.a7-hw .fl {
+  right: 0;
+  background: var(--mg);
+  color: var(--fo);
+  transform: translateY(-50%);
+}
+.a7-hw .fl svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 1100px) {
+  .a7-hw ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .a7-hw .tk {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .a7-hw ol {
+    grid-template-columns: 1fr;
+  }
+}
+.a7-hw .sd {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--nt);
+  transform: translateY(-50%);
+}
+.a7-hw li {
+  background: #fff;
+}
+.a7-hw li.lv {
+  background: var(--mg);
+}
+.a7-hw em {
+  background: var(--mist);
+}
+.a7-hw li.lv em {
+  background: #fff;
+}
+
+/* Tools We Connect: the four tool groups. */
+.a7-tg small {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.a7-tg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.a7-tg article {
+  padding: 26px 26px 28px;
+  border-radius: 26px;
+  background: #fff;
+}
+.a7-tg ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+.a7-tg li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 15.5px/1.2 var(--sans);
+  color: var(--fo);
+}
+.a7-tg .lo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--mist);
+  color: var(--gr);
+}
+.a7-tg .lo img {
+  width: 21px;
+  height: 21px;
+}
+.a7-tg .lo svg {
+  width: 19px;
+  height: 19px;
+}
+@media (max-width: 1100px) {
+  .a7-tg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .a7-tg {
+    grid-template-columns: 1fr;
+  }
+}
+.a7-tg article {
+  display: flex;
+  flex-direction: column;
+}
+.a7-tg ul {
+  margin-bottom: 22px;
+}
+.a7-tg p {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ln);
+  font: 400 14px/1.45 var(--sans);
+  color: var(--tx);
+}
+.a7-tg article {
+  background: var(--mist);
+}
+.a7-tg .lo {
+  background: #fff;
+}
