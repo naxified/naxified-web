@@ -297,12 +297,6 @@
   .svp .e5-sy .or h3 {
     font-size: 24px;
   }
-  .svp .s6-lt {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .s6-lt h3 {
-    font-size: 27px;
-  }
   .svp .s6-ly .ba {
     grid-template-columns: minmax(0, 1fr);
   }

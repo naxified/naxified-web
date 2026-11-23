@@ -300,7 +300,7 @@ export function SearchOptimizationSections() {
             </div>
           </div>
         </section>
-        <section className="n-sec mi sx6" aria-label="Local or nationwide">
+        <section className="n-sec mi sx6" aria-label="SEO, AEO or both">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>
@@ -309,33 +309,35 @@ export function SearchOptimizationSections() {
                   Project Types
                 </span>
                 <h2 className="n-h2">
-                  Local Or Nationwide,
+                  SEO, AEO Or Both,
                   <br />
                   <span className="n-mu" data-two>
-                    Built Around Your Buyers.
+                    Take What You Need.
                   </span>
                 </h2>
               </div>
               <div className="rt">
                 <p className="n-lead">
-                  Some businesses win customers nearby, on Google Maps. Others compete for searches across the country. Each one starts in a different place.
+                  Some buyers search Google. Others ask ChatGPT, Claude, Gemini or Perplexity. Take the one your buyers use, or run both on the same groundwork.
                 </p>
               </div>
             </div>
-            <div className="s6-lt">
-              <span className="or" aria-hidden="true">
-                Or
-              </span>
-              <article className="lg n-r" style={{ "--d": "0" } as CSSProperties}>
+            <div className="s6-eq">
+              <article className="sa n-r" style={{ "--d": "0" } as CSSProperties}>
                 <div className="tp">
-                  <span className="ti" aria-hidden="true">
-                    <Image src={toolsGmaps} alt="" />
+                  <span className="lg">
+                    <span className="lo">
+                      <Image src={toolsGoogle} alt="" />
+                    </span>
+                    <span className="lo">
+                      <Image src={toolsGmaps} alt="" />
+                    </span>
                   </span>
-                  <small>Local SEO</small>
+                  <small>SEO</small>
                 </div>
-                <h3>Found By Customers Nearby.</h3>
+                <h3>Found On Google.</h3>
                 <div className="qy">
-                  <small>Your Buyer Searches, For Example</small>
+                  <small>Buyers Type, For Example</small>
                   <p>
                     <svg className="" aria-hidden="true">
                       <use href="#i-search" />
@@ -349,35 +351,49 @@ export function SearchOptimizationSections() {
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
                     </svg>
-                    Your customers come from a city or region.
+                    Buyers find businesses like yours on Google or Maps.
                   </li>
                   <li>
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
                     </svg>
-                    Competitors show up on Google Maps and you do not.
+                    Competitors rank above you, nearby or nationwide.
                   </li>
                 </ul>
                 <div className="st">
                   <small>We Start With</small>
-                  <b>A local audit: your Business Profile, reviews and listings, checked against nearby competitors.</b>
+                  <b>An SEO audit: your site, rankings and Business Profile, checked against competitors.</b>
                 </div>
               </article>
-              <article className="nt n-r" style={{ "--d": "1" } as CSSProperties}>
+              <span className="op" aria-hidden="true">
+                +
+              </span>
+              <article className="ae n-r" style={{ "--d": "1" } as CSSProperties}>
                 <div className="tp">
-                  <span className="ti" aria-hidden="true">
-                    <Image src={toolsGoogle} alt="" />
+                  <span className="lg">
+                    <span className="lo">
+                      <Image src={toolsOpenai} alt="" />
+                    </span>
+                    <span className="lo">
+                      <Image src={toolsClaude} alt="" />
+                    </span>
+                    <span className="lo">
+                      <Image src={toolsGemini} alt="" />
+                    </span>
+                    <span className="lo">
+                      <Image src={toolsPerplexity} alt="" />
+                    </span>
                   </span>
-                  <small>Nationwide SEO</small>
+                  <small>AEO, AI Search</small>
                 </div>
-                <h3>Ranking For What Buyers Search.</h3>
+                <h3>Named In AI Answers.</h3>
                 <div className="qy">
-                  <small>Your Buyer Searches, For Example</small>
+                  <small>Buyers Ask, For Example</small>
                   <p>
                     <svg className="" aria-hidden="true">
-                      <use href="#i-search" />
+                      <use href="#i-message-circle" />
                     </svg>
-                    <b>payroll software for small business</b>
+                    <b>Who is a good emergency plumber near me?</b>
                   </p>
                 </div>
                 <small className="lb">Right For You If</small>
@@ -386,18 +402,83 @@ export function SearchOptimizationSections() {
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
                     </svg>
-                    You sell to customers across the country.
+                    AI tools name your competitors, not you.
                   </li>
                   <li>
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
                     </svg>
-                    Your site gets visits but few inquiries.
+                    AI describes you with old or wrong details.
                   </li>
                 </ul>
                 <div className="st">
                   <small>We Start With</small>
-                  <b>A keyword map: the searches your buyers use, matched to the pages that should rank.</b>
+                  <b>An AI visibility check: what ChatGPT, Claude, Gemini and Perplexity say about you today.</b>
+                </div>
+              </article>
+              <span className="op" aria-hidden="true">
+                =
+              </span>
+              <article className="bt n-r" style={{ "--d": "2" } as CSSProperties}>
+                <div className="tp">
+                  <span className="lg">
+                    <span className="lo">
+                      <Image src={toolsGoogle} alt="" />
+                    </span>
+                    <span className="lo">
+                      <Image src={toolsGmaps} alt="" />
+                    </span>
+                    <span className="lo">
+                      <Image src={toolsOpenai} alt="" />
+                    </span>
+                    <span className="lo">
+                      <Image src={toolsClaude} alt="" />
+                    </span>
+                  </span>
+                  <small>SEO &amp; AEO</small>
+                </div>
+                <h3>Found Everywhere Buyers Look.</h3>
+                <div className="qy">
+                  <small>One Plan Covers</small>
+                  <ul className="cb">
+                    <li>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-check" />
+                      </svg>
+                      Google Search
+                    </li>
+                    <li>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-check" />
+                      </svg>
+                      Google Maps
+                    </li>
+                    <li>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-check" />
+                      </svg>
+                      AI Answers
+                    </li>
+                  </ul>
+                </div>
+                <small className="lb">Right For You If</small>
+                <ul className="ft">
+                  <li>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-check" />
+                    </svg>
+                    You want to be found on Google and named by AI tools.
+                  </li>
+                  <li>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-check" />
+                    </svg>
+                    You want one team, one plan and one report.
+                  </li>
+                </ul>
+                <div className="st">
+                  <small>We Start With</small>
+                  <b>Both checks together: your rankings and what AI tools say, in one priority list.</b>
                 </div>
               </article>
             </div>
@@ -405,7 +486,7 @@ export function SearchOptimizationSections() {
               <svg className="" aria-hidden="true">
                 <use href="#i-compass" />
               </svg>
-              <span>Serve an area and sell further? We plan local and nationwide work together, in one monthly plan.</span>
+              <span>Local or nationwide? SEO covers both: Google Maps for customers nearby, and search results for buyers across the country.</span>
             </p>
           </div>
         </section>
