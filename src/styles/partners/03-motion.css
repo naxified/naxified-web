@@ -98,6 +98,37 @@
     transition-duration: 9s;
   }
 }
+/* ---------- From Brief To Launch ----------
+   Once seen (RevealOnView gives the section "js", and the steps and each card "in"): the dashed line between the
+   cards draws itself from the first step to the last, and each card's picture rises into place a beat after its
+   card, one card after another (--d). The line's clip is only there while it draws. */
+@keyframes pt-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-hw4:not(.in)::before {
+    clip-path: inset(0 100% 0 0);
+  }
+  .js .pt-hw4.in::before {
+    animation: pt-draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s backwards;
+  }
+  .js .pt-s4 .pt-vz > * {
+    transition:
+      opacity 0.6s ease,
+      translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(250ms + var(--d, 0) * 150ms);
+  }
+  .js .pt-s4:not(.in) .pt-vz > * {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+
 /* ---------- From Introduction To Payout ----------
    PayoutLine fills the line as the journey scrolls up the screen (--fill, 0 to 1) and brings each stop up as the
    line reaches it ("reach"); until then a stop waits a little lower and faint. Full and all up, it is the

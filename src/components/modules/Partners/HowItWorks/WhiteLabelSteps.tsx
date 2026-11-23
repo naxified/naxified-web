@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { WHITE_LABEL_STEPS } from "@/content/partners/whiteLabel";
 import { Icon } from "../Icon";
 
@@ -91,11 +92,13 @@ const PICTURES: ReactNode[] = [
 ];
 
 // From Brief To Launch, Under Your Name: four step cards, each with what the partner does (You) and what we do
-// behind the scenes (We), joined by a dashed line; the last, launch, in Glow.
+// behind the scenes (We), joined by a dashed line; the last, launch, in Glow. Once seen (RevealOnView), the line
+// draws itself from the first step to the last and each card's picture settles in after its card.
 export function WhiteLabelSteps() {
   const last = WHITE_LABEL_STEPS.length - 1;
   return (
     <section className="n-sec mi" aria-label="How white label works">
+      <RevealOnView items=".pt-hw4, .pt-s4" />
       <div className="n-w">
         <div className="n-hd n-r">
           <div>
