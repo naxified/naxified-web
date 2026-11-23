@@ -1,8 +1,10 @@
 import Image from "next/image";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import avatarsA2 from "@/assets/home/avatars/a2.webp";
 import videoReviewsV2b from "@/assets/home/video-reviews/v2b.webp";
 
-// 2 The featured review: Dwain William's video beside his words, a repeat client.
+// 2 The featured review: Dwain William's video beside his words, a repeat client. Both sides animate in once
+// in view (RevealOnView; the styles in 03-animation-pass.css).
 export function FeaturedReview() {
   return (
     <section className="zsec zpa rx-ft" aria-labelledby="rx-ft-h">
@@ -44,6 +46,7 @@ export function FeaturedReview() {
           </div>
         </div>
       </div>
+      <RevealOnView items=".rx-fv, .rx-fx" />
     </section>
   );
 }
