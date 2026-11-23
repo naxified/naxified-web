@@ -336,3 +336,16 @@
     transform: translateX(-1.5px);
   }
 }
+
+/* ---------- Stacked (phones) ----------
+   The promise card no longer shares its height with the other card, so the signature field keeps a gap of its own
+   under the last promise, and the other card, seen on its own further down, starts crossing out at once. */
+@media (max-width: 760px) {
+  .s6-pm .sg {
+    margin-top: 26px;
+    gap: 20px;
+  }
+  .s6-pm .no {
+    --lead: 0.15s;
+  }
+}
