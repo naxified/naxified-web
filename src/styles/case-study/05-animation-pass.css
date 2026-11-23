@@ -45,3 +45,30 @@
     translate: 0 18px;
   }
 }
+
+/* ---------- 5 The result: the pages laid out beside "The Result" (asked by the client) ----------
+   Once the picture scrolls into view (RevealOnView marks the section .js and the frame .in): the frame rises
+   in and the picture inside settles from a slight zoom, as the selected work does on the service pages. The
+   frame is marked data-no-reveal, so the site-wide reveal leaves it to this. */
+@media (prefers-reduced-motion: no-preference) {
+  .js.cs-res .p-wide:not(.in) {
+    opacity: 0;
+  }
+  .js.cs-res .p-wide.in {
+    animation: csa-rise 0.9s var(--ease) 0.1s backwards;
+  }
+  .js.cs-res .p-wide.in img {
+    animation: csa-settle 1.8s var(--ease) 0.1s backwards;
+  }
+}
+@keyframes csa-rise {
+  from {
+    opacity: 0;
+    translate: 0 64px;
+  }
+}
+@keyframes csa-settle {
+  from {
+    scale: 1.14;
+  }
+}
