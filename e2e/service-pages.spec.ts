@@ -205,6 +205,18 @@ test.describe("Service pages", () => {
     await expect.poll(open).toBe("pv:5");
   });
 
+  test("plays the integrations hub on its own, tool by tool", async ({ page }) => {
+    await page.goto("/services/website-development");
+    const run = page.locator(".wh-run");
+    await expect(run).toHaveClass(/\blive\b/);
+    await expect(run.locator(".wh-list > li")).toHaveCount(5);
+    await run.locator(".wh-stage").scrollIntoViewIfNeeded();
+    await expect(run).toHaveAttribute("data-step", "0");
+    await expect(run.locator(".wh-tool.on")).toContainText("HubSpot", { timeout: 6000 });
+    await expect(run).toHaveAttribute("data-step", "1", { timeout: 6000 });
+    await expect(run.locator(".wh-list > li.cur")).toContainText("GoHighLevel");
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();

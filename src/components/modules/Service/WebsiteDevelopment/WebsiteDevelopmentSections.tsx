@@ -5,6 +5,7 @@ import { ROUTES } from "@/lib/routes";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ScrollTabs } from "@/components/shared/ScrollTabs/ScrollTabs";
 import { CodeBuild } from "./Build/CodeBuild";
+import { WireHub } from "./Wire/WireHub";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
@@ -23,16 +24,11 @@ import svcSceneAgg from "@/assets/services/pages/scene-agg.webp";
 import svcSvcSeoB from "@/assets/services/pages/svc-seo-b.webp";
 import toolsFramer from "@/assets/tools/framer.svg";
 import toolsGanalytics from "@/assets/tools/ganalytics.svg";
-import toolsGohighlevel from "@/assets/tools/gohighlevel.svg";
 import toolsGooglesearchconsole from "@/assets/tools/googlesearchconsole.svg";
-import toolsHubspot from "@/assets/tools/hubspot.svg";
-import toolsMake from "@/assets/tools/make.svg";
-import toolsN8n from "@/assets/tools/n8n.svg";
 import toolsNextjs from "@/assets/tools/nextjs.svg";
 import toolsSemrush from "@/assets/tools/semrush.svg";
 import toolsShopify from "@/assets/tools/shopify.svg";
 import toolsWebflow from "@/assets/tools/webflow.svg";
-import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
 import toolsWooMark from "@/assets/tools/woo-mark.svg";
 import toolsWordpress from "@/assets/tools/wordpress.svg";
 
@@ -427,142 +423,8 @@ export function WebsiteDevelopmentSections() {
                 <p className="n-lead">Forms, bookings, chat and analytics are connected during the build, then tested end to end before launch.</p>
               </div>
             </div>
-            <RevealOnView items=".d4-wire" margin="-15%" />
-            <div className="d4-wire">
-              <div className="cols" aria-hidden="true">
-                <small>On Your Website</small>
-                <small>Lands In</small>
-              </div>
-              <div className="row" style={{ "--i": "0" } as CSSProperties}>
-                <div className="ev">
-                  <b>Contact Form</b>
-                  <small>A visitor sends an enquiry</small>
-                </div>
-                <span className="ln" aria-hidden="true">
-                  <i />
-                  <em />
-                </span>
-                <div className="to">
-                  <span className="lgs">
-                    <span>
-                      <Image src={toolsHubspot} alt="" />
-                    </span>
-                  </span>
-                  <span className="tx">
-                    <b>HubSpot</b>
-                    <small>Saved as a new contact in your CRM</small>
-                  </span>
-                  <span className="ok">Tested</span>
-                  <span className="ch" aria-hidden="true">
-                    {"+1 new contact"}
-                  </span>
-                </div>
-              </div>
-              <div className="row" style={{ "--i": "1" } as CSSProperties}>
-                <div className="ev">
-                  <b>Booking Request</b>
-                  <small>A visitor picks a time</small>
-                </div>
-                <span className="ln" aria-hidden="true">
-                  <i />
-                  <em />
-                </span>
-                <div className="to">
-                  <span className="lgs">
-                    <span>
-                      <Image src={toolsGohighlevel} alt="" />
-                    </span>
-                  </span>
-                  <span className="tx">
-                    <b>GoHighLevel</b>
-                    <small>Added to your calendar and pipeline</small>
-                  </span>
-                  <span className="ok">Tested</span>
-                  <span className="ch" aria-hidden="true">
-                    {"Booked · Thu 3:30 PM"}
-                  </span>
-                </div>
-              </div>
-              <div className="row" style={{ "--i": "2" } as CSSProperties}>
-                <div className="ev">
-                  <b>Chat Button</b>
-                  <small>A visitor taps to message you</small>
-                </div>
-                <span className="ln" aria-hidden="true">
-                  <i />
-                  <em />
-                </span>
-                <div className="to">
-                  <span className="lgs">
-                    <span>
-                      <Image src={toolsWhatsapp} alt="" />
-                    </span>
-                  </span>
-                  <span className="tx">
-                    <b>WhatsApp</b>
-                    <small>Opens a chat with your team</small>
-                  </span>
-                  <span className="ok">Tested</span>
-                  <span className="ch" aria-hidden="true">
-                    {"New chat from Sam"}
-                  </span>
-                </div>
-              </div>
-              <div className="row" style={{ "--i": "3" } as CSSProperties}>
-                <div className="ev">
-                  <b>Every Page Visit</b>
-                  <small>Someone browses your site</small>
-                </div>
-                <span className="ln" aria-hidden="true">
-                  <i />
-                  <em />
-                </span>
-                <div className="to">
-                  <span className="lgs">
-                    <span>
-                      <Image src={toolsGanalytics} alt="" />
-                    </span>
-                  </span>
-                  <span className="tx">
-                    <b>Google Analytics</b>
-                    <small>Visits and form sends tracked as events</small>
-                  </span>
-                  <span className="ok">Tested</span>
-                  <span className="ch" aria-hidden="true">
-                    {"form_submit · +1 event"}
-                  </span>
-                </div>
-              </div>
-              <div className="row" style={{ "--i": "4" } as CSSProperties}>
-                <div className="ev">
-                  <b>Anything Else</b>
-                  <small>The rest of your tools</small>
-                </div>
-                <span className="ln" aria-hidden="true">
-                  <i />
-                  <em />
-                </span>
-                <div className="to">
-                  <span className="lgs">
-                    <span>
-                      <Image src={toolsMake} alt="" />
-                    </span>
-                    <span>
-                      <Image src={toolsN8n} alt="" />
-                    </span>
-                  </span>
-                  <span className="tx">
-                    <b>Make And n8n</b>
-                    <small>Linked to the rest of your apps</small>
-                  </span>
-                  <span className="ok">Tested</span>
-                  <span className="ch" aria-hidden="true">
-                    {"Workflow ran · 4 apps"}
-                  </span>
-                </div>
-              </div>
-              <p className="nt">Examples shown. Tell us the tools you use and we plan each connection into the build.</p>
-            </div>
+            <WireHub />
+            <p className="wh-note">Examples shown. Tell us the tools you use and we plan each connection into the build.</p>
           </div>
         </section>
         <section className="n-sec wh d4" aria-label="How it works">

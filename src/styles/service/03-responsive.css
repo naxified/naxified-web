@@ -113,13 +113,6 @@
   .svp .d4 .n-plat .tabs button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .svp .d4-wire .cols,
-  .svp .d4-wire .row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .svp .d4-wire .to {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .d4-lc .big {
     font-size: 130px;
   }
@@ -314,13 +307,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .d4 .n-plat .tabs button {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-wire .cols,
-  .svp .d4-wire .row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4-wire .to {
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .d4-aft {
