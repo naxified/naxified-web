@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { HOME_VIDEO_REVIEWS } from "@/content/home/videoReviews";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
 import avatarsA5 from "@/assets/home/avatars/a5.webp";
@@ -10,7 +11,8 @@ import reviewersLoucoghlan from "@/assets/home/reviewers/loucoghlan.webp";
 import reviewersRcsmit09 from "@/assets/home/reviewers/rcsmit09.webp";
 
 // 8 Client reviews: the featured video review and seven written ones in three columns, each column's last card
-// stretching so the three end level (asked by the client).
+// stretching so the three end level (asked by the client). The rating and the reviews come in as they scroll into
+// view, column by column (asked by the client).
 // The featured review is Cindy Placid's, the same video as on Home.
 const CINDY_VIDEO = HOME_VIDEO_REVIEWS.find((review) => review.name === "Cindy Placid")?.videoUrl ?? "";
 
@@ -351,6 +353,7 @@ export function AboutReviews() {
           </div>
         </div>
       </div>
+      <RevealOnView items=".sm, .wl .c" margin="-8%" />
     </section>
   );
 }
