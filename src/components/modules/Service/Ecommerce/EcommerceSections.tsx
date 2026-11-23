@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
@@ -337,7 +338,8 @@ export function EcommerceSections() {
                 </p>
               </div>
             </div>
-            <div className="e5-pt n-r">
+            <RevealOnView items=".e5-pt" margin="-15%" />
+            <div className="e5-pt">
               <span className="hl" aria-hidden="true" />
               <div className="rw hd">
                 <span className="k">Compare</span>
