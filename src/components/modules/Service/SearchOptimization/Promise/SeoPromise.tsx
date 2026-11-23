@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
-import { SEO_NON_PROMISES, SEO_PROMISES } from "@/content/services/seoPromise";
+import { SEO_NON_PROMISES, SEO_PROMISES, SEO_PROMISE_SIGN_OFF } from "@/content/services/seoPromise";
 import { promiseTimeline } from "@/lib/promiseTimeline";
+import { Signature } from "./Signature";
 
 const TIMELINE = promiseTimeline(SEO_PROMISES.length, SEO_NON_PROMISES.length);
 const at = (seconds = 0) => ({ "--t": seconds }) as CSSProperties;
@@ -18,8 +19,8 @@ function Tick() {
 // SEO & AEO, "What We Promise, And What Nobody Can." The canvas's two cards: what the studio promises, under its "In
 // Writing" seal, and the claims nobody honest can promise, struck through, each with the truth under it. The promise
 // card plays once its list scrolls into view (asked by the client; RevealOnView marks the list "in"): it is written
-// like a contract, each promise in turn, its divider drawn, its tick written and its line inked left to right, then
-// the seal comes down on it. Each part's moment comes from promiseTimeline, written as --t. Without JavaScript, or
+// like a contract, each promise in turn, its divider drawn, its tick written and its line inked left to right; then
+// the card is signed at its foot and the seal comes down on it. Each part's moment comes from promiseTimeline, written as --t. Without JavaScript, or
 // with reduced motion, the cards stand as drawn.
 export function SeoPromise() {
   return (
@@ -75,6 +76,18 @@ export function SeoPromise() {
                 </li>
               ))}
             </ul>
+            <div className="sg" style={at(TIMELINE.sign)}>
+              <p className="fd">
+                <small>{SEO_PROMISE_SIGN_OFF.signedBy}</small>
+                <Signature />
+              </p>
+              <p className="fd dt">
+                <small>{SEO_PROMISE_SIGN_OFF.dateLabel}</small>
+                <b>
+                  <span>{SEO_PROMISE_SIGN_OFF.date}</span>
+                </b>
+              </p>
+            </div>
           </article>
           <article className="no n-r" style={{ "--d": "1" } as CSSProperties}>
             <div className="hh">

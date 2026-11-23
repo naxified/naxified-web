@@ -1,10 +1,11 @@
 /* ---------- SEO & AEO, "What We Promise, And What Nobody Can." (asked by the client) ----------
    A contract being written. When the promise card's list scrolls into view (RevealOnView marks the section .js and
    the list .in), the card writes its six promises one by one: the row's divider draws, its tick is written and its
-   line is inked in from left to right, and the "In Writing" seal comes down on it. When each part starts comes from
-   promiseTimeline (src/lib/promiseTimeline.ts), written on each row as --t. Only opacity, position, scale, rotation,
-   clipping and stroke drawing move, and every animation keeps only its starting point, so the section ends exactly as
-   the canvas draws it. Without JavaScript, or with reduced motion, it stands. */
+   line is inked in from left to right. Then the card is signed at its foot (the signature line draws, "Naxified" is
+   written stroke by stroke, the date is inked in), and the "In Writing" seal comes down on it. When each part starts
+   comes from promiseTimeline (src/lib/promiseTimeline.ts), written on each row as --t. Only opacity, position, scale,
+   rotation, clipping and stroke drawing move, and every animation keeps only its starting point, so the section ends
+   exactly as the canvas draws it, plus the signature field. Without JavaScript, or with reduced motion, it stands. */
 
 /* ---------- At rest ----------
    Two things are drawn another way, so they can be drawn in, and look the same: the row dividers are a 1px line of
@@ -33,11 +34,69 @@
   color: inherit;
 }
 
+/* The signature field (client request): the promise card ended in empty space, so it is signed there, at the foot,
+   in line with the last claim of the card beside it. A signature line and a date line, each with its caption. */
+.s6-pm .ys {
+  display: flex;
+  flex-direction: column;
+}
+.s6-pm .sg {
+  margin-top: auto;
+  padding-top: 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 30px;
+}
+.s6-pm .fd {
+  display: grid;
+  grid-template-rows: 38px auto;
+}
+.s6-pm .fd > :not(small) {
+  grid-row: 1;
+  align-self: end;
+}
+.s6-pm .fd::after {
+  content: "";
+  grid-row: 2;
+  grid-column: 1;
+  align-self: start;
+  height: 1px;
+  background: rgba(11, 61, 46, 0.3);
+  transform-origin: 0 50%;
+}
+.s6-pm .fd small {
+  grid-row: 2;
+  grid-column: 1;
+  padding-top: 10px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1f7a5a;
+}
+.s6-pm .sig {
+  width: 140px;
+  height: 45px;
+  margin-bottom: -7px;
+  overflow: visible;
+  color: var(--fo);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.s6-pm .fd b {
+  padding-bottom: 8px;
+  font: 500 16.5px/1 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--fo);
+}
+
 /* ---------- The animation ---------- */
 @media (prefers-reduced-motion: no-preference) {
   /* waiting to be seen */
   .js .s6-pm .ys ul:not(.in) > li,
-  .js .s6-pm .ys:not(:has(> ul.in)) .sl {
+  .js .s6-pm .ys:not(:has(> ul.in)) :is(.sl, .sg) {
     opacity: 0;
   }
 
@@ -53,6 +112,23 @@
   }
   .js .s6-pm .ys ul.in b > span {
     animation: s6p-ink 0.7s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--t) * 1s + 0.16s) backwards;
+  }
+
+  /* -- signed: the lines draw, the name is written stroke by stroke, the date is inked in -- */
+  .js .s6-pm .ys:has(> ul.in) .fd::after {
+    animation: s6p-rule 0.55s var(--ease) calc(var(--t) * 1s) backwards;
+  }
+  .js .s6-pm .ys:has(> ul.in) .fd.dt::after {
+    animation-delay: calc(var(--t) * 1s + 0.12s);
+  }
+  .js .s6-pm .ys:has(> ul.in) .fd small {
+    animation: s6p-up 0.5s var(--ease) calc(var(--t) * 1s + 0.2s) backwards;
+  }
+  .js .s6-pm .ys:has(> ul.in) .sig path {
+    animation: s6p-pen calc(var(--l) * 1s) cubic-bezier(0.45, 0.05, 0.55, 0.95) calc((var(--t) + var(--a)) * 1s) backwards;
+  }
+  .js .s6-pm .ys:has(> ul.in) .fd b > span {
+    animation: s6p-ink 0.6s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--t) * 1s + 0.7s) backwards;
   }
 
   /* -- the seal comes down once they are written (moved here from 24-seo-aeo.css) -- */
@@ -97,6 +173,12 @@
     mask-size: 250% 100%;
     mask-repeat: no-repeat;
     mask-position: 0 0;
+  }
+}
+@keyframes s6p-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 @keyframes s6p-seal {

@@ -1,5 +1,5 @@
 // SEO & AEO page, "What We Promise, And What Nobody Can.": what the studio commits to in writing, and the claims no
-// honest agency makes, each with the truth behind it.
+// honest agency makes, each with the truth behind it. The promise card is signed off at the bottom (`SEO_PROMISE_SIGN_OFF`).
 export type SeoNonPromise = { claim: string; truth: string };
 
 export const SEO_PROMISES: string[] = [
@@ -18,3 +18,6 @@ export const SEO_NON_PROMISES: SeoNonPromise[] = [
   { claim: "A guaranteed mention in AI answers.", truth: "AI tools decide what they say. We make your facts clear and track what changes." },
   { claim: "Rankings that never change.", truth: "Competitors publish and Google updates. That is why the work is monthly." },
 ];
+
+// The signature field under the promises: who signs, and when it is renewed.
+export const SEO_PROMISE_SIGN_OFF = { signedBy: "Signed, Naxified", dateLabel: "Date", date: "Every month" };
