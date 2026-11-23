@@ -1,0 +1,41 @@
+/* The animation pass (asked by the client): the About sections that had no motion of their own now come in as they
+   scroll into view, in the site's own vocabulary (a line drawing itself, parts rising one after another, icons
+   popping with a small spring, a soft pulse on the key action). RevealOnView marks each section .js and each part .in
+   once it is in view; every animation only fills backwards, so once it has played the section is exactly as drawn.
+   Only opacity, translate, scale and clip-path move. Without JavaScript, or with reduced motion, nothing is hidden
+   and nothing moves. */
+
+/* the moves the sections below share */
+@keyframes ap-rise {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+@keyframes ap-left {
+  from {
+    opacity: 0;
+    translate: -22px 0;
+  }
+}
+@keyframes ap-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ap-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+/* left to right, as if a pen drew the hairline and uncovered what sits under it (the negative insets keep the
+   rising text and the focus ring inside the clip) */
+@keyframes ap-wipe {
+  from {
+    clip-path: inset(-24px 100% -48px -8px);
+  }
+  to {
+    clip-path: inset(-24px -8px -48px -8px);
+  }
+}
