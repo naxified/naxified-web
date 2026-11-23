@@ -209,23 +209,8 @@ export function SiteHeader() {
                     </svg>
                   </span>
                   <span>
-                    <b>
-                      Search Engine Optimization<small className="ab">SEO</small>
-                    </b>
-                    <em>Found on Google by the right customers.</em>
-                  </span>
-                </Link>{" "}
-                <Link className="it" href={ROUTES.service.aeo} onClick={closeMenu}>
-                  <span className="ti">
-                    <svg className="ico" aria-hidden="true">
-                      <use href="#i-message-circle" />
-                    </svg>
-                  </span>
-                  <span>
-                    <b>
-                      Answer Engine Optimization<small className="ab">AEO</small>
-                    </b>
-                    <em>Show up when people ask ChatGPT or Google AI.</em>
+                    <b>SEO &amp; AEO</b>
+                    <em>Found on Google and in AI answers.</em>
                   </span>
                 </Link>{" "}
                 <Link className="it" href={ROUTES.service.automation} onClick={closeMenu}>
@@ -241,7 +226,7 @@ export function SiteHeader() {
                 </Link>
               </div>
               <div className="ft">
-                <span>Seven services to design, build and grow your business online.</span>
+                <span>Six services to design, build and grow your business online.</span>
                 <Link href={ROUTES.services} onClick={closeMenu}>
                   View All Services
                   <svg className="ico" aria-hidden="true">
