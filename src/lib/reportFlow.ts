@@ -86,24 +86,43 @@ export function roundedPath(points: Point[], radius: number): string {
 
 // The wire from a tool to a question when the two cards stand side by side: out of the logo's right edge, up into the
 // rule above the tool, along it to the gutter between the cards, down (or up) the gutter to the rule above the
-// question, along it to the gap before the answer and down into the raw figure.
+// question, along it to the gap before the answer (`dropX`) and down into the raw figure.
 export function reportWire(
   logo: { right: number; centerY: number },
   toolTop: number,
   gutterX: number,
   rowTop: number,
   answer: { left: number; centerY: number },
+  dropX: number,
 ): Point[] {
   const out = logo.right + 7;
-  const drop = answer.left - 10;
   return [
     { x: logo.right, y: logo.centerY },
     { x: out, y: logo.centerY },
     { x: out, y: toolTop },
     { x: gutterX, y: toolTop },
     { x: gutterX, y: rowTop },
-    { x: drop, y: rowTop },
-    { x: drop, y: answer.centerY },
+    { x: dropX, y: rowTop },
+    { x: dropX, y: answer.centerY },
+    { x: answer.left, y: answer.centerY },
+  ];
+}
+
+// The same wire when the cards are stacked: out of the logo's left edge into the margin both cards share (`busX`),
+// straight down it to the rule above the question, then along that rule and down into the raw figure as before.
+export function reportBusWire(
+  logo: { left: number; centerY: number },
+  busX: number,
+  rowTop: number,
+  answer: { left: number; centerY: number },
+  dropX: number,
+): Point[] {
+  return [
+    { x: logo.left, y: logo.centerY },
+    { x: busX, y: logo.centerY },
+    { x: busX, y: rowTop },
+    { x: dropX, y: rowTop },
+    { x: dropX, y: answer.centerY },
     { x: answer.left, y: answer.centerY },
   ];
 }

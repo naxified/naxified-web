@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { REPORT_TIMING, reportSchedule, reportWire, roundedPath } from "./reportFlow";
+import { REPORT_TIMING, reportBusWire, reportSchedule, reportWire, roundedPath } from "./reportFlow";
 
 const ROWS = [{ from: [0, 2] }, { from: [1, 3] }, { from: [1, 3] }, { from: [4] }, { from: [] }, { from: [] }];
 
@@ -105,7 +105,7 @@ describe("roundedPath", () => {
 
 describe("reportWire", () => {
   it("leaves the logo, runs along the tool's rule, crosses the gutter and drops into the figure", () => {
-    const wire = reportWire({ right: 78, centerY: 240 }, 203, 514, 188, { left: 924, centerY: 220 });
+    const wire = reportWire({ right: 78, centerY: 240 }, 203, 514, 188, { left: 924, centerY: 220 }, 914);
     expect(wire).toEqual([
       { x: 78, y: 240 },
       { x: 85, y: 240 },
@@ -115,6 +115,19 @@ describe("reportWire", () => {
       { x: 914, y: 188 },
       { x: 914, y: 220 },
       { x: 924, y: 220 },
+    ]);
+  });
+});
+
+describe("reportBusWire", () => {
+  it("leaves the logo to the left, runs down the shared margin and drops into the figure", () => {
+    expect(reportBusWire({ left: 24, centerY: 300 }, 12, 820, { left: 62, centerY: 880 }, 56)).toEqual([
+      { x: 24, y: 300 },
+      { x: 12, y: 300 },
+      { x: 12, y: 820 },
+      { x: 56, y: 820 },
+      { x: 56, y: 880 },
+      { x: 62, y: 880 },
     ]);
   });
 });

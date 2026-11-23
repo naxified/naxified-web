@@ -398,3 +398,19 @@
     stroke-dashoffset: -1;
   }
 }
+
+/* ---------- Tablets and phones ----------
+   Stacked, the wires run down the margin the two cards share (ReportWires). Up to 760px the canvas puts each answer
+   under its question: between 641px and 760px the tablet layer still gave the row three columns, so the questions
+   wrapped in the middle one beside an empty third; they now take the full width, as on phones. And the answer now
+   sits close under its question rather than a full column gap below it. */
+@media (min-width: 641px) and (max-width: 760px) {
+  .svp .s6-rp ol li {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .svp .s6-rp ol li {
+    row-gap: 8px;
+  }
+}
