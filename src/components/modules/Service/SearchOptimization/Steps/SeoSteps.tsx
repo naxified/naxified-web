@@ -29,7 +29,8 @@ export function SeoSteps() {
             <p className="n-lead">SEO and AEO are steady work, not a one-time fix. The first two steps set the base. The last two repeat every month.</p>
           </div>
         </div>
-        <RevealOnView items=".s6-sc .gt, .s6-sc .bk" margin="-10%" />
+        {/* the staircase plays as a whole (the list), two by two and on a phone card by card; then the spans */}
+        <RevealOnView items=".s6-sc > ol, .s6-sc > ol > li, .s6-sc .bk" margin="-10%" />
         <div className="s6-sc">
           <ol>
             {SEO_STEPS.map((step, index) => (

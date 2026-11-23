@@ -104,51 +104,176 @@
   }
 }
 
-/* ---------- "Set Up Once, Then Better Every Month": the approvals stamp and the two spans draw (asked by the client) ----------
-   As each step's approval scrolls into view its badge stamps in, and under the cards the two brackets draw out
-   from their middle, "Once, At The Start" first, then "Every Month", whose repeat arrows turn once. */
-@media (prefers-reduced-motion: no-preference) {
-  .js .s6-sc .gt:not(.in) svg,
-  .js .s6-sc .bk:not(.in) span {
-    opacity: 0;
+/* ---------- The staircase builds itself as it comes in (asked by the client) ----------
+   RevealOnView marks the section .js and, once seen, the list (.in), each card and the spans under them. Every
+   animation is declared up front, paused on its first frame (it keeps only its starting point, `backwards`), and
+   runs once its trigger sets --run: on the staircase the whole list starts it, so the cards come in 01 to 04
+   whichever top shows first; two by two and one under another each card starts its own. Each card grows up out of
+   the floor onto its stair, its number rising from the bottom edge behind it; its title and text rise in, its logos
+   pop in one by one, its approval slides up and its badge stamps, and Build's additions and Report's bars follow.
+   Then "Once, At The Start" draws out from its middle, then "Every Month", whose arrows turn. Only clip, opacity,
+   translate and scale move, so everything ends exactly as drawn. Reduced motion, or no JavaScript: it all stands. */
+.s6-sc > ol > li {
+  /* where in the build a card comes: in order on the staircase, by column two by two, at once one under another */
+  --at: var(--d, 0);
+  --t0: calc(var(--at) * 0.24s);
+}
+.s6-sc .us i:nth-child(2),
+.s6-sc .ad li:nth-child(2) {
+  --k: 1;
+}
+.s6-sc .us i:nth-child(3),
+.s6-sc .ad li:nth-child(3) {
+  --k: 2;
+}
+.s6-sc .us i:nth-child(4),
+.s6-sc .ad li:nth-child(4) {
+  --k: 3;
+}
+.s6-sc .bk {
+  --t0: 1.25s;
+}
+@media (max-width: 1100px) {
+  .s6-sc > ol > .c1,
+  .s6-sc > ol > .c3 {
+    --at: 0;
   }
-  .js .s6-sc .gt.in svg {
-    animation: s6-stamp 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.25s backwards;
+  .s6-sc > ol > .c2,
+  .s6-sc > ol > .c4 {
+    --at: 1;
   }
-  .js .s6-sc .bk.in span {
-    animation: s6-rise 0.5s var(--ease) 0.35s backwards;
+  .s6-sc .bk {
+    --t0: 0.1s;
   }
-  .js .s6-sc .bk.in span::before {
-    animation: s6-span 0.7s var(--ease) 0.15s backwards;
-  }
-  .js .s6-sc .bk.in .m,
-  .js .s6-sc .bk.in .m::before {
-    animation-delay: 0.6s;
-  }
-  .js .s6-sc .bk.in .m svg {
-    animation: s6-spin 0.9s var(--ease) 0.9s backwards;
+}
+@media (max-width: 760px) {
+  .s6-sc > ol > li {
+    --at: 0;
   }
 }
 
-@keyframes s6-stamp {
+@media (prefers-reduced-motion: no-preference) {
+  /* each animation names var(--run, paused) as its play state: paused on its first frame until the trigger sets
+     --run, which every part of the card (or the spans) inherits */
+  .js .s6-sc > ol.in > li,
+  .js .s6-sc .bk.in {
+    --run: running;
+  }
+  @media (max-width: 1100px) {
+    .js .s6-sc > ol.in > li {
+      --run: paused;
+    }
+    .js .s6-sc > ol > li.in {
+      --run: running;
+    }
+  }
+
+  .js .s6-sc > ol > li {
+    animation: s6s-grow 1s var(--ease) var(--t0) backwards var(--run, paused);
+  }
+  .js .s6-sc > ol > li .nb {
+    animation: s6s-number 1.1s var(--ease) calc(var(--t0) + 0.3s) backwards var(--run, paused);
+  }
+  .js .s6-sc > ol > li h3 {
+    animation: s6s-rise 0.6s var(--ease) calc(var(--t0) + 0.25s) backwards var(--run, paused);
+  }
+  .js .s6-sc > ol > li .tx > p {
+    animation: s6s-rise 0.6s var(--ease) calc(var(--t0) + 0.33s) backwards var(--run, paused);
+  }
+  .js .s6-sc > ol > li :is(.us, .ad, .mo) small {
+    animation: s6s-rise 0.5s var(--ease) calc(var(--t0) + 0.42s) backwards var(--run, paused);
+  }
+  .js .s6-sc > ol > li .us i {
+    animation: s6s-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--t0) + 0.48s + var(--k, 0) * 0.07s) backwards var(--run, paused);
+  }
+  .js .s6-sc > ol > li .gt {
+    animation: s6s-rise 0.6s var(--ease) calc(var(--t0) + 0.56s) backwards var(--run, paused);
+  }
+  .js .s6-sc > ol > li .gt svg {
+    animation: s6s-stamp 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--t0) + 0.9s) backwards var(--run, paused);
+  }
+  .js .s6-sc > ol > li .ad li {
+    animation: s6s-pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--t0) + 0.72s + var(--k, 0) * 0.06s) backwards var(--run, paused);
+  }
+  .js .s6-sc > ol > li .mo b {
+    animation: s6s-rise 0.5s var(--ease) calc(var(--t0) + 0.66s) backwards var(--run, paused);
+  }
+  .js .s6-sc > ol > li .mo .pp i {
+    transform-origin: 50% 100%;
+    animation: s6s-bar 0.5s var(--ease) calc(var(--t0) + 0.72s + var(--k, 0) * 0.04s) backwards var(--run, paused);
+  }
+
+  .js .s6-sc .bk span {
+    animation: s6s-rise 0.5s var(--ease) calc(var(--t0) + 0.2s) backwards var(--run, paused);
+  }
+  .js .s6-sc .bk span::before {
+    animation: s6s-span 0.7s var(--ease) var(--t0) backwards var(--run, paused);
+  }
+  .js .s6-sc .bk .m,
+  .js .s6-sc .bk .m::before {
+    animation-delay: calc(var(--t0) + 0.55s);
+  }
+  .js .s6-sc .bk .m svg {
+    animation: s6s-spin 0.9s var(--ease) calc(var(--t0) + 0.85s) backwards var(--run, paused);
+  }
+
+  /* with a mouse, a card lifts a little under the pointer */
+  @media (hover: hover) {
+    .s6-sc > ol > li {
+      transition: translate 0.35s var(--ease);
+    }
+    .s6-sc > ol > li:hover {
+      translate: 0 -6px;
+    }
+  }
+}
+
+@keyframes s6s-grow {
+  from {
+    clip-path: inset(100% 0 0 0 round 36px 36px 14px 14px);
+    translate: 0 40px;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 36px 36px 14px 14px);
+  }
+}
+@keyframes s6s-number {
   from {
     opacity: 0;
-    transform: scale(1.8) rotate(-20deg);
+    translate: 0 75%;
   }
 }
-@keyframes s6-rise {
+@keyframes s6s-rise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    translate: 0 14px;
   }
 }
-@keyframes s6-span {
+@keyframes s6s-pop {
   from {
-    transform: scaleX(0);
+    opacity: 0;
+    scale: 0.4;
   }
 }
-@keyframes s6-spin {
+@keyframes s6s-bar {
   from {
-    transform: rotate(-360deg);
+    scale: 1 0;
+  }
+}
+@keyframes s6s-stamp {
+  from {
+    opacity: 0;
+    scale: 1.8;
+    rotate: -20deg;
+  }
+}
+@keyframes s6s-span {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes s6s-spin {
+  from {
+    rotate: -360deg;
   }
 }
