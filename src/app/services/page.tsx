@@ -18,7 +18,7 @@ import "@/styles/home/index.css";
 import "@/styles/services/index.css";
 
 const description =
-  "Seven services across design, development and growth: UI/UX design, brand identity, website and e-commerce development, SEO, answer engine optimization and AI automation.";
+  "Six services across design, development and growth: UI/UX design, brand identity, website and e-commerce development, SEO and AEO, and AI automation.";
 
 export const metadata: Metadata = pageMetadata({ title: "Services", description, path: ROUTES.services });
 

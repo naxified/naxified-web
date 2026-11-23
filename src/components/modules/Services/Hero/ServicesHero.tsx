@@ -7,7 +7,7 @@ export function ServicesHero() {
       crumb="Services"
       title="Brand, Website And Growth,"
       accent="Built To Work Together."
-      lead="Seven services across design, development and growth. Use one, or combine them, and the same studio carries your project from the first sketch to the first lead."
+      lead="Six services across design, development and growth. Use one, or combine them, and the same studio carries your project from the first sketch to the first lead."
     />
   );
 }
