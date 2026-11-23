@@ -129,3 +129,55 @@
     translate: 0 12px;
   }
 }
+
+/* ---------- 2 The featured review, "Best Website Designer In The Land!" (asked by the client) ----------
+   Once it scrolls into view (RevealOnView marks the section .js and each side .in): the video rises in and its
+   still settles from a slight zoom, the play button springs up and then keeps sending out a slow ring, as on
+   the other key buttons of the site; beside it the label, the words and Dwain's line follow one after another,
+   his photo springing in and the link sliding in last. */
+@media (prefers-reduced-motion: no-preference) {
+  .rx-ft.js :is(.rx-fv, .rx-fx):not(.in) {
+    opacity: 0;
+  }
+  .rx-ft.js .rx-fv.in {
+    animation: rxa-rise 0.9s var(--ease) backwards;
+  }
+  .rx-ft.js .rx-fv.in img {
+    animation: rxa-settle 1.6s var(--ease) backwards;
+  }
+  .rx-ft.js .rx-fv.in .rx-pl {
+    animation:
+      rxa-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.55s backwards,
+      rxa-ring 3.6s ease-out 1.6s infinite;
+  }
+  .rx-ft.js .rx-fx.in .s-tag {
+    animation: rxa-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s backwards;
+  }
+  .rx-ft.js .rx-fx.in .rx-fd {
+    animation: rxa-up 0.7s var(--ease) 0.45s backwards;
+  }
+  .rx-ft.js .rx-fx.in .rx-fw {
+    animation: rxa-up 0.7s var(--ease) 0.6s backwards;
+  }
+  .rx-ft.js .rx-fx.in .rx-fw img {
+    animation: rxa-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) 0.75s backwards;
+  }
+  .rx-ft.js .rx-fx.in .rx-fw .s-link {
+    animation: rxa-flag 0.6s var(--ease) 0.9s backwards;
+  }
+}
+@keyframes rxa-settle {
+  from {
+    scale: 1.12;
+  }
+}
+@keyframes rxa-ring {
+  from {
+    outline: 2px solid rgba(95, 217, 158, 0.75);
+    outline-offset: 0;
+  }
+  to {
+    outline: 2px solid rgba(95, 217, 158, 0);
+    outline-offset: 22px;
+  }
+}
