@@ -677,6 +677,7 @@ export function SearchOptimizationSections() {
                 <p className="n-lead">SEO and AEO are steady work, not a one-time fix. The first two steps set the base. The last two repeat every month.</p>
               </div>
             </div>
+            <RevealOnView items=".s6-sc .gt, .s6-sc .bk" margin="-10%" />
             <div className="s6-sc">
               <ol>
                 <li className="c1 n-r" style={{ "--d": "0" } as CSSProperties}>
