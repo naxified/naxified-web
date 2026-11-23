@@ -237,3 +237,79 @@
     filter: drop-shadow(0 0 7px rgba(95, 217, 158, 0.9));
   }
 }
+
+/* ---------- FAQ: the questions rise in and number themselves, and Habib's card comes alive (asked by the client) ----------
+   The section only had the site-wide reveal, and the question cards did not even get that: their own transition
+   (background and shadow, for opening) replaces the reveal's, so each card jumped into place. Now, once ScrollReveal
+   lets a card in (.rv.in, its turn in --rv-d), it rises like the rest of the site and its number tile springs up a
+   beat later, one card after another. On the "Prefer To Talk?" card, Habib's photo springs up, then his verified
+   tick and the WhatsApp badge, and the email row rises last; the badge keeps a soft ping, like a contact that is
+   online. Home only (`.hm`): the FAQ is shared with other pages. Opening a question changes none of this, so
+   nothing replays on a click. Without JavaScript or with reduced motion the cards simply stand, without the ping. */
+@media (prefers-reduced-motion: no-preference) {
+  .hm .g-faq .g-q.rv.in {
+    animation: faq-rise 0.8s var(--ease) var(--rv-d, 0ms) backwards;
+  }
+  .hm .g-faq .g-q.rv.in .qn {
+    animation: faq-spring 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--rv-d, 0ms) + 0.35s) backwards;
+  }
+  .hm .g-faq .ct.rv.in .ph {
+    animation: faq-spring 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--rv-d, 0ms) + 0.3s) backwards;
+  }
+  .hm .g-faq .ct.rv.in .vfb {
+    animation: faq-spring 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--rv-d, 0ms) + 0.55s) backwards;
+  }
+  .hm .g-faq .ct.rv.in .ph .wa {
+    animation: faq-spring 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--rv-d, 0ms) + 0.7s) backwards;
+  }
+  .hm .g-faq .ct.rv.in .rows li {
+    animation: faq-up 0.6s var(--ease) calc(var(--rv-d, 0ms) + 0.75s) backwards;
+  }
+  .hm .g-faq .ct .ph .wa::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: faq-ping 2.8s ease-out 1.6s infinite;
+  }
+}
+@keyframes faq-rise {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes faq-up {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes faq-spring {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes faq-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgba(95, 217, 158, 0);
+  }
+}
