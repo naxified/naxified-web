@@ -180,3 +180,75 @@
     animation: ap-fade 0.6s ease calc(var(--d) + 0.35s) backwards;
   }
 }
+
+/* ---------- In Our Clients' Own Words (asked by the client) ----------
+   The rating card rises in, its five stars pop in one after another and the reviewers' faces slide into their
+   stack; the reviews rise in column by column, each card's stars popping as it lands. The featured review's play
+   button then keeps a soft pulse, inviting the click. */
+@keyframes ap-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(95, 217, 158, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xa-rv.js :is(.sm, .wl .c):not(.in) {
+    opacity: 0;
+  }
+  .xa-rv.js .sm.in {
+    animation: ap-rise 0.7s var(--ease) backwards;
+  }
+  .xa-rv.js .sm.in .rs > b {
+    animation: ap-rise 0.6s var(--ease) 0.15s backwards;
+  }
+  .xa-rv.js .sm.in .av img {
+    animation: ap-left 0.6s var(--ease) 0.3s backwards;
+  }
+  .xa-rv.js .sm.in .av img:nth-child(2) {
+    animation-delay: 0.38s;
+  }
+  .xa-rv.js .sm.in .av img:nth-child(3) {
+    animation-delay: 0.46s;
+  }
+  .xa-rv.js .sm.in .av img:nth-child(4) {
+    animation-delay: 0.54s;
+  }
+  .xa-rv.js .sm.in .tx > span:last-child {
+    animation: ap-fade 0.7s ease 0.5s backwards;
+  }
+  .xa-rv.js :is(.sm, .wl .c) {
+    --d: 0s;
+  }
+  .xa-rv.js .wl .cl:nth-child(2) .c {
+    --d: 0.12s;
+  }
+  .xa-rv.js .wl .cl:nth-child(3) .c {
+    --d: 0.24s;
+  }
+  .xa-rv.js .wl .c.in {
+    animation: ap-rise 0.8s var(--ease) var(--d) backwards;
+  }
+  /* the stars, here and in the rating card, one after another */
+  .xa-rv.js :is(.sm, .wl .c).in .g-stars .ico {
+    --s: calc(var(--d) + 0.25s);
+    animation: ap-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) var(--s) backwards;
+  }
+  .xa-rv.js :is(.sm, .wl .c).in .g-stars .ico:nth-child(2) {
+    animation-delay: calc(var(--s) + 0.07s);
+  }
+  .xa-rv.js :is(.sm, .wl .c).in .g-stars .ico:nth-child(3) {
+    animation-delay: calc(var(--s) + 0.14s);
+  }
+  .xa-rv.js :is(.sm, .wl .c).in .g-stars .ico:nth-child(4) {
+    animation-delay: calc(var(--s) + 0.21s);
+  }
+  .xa-rv.js :is(.sm, .wl .c).in .g-stars .ico:nth-child(5) {
+    animation-delay: calc(var(--s) + 0.28s);
+  }
+  .xa-rv.js .wl .c.ft.in a.vd .c2 {
+    animation: ap-ping 2.6s ease-out calc(var(--d) + 1.4s) infinite;
+  }
+}
