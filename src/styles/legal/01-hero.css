@@ -1,0 +1,232 @@
+/* The inner pages' hero (PageHero), the same banner as /about and /projects: a copy of
+   src/styles/projects/01-hero.css; keep the two in step. */
+.p-hero {
+  position: relative;
+  padding: 168px 0 112px;
+  background: var(--mist);
+  overflow: hidden;
+  isolation: isolate;
+}
+.p-hero .p-dawn {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(56% 60% at 92% -10%, rgba(191, 235, 215, 0.95), rgba(191, 235, 215, 0) 70%),
+    radial-gradient(40% 50% at 0% 0%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #f2f7f4, #f5faf7 70%, #fff);
+}
+.p-crumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 13px/1 var(--sans);
+  color: var(--slate);
+}
+.p-crumb a {
+  color: var(--slate);
+  text-decoration: none;
+}
+.p-crumb a:hover {
+  color: var(--forest);
+}
+.p-crumb i {
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--emerald);
+  opacity: 0.6;
+}
+.p-crumb b {
+  font-weight: 500;
+  color: var(--forest);
+}
+.p-h1 {
+  margin: 26px 0 0;
+  font: 500 84px/0.99 var(--sans);
+  letter-spacing: -0.04em;
+  color: var(--forest);
+  text-wrap: balance;
+}
+.p-h1 .it {
+  display: block;
+  color: var(--emerald);
+  font-size: 1.06em;
+  margin-top: 2px;
+}
+.p-hero .s-lead {
+  margin-top: 26px;
+  max-width: 600px;
+}
+.p-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+.p-center {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+}
+.p-center .s-lead {
+  text-align: center;
+}
+.p-mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 36px;
+  font: 500 14px/1.3 var(--sans);
+  color: var(--slate);
+}
+.p-mini .qavs {
+  display: flex;
+}
+.p-mini .qavs img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  margin-left: -8px;
+}
+.p-mini .qavs img:first-child {
+  margin-left: 0;
+}
+.p-mini b {
+  color: var(--forest);
+  font-weight: 500;
+}
+.p-mini .qst {
+  display: flex;
+  gap: 1px;
+  color: #f2b544;
+}
+.p-mini .qst svg {
+  width: 13px;
+  height: 13px;
+}
+@media (max-width: 1180px) {
+  .p-h1 {
+    font-size: 64px;
+  }
+}
+@media (max-width: 760px) {
+  .p-h1 {
+    font-size: 44px;
+  }
+  .p-hero {
+    padding: 132px 0 80px;
+  }
+}
+.p-hero .p-dawn::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 640px;
+  background: url(/images/home/sky-meadow.webp) 50% 0/100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 22%, transparent 74%);
+  mask-image: linear-gradient(180deg, #000 22%, transparent 74%);
+  filter: saturate(0.95) hue-rotate(6deg) brightness(1.05);
+}
+.p-hero .p-dawn::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 640px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(242, 247, 244, 0.24) 55%, rgba(242, 247, 244, 0));
+}
+
+/* from the nx-accent block */
+@media (min-width: 1024px) {
+  .hp :is(.p-h1, .n-h1, .xa-hero h1, .xc-hero h1) {
+    font-size: 72px !important;
+    font-weight: 600 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.04em !important;
+  }
+}
+:root {
+  --nx-flute: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.5) 16px,
+    rgba(255, 255, 255, 0.28) 34px,
+    rgba(255, 255, 255, 0) 58px,
+    rgba(11, 61, 46, 0.026) 79px,
+    rgba(11, 61, 46, 0.045) 80px
+  );
+  --nx-rows: repeating-linear-gradient(180deg, rgba(11, 61, 46, 0.022) 0 1px, transparent 1px 80px);
+  --nx-flute-base: #ecf3ef;
+}
+.p-dawn {
+  background: linear-gradient(180deg, #f2f7f4, #f5faf7 70%, #fff) !important;
+}
+.p-dawn::before {
+  height: 780px !important;
+  background: var(--nx-rows), var(--nx-flute), var(--nx-flute-base) !important;
+  filter: none !important;
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%) !important;
+  mask-image: linear-gradient(180deg, #000 58%, transparent 100%) !important;
+}
+.p-dawn::after {
+  display: none !important;
+}
+.p-hero .p-center:not(#nx) {
+  text-align: left;
+  justify-items: start;
+}
+.p-hero .p-center .s-lead:not(#nx) {
+  text-align: left;
+  max-width: 600px;
+}
+
+/* ---------- Hero: the fluted ground answers the pointer ----------
+   A soft Glow spot follows the pointer (HeroLight eases it into --mx / --my), the flutes under it brighten,
+   and the whole fluted layer drifts a few pixels the other way. Hidden until the pointer is over the hero. */
+.p-hero {
+  isolation: isolate;
+}
+.p-hero .p-dawn::before {
+  /* a little wider than the hero, so the drift never shows an edge */
+  left: -40px;
+  right: -40px;
+  transform: translate3d(calc((var(--mx, 0.5) - 0.5) * -56px), calc((var(--my, 0.35) - 0.35) * -18px), 0);
+  will-change: transform;
+}
+.p-hero .p-light {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 780px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(
+    640px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.35) * 100%),
+    rgba(95, 217, 158, 0.45),
+    rgba(95, 217, 158, 0.14) 45%,
+    rgba(95, 217, 158, 0) 70%
+  );
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+}
+/* the flutes catch the light: the same fluting again, only around the pointer */
+.p-hero .p-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--nx-flute), var(--nx-flute);
+  -webkit-mask-image: radial-gradient(460px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.35) * 100%), #000, transparent 70%);
+  mask-image: radial-gradient(460px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.35) * 100%), #000, transparent 70%);
+}
+.p-hero.lit .p-light {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-hero .p-dawn::before {
+    transform: none;
+  }
+}
