@@ -15,6 +15,7 @@ import reviewersAnamariasavin from "@/assets/home/reviewers/anamariasavin.webp";
 import svcSceneEmpowered from "@/assets/services/pages/scene-empowered.webp";
 import svcSvcAeoB from "@/assets/services/pages/svc-aeo-b.webp";
 import svcSvcAutoB from "@/assets/services/pages/svc-auto-b.webp";
+import toolsClaude from "@/assets/tools/claude.svg";
 import toolsFacebook from "@/assets/tools/facebook.svg";
 import toolsGanalytics from "@/assets/tools/ganalytics.svg";
 import toolsGbp from "@/assets/tools/gbp.svg";
@@ -125,12 +126,14 @@ export function SearchOptimizationSections() {
                   Found On Google,
                   <br />
                   <span className="n-mu" data-two>
-                    Wherever Buyers Look.
+                    And In AI Answers.
                   </span>
                 </h2>
               </div>
               <div className="rt">
-                <p className="n-lead">Buyers look for you in more than one place. We work on each one, so you show up with the right details everywhere.</p>
+                <p className="n-lead">
+                  Buyers look for you in more than one place. We work on each one, so you show up with the right details on Google, on Maps and in AI answers.
+                </p>
               </div>
             </div>
             <div className="s6-wf">
@@ -265,6 +268,9 @@ export function SearchOptimizationSections() {
                     <span className="lo" title="ChatGPT">
                       <Image src={toolsOpenai} alt="" />
                     </span>
+                    <span className="lo" title="Claude">
+                      <Image src={toolsClaude} alt="" />
+                    </span>
                     <span className="lo" title="Gemini">
                       <Image src={toolsGemini} alt="" />
                     </span>
@@ -274,14 +280,22 @@ export function SearchOptimizationSections() {
                   </span>
                   <small>AI Answers</small>
                 </div>
-                <h3>ChatGPT, Gemini And Perplexity</h3>
-                <p>AI tools read search results too. To be named in their answers, add AI Search.</p>
-                <Link href={ROUTES.service.aeo}>
-                  See AI Search (AEO)
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-arrow-up-right" />
-                  </svg>
-                </Link>
+                <h3>AI Assistants</h3>
+                <p>ChatGPT, Claude, Gemini and Perplexity. When buyers ask them for a recommendation, your business named, with the right facts.</p>
+                <ul>
+                  <li>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-check" />
+                    </svg>
+                    Named In Answers
+                  </li>
+                  <li>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-check" />
+                    </svg>
+                    Correct Facts
+                  </li>
+                </ul>
               </article>
             </div>
           </div>

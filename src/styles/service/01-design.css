@@ -5030,19 +5030,11 @@ a.n-c:hover .n-go,
   height: 15px;
   color: var(--gr);
 }
-.s6-wf .ai a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 22px;
-  font: 600 14.5px/1 var(--sans);
-  color: #7fe0ae;
-  text-decoration: none;
+.s6-wf .ai ul li {
+  color: #fff;
 }
-.s6-wf .ai a svg {
-  width: 15px;
-  height: 15px;
+.s6-wf .ai li svg {
+  color: #7fe0ae;
 }
 .s6-lt .ti img {
   width: 26px;
