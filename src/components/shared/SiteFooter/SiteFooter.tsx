@@ -127,7 +127,7 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.contact}>Partnership</Link>
+                <Link href={ROUTES.partners}>Partnership</Link>
               </li>
               <li>
                 <a href={SITE.links.bookCall} target="_blank" rel="noopener">
