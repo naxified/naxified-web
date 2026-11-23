@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PartnersHero } from "@/components/modules/Partners/Hero/PartnersHero";
 import { ProgramPaths } from "@/components/modules/Partners/Paths/ProgramPaths";
 import { ProgramCompare } from "@/components/modules/Partners/Compare/ProgramCompare";
+import { WhiteLabel } from "@/components/modules/Partners/WhiteLabel/WhiteLabel";
 import { IconSprite } from "@/components/shared/IconSprite/IconSprite";
 import { JsonLd } from "@/components/shared/JsonLd/JsonLd";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
@@ -42,6 +43,7 @@ export default function PartnersPage() {
         <PartnersHero />
         <ProgramPaths />
         <ProgramCompare />
+        <WhiteLabel />
       </main>
       <SiteFooter />
       <IconSprite />
