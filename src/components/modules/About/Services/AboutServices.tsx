@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { SERVICE_GROUPS } from "@/content/about/serviceGroups";
 import { ROUTES } from "@/lib/routes";
 import { ServiceRows } from "./ServiceRows";
 
 // 5 What we do: the six services in their three groups, as rows that open one at a time to show each group's
 // services and a picture of the work (asked by the client, in place of the canvas's three columns), and a link
-// to the work.
+// to the work. The rows draw in one after another as they scroll into view (asked by the client).
 export function AboutServices() {
   return (
     <section className="ax-sv" id="services">
@@ -44,6 +45,7 @@ export function AboutServices() {
           </Link>
         </p>
       </div>
+      <RevealOnView items=".xr, .xr-r > h3, .ind" margin="-10%" />
     </section>
   );
 }
