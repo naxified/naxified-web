@@ -2,12 +2,19 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
 import avatarsA2 from "@/assets/home/avatars/a2.webp";
 import avatarsA4 from "@/assets/home/avatars/a4.webp";
 import avatarsA5 from "@/assets/home/avatars/a5.webp";
+import founderHabibFace from "@/assets/home/founder/habib-face.webp";
+import reviewersDwaynedwilliams from "@/assets/home/reviewers/dwaynedwilliams.webp";
+import reviewersRcsmit09 from "@/assets/home/reviewers/rcsmit09.webp";
+import svcSceneAgg from "@/assets/services/pages/scene-agg.webp";
+import svcSceneEmpowered from "@/assets/services/pages/scene-empowered.webp";
+import svcSvcSeoB from "@/assets/services/pages/svc-seo-b.webp";
 import toolsClaude from "@/assets/tools/claude.svg";
 import toolsFacebook from "@/assets/tools/facebook.svg";
 import toolsGbp from "@/assets/tools/gbp.svg";
@@ -1462,6 +1469,437 @@ export function AutomationSections() {
                 </ul>
                 <p>The engine behind your assistant, working from your business brain.</p>
               </article>
+            </div>
+          </div>
+        </section>
+        <section className="n-sec mi" aria-label="Client reviews">
+          <div className="n-w">
+            <div className="n-hd n-r">
+              <div>
+                <span className="s-tag">
+                  <i />
+                  Client Reviews
+                </span>
+                <h2 className="n-h2">
+                  What Clients Say
+                  <br />
+                  <span className="n-mu">After Launch.</span>
+                </h2>
+              </div>
+            </div>
+            <div className="n-rv">
+              <Link className="n-c gl rate n-r" href={ROUTES.reviews}>
+                <div className="n-top">
+                  <span className="n-k">Client Reviews</span>
+                  <span className="n-go" aria-hidden="true">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-up-right" />
+                    </svg>
+                  </span>
+                </div>
+                <div className="n-end">
+                  <span className="n-num">
+                    130<sup>+</sup>
+                  </span>
+                  <p>Five-star reviews from clients in 6 countries since 2020.</p>
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "18px" }}>
+                    <span className="n-avs" aria-hidden="true">
+                      <Image src={avatarsA1} sizes="48px" alt="" />
+                      <Image src={avatarsA4} sizes="48px" alt="" />
+                      <Image src={avatarsA5} sizes="48px" alt="" />
+                      <Image src={avatarsA2} sizes="48px" alt="" />
+                    </span>
+                    <span className="n-stars" role="img" aria-label="Five stars">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-star-f" />
+                      </svg>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-star-f" />
+                      </svg>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-star-f" />
+                      </svg>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-star-f" />
+                      </svg>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-star-f" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </Link>
+              <figure className="n-c wh n-q n-r">
+                <span className="n-stars" role="img" aria-label="Five stars">
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-star-f" />
+                  </svg>
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-star-f" />
+                  </svg>
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-star-f" />
+                  </svg>
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-star-f" />
+                  </svg>
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-star-f" />
+                  </svg>
+                </span>
+                <blockquote>
+                  “Naxified is a true gem in the world of website design, delivering work that’s not just visually appealing but meticulous in detail and beyond
+                  what you’d expect! His proactive communication, lightning-fast response, and punctuality in delivery are unparalleled.”
+                </blockquote>
+                <figcaption>
+                  <Image src={reviewersRcsmit09} sizes="48px" alt="" />
+                  <span>
+                    <b>rcsmit09</b>
+                    <span>Website Design · Verified Review</span>
+                  </span>
+                </figcaption>
+              </figure>
+              <figure className="n-c wh n-q n-r">
+                <span className="n-stars" role="img" aria-label="Five stars">
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-star-f" />
+                  </svg>
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-star-f" />
+                  </svg>
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-star-f" />
+                  </svg>
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-star-f" />
+                  </svg>
+                  <svg className="" aria-hidden="true">
+                    <use href="#i-star-f" />
+                  </svg>
+                </span>
+                <blockquote>
+                  “Best website designer in the land! This is the second website that Habib designed, and he is by far the most talented and professional
+                  designer I have ever worked with. … You won’t be disappointed!”
+                </blockquote>
+                <figcaption>
+                  <Image src={reviewersDwaynedwilliams} sizes="48px" alt="" />
+                  <span>
+                    <b>dwaynedwilliams</b>
+                    <span>Repeat Client · Verified Review</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section className="n-sec wh" aria-label="Frequently asked questions">
+          <div className="n-w n-faq">
+            <div className="lf n-r">
+              <span className="s-tag">
+                <i />
+                FAQ
+              </span>
+              <h2 className="n-h2">
+                Questions About
+                <br />
+                <span className="n-mu">AI Automation.</span>
+              </h2>
+              <div className="n-c mt">
+                <span className="n-avs">
+                  <Image src={founderHabibFace} sizes="48px" alt="" style={{ width: "52px", height: "52px" }} />
+                </span>
+                <p>
+                  Still have a question?<small>Ask Habib on a free 30-minute call.</small>
+                </p>
+                <a href={SITE.links.bookCall} target="_blank" rel="noopener noreferrer" aria-label="Book a free call">
+                  <span className="n-go" aria-hidden="true">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-up-right" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+            <div className="n-r">
+              <div className="n-fq on" data-tc="sq:0">
+                <h3 style={{ margin: "0" }}>
+                  <button type="button" data-tt="sq:0" aria-expanded="true" data-te="sq:0">
+                    What is customer journey automation?
+                    <span className="pm">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-plus" />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+                <div className="sv-if" data-to="sq:0">
+                  <div className="qa">
+                    It means the steps between a first inquiry and a repeat customer run on their own: replies, follow-ups, bookings, reminders, review requests
+                    and check-ins. Your team steps in for the conversations that need a person.
+                  </div>
+                </div>
+              </div>
+              <div className="n-fq" data-tc="sq:1">
+                <h3 style={{ margin: "0" }}>
+                  <button type="button" data-tt="sq:1" aria-expanded="false" data-te="sq:1">
+                    Will AI send messages without our approval?
+                    <span className="pm">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-plus" />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+                <div className="sv-if" data-to="sq:1" data-off="">
+                  <div className="qa">
+                    No. Automated texts and emails use templates you write or approve. Your AI assistant answers only from the business brain and rules you
+                    approve, and hands anything else to your team.
+                  </div>
+                </div>
+              </div>
+              <div className="n-fq" data-tc="sq:2">
+                <h3 style={{ margin: "0" }}>
+                  <button type="button" data-tt="sq:2" aria-expanded="false" data-te="sq:2">
+                    Can AI answer our chats and messages?
+                    <span className="pm">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-plus" />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+                <div className="sv-if" data-to="sq:2" data-off="">
+                  <div className="qa">
+                    Yes. Your AI assistant answers on your website chat, Facebook, Instagram and WhatsApp. It answers questions, collects details, offers your
+                    services and books appointments, using the brain we build for your business. Anything outside its rules goes to your team.
+                  </div>
+                </div>
+              </div>
+              <div className="n-fq" data-tc="sq:3">
+                <h3 style={{ margin: "0" }}>
+                  <button type="button" data-tt="sq:3" aria-expanded="false" data-te="sq:3">
+                    What is the business brain?
+                    <span className="pm">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-plus" />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+                <div className="sv-if" data-to="sq:3" data-off="">
+                  <div className="qa">
+                    It is everything your assistant knows about your business: your services, prices, hours, service areas, booking rules, common questions and
+                    tone of voice. We build it when we set up, you check it before launch, and it can be updated whenever your business changes.
+                  </div>
+                </div>
+              </div>
+              <div className="n-fq" data-tc="sq:4">
+                <h3 style={{ margin: "0" }}>
+                  <button type="button" data-tt="sq:4" aria-expanded="false" data-te="sq:4">
+                    Will our messages sound robotic?
+                    <span className="pm">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-plus" />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+                <div className="sv-if" data-to="sq:4" data-off="">
+                  <div className="qa">No. We write every message in your voice, and you approve the wording before anything goes live.</div>
+                </div>
+              </div>
+              <div className="n-fq" data-tc="sq:5">
+                <h3 style={{ margin: "0" }}>
+                  <button type="button" data-tt="sq:5" aria-expanded="false" data-te="sq:5">
+                    Which tools do you work with?
+                    <span className="pm">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-plus" />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+                <div className="sv-if" data-to="sq:5" data-off="">
+                  <div className="qa">
+                    Common ones include n8n, Make, Zapier, GoHighLevel, HubSpot, Google Workspace, WhatsApp and Claude or ChatGPT for drafting.
+                  </div>
+                </div>
+              </div>
+              <div className="n-fq" data-tc="sq:6">
+                <h3 style={{ margin: "0" }}>
+                  <button type="button" data-tt="sq:6" aria-expanded="false" data-te="sq:6">
+                    Do we need a new CRM?
+                    <span className="pm">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-plus" />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+                <div className="sv-if" data-to="sq:6" data-off="">
+                  <div className="qa">Not necessarily. We start with the tools you already use and only suggest changes when they help.</div>
+                </div>
+              </div>
+              <div className="n-fq" data-tc="sq:7">
+                <h3 style={{ margin: "0" }}>
+                  <button type="button" data-tt="sq:7" aria-expanded="false" data-te="sq:7">
+                    Can you automate only part of the journey?
+                    <span className="pm">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-plus" />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+                <div className="sv-if" data-to="sq:7" data-off="">
+                  <div className="qa">
+                    Yes. Many businesses start with one or two workflows, such as missed-call text back and appointment reminders, and add more later.
+                  </div>
+                </div>
+              </div>
+              <div className="n-fq" data-tc="sq:8">
+                <h3 style={{ margin: "0" }}>
+                  <button type="button" data-tt="sq:8" aria-expanded="false" data-te="sq:8">
+                    What happens if something breaks?
+                    <span className="pm">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-plus" />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+                <div className="sv-if" data-to="sq:8" data-off="">
+                  <div className="qa">We document every workflow, set up alerts and stay available to fix issues.</div>
+                </div>
+              </div>
+              <div className="n-fq" data-tc="sq:9">
+                <h3 style={{ margin: "0" }}>
+                  <button type="button" data-tt="sq:9" aria-expanded="false" data-te="sq:9">
+                    How is the price set?
+                    <span className="pm">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-plus" />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+                <div className="sv-if" data-to="sq:9" data-off="">
+                  <div className="qa">
+                    One fixed price, agreed after we map your workflow. It depends on how many tools connect and how many paths need building. You see the full
+                    price before any work starts.
+                  </div>
+                </div>
+              </div>
+              <div className="n-fq" data-tc="sq:10">
+                <h3 style={{ margin: "0" }}>
+                  <button type="button" data-tt="sq:10" aria-expanded="false" data-te="sq:10">
+                    Do you train our team?
+                    <span className="pm">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-plus" />
+                      </svg>
+                    </span>
+                  </button>
+                </h3>
+                <div className="sv-if" data-to="sq:10" data-off="">
+                  <div className="qa">Yes. You get documentation for every workflow and a walkthrough, so your team knows what runs and how to step in.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="n-sec mi" aria-label="Related services">
+          <div className="n-w">
+            <div className="n-hd n-r">
+              <div>
+                <span className="s-tag">
+                  <i />
+                  Related Services
+                </span>
+                <h2 className="n-h2">
+                  Works Even Better
+                  <br />
+                  <span className="n-mu">Together.</span>
+                </h2>
+              </div>
+              <div className="rt">
+                <p className="n-lead">AI Automation pairs especially well with Website Development, so every form, call and booking feeds one journey.</p>
+              </div>
+            </div>
+            <ScrollPile list=".n-rel" item=".n-rl" anchor="last" peek={{ x: 44, y: 34 }} />
+            <div className="n-rel">
+              <Link className="n-c n-rl" href={ROUTES.service.development}>
+                <span className="n-fr">
+                  <Image src={svcSceneEmpowered} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
+                  <span className="n-tab">
+                    <span className="n-ic sm" aria-hidden="true">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-code-xml" />
+                      </svg>
+                    </span>
+                    <span>Development</span>
+                  </span>
+                </span>
+                <span className="tx">
+                  <span>
+                    <h3>Website Development</h3>
+                    <p>Fast websites your team can edit.</p>
+                  </span>
+                  <span className="n-go" aria-hidden="true">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-up-right" />
+                    </svg>
+                  </span>
+                </span>
+              </Link>
+              <Link className="n-c n-rl" href={ROUTES.service.seo}>
+                <span className="n-fr">
+                  <Image src={svcSvcSeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
+                  <span className="n-tab">
+                    <span className="n-ic sm" aria-hidden="true">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-search" />
+                      </svg>
+                    </span>
+                    <span>Growth</span>
+                  </span>
+                </span>
+                <span className="tx">
+                  <span>
+                    <h3>Search Engine Optimization</h3>
+                    <p>Found on Google by the right customers.</p>
+                  </span>
+                  <span className="n-go" aria-hidden="true">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-up-right" />
+                    </svg>
+                  </span>
+                </span>
+              </Link>
+              <Link className="n-c n-rl" href={ROUTES.service.uiUx}>
+                <span className="n-fr">
+                  <Image src={svcSceneAgg} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
+                  <span className="n-tab">
+                    <span className="n-ic sm" aria-hidden="true">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-pen-tool" />
+                      </svg>
+                    </span>
+                    <span>Design</span>
+                  </span>
+                </span>
+                <span className="tx">
+                  <span>
+                    <h3>Website Design</h3>
+                    <p>Strategic website design &amp; UI/UX.</p>
+                  </span>
+                  <span className="n-go" aria-hidden="true">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-up-right" />
+                    </svg>
+                  </span>
+                </span>
+              </Link>
             </div>
           </div>
         </section>
