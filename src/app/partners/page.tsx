@@ -3,6 +3,7 @@ import { PartnersHero } from "@/components/modules/Partners/Hero/PartnersHero";
 import { ProgramPaths } from "@/components/modules/Partners/Paths/ProgramPaths";
 import { ProgramCompare } from "@/components/modules/Partners/Compare/ProgramCompare";
 import { WhiteLabel } from "@/components/modules/Partners/WhiteLabel/WhiteLabel";
+import { WhiteLabelSteps } from "@/components/modules/Partners/HowItWorks/WhiteLabelSteps";
 import { IconSprite } from "@/components/shared/IconSprite/IconSprite";
 import { JsonLd } from "@/components/shared/JsonLd/JsonLd";
 import { SiteFooter } from "@/components/shared/SiteFooter/SiteFooter";
@@ -44,6 +45,7 @@ export default function PartnersPage() {
         <ProgramPaths />
         <ProgramCompare />
         <WhiteLabel />
+        <WhiteLabelSteps />
       </main>
       <SiteFooter />
       <IconSprite />
