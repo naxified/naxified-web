@@ -1,0 +1,89 @@
+import type { CSSProperties } from "react";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
+import { SEO_NON_PROMISES, SEO_PROMISES } from "@/content/services/seoPromise";
+
+// SEO & AEO, "What We Promise, And What Nobody Can." The canvas's two cards: what the studio promises, under its "In
+// Writing" seal, and the claims nobody honest can promise, struck through, each with the truth under it.
+export function SeoPromise() {
+  return (
+    <section className="n-sec mi sx6" aria-label="Straight answers">
+      <div className="n-w">
+        <div className="n-hd n-r">
+          <div>
+            <span className="s-tag">
+              <i />
+              Straight Answers
+            </span>
+            <h2 className="n-h2">
+              What We Promise,
+              <br />
+              <span className="n-mu" data-two>
+                And What Nobody Can.
+              </span>
+            </h2>
+          </div>
+          <div className="rt">
+            <p className="n-lead">SEO and AI search attract big promises. Here is what you can hold us to, and what no honest agency should guarantee.</p>
+          </div>
+        </div>
+        <RevealOnView items=".s6-pm .ys" margin="-20%" />
+        <div className="s6-pm">
+          <article className="ys n-r">
+            <svg className="sl" viewBox="0 0 132 132" aria-hidden="true">
+              <defs>
+                <path id="s6-sc" d="M66,66 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0" />
+              </defs>
+              <circle cx="66" cy="66" r="63" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              <circle cx="66" cy="66" r="35" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              <text fontSize="9.6" fontWeight="600" fill="currentColor">
+                <textPath href="#s6-sc" textLength="296" lengthAdjust="spacing">
+                  NAXIFIED · OUR PROMISE · IN WRITING ·
+                </textPath>
+              </text>
+              <path d="M53 66.5l9 9 18-19" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <div className="hh">
+              <small>You Can Hold Us To</small>
+              <h3>What We Promise.</h3>
+            </div>
+            <ul>
+              {SEO_PROMISES.map((promise) => (
+                <li key={promise}>
+                  <i aria-hidden="true">
+                    <svg aria-hidden="true">
+                      <use href="#i-check" />
+                    </svg>
+                  </i>
+                  <b>{promise}</b>
+                </li>
+              ))}
+            </ul>
+          </article>
+          <article className="no n-r" style={{ "--d": "1" } as CSSProperties}>
+            <div className="hh">
+              <small>Nobody Honest Can Promise</small>
+              <h3>What We Will Not Promise.</h3>
+            </div>
+            <ul>
+              {SEO_NON_PROMISES.map(({ claim, truth }) => (
+                <li key={claim}>
+                  <i aria-hidden="true">
+                    <svg aria-hidden="true">
+                      <use href="#i-x" />
+                    </svg>
+                  </i>
+                  <div>
+                    <b>
+                      <s>{claim}</s>
+                    </b>
+                    <span>{truth}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}
