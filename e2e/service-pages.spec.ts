@@ -6,6 +6,7 @@ const PAGES = [
   { slug: "website-development", h1: "Website Development" },
   { slug: "seo", h1: "Search Engine" },
   { slug: "ecommerce-development", h1: "E-commerce Website" },
+  { slug: "ai-automation", h1: "AI Automation" },
 ];
 
 test.describe("Service pages", () => {
@@ -36,6 +37,24 @@ test.describe("Service pages", () => {
     await expect(page.locator('[data-to="sq:0"]')).toHaveAttribute("data-off");
     await second.click();
     await expect(second).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("answers the AI Automation questions one at a time, from the footer's link", async ({ page }) => {
+    await page.goto("/services");
+    await page.locator("footer").getByRole("link", { name: "AI Automation" }).click();
+    await expect(page).toHaveURL(/\/services\/ai-automation$/);
+    const questions = page.locator(".n-fq button[data-tt]");
+    await expect(questions).toHaveCount(11);
+    const brain = page.getByRole("button", { name: "What is the business brain?" });
+    await brain.click();
+    await expect(brain).toHaveAttribute("aria-expanded", "true");
+    await expect(questions.nth(0)).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator('[data-to="sq:3"]')).toBeVisible();
+    await expect(page.locator('[data-to="sq:3"]')).toContainText("everything your assistant knows");
+    await expect(page.locator('[data-to="sq:0"]')).toHaveAttribute("data-off");
+    await brain.click();
+    await expect(brain).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator('[data-to="sq:3"]')).toHaveAttribute("data-off");
   });
 
   test("lights the brand signs grid under the pointer", async ({ page }) => {
