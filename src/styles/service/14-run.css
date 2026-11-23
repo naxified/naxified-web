@@ -141,11 +141,10 @@
   grid-area: 1 / 1;
   visibility: hidden;
   opacity: 0;
-  translate: 24px 0;
+  /* the step leaving only fades, quickly and in place, so nothing crosses */
   transition:
-    opacity 0.5s ease,
-    translate 0.6s var(--ease),
-    visibility 0s linear 0.6s;
+    opacity 0.25s ease,
+    visibility 0s linear 0.25s;
 }
 .ms-run.live[data-step="0"] .p0,
 .ms-run.live[data-step="1"] .p1,
@@ -153,10 +152,13 @@
 .ms-run.live[data-step="3"] .p3 {
   visibility: visible;
   opacity: 1;
-  translate: 0 0;
-  transition:
-    opacity 0.5s ease 0.15s,
-    translate 0.6s var(--ease) 0.15s;
+  /* the step arriving fades in once the last has gone, rising a little */
+  transition: opacity 0.45s ease 0.2s;
+  animation: ms-rise 0.6s var(--ease) 0.2s backwards;
+}
+/* every step's picture takes the same box, so the panel never changes size between steps */
+.ms-run.live .ms-p .vz {
+  height: 380px;
 }
 .ms-run:not(.live) .ms-p + .ms-p {
   margin-top: 30px;
@@ -226,7 +228,7 @@
   grid-area: 1 / 1;
 }
 .ms-p .go.on {
-  scale: 0.95;
+  scale: 0.97;
   box-shadow: 0 0 0 6px rgba(31, 122, 90, 0.18);
 }
 .ms-p .go .lb {
@@ -449,6 +451,9 @@
 }
 
 @media (max-width: 1023px) {
+  .ms-run.live .ms-p .vz {
+    height: 340px;
+  }
   .ms-card {
     padding: 22px;
   }
@@ -497,4 +502,14 @@
 }
 .ms-p .tx > p {
   margin-top: 24px;
+}
+@keyframes ms-rise {
+  from {
+    translate: 0 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-run .ms-p {
+    animation: none;
+  }
 }
