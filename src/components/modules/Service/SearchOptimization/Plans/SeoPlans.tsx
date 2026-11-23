@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SEO_PLANS, type SeoPlan } from "@/content/services/seoPlans";
 import { ROUTES } from "@/lib/routes";
+import { AnswerMock } from "./AnswerMock";
 import { PLAN_LOGOS } from "./logos";
 import { PlanPicker } from "./PlanPicker";
 import { SearchMock } from "./SearchMock";
@@ -35,7 +36,8 @@ function PlanTab({ plan }: { plan: SeoPlan }) {
 
 // The example beside each plan: a search, an AI answer, or both with what one plan covers.
 function PlanStage({ plan }: { plan: SeoPlan }) {
-  return plan.id === "seo" ? <SearchMock /> : null;
+  if (plan.id === "seo") return <SearchMock />;
+  return plan.id === "aeo" ? <AnswerMock /> : null;
 }
 
 // The chosen plan: its example on the left, what it is, who it is for and where it starts on the right.
