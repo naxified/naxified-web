@@ -35,18 +35,18 @@ test.describe("Contact", () => {
     await page.getByLabel("Email", { exact: true }).fill("jane@company.com");
     await page.getByRole("button", { name: /Service Needed/ }).click();
     await page.getByRole("option", { name: "Website Design" }).click();
-    await page.getByRole("option", { name: "SEO" }).click();
+    await page.getByRole("option", { name: "SEO & AEO" }).click();
     await expect(page.getByRole("button", { name: /Service Needed/ })).toContainText("Website Design +1");
     await page.locator(".xc-ov").click();
     await page.getByRole("button", { name: /Project Budget/ }).click();
     await page.getByRole("option", { name: "$2,000 to $5,000" }).click();
     await page.getByRole("button", { name: /Send Your Message/ }).click();
     await expect(page.getByRole("status")).toContainText("Thanks, Jane.");
-    await expect(page.getByRole("status")).toContainText("Website Design, SEO");
+    await expect(page.getByRole("status")).toContainText("Website Design, SEO & AEO");
     expect(sent).toMatchObject({
       name: "Jane Carter",
       email: "jane@company.com",
-      services: ["Website Design", "SEO"],
+      services: ["Website Design", "SEO & AEO"],
       budget: "$2,000 to $5,000",
       company: "",
     });
