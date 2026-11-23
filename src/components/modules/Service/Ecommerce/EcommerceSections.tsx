@@ -126,6 +126,7 @@ export function EcommerceSections() {
                 </p>
               </div>
             </div>
+            <RevealOnView items=".e5-rc > .rc" margin="-15%" />
             <div className="e5-rc">
               <article className="rc n-r" style={{ "--d": "0" } as CSSProperties}>
                 <div className="tp">
