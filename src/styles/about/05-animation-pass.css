@@ -110,3 +110,37 @@
     animation: ap-rise 0.7s var(--ease) 0.2s backwards;
   }
 }
+
+/* ---------- Why Clients Keep Coming Back (asked by the client) ----------
+   The four reasons come in one after another: each one's hairline draws itself from the left and uncovers the
+   reason under it, its number springs up, then the title and the text rise in. */
+@media (prefers-reduced-motion: no-preference) {
+  .xa-why.js ol > li:not(.in) {
+    opacity: 0;
+  }
+  .xa-why.js ol > li {
+    --d: 0s;
+  }
+  .xa-why.js ol > li:nth-child(2) {
+    --d: 0.14s;
+  }
+  .xa-why.js ol > li:nth-child(3) {
+    --d: 0.28s;
+  }
+  .xa-why.js ol > li:nth-child(4) {
+    --d: 0.42s;
+  }
+  .xa-why.js ol > li.in {
+    animation: ap-wipe 1s var(--ease) var(--d) backwards;
+  }
+  .xa-why.js ol > li.in > i {
+    transform-origin: left bottom;
+    animation: ap-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d) + 0.2s) backwards;
+  }
+  .xa-why.js ol > li.in > h3 {
+    animation: ap-rise 0.7s var(--ease) calc(var(--d) + 0.32s) backwards;
+  }
+  .xa-why.js ol > li.in > p {
+    animation: ap-rise 0.7s var(--ease) calc(var(--d) + 0.44s) backwards;
+  }
+}

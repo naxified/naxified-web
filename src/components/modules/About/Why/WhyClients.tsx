@@ -1,4 +1,7 @@
-// 6 Why clients keep coming back: the four reasons they give in their reviews.
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
+
+// 6 Why clients keep coming back: the four reasons they give in their reviews, drawn in one after another as they
+// scroll into view (asked by the client).
 export function WhyClients() {
   return (
     <section className="xa-why">
@@ -38,6 +41,7 @@ export function WhyClients() {
           </li>
         </ol>
       </div>
+      <RevealOnView items="ol > li" margin="-10%" />
     </section>
   );
 }
