@@ -43,7 +43,8 @@ function rowTimes(row: ReportRow | undefined): CSSProperties | undefined {
 // report, a sheet of paper with a folded corner that answers six questions. Once the paper is in view (ReportWires),
 // the report's icon prints and its six questions print in turn, then the tools light up one after another and each
 // sends its data along a wire to the questions it answers, where it lands as a raw figure (an example, shown only
-// while it plays) that gives way to the answer, written in word by word. The times come from PLAN, written on each part as --r* custom
+// while it plays) that gives way to the answer, written in word by word. Last, the corner folds down and the report
+// is stamped "No Jargon". The times come from PLAN, written on each part as --r* custom
 // properties for 28-seo-report.css.
 export function MonthlyReport() {
   return (
@@ -90,7 +91,7 @@ export function MonthlyReport() {
               ))}
             </ul>
           </article>
-          <div className="qs n-r" style={{ "--d": "1" } as CSSProperties}>
+          <div className="qs n-r" style={{ "--d": "1", "--rf": seconds(PLAN.fold), "--rs": seconds(PLAN.stamp) } as CSSProperties}>
             <div className="qh">
               <span className="ti" aria-hidden="true">
                 <svg className="" aria-hidden="true">
@@ -125,6 +126,13 @@ export function MonthlyReport() {
                 </li>
               ))}
             </ol>
+            {/* the client's addition: the report's promise, stamped on it once it is written */}
+            <span className="s6r-st" aria-hidden="true">
+              <svg aria-hidden="true">
+                <use href="#i-badge-check" />
+              </svg>
+              No Jargon
+            </span>
           </div>
         </div>
       </div>
