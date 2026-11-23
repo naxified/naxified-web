@@ -377,6 +377,15 @@ test.describe("Service pages", () => {
     await context.close();
   });
 
+  const REPORT_QUESTIONS = [
+    "Where Do We Rank?",
+    "Are More People Finding Us?",
+    "Did It Bring Inquiries?",
+    "Do AI Tools Name Us?",
+    "What Did You Do This Month?",
+    "What Comes Next?",
+  ];
+
   test("writes the monthly report as each tool's data arrives, ending with all six answers", async ({ page }) => {
     await page.goto("/services/seo");
     const report = page.locator(".s6-rp");
