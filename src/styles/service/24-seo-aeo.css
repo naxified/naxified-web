@@ -237,3 +237,67 @@
     transform: rotate(-50deg) scale(1.7);
   }
 }
+
+/* ---------- "Found On Google, And In AI Answers": the five places gather, then stay lit (asked by the client) ----------
+   ScrollAssemble writes each card's arrival (--g, 0 to 1): the cards come together from around the grid, tilted and a
+   little small, and each card's checks follow one after another (data-seq, --s). Everything uses
+   translate, rotate, scale and opacity only, every value is at rest at --g = 1, so the grid ends exactly as drawn.
+   Reduced motion, or no JavaScript: the grid stands. */
+.s6-wf {
+  --sc: 1;
+}
+.s6-wf > article {
+  /* arrived sooner than ScrollAssemble's own pace: a card is in place by the time it is well inside the screen */
+  --G: min(1, calc(var(--g, 1) * 1.7));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  translate: calc(var(--dx, 0px) * var(--sc) * (1 - var(--G))) calc(var(--dy, 0px) * var(--sc) * (1 - var(--G)));
+  rotate: calc(var(--rot, 0deg) * (1 - var(--G)));
+  scale: calc(1 - (1 - var(--G)) * 0.14);
+  opacity: calc(0.05 + var(--G) * 0.95);
+}
+.s6-wf > .gs {
+  --dx: -170px;
+  --dy: 70px;
+  --rot: -6deg;
+}
+.s6-wf > .mp {
+  --dx: 170px;
+  --dy: -30px;
+  --rot: 6deg;
+}
+.s6-wf > .bp {
+  --dx: -140px;
+  --dy: 170px;
+  --rot: -5deg;
+}
+.s6-wf > .ls {
+  --dy: 220px;
+  --rot: 3deg;
+}
+.s6-wf > .ai {
+  --dx: 180px;
+  --dy: 170px;
+  --rot: 7deg;
+}
+/* inside: the heading settles, the checks come in one by one */
+.s6-wf h3 {
+  translate: 0 calc((1 - var(--G, 1)) * 18px);
+}
+.s6-wf ul[data-seq] > li {
+  --s: clamp(0, calc((var(--G, 1) - var(--i, 0) / var(--n, 1) * 0.4 - 0.45) / 0.2), 1);
+  opacity: var(--s, 1);
+  translate: calc((1 - var(--s, 1)) * -12px) 0;
+}
+
+@media (max-width: 1023px) {
+  .s6-wf {
+    --sc: 0.55;
+  }
+}
+@media (max-width: 640px) {
+  .s6-wf {
+    --sc: 0.3;
+  }
+}

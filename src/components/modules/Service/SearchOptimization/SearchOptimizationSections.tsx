@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
+import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SEO_FAQ } from "@/content/services/seoFaq";
 import { SITE } from "@/content/site";
@@ -139,7 +140,7 @@ export function SearchOptimizationSections() {
               </div>
             </div>
             <RevealOnView items=".s6-wf article" margin="-12%" />
-            <div className="s6-wf">
+            <ScrollAssemble className="s6-wf">
               <article className="gs n-r" style={{ "--d": "0" } as CSSProperties}>
                 <div className="tp">
                   <span className="lg">
@@ -151,7 +152,7 @@ export function SearchOptimizationSections() {
                 </div>
                 <h3>Google Search</h3>
                 <p>Your pages in the results for what buyers type, with clear titles and descriptions.</p>
-                <ul>
+                <ul data-seq="">
                   <li>
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
@@ -183,7 +184,7 @@ export function SearchOptimizationSections() {
                 </div>
                 <h3>Google Maps</h3>
                 <p>Your business in the map results when someone nearby searches.</p>
-                <ul>
+                <ul data-seq="">
                   <li>
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
@@ -215,7 +216,7 @@ export function SearchOptimizationSections() {
                 </div>
                 <h3>Google Business Profile</h3>
                 <p>Hours, photos, services and posts, complete and up to date.</p>
-                <ul>
+                <ul data-seq="">
                   <li>
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
@@ -250,7 +251,7 @@ export function SearchOptimizationSections() {
                 </div>
                 <h3>Directories</h3>
                 <p>Your name, address and phone, the same on every listing.</p>
-                <ul>
+                <ul data-seq="">
                   <li>
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
@@ -285,7 +286,7 @@ export function SearchOptimizationSections() {
                 </div>
                 <h3>AI Assistants</h3>
                 <p>ChatGPT, Claude, Gemini and Perplexity. When buyers ask them for a recommendation, your business named, with the right facts.</p>
-                <ul>
+                <ul data-seq="">
                   <li>
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
@@ -300,7 +301,7 @@ export function SearchOptimizationSections() {
                   </li>
                 </ul>
               </article>
-            </div>
+            </ScrollAssemble>
           </div>
         </section>
         <section className="n-sec mi sx6" aria-label="SEO, AEO or both">
