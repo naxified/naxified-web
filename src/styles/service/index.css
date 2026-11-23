@@ -3,6 +3,8 @@
 @import "./01-design.css";
 @import "./02-additions.css";
 @import "./03-responsive.css";
+/* AI Automation's own design rules: right after the shared ones, before the animation files that build on them. */
+@import "./21-automation.css";
 @import "./05-desk.css";
 @import "./06-assemble.css";
 @import "./07-book.css";
