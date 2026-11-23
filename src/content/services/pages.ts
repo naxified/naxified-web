@@ -1,10 +1,9 @@
 import { ROUTES } from "@/lib/routes";
 
 // The service pages built so far, from the service artboards on the design canvas: each one's address, its page
-// title and its description for search and sharing. Answer Engine Optimization and AI Automation follow when their
-// artboards are ready.
+// title and its description for search and sharing. Answer Engine Optimization follows when its artboard is ready.
 export type ServicePage = {
-  key: "uiUx" | "brand" | "development" | "seo" | "ecommerce";
+  key: "uiUx" | "brand" | "development" | "seo" | "ecommerce" | "automation";
   slug: string;
   name: string;
   title: string;
@@ -53,6 +52,14 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "E-commerce Website Development",
     description:
       "Online stores that are easy to shop and easy to run: a new store, a redesign or a move to Shopify or WooCommerce, with checkout tested before launch.",
+  },
+  {
+    key: "automation",
+    slug: slugOf(ROUTES.service.automation),
+    name: "AI Automation",
+    title: "AI Customer Journey Automation",
+    description:
+      "Your customer journey automated, from the first inquiry to the repeat booking. An AI assistant trained on your business answers, books and follows up.",
   },
 ];
 
