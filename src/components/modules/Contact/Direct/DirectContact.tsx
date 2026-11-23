@@ -1,10 +1,12 @@
 import Image from "next/image";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { SITE } from "@/content/site";
 import { CopyEmail } from "./CopyEmail";
 
-// 2 Prefer to talk directly: email, phone or WhatsApp, and a free call, on the dark panel.
+// 2 Prefer to talk directly: email, phone or WhatsApp, and a free call, on the dark panel. The words and each
+// way to reach us animate in once in view (RevealOnView; the styles in 04-animation-pass.css).
 export function DirectContact() {
   return (
     <section className="xc-dir" aria-labelledby="xc-dir-h">
@@ -81,6 +83,7 @@ export function DirectContact() {
           </ul>
         </div>
       </div>
+      <RevealOnView items=".pn > div, .pn li" />
     </section>
   );
 }
