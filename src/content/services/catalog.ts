@@ -1,5 +1,4 @@
 import type { StaticImageData } from "next/image";
-import servicesAeo from "@/assets/services/aeo.webp";
 import servicesAutomation from "@/assets/services/automation.webp";
 import servicesBrand from "@/assets/services/brand.webp";
 import servicesDevelopment from "@/assets/services/development.webp";
@@ -8,7 +7,7 @@ import servicesSeo from "@/assets/services/seo.webp";
 import servicesUx from "@/assets/services/ux.webp";
 import { ROUTES } from "@/lib/routes";
 
-// The services overview: seven services in three groups, in the order of the "Services · Overview" artboard.
+// The services overview: six services in three groups (SEO and AEO are one service, client request), in the order of the "Services · Overview" artboard.
 // Each links to its own page (not built yet; the routes are in ROUTES).
 export type Service = {
   code: string;
@@ -85,22 +84,14 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     services: [
       {
         code: "03.1",
-        name: "Search Engine Optimization",
-        line: "Technical fixes, content and authority that move you up on Google.",
-        chips: ["Technical", "Content", "Reporting"],
+        name: "SEO & AEO",
+        line: "Technical fixes, content and authority that move you up on Google and get you named in AI answers.",
+        chips: ["Google", "Google Maps", "AI Answers"],
         href: ROUTES.service.seo,
         image: servicesSeo,
       },
       {
         code: "03.2",
-        name: "Answer Engine Optimization",
-        line: "Be the business that ChatGPT, Gemini and Perplexity recommend.",
-        chips: ["ChatGPT", "Gemini", "Perplexity"],
-        href: ROUTES.service.aeo,
-        image: servicesAeo,
-      },
-      {
-        code: "03.3",
         name: "AI Automation",
         line: "Inquiries answered, leads routed and follow-ups sent without the busywork.",
         chips: ["n8n", "GoHighLevel", "Claude"],

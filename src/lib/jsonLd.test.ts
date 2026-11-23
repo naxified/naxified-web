@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { HOME_FAQ } from "@/content/home/faq";
-import { breadcrumbJsonLd, contactPageJsonLd, faqJsonLd, serviceJsonLd, graph, organizationJsonLd, serializeJsonLd, websiteJsonLd } from "./jsonLd";
+import {
+  breadcrumbJsonLd,
+  contactPageJsonLd,
+  faqJsonLd,
+  serviceJsonLd,
+  graph,
+  organizationJsonLd,
+  serializeJsonLd,
+  webPageJsonLd,
+  websiteJsonLd,
+} from "./jsonLd";
 
 const origin = "https://naxified.com";
 
@@ -73,5 +83,16 @@ describe("serviceJsonLd", () => {
     expect(service["@type"]).toBe("Service");
     expect(service.url).toBe("https://naxified.com/services/website-development");
     expect(service.provider).toEqual({ "@id": "https://naxified.com/#organization" });
+  });
+});
+
+describe("webPageJsonLd", () => {
+  it("marks up a plain page with the date it last changed, on Naxified's website", () => {
+    const page = webPageJsonLd(origin, { path: "/privacy-policy", name: "Privacy Policy", description: "How we handle it.", dateModified: "2026-11-23" });
+    expect(page["@type"]).toBe("WebPage");
+    expect(page.url).toBe("https://naxified.com/privacy-policy");
+    expect(page.dateModified).toBe("2026-11-23");
+    expect(page.isPartOf).toEqual({ "@id": "https://naxified.com/#website" });
+    expect(page.publisher).toEqual({ "@id": "https://naxified.com/#organization" });
   });
 });

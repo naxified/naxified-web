@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Services overview", () => {
-  test("renders the hero, the seven services and the shared sections", async ({ page }) => {
+  test("renders the hero, the six services and the shared sections", async ({ page }) => {
     await page.goto("/services");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Brand, Website And Growth,");
     await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
     const services = page.locator(".p-row");
-    await expect(services).toHaveCount(7);
+    await expect(services).toHaveCount(6);
     await expect(services.first()).toHaveAttribute("href", "/services/website-ui-ux-design");
     await expect(page.locator(".p-fc")).toHaveCount(3);
     // two running rows of 13 tools, each drawn twice for the loop

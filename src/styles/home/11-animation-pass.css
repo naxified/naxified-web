@@ -1,0 +1,315 @@
+/* Animation pass (asked by the client): the Home sections that only had the site-wide reveal get a motion of their
+   own. Only opacity, translate, scale, clip-path and glows move, every part keeps only its starting point (fill
+   backwards), so once a section has played it is exactly as the canvas draws it. Without JavaScript or with reduced
+   motion, nothing here applies. Loaded last. */
+
+/* ---------- Start A Project: the proof and the next steps come in, and a light runs along the steps (asked by the client) ----------
+   Once the panel is in view (RevealOnView marks the section .js, and .nx and .pf .in): the proof's faces slide in one
+   after another and its stars pop up in turn; "What Happens Next" rises, each step wipes in from the left (its rule
+   drawing across) with its number springing up, and the "No commitment" line follows, its shield popping last. Then
+   it keeps running, at a calm pace: a soft light travels down the steps' divider, and on a laptop each number glows
+   as the light passes it (on a tablet or phone the divider is the rule above the steps, and the light runs along
+   it). The light is not there without motion. The panel is the same on About and Reviews, which use this section. */
+.g-cta2 .nx {
+  position: relative;
+}
+.g-cta2 .cta-run {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  width: 7px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+.g-cta2 .cta-run::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 3px;
+  width: 1px;
+  height: 28%;
+  background: linear-gradient(180deg, rgba(95, 217, 158, 0), #8bf0c0 50%, rgba(95, 217, 158, 0));
+  box-shadow: 0 0 6px 1px rgba(95, 217, 158, 0.45);
+  translate: 0 -100%;
+}
+@media (max-width: 1180px) {
+  .g-cta2 .cta-run {
+    top: -4px;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 7px;
+  }
+  .g-cta2 .cta-run::before {
+    top: 3px;
+    left: 0;
+    width: 28%;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(95, 217, 158, 0), #8bf0c0 50%, rgba(95, 217, 158, 0));
+    translate: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .g-cta2.js .nx:not(.in) > :not(.cta-run),
+  .g-cta2.js .pf:not(.in) {
+    opacity: 0;
+  }
+  /* the proof: faces, then stars, then the line */
+  .g-cta2.js .pf.in .av img {
+    animation: cta-left 0.6s var(--ease) backwards;
+  }
+  .g-cta2.js .pf.in .av img:nth-child(1) {
+    animation-delay: 0.15s;
+  }
+  .g-cta2.js .pf.in .av img:nth-child(2) {
+    animation-delay: 0.23s;
+  }
+  .g-cta2.js .pf.in .av img:nth-child(3) {
+    animation-delay: 0.31s;
+  }
+  .g-cta2.js .pf.in .av img:nth-child(4) {
+    animation-delay: 0.39s;
+  }
+  .g-cta2.js .pf.in .st .ico {
+    animation: cta-spring 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  }
+  .g-cta2.js .pf.in .st .ico:nth-child(1) {
+    animation-delay: 0.5s;
+  }
+  .g-cta2.js .pf.in .st .ico:nth-child(2) {
+    animation-delay: 0.57s;
+  }
+  .g-cta2.js .pf.in .st .ico:nth-child(3) {
+    animation-delay: 0.64s;
+  }
+  .g-cta2.js .pf.in .st .ico:nth-child(4) {
+    animation-delay: 0.71s;
+  }
+  .g-cta2.js .pf.in .st .ico:nth-child(5) {
+    animation-delay: 0.78s;
+  }
+  .g-cta2.js .pf.in .tx > span:last-child {
+    animation: cta-up 0.6s var(--ease) 0.6s backwards;
+  }
+  /* the steps */
+  .g-cta2.js .nx.in .k {
+    animation: cta-up 0.6s var(--ease) 0.2s backwards;
+  }
+  .g-cta2.js .nx.in :is(li, .ft) {
+    animation: cta-wipe 0.9s var(--ease) backwards;
+  }
+  .g-cta2.js .nx.in li > div {
+    animation: cta-up 0.7s var(--ease) backwards;
+  }
+  .g-cta2.js .nx.in li > i,
+  .g-cta2.js .nx.in .ft .ico {
+    animation: cta-spring 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  }
+  .g-cta2.js .nx.in li:nth-child(1) {
+    animation-delay: 0.35s;
+  }
+  .g-cta2.js .nx.in li:nth-child(1) > :is(i, div) {
+    animation-delay: 0.5s;
+  }
+  .g-cta2.js .nx.in li:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+  .g-cta2.js .nx.in li:nth-child(2) > :is(i, div) {
+    animation-delay: 0.65s;
+  }
+  .g-cta2.js .nx.in li:nth-child(3) {
+    animation-delay: 0.65s;
+  }
+  .g-cta2.js .nx.in li:nth-child(3) > :is(i, div) {
+    animation-delay: 0.8s;
+  }
+  .g-cta2.js .nx.in .ft {
+    animation-delay: 0.8s;
+  }
+  .g-cta2.js .nx.in .ft .ico {
+    animation-delay: 1.05s;
+  }
+  /* then the light, again and again */
+  .g-cta2.js .nx.in .cta-run {
+    opacity: 1;
+  }
+  .g-cta2.js .nx.in .cta-run::before {
+    animation: cta-run-down 7s linear 1.8s infinite;
+  }
+  /* on a laptop each number (and the shield) glows as the light passes it: the light's middle reaches the
+     first step about 0.7s into its run, the second 1.35s, the third 1.9s and the shield 2.2s; the glow peaks
+     0.42s into its own keyframes */
+  @media (min-width: 1181px) {
+    .g-cta2.js .nx.in li:nth-child(1) > i {
+      animation:
+        cta-spring 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.5s backwards,
+        cta-hit 7s ease 2.08s infinite;
+    }
+    .g-cta2.js .nx.in li:nth-child(2) > i {
+      animation:
+        cta-spring 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.65s backwards,
+        cta-hit 7s ease 2.73s infinite;
+    }
+    .g-cta2.js .nx.in li:nth-child(3) > i {
+      animation:
+        cta-spring 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.8s backwards,
+        cta-hit 7s ease 3.27s infinite;
+    }
+    .g-cta2.js .nx.in .ft .ico {
+      animation:
+        cta-spring 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 1.05s backwards,
+        cta-hit 7s ease 3.57s infinite;
+    }
+  }
+  @media (max-width: 1180px) {
+    .g-cta2.js .nx.in .cta-run::before {
+      animation-name: cta-run-across;
+    }
+  }
+}
+@keyframes cta-up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes cta-left {
+  from {
+    opacity: 0;
+    translate: -14px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes cta-spring {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes cta-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* the light's own height is 28% of the divider, so 360% of it carries it past the end */
+@keyframes cta-run-down {
+  0% {
+    translate: 0 -100%;
+  }
+  40%,
+  100% {
+    translate: 0 360%;
+  }
+}
+@keyframes cta-run-across {
+  0% {
+    translate: -100% 0;
+  }
+  40%,
+  100% {
+    translate: 360% 0;
+  }
+}
+@keyframes cta-hit {
+  0%,
+  12%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(95, 217, 158, 0));
+  }
+  6% {
+    filter: drop-shadow(0 0 7px rgba(95, 217, 158, 0.9));
+  }
+}
+
+/* ---------- FAQ: the questions rise in and number themselves, and Habib's card comes alive (asked by the client) ----------
+   The section only had the site-wide reveal, and the question cards did not even get that: their own transition
+   (background and shadow, for opening) replaces the reveal's, so each card jumped into place. Now, once ScrollReveal
+   lets a card in (.rv.in, its turn in --rv-d), it rises like the rest of the site and its number tile springs up a
+   beat later, one card after another. On the "Prefer To Talk?" card, Habib's photo springs up, then his verified
+   tick and the WhatsApp badge, and the email row rises last; the badge keeps a soft ping, like a contact that is
+   online. Home only (`.hm`): the FAQ is shared with other pages. Opening a question changes none of this, so
+   nothing replays on a click. Without JavaScript or with reduced motion the cards simply stand, without the ping. */
+@media (prefers-reduced-motion: no-preference) {
+  .hm .g-faq .g-q.rv.in {
+    animation: faq-rise 0.8s var(--ease) var(--rv-d, 0ms) backwards;
+  }
+  .hm .g-faq .g-q.rv.in .qn {
+    animation: faq-spring 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--rv-d, 0ms) + 0.35s) backwards;
+  }
+  .hm .g-faq .ct.rv.in .ph {
+    animation: faq-spring 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--rv-d, 0ms) + 0.3s) backwards;
+  }
+  .hm .g-faq .ct.rv.in .vfb {
+    animation: faq-spring 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--rv-d, 0ms) + 0.55s) backwards;
+  }
+  .hm .g-faq .ct.rv.in .ph .wa {
+    animation: faq-spring 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--rv-d, 0ms) + 0.7s) backwards;
+  }
+  .hm .g-faq .ct.rv.in .rows li {
+    animation: faq-up 0.6s var(--ease) calc(var(--rv-d, 0ms) + 0.75s) backwards;
+  }
+  .hm .g-faq .ct .ph .wa::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: faq-ping 2.8s ease-out 1.6s infinite;
+  }
+}
+@keyframes faq-rise {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes faq-up {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes faq-spring {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes faq-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgba(95, 217, 158, 0);
+  }
+}

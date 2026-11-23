@@ -1,0 +1,1648 @@
+/* SEO & AEO, "SEO, AEO Or Both, Take What You Need.": the plan picker (asked by the client, in place of the
+   artboard's three cards; Plans/ in the SearchOptimization module). SEO + AEO = SEO & AEO as three tabs, the chosen
+   plan below them beside a live example of where its buyers look: a search with a map pack for SEO, an AI answer
+   for AEO, both with what one plan covers for SEO & AEO. The cards keep the section's own type, greens, radii and
+   dark accent card. */
+
+/* ---------- the tabs: SEO + AEO = SEO & AEO ---------- */
+.sp-tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px minmax(0, 1fr);
+  gap: 0 8px;
+  align-items: center;
+}
+.sp-tabs .op {
+  justify-self: center;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  font: 500 22px/1 var(--sans);
+  color: var(--fo);
+}
+.sp-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px 22px 22px;
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  color: var(--fo);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease,
+    translate 0.35s var(--ease);
+}
+.sp-tab:first-of-type {
+  border-radius: var(--lf) 24px 24px 24px;
+}
+.sp-tab:hover:not(.on) {
+  translate: 0 -2px;
+  box-shadow:
+    0 0 0 1px rgba(11, 61, 46, 0.2),
+    0 18px 30px -22px rgba(11, 61, 46, 0.55);
+}
+.sp-tab:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 3px;
+}
+.sp-tab.on {
+  background: var(--night);
+  color: #fff;
+  box-shadow: 0 24px 40px -26px rgba(6, 18, 14, 0.8);
+}
+/* the notch that points down to the chosen plan */
+.sp-tab::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--night);
+  translate: -50% 0;
+  rotate: 45deg;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.sp-tab.on::after {
+  opacity: 1;
+}
+.sp-tab .lg {
+  display: flex;
+  flex: none;
+}
+.sp-tab .lo {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--mist);
+  transition: background 0.35s ease;
+}
+.sp-tab .lo + .lo {
+  margin-left: -9px;
+  box-shadow: 0 0 0 3px #fff;
+}
+.sp-tab.on .lo {
+  background: #fff;
+}
+.sp-tab.on .lo + .lo {
+  box-shadow: 0 0 0 3px var(--night);
+}
+.sp-tab .lo img {
+  width: 23px;
+  height: 23px;
+}
+.sp-tab .nm {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.sp-tab .nm b {
+  font: 600 21px/1.1 var(--sans);
+  letter-spacing: -0.02em;
+}
+.sp-tab .nm small {
+  font: 400 14px/1.3 var(--sans);
+  color: #6b7d76;
+  transition: color 0.35s ease;
+}
+.sp-tab.on .nm small {
+  color: rgba(255, 255, 255, 0.62);
+}
+/* the line that fills while the plan plays (its track, then the fill) */
+.sp-tab::before,
+.sp-bar {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 10px;
+  height: 3px;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+}
+.sp-tab::before {
+  content: "";
+  background: rgba(255, 255, 255, 0.14);
+}
+.sp-bar {
+  background: linear-gradient(90deg, var(--emerald), var(--glow));
+  transform-origin: 0 50%;
+}
+
+/* ---------- the panels: one shows, the others wait in the same place ---------- */
+.sp-pns {
+  display: grid;
+  margin-top: 16px;
+}
+.sp-pn {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.sp-pn:not(.on) {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.sp-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 14px;
+  height: 100%;
+  padding: 14px;
+  border-radius: 30px 30px var(--lf) 30px;
+  background: #fff;
+}
+
+/* the example's stage */
+.sp-stage {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 520px;
+  padding: 62px 44px 40px;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    radial-gradient(460px 320px at 50% 46%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(rgba(11, 61, 46, 0.07) 1px, transparent 1.3px) 0 0 / 22px 22px,
+    var(--mg);
+  font-family: var(--sans);
+  color: var(--fo);
+}
+.sp-ex {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px 7px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.08);
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gr);
+}
+.sp-ex::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--glow);
+  box-shadow: 0 0 0 3px rgba(95, 217, 158, 0.25);
+}
+
+/* the words beside it */
+.sp-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px 18px 4px 12px;
+}
+.sp-info .sp-k {
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gr);
+}
+.sp-info h3 {
+  margin-top: 14px;
+  font: 600 32px/1.08 var(--sans);
+  letter-spacing: -0.025em;
+  color: var(--fo);
+}
+.sp-info .lb,
+.sp-info .st small {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.sp-info .lb {
+  margin-top: 30px;
+}
+.sp-info .ft {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+.sp-info .ft li {
+  display: flex;
+  gap: 10px;
+  font: 400 15.5px/1.45 var(--sans);
+  color: var(--fo);
+}
+.sp-info .ft svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  color: var(--gr);
+}
+.sp-info .st {
+  margin-top: auto;
+  padding-top: 28px;
+}
+.sp-info .st small {
+  padding-top: 20px;
+  border-top: 1px dashed rgba(11, 61, 46, 0.2);
+}
+.sp-info .st p {
+  margin-top: 10px;
+  font: 500 15.5px/1.5 var(--sans);
+  color: var(--fo);
+}
+.sp-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 16px 16px 16px 20px;
+  border-radius: 18px;
+  background: var(--forest);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+.sp-go:hover {
+  background: #0f4a37;
+}
+.sp-go:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 3px;
+}
+.sp-go > span:first-child {
+  display: grid;
+  gap: 4px;
+}
+.sp-go small {
+  font: 400 12.5px/1.2 var(--sans);
+  color: rgba(255, 255, 255, 0.68);
+}
+.sp-go b {
+  font: 600 17px/1.2 var(--sans);
+  color: #fff;
+}
+.sp-go .n-go {
+  background: var(--glow);
+  color: var(--forest);
+  box-shadow: none;
+}
+
+/* ---------- the search example (SEO) ---------- */
+.sm {
+  --rh: 58px;
+  width: min(100%, 640px);
+  padding: 16px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(11, 61, 46, 0.08),
+    0 34px 60px -34px rgba(11, 61, 46, 0.6);
+}
+/* while the query types, the results wait as a loading outline (shown only then, in the play) */
+.sm {
+  position: relative;
+}
+.sm::after {
+  content: "";
+  position: absolute;
+  inset: 82px 16px 16px;
+  z-index: 2;
+  border-radius: 14px;
+  background:
+    linear-gradient(#edf4f0, #edf4f0) 0 0 / 46% 200px no-repeat,
+    linear-gradient(#f2f7f4, #f2f7f4) 100% 26px / 50% 58px no-repeat,
+    linear-gradient(#f2f7f4, #f2f7f4) 100% 90px / 50% 58px no-repeat,
+    linear-gradient(#f2f7f4, #f2f7f4) 100% 154px / 50% 58px no-repeat,
+    linear-gradient(#edf4f0, #edf4f0) 40px 246px / 52% 14px no-repeat,
+    linear-gradient(#f2f7f4, #f2f7f4) 40px 272px / 82% 10px no-repeat,
+    linear-gradient(#f2f7f4, #f2f7f4) 40px 292px / 64% 10px no-repeat,
+    #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.sm-c::after {
+  inset: 66px 12px 12px;
+  background:
+    linear-gradient(#edf4f0, #edf4f0) 0 0 / 100% 104px no-repeat,
+    linear-gradient(#f2f7f4, #f2f7f4) 0 136px / 100% 46px no-repeat,
+    linear-gradient(#f2f7f4, #f2f7f4) 0 188px / 100% 46px no-repeat,
+    linear-gradient(#f2f7f4, #f2f7f4) 0 240px / 100% 46px no-repeat,
+    #fff;
+}
+.sm-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 50px;
+  padding: 0 18px 0 9px;
+  border-radius: 99px;
+  box-shadow:
+    0 0 0 1px rgba(11, 61, 46, 0.12),
+    0 6px 16px -10px rgba(11, 61, 46, 0.35);
+}
+.sm-g {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mist);
+}
+.sm-g img {
+  width: 19px;
+  height: 19px;
+}
+.sm-q {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 500 16px/1 var(--sans);
+}
+.sm-bar > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--gr);
+}
+/* typed text: a cover the colour of the field slides off it letter by letter, its edge the caret */
+.sp .ty {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+.sp .ty i {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 0;
+  width: calc(100% + 4px);
+  border-left: 2px solid var(--emerald);
+  background: #fff;
+  transform: translateX(100%);
+  opacity: 0;
+}
+.sm-pack {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.sm-map {
+  position: relative;
+  min-height: 200px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #e4f2ea;
+}
+.sm-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.sm-map .rv {
+  stroke: #cbe8ee;
+  stroke-width: 16;
+}
+.sm-map .pk {
+  fill: #cdeedb;
+  stroke: none;
+}
+.sm-map .pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 16px;
+  height: 16px;
+  border-radius: 50% 50% 50% 0;
+  background: #9db4ab;
+  box-shadow: 0 0 0 2px #fff;
+  translate: -50% -100%;
+  rotate: -45deg;
+}
+.sm-map .pin.me {
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  box-shadow:
+    0 0 0 2.5px var(--emerald),
+    0 10px 18px -6px rgba(11, 61, 46, 0.55);
+}
+.sm-map .pin.me img {
+  width: 19px;
+  height: 19px;
+  rotate: 45deg;
+}
+.sm-map .pin.me::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px var(--glow);
+  opacity: 0;
+}
+.sm-you {
+  position: absolute;
+  left: 38%;
+  top: 76%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 9px rgba(31, 122, 90, 0.16);
+}
+.sm-places > small,
+.sp-covers > small,
+.am-chk small {
+  display: block;
+  font: 600 10px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.sm-rank {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.sm-ix,
+.sm-list {
+  display: grid;
+  grid-auto-rows: var(--rh);
+  gap: 6px;
+}
+.sm-ix i {
+  display: grid;
+  place-items: center;
+  font: 600 13px/1 var(--sans);
+  color: #7c8c86;
+}
+.sm-ix i:first-child {
+  color: var(--gr);
+}
+.sm-list {
+  list-style: none;
+}
+.sm-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 10px 0 13px;
+  border-radius: 12px;
+  background: var(--mist);
+}
+.sm-list .me {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  box-shadow:
+    0 0 0 1.5px var(--emerald),
+    0 12px 22px -14px rgba(11, 61, 46, 0.7);
+}
+.sm-list .tx {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.sm-list .me b {
+  overflow: hidden;
+  font: 600 14.5px/1.1 var(--sans);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sm-list .rt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 500 12px/1 var(--sans);
+  color: #6b7d76;
+}
+.sm-list .st {
+  display: flex;
+  gap: 1px;
+}
+.sm-list .st svg {
+  width: 10px;
+  height: 10px;
+  color: #f2a81d;
+}
+.sm-list .hr {
+  overflow: hidden;
+  font: 400 11.5px/1.1 var(--sans);
+  color: #6b7d76;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sm-list .up {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  margin-left: auto;
+  padding: 5px 8px 5px 6px;
+  border-radius: 99px;
+  background: var(--forest);
+  font: 600 11px/1 var(--sans);
+  color: #fff;
+}
+.sm-list .up svg {
+  width: 11px;
+  height: 11px;
+  rotate: -45deg;
+  color: var(--glow);
+}
+.sm-list .ot .tx {
+  gap: 7px;
+}
+.sm-list .ot i {
+  display: block;
+  width: 120px;
+  max-width: 100%;
+  height: 7px;
+  border-radius: 4px;
+  background: #d9e6e0;
+}
+.sm-list .ot i:nth-child(2) {
+  width: 78px;
+}
+.sm-list .ot i:nth-child(3) {
+  width: 96px;
+  background: #e3ece8;
+}
+.sm-org {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 16px 6px 2px;
+  border-top: 1px solid rgba(11, 61, 46, 0.08);
+}
+.sp .fv {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--forest);
+  font: 600 13px/1 var(--sans);
+  color: var(--glow);
+}
+.sm-org .tx {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.sm-org small {
+  font: 400 12.5px/1.2 var(--sans);
+  color: var(--fo);
+}
+.sm-org small span {
+  color: #7c8c86;
+}
+.sm-org b {
+  font: 600 17px/1.25 var(--sans);
+  color: var(--gr);
+}
+.sm-org .tx > span {
+  font: 400 13.5px/1.45 var(--sans);
+  color: var(--tx);
+}
+
+/* ---------- the AI answer example (AEO) ---------- */
+.am {
+  width: min(100%, 640px);
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(11, 61, 46, 0.08),
+    0 34px 60px -34px rgba(11, 61, 46, 0.6);
+}
+.am-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(11, 61, 46, 0.08);
+}
+.am-ai {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--forest);
+}
+.am-ai svg {
+  width: 17px;
+  height: 17px;
+  fill: var(--glow);
+}
+.am-top b {
+  font: 600 15px/1 var(--sans);
+}
+.am-chk {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+}
+.am-chk small {
+  margin-right: 4px;
+}
+.am-chk .lo {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--mist);
+}
+.am-chk .lo img {
+  width: 17px;
+  height: 17px;
+}
+.am-chk .lo svg {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 16px;
+  height: 16px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 2px #fff;
+  color: #fff;
+}
+.am-body {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding: 22px 20px 20px;
+}
+/* the empty chat, before the question is sent (shown only then, in the play) */
+.am-hi {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  font: 500 17px/1 var(--sans);
+  color: #7c8c86;
+  opacity: 0;
+}
+.am-hi svg {
+  width: 30px;
+  height: 30px;
+  fill: var(--glow);
+}
+.am-q {
+  justify-self: end;
+  max-width: 84%;
+  padding: 13px 17px;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--forest);
+  font: 500 15.5px/1.4 var(--sans);
+  color: #fff;
+}
+.am-a {
+  position: relative;
+  padding-left: 42px;
+}
+.am-a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--mist)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231f7a5a' d='M12 2.5c.5 4.8 2.2 6.9 7.5 9.5-5.3 2.6-7 4.7-7.5 9.5-.5-4.8-2.2-6.9-7.5-9.5 5.3-2.6 7-4.7 7.5-9.5Z'/%3E%3C/svg%3E")
+    center / 15px no-repeat;
+}
+.am-dots {
+  position: absolute;
+  left: 42px;
+  top: 10px;
+  display: flex;
+  gap: 5px;
+  opacity: 0;
+}
+.am-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9db4ab;
+}
+.am-txt {
+  font: 400 16px/1.6 var(--sans);
+  color: var(--fo);
+}
+.am-txt span {
+  display: inline-block;
+}
+.am-txt .nm {
+  padding: 0 2px;
+  border-radius: 5px;
+  background: linear-gradient(rgba(95, 217, 158, 0.32), rgba(95, 217, 158, 0.32)) no-repeat 0 0 / 100% 100%;
+  font-weight: 600;
+}
+.am-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 99px;
+  background: var(--mist);
+  font: 500 12.5px/1 var(--sans);
+  color: var(--fo);
+}
+.am-src .fv {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+}
+.am-facts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.am-facts li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 8px 9px;
+  border-radius: 99px;
+  background: rgba(95, 217, 158, 0.18);
+  font: 500 12.5px/1 var(--sans);
+  color: var(--fo);
+}
+.am-facts svg {
+  width: 13px;
+  height: 13px;
+  color: var(--emerald);
+}
+.am-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 16px 16px;
+  padding: 6px 6px 6px 18px;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.12);
+  font: 400 14px/1 var(--sans);
+  color: #8a9a94;
+}
+/* the question, typed into the box before it is sent; at rest the box shows its placeholder */
+.am-in .ty {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  translate: 0 -50%;
+  max-width: calc(100% - 70px);
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--fo);
+  opacity: 0;
+}
+.am-in .sd {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mist);
+  color: var(--gr);
+}
+.am-in svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- both: the two side by side, and what one plan covers ---------- */
+.sp-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+}
+.sp-two .sm,
+.sp-two .am {
+  --rh: 46px;
+  width: 100%;
+}
+.sm-c {
+  padding: 12px;
+}
+.sm-c .sm-bar {
+  height: 42px;
+  gap: 9px;
+  padding-right: 14px;
+}
+.sm-c .sm-g {
+  width: 28px;
+  height: 28px;
+}
+.sm-c .sm-g img {
+  width: 16px;
+  height: 16px;
+}
+.sm-c .sm-q {
+  font-size: 14px;
+}
+.sm-c .sm-pack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.sm-c .sm-map {
+  min-height: 104px;
+}
+.sm-c .pin.me {
+  width: 30px;
+  height: 30px;
+}
+.sm-c .pin.me img {
+  width: 15px;
+  height: 15px;
+}
+.sm-c .sm-list .hr {
+  display: none;
+}
+.am-c {
+  margin-top: 34px;
+}
+.am-c .am-top {
+  padding: 12px 14px;
+}
+.am-c .am-ai {
+  width: 28px;
+  height: 28px;
+}
+.am-c .am-chk {
+  gap: 5px;
+}
+.am-c .am-chk .lo {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+.am-c .am-chk .lo img {
+  width: 14px;
+  height: 14px;
+}
+.am-c .am-chk .lo svg {
+  display: none;
+}
+.am-c .am-body {
+  gap: 14px;
+  padding: 18px 14px;
+}
+.am-c .am-q {
+  font-size: 14px;
+}
+.am-c .am-a {
+  padding-left: 0;
+}
+.am-c .am-a::before {
+  display: none;
+}
+.am-c .am-dots {
+  left: 0;
+}
+.am-c .am-txt {
+  font-size: 14.5px;
+}
+.sp-covers {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 9px 9px 9px 20px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 0 0 1px rgba(11, 61, 46, 0.08),
+    0 20px 40px -28px rgba(11, 61, 46, 0.55);
+}
+.sp-covers ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sp-covers li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px 9px 10px;
+  border-radius: 99px;
+  background: var(--night);
+  font: 500 13.5px/1 var(--sans);
+  color: #fff;
+}
+.sp-covers .lg {
+  display: flex;
+}
+.sp-covers .lg img {
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #fff;
+}
+.sp-covers .lg img + img {
+  margin-left: -5px;
+}
+.sp-covers li > svg {
+  width: 14px;
+  height: 14px;
+  color: var(--glow);
+}
+
+/* ---------- smaller screens (ours: the artboard is desktop only) ---------- */
+@media (max-width: 1360px) {
+  .sp-card {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+  .sp-stage {
+    padding: 58px 28px 34px;
+  }
+}
+/* the words go under the example */
+@media (max-width: 1180px) {
+  /* the example takes the room the tallest plan leaves, so the words stay together */
+  .sp-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .sp-stage {
+    min-height: 480px;
+  }
+  .sp-info {
+    padding: 22px 18px 6px;
+  }
+  .sp-info .st {
+    margin-top: 0;
+  }
+}
+/* the tabs stack their logos over their names */
+@media (max-width: 1023px) {
+  .sp .sp-tab {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 18px 24px;
+  }
+  .sp-tab::before,
+  .sp-bar {
+    left: 18px;
+    right: 18px;
+  }
+  .sp-tab .lo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .sp-tab .lo img {
+    width: 20px;
+    height: 20px;
+  }
+  .sp-tab .nm b {
+    font-size: 19px;
+  }
+  .sp-tab .nm small {
+    font-size: 13px;
+  }
+}
+/* phone: three compact tabs, the examples in one column */
+@media (max-width: 760px) {
+  .sp-tabs {
+    grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr);
+    gap: 0 4px;
+  }
+  .sp-tabs .op {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+  }
+  .sp .sp-tab {
+    align-items: center;
+    gap: 9px;
+    padding: 14px 6px 18px;
+    border-radius: 18px;
+    text-align: center;
+  }
+  .sp .sp-tab:first-of-type {
+    border-radius: 30px 18px 18px 18px;
+  }
+  .sp-tab::before,
+  .sp-bar {
+    left: 14px;
+    right: 14px;
+    bottom: 8px;
+  }
+  .sp-tab .lo {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .sp-tab .lo:nth-child(n + 3) {
+    display: none;
+  }
+  .sp-tab .lo img {
+    width: 17px;
+    height: 17px;
+  }
+  .sp-tab .nm b {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .sp-tab .nm small {
+    display: none;
+  }
+  .sp-pns {
+    margin-top: 12px;
+  }
+  .sp-card {
+    gap: 8px;
+    padding: 8px;
+    border-radius: 24px 24px 40px 24px;
+  }
+  .sp-stage {
+    min-height: 0;
+    padding: 52px 12px 16px;
+    border-radius: 18px;
+  }
+  .sp-ex {
+    top: 14px;
+    left: 14px;
+  }
+  .sp-info {
+    padding: 18px 12px 4px;
+  }
+  .sp-info h3 {
+    font-size: 27px;
+  }
+  .sp-info .lb {
+    margin-top: 24px;
+  }
+  .sp-info .ft li,
+  .sp-info .st p {
+    font-size: 15px;
+  }
+  .sp-go {
+    padding: 14px 14px 14px 18px;
+  }
+  .sp-go b {
+    font-size: 15.5px;
+  }
+
+  .sm {
+    --rh: 50px;
+    padding: 10px;
+  }
+  .sm-bar {
+    height: 44px;
+    gap: 9px;
+    padding-right: 14px;
+  }
+  .sm-g {
+    width: 28px;
+    height: 28px;
+  }
+  .sm-g img {
+    width: 16px;
+    height: 16px;
+  }
+  .sm-q {
+    font-size: 14.5px;
+  }
+  .sm-pack {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .sm-map,
+  .sm-c .sm-map {
+    min-height: 120px;
+  }
+  .sm::after,
+  .sm-c::after {
+    inset: 64px 10px 10px;
+    background:
+      linear-gradient(#edf4f0, #edf4f0) 0 0 / 100% 120px no-repeat,
+      linear-gradient(#f2f7f4, #f2f7f4) 0 152px / 100% 50px no-repeat,
+      linear-gradient(#f2f7f4, #f2f7f4) 0 208px / 100% 50px no-repeat,
+      linear-gradient(#f2f7f4, #f2f7f4) 0 264px / 100% 50px no-repeat,
+      #fff;
+  }
+  .sm-list .me b {
+    font-size: 14px;
+  }
+  .sm-org {
+    padding: 14px 2px 2px;
+  }
+  .sm-org b {
+    font-size: 15px;
+  }
+  .sm-org .tx > span {
+    font-size: 12.5px;
+  }
+
+  .am-top {
+    padding: 12px;
+  }
+  .am-chk small {
+    display: none;
+  }
+  .am-chk {
+    gap: 5px;
+  }
+  .am-chk .lo {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+  }
+  .am-chk .lo img {
+    width: 15px;
+    height: 15px;
+  }
+  .am-body {
+    gap: 14px;
+    padding: 16px 12px;
+  }
+  .am-q {
+    max-width: 92%;
+    font-size: 14px;
+  }
+  .am-a {
+    padding-left: 0;
+  }
+  .am-a::before {
+    display: none;
+  }
+  .am-dots {
+    left: 0;
+  }
+  .am-txt {
+    font-size: 14.5px;
+  }
+  .am-facts li {
+    font-size: 11.5px;
+  }
+  .am-in {
+    margin: 0 12px 12px;
+    font-size: 13px;
+  }
+  .am-in .ty {
+    max-width: calc(100% - 64px);
+  }
+
+  .sp-two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .am-c {
+    margin-top: 0;
+  }
+  .sp-covers {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 20px;
+  }
+  .sp-covers li {
+    font-size: 12.5px;
+  }
+}
+
+/* ---------- the play ----------
+   PlanPicker marks the picker "live" (JavaScript, motion allowed) and "run" while it is on screen. The chosen plan's
+   example then plays: SEO, the query types itself, the map pack comes in with the example business third, it
+   climbs to first and its result rises under the map; AEO, the question types itself, the assistant thinks, the
+   answer streams in word by word, its name marked, then the right details and the four AI tools tick; SEO & AEO,
+   the two slide in from either side and play in short, then what one plan covers ticks on. Meanwhile the line
+   under the tab fills, and the next plan follows. Every animation keeps only its starting point, so each example
+   ends exactly as drawn above, which is what reduced motion, and no JavaScript, show. */
+@media (prefers-reduced-motion: no-preference) {
+  .sp-pn {
+    transition:
+      opacity 0.45s ease,
+      translate 0.6s var(--ease),
+      visibility 0s linear 0.45s;
+  }
+  .sp-pn.on {
+    transition-delay: 0s;
+  }
+  .sp-pn:not(.on) {
+    translate: 0 12px;
+  }
+
+  /* the line under the playing tab: one plan's turn (PlanPicker moves on when it is full) */
+  .sp.live:not([data-picked]) .sp-tab.on::before,
+  .sp.live:not([data-picked]) .sp-tab.on .sp-bar {
+    opacity: 1;
+  }
+  .sp.live:not([data-picked]) .sp-tab.on .sp-bar {
+    animation: sp-fill var(--turn, 8s) linear both;
+  }
+  .sp-tab[aria-controls="sp-pn-aeo"] {
+    --turn: 9.5s;
+  }
+  /* it waits while off screen, while the pointer is on the tabs and while focus is inside */
+  .sp:not(.run) .sp-bar,
+  .sp-tabs:hover .sp-bar,
+  .sp:focus-within .sp-bar,
+  .sp.live:not(.run) .sp-pn.on *,
+  .sp.live:not(.run) .sp-pn.on ::before,
+  .sp.live:not(.run) .sp-pn.on ::after {
+    animation-play-state: paused !important;
+  }
+
+  .sp.live .sp-pn.on .sp-ex {
+    animation: sp-fade 0.5s ease 0.15s backwards;
+  }
+  .sp.live .sp-pn.on .sp-info > * {
+    animation: sp-fade 0.6s var(--ease) calc(0.05s + var(--k, 0) * 0.06s) backwards;
+  }
+
+  /* SEO */
+  .sp.live .sp-pn.on .sm {
+    animation: sp-rise 0.7s var(--ease) backwards;
+  }
+  .sp.live .sp-pn.on .sm-bar .ty i {
+    animation: sp-type 1.1s steps(26, end) 0.55s backwards;
+  }
+  .sp.live .sp-pn.on .sm::after {
+    animation: sp-load 2s ease 0s;
+  }
+  .sp.live .sp-pn.on .sm-pack {
+    animation: sp-fade 0.6s ease 1.75s backwards;
+  }
+  .sp.live .sp-pn.on .sm-map .pin {
+    animation: sp-drop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) calc(1.95s + var(--i, 0) * 0.1s) backwards;
+  }
+  .sp.live .sp-pn.on .sm-map .pin.me {
+    animation:
+      sp-drop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) 1.95s backwards,
+      sp-bump 0.5s ease 3.5s;
+  }
+  .sp.live .sp-pn.on .sm-map .pin.me::after {
+    animation: sp-ring 1.1s ease-out 3.5s 2;
+  }
+  .sp.live .sp-pn.on .sm-list .me {
+    animation: sp-climb 0.9s var(--ease) 2.85s backwards;
+  }
+  .sp.live .sp-pn.on .sm-list .ot {
+    animation: sp-sink 0.9s var(--ease) 2.85s backwards;
+  }
+  .sp.live .sp-pn.on .sm-list .up {
+    animation: sp-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 3.7s backwards;
+  }
+  .sp.live .sp-pn.on .sm-org {
+    animation: sp-rise 0.7s var(--ease) 3.95s backwards;
+  }
+
+  /* AEO */
+  .sp.live .sp-pn.on .am {
+    animation: sp-rise 0.7s var(--ease) backwards;
+  }
+  .sp.live .sp-pn.on .am-chk .lo {
+    animation: sp-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.3s + var(--i, 0) * 0.08s) backwards;
+  }
+  .sp.live .sp-pn.on .am-chk small {
+    animation: sp-fade 0.5s ease 5.45s backwards;
+  }
+  .sp.live .sp-pn.on .am-chk .lo svg {
+    animation: sp-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(5.6s + var(--i, 0) * 0.15s) backwards;
+  }
+  .sp.live .sp-pn.on .am-in {
+    animation: sp-fade 0.5s ease 0.35s backwards;
+  }
+  /* the question types itself into the box (its placeholder away meanwhile), then it is sent */
+  .sp.live .sp-pn.on .am-in .ty {
+    animation: sp-show 1.5s linear 0.65s;
+  }
+  .sp.live .sp-pn.on .am-in .ty i {
+    animation: sp-type 1.3s steps(40, end) 0.7s backwards;
+  }
+  .sp.live .sp-pn.on .am-in .ph {
+    animation: sp-hide 1.5s linear 0.65s;
+  }
+  .sp.live .sp-pn.on .am-in .sd {
+    animation: sp-bump 0.4s ease 2.05s;
+  }
+  .sp.live .sp-pn.on .am-hi {
+    animation: sp-load 2.3s ease;
+  }
+  .sp.live .sp-pn.on .am-q {
+    animation: sp-rise 0.55s var(--ease) 2.15s backwards;
+  }
+  .sp.live .sp-pn.on .am-a::before {
+    animation: sp-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 2.6s backwards;
+  }
+  .sp.live .sp-pn.on .am-dots {
+    animation: sp-show 0.95s linear 2.7s;
+  }
+  .sp.live .sp-pn.on .am-dots i {
+    animation: sp-bob 0.45s ease-in-out calc(2.7s + var(--i, 0) * 0.12s) 2;
+  }
+  .sp.live .sp-pn.on .am-txt > span {
+    animation: sp-word 0.5s ease calc(3.65s + var(--w) * 0.045s) backwards;
+  }
+  .sp.live .sp-pn.on .am-txt .nm {
+    animation: sp-mark 0.6s var(--ease) 4.1s backwards;
+  }
+  .sp.live .sp-pn.on .am-src {
+    animation: sp-rise 0.5s var(--ease) 4.85s backwards;
+  }
+  .sp.live .sp-pn.on .am-facts li {
+    animation: sp-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(5.05s + var(--i, 0) * 0.12s) backwards;
+  }
+  .sp.live .sp-pn.on .am-facts svg {
+    animation: sp-tick 0.35s ease-out calc(5.2s + var(--i, 0) * 0.12s) backwards;
+  }
+
+  /* SEO & AEO: the two, in short, then what one plan covers */
+  .sp.live .sp-pn.on .sp-two .sm {
+    animation: sp-from-l 0.8s var(--ease) backwards;
+  }
+  .sp.live .sp-pn.on .sp-two .am {
+    animation: sp-from-r 0.8s var(--ease) 0.15s backwards;
+  }
+  .sp.live .sp-pn.on .sp-two .sm-bar .ty i {
+    animation-duration: 0.9s;
+    animation-delay: 0.55s;
+  }
+  .sp.live .sp-pn.on .sp-two .sm::after {
+    animation-duration: 1.6s;
+  }
+  .sp.live .sp-pn.on .sp-two .sm-pack {
+    animation-delay: 1.35s;
+  }
+  .sp.live .sp-pn.on .sp-two .sm-map .pin {
+    animation-delay: calc(1.5s + var(--i, 0) * 0.1s);
+  }
+  .sp.live .sp-pn.on .sp-two .sm-map .pin.me {
+    animation-delay: 1.5s, 2.75s;
+  }
+  .sp.live .sp-pn.on .sp-two .sm-map .pin.me::after {
+    animation-delay: 2.75s;
+  }
+  .sp.live .sp-pn.on .sp-two .sm-list :is(.me, .ot) {
+    animation-delay: 2.1s;
+  }
+  .sp.live .sp-pn.on .sp-two .sm-list .up {
+    animation-delay: 2.95s;
+  }
+  .sp.live .sp-pn.on .sp-two .am-chk .lo {
+    animation-delay: calc(0.45s + var(--i, 0) * 0.08s);
+  }
+  .sp.live .sp-pn.on .sp-two .am-q {
+    animation-delay: 0.85s;
+  }
+  .sp.live .sp-pn.on .sp-two .am-dots {
+    animation-duration: 0.8s;
+    animation-delay: 1.5s;
+  }
+  .sp.live .sp-pn.on .sp-two .am-dots i {
+    animation-delay: calc(1.5s + var(--i, 0) * 0.12s);
+  }
+  .sp.live .sp-pn.on .sp-two .am-txt > span {
+    animation-delay: calc(2.35s + var(--w) * 0.035s);
+  }
+  .sp.live .sp-pn.on .sp-two .am-txt .nm {
+    animation-delay: 2.75s;
+  }
+  .sp.live .sp-pn.on .sp-covers {
+    animation: sp-rise 0.6s var(--ease) 3.85s backwards;
+  }
+  .sp.live .sp-pn.on .sp-covers li {
+    animation: sp-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(4.1s + var(--i, 0) * 0.18s) backwards;
+  }
+  .sp.live .sp-pn.on .sp-covers li > svg {
+    animation: sp-tick 0.35s ease-out calc(4.3s + var(--i, 0) * 0.18s) backwards;
+  }
+}
+.sp-info > :nth-child(2) {
+  --k: 1;
+}
+.sp-info > :nth-child(3),
+.sp-info > :nth-child(4) {
+  --k: 2;
+}
+.sp-info > :nth-child(5) {
+  --k: 3;
+}
+.sp-info > :nth-child(6) {
+  --k: 4;
+}
+.sp-info > :nth-child(7) {
+  --k: 5;
+}
+.am-dots i:nth-child(2) {
+  --i: 1;
+}
+.am-dots i:nth-child(3) {
+  --i: 2;
+}
+@keyframes sp-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes sp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes sp-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes sp-type {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
+@keyframes sp-drop {
+  from {
+    opacity: 0;
+    translate: -50% -200%;
+  }
+}
+@keyframes sp-bump {
+  50% {
+    scale: 1.22;
+  }
+}
+@keyframes sp-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+@keyframes sp-climb {
+  from {
+    transform: translateY(calc(2 * (var(--rh) + 6px)));
+  }
+  50% {
+    transform: translateY(calc(var(--rh) + 6px)) scale(1.03);
+  }
+}
+@keyframes sp-sink {
+  from {
+    transform: translateY(calc(-1 * (var(--rh) + 6px)));
+  }
+}
+@keyframes sp-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes sp-tick {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes sp-show {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sp-load {
+  0%,
+  30%,
+  70% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sp-hide {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sp-bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes sp-word {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(5px);
+  }
+}
+@keyframes sp-mark {
+  from {
+    background-size: 0% 100%;
+  }
+}
+@keyframes sp-from-l {
+  from {
+    opacity: 0;
+    transform: translateX(-56px) rotate(-2deg);
+  }
+}
+@keyframes sp-from-r {
+  from {
+    opacity: 0;
+    transform: translateX(56px) rotate(2deg);
+  }
+}
+
+/* ---------- without JavaScript: every plan, one under the other, its example finished ---------- */
+@media (scripting: none) {
+  .sp-tabs {
+    display: none;
+  }
+  .sp-pns {
+    gap: 16px;
+    margin-top: 0;
+  }
+  .sp-pn,
+  .sp-pn:not(.on) {
+    grid-area: auto;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

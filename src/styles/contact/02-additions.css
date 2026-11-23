@@ -47,3 +47,15 @@
   padding-top: 0;
   background: linear-gradient(var(--mist) 50%, #fff 50%);
 }
+
+/* The privacy note beside the send button links the Privacy Policy (the artboard's note promised privacy
+   without a page to read): underlined, so it reads as a link. */
+.xc-sb p a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 122, 90, 0.35);
+  text-underline-offset: 3px;
+}
+.xc-sb p a:hover {
+  text-decoration-color: var(--emerald);
+}

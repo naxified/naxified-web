@@ -2,10 +2,12 @@
 
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import { CONTACT_BUDGETS, CONTACT_SERVICES } from "@/content/contact/form";
 import { SITE } from "@/content/site";
 import { checkRequired, firstName, servicesLabel, type FieldErrors } from "@/lib/contactForm";
+import { ROUTES } from "@/lib/routes";
 
 type Fields = { name: string; email: string; site: string; phone: string; message: string };
 const EMPTY: Fields = { name: "", email: "", site: "", phone: "", message: "" };
@@ -316,7 +318,9 @@ export function ContactForm() {
             <svg className="ico" aria-hidden="true">
               <use href="#i-shield-check" />
             </svg>
-            Your details stay private. We never share them.
+            <span>
+              Your details stay private. See our <Link href={ROUTES.privacy}>Privacy Policy</Link>.
+            </span>
           </p>
           <button type="submit" className="btn btn-forest" disabled={sending}>
             {sending ? "Sending…" : "Send Your Message"}

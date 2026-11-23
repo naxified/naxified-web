@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  layerStack,
+  layerProgressFor,
+  activeSection,
+  readingLine,
+  documentProgress,
+  trackPosition,
+  checkAt,
   tabProgress,
   cursorAt,
   coverAmount,
@@ -11,6 +18,7 @@ import {
   deskClock,
   deskStep,
   deskStroke,
+  stepPhase,
   bandOpacity,
   collapseProgress,
   growScale,
@@ -330,6 +338,18 @@ describe("deskStep", () => {
   });
 });
 
+describe("stepPhase", () => {
+  it("is how far through the step under way the story is", () => {
+    expect(stepPhase(0, 12)).toBe(0);
+    expect(stepPhase(3.25, 12)).toBeCloseTo(0.25);
+    expect(stepPhase(11.5, 12)).toBeCloseTo(0.5);
+  });
+  it("stays at 1 once the last step is done, and at 0 before the first", () => {
+    expect(stepPhase(12, 12)).toBe(1);
+    expect(stepPhase(-1, 12)).toBe(0);
+  });
+});
+
 describe("deskStroke", () => {
   it("draws inside its own share of its step", () => {
     expect(deskStroke(1.2, 1, 0.3, 0.7)).toBe(0);
@@ -429,5 +449,86 @@ describe("tabProgress", () => {
     expect(tabProgress(0.125, 4)).toBeCloseTo(0.5);
     expect(tabProgress(0.3, 4)).toBeCloseTo(0.2);
     expect(tabProgress(1, 4)).toBe(1);
+  });
+});
+
+describe("checkAt", () => {
+  it("spreads the checks evenly inside their stretch, none at its very ends", () => {
+    expect(checkAt(0, 3, 0.5, 0.9)).toBeCloseTo(0.6);
+    expect(checkAt(2, 3, 0.5, 0.9)).toBeCloseTo(0.8);
+    expect(checkAt(0, 1, 0, 1)).toBeCloseTo(0.5);
+  });
+});
+
+describe("trackPosition", () => {
+  it("rests on each panel, then slides to the next", () => {
+    expect(trackPosition(0, 4)).toBe(0);
+    expect(trackPosition(0.05, 4)).toBe(0);
+    expect(trackPosition(1 / 6, 4)).toBeCloseTo(0.5);
+    expect(trackPosition(1 / 3, 4)).toBeCloseTo(1);
+    expect(trackPosition(1, 4)).toBe(3);
+  });
+  it("copes with a single panel", () => {
+    expect(trackPosition(0.7, 1)).toBe(0);
+  });
+});
+
+describe("layerStack", () => {
+  it("shows the empty plot first, then lays the layers one by one from the base", () => {
+    expect(layerStack(0, 3)).toEqual({ laid: 0, open: 0, within: 0, built: false });
+    expect(layerStack(0.05, 3).laid).toBe(0);
+    expect(layerStack(0.07, 3)).toMatchObject({ laid: 1, open: 0 });
+    expect(layerStack(0.4, 3)).toMatchObject({ laid: 2, open: 1 });
+    expect(layerStack(0.7, 3)).toMatchObject({ laid: 3, open: 2, built: false });
+  });
+  it("counts the stack as built a little into the last layer's share, and stays built", () => {
+    expect(layerStack(0.06 + 0.94 * ((2 + 0.36) / 3), 3).built).toBe(true);
+    expect(layerStack(1, 3)).toEqual({ laid: 3, open: 2, within: 1, built: true });
+    expect(layerStack(1.4, 3).built).toBe(true);
+  });
+  it("tells how far through the open layer's share the page is", () => {
+    expect(layerStack(0.06 + 0.94 / 6, 3).within).toBeCloseTo(0.5);
+  });
+  it("copes with no layers", () => {
+    expect(layerStack(0.5, 0)).toEqual({ laid: 0, open: 0, within: 0, built: false });
+  });
+});
+
+describe("layerProgressFor", () => {
+  it("takes a tab to the middle of its layer's share, where that layer is open", () => {
+    for (const index of [0, 1, 2]) expect(layerStack(layerProgressFor(index, 3), 3)).toMatchObject({ laid: index + 1, open: index });
+    expect(layerStack(layerProgressFor(2, 3), 3).built).toBe(true);
+  });
+});
+
+describe("activeSection", () => {
+  it("is the last section whose top has passed the reading line", () => {
+    expect(activeSection([200, 900, 1600], 160, false)).toBe(0);
+    expect(activeSection([-400, 120, 800], 160, false)).toBe(1);
+    expect(activeSection([-1400, -700, 150], 160, false)).toBe(2);
+  });
+
+  it("is the last section once the page has reached its end", () => {
+    expect(activeSection([-1400, -700, 400], 160, true)).toBe(2);
+  });
+
+  it("has nothing to show without sections", () => {
+    expect(activeSection([], 160, false)).toBe(-1);
+  });
+});
+
+describe("documentProgress", () => {
+  it("runs from the document's top at the reading line to its bottom in view", () => {
+    expect(documentProgress(500, 3000, 160, 900)).toBe(0);
+    expect(documentProgress(160, 3000, 160, 900)).toBe(0);
+    expect(documentProgress(160 - 1130, 3000, 160, 900)).toBeCloseTo(0.5);
+    expect(documentProgress(-3000, 3000, 160, 900)).toBe(1);
+  });
+});
+
+describe("readingLine", () => {
+  it("sits a third of the way down, never above where a contents link lands a section", () => {
+    expect(readingLine(1200)).toBe(360);
+    expect(readingLine(700)).toBe(260);
   });
 });

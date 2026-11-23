@@ -12,8 +12,8 @@ describe("checkRequired", () => {
 describe("servicesLabel", () => {
   it("shows the first choice and how many more", () => {
     expect(servicesLabel([])).toBe("Select services");
-    expect(servicesLabel(["SEO"])).toBe("SEO");
-    expect(servicesLabel(["SEO", "AI Automation", "Website Design"])).toBe("SEO +2");
+    expect(servicesLabel(["SEO & AEO"])).toBe("SEO & AEO");
+    expect(servicesLabel(["SEO & AEO", "AI Automation", "Website Design"])).toBe("SEO & AEO +2");
   });
 });
 
@@ -25,7 +25,7 @@ describe("firstName", () => {
 
 describe("contactSchema", () => {
   it("accepts a full message and trims it", () => {
-    const m = contactSchema.parse({ name: " Jane ", email: "jane@co.com", services: ["SEO"], budget: "Under $2,000", message: " Hi " });
+    const m = contactSchema.parse({ name: " Jane ", email: "jane@co.com", services: ["SEO & AEO"], budget: "Under $2,000", message: " Hi " });
     expect(m).toMatchObject({ name: "Jane", email: "jane@co.com", site: "", phone: "", message: "Hi", company: "" });
   });
 
@@ -39,9 +39,14 @@ describe("contactSchema", () => {
 
 describe("contactEmail", () => {
   it("names the sender and what they want in the subject, and lists every field", () => {
-    const m = contactSchema.parse({ name: "Jane Carter", email: "jane@co.com", services: ["Website Design", "SEO", "AI Automation"], message: "A new site." });
+    const m = contactSchema.parse({
+      name: "Jane Carter",
+      email: "jane@co.com",
+      services: ["Website Design", "SEO & AEO", "AI Automation"],
+      message: "A new site.",
+    });
     const { subject, text } = contactEmail(m);
-    expect(subject).toBe("New project: Jane Carter (Website Design, SEO +1)");
+    expect(subject).toBe("New project: Jane Carter (Website Design, SEO & AEO +1)");
     expect(text).toContain("Email:    jane@co.com");
     expect(text).toContain("Budget:   Not chosen yet");
     expect(text).toContain("A new site.");

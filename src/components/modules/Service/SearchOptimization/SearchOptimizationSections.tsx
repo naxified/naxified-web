@@ -2,9 +2,17 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
+import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
+import { SeoPromise } from "./Promise/SeoPromise";
+import { SeoLayers } from "@/components/modules/Service/SearchOptimization/Layers/SeoLayers";
+import { SEO_FAQ } from "@/content/services/seoFaq";
+import { SeoSteps } from "./Steps/SeoSteps";
+import { MonthlyReport } from "@/components/modules/Service/SearchOptimization/Report/MonthlyReport";
 import { SITE } from "@/content/site";
+import { SeoPlans } from "./Plans/SeoPlans";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
 import avatarsA2 from "@/assets/home/avatars/a2.webp";
 import avatarsA4 from "@/assets/home/avatars/a4.webp";
@@ -12,23 +20,17 @@ import avatarsA5 from "@/assets/home/avatars/a5.webp";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import reviewersAhmedKhalaf from "@/assets/home/reviewers/ahmed-khalaf.webp";
 import reviewersAnamariasavin from "@/assets/home/reviewers/anamariasavin.webp";
+import svcSceneAgg from "@/assets/services/pages/scene-agg.webp";
 import svcSceneEmpowered from "@/assets/services/pages/scene-empowered.webp";
-import svcSvcAeoB from "@/assets/services/pages/svc-aeo-b.webp";
 import svcSvcAutoB from "@/assets/services/pages/svc-auto-b.webp";
+import toolsClaude from "@/assets/tools/claude.svg";
 import toolsFacebook from "@/assets/tools/facebook.svg";
-import toolsGanalytics from "@/assets/tools/ganalytics.svg";
 import toolsGbp from "@/assets/tools/gbp.svg";
 import toolsGemini from "@/assets/tools/gemini.svg";
 import toolsGmaps from "@/assets/tools/gmaps.svg";
 import toolsGoogle from "@/assets/tools/google.svg";
-import toolsGooglesearchconsole from "@/assets/tools/googlesearchconsole.svg";
 import toolsOpenai from "@/assets/tools/openai.svg";
-import toolsPagespeed from "@/assets/tools/pagespeed.svg";
 import toolsPerplexity from "@/assets/tools/perplexity.svg";
-import toolsSemrush from "@/assets/tools/semrush.svg";
-import toolsShopify from "@/assets/tools/shopify.svg";
-import toolsWebflow from "@/assets/tools/webflow.svg";
-import toolsWordpress from "@/assets/tools/wordpress.svg";
 import toolsYelp from "@/assets/tools/yelp.svg";
 
 // The "SearchOptimization" service page's sections, from its artboard on the design canvas (converted from the design's
@@ -45,21 +47,21 @@ export function SearchOptimizationSections() {
               <i aria-hidden="true" />
               <Link href={ROUTES.services}>Services</Link>
               <i aria-hidden="true" />
-              <b aria-current="page">SEO</b>
+              <b aria-current="page">SEO &amp; AEO</b>
             </nav>
             <span className="s-tag">
               <i />
-              Technical, Content &amp; Local SEO
+              Google, Maps &amp; AI Search
             </span>
             <h1 className="n-h1" id="h1">
-              Search Engine
+              SEO &amp; AEO
               <br />
               <span className="n-mu">Optimization.</span>
             </h1>
             <div className="rw">
               <p className="n-lead">
-                We fix what holds your site back, build pages around what your buyers search and earn the authority that moves you up, with a clear report every
-                month.
+                We help your business show up on Google, on Google Maps and in AI answers from ChatGPT, Claude, Gemini and Perplexity. Take SEO, AEO or both,
+                with one clear report every month.
               </p>
               <div className="rt">
                 <div className="n-acts">
@@ -125,15 +127,18 @@ export function SearchOptimizationSections() {
                   Found On Google,
                   <br />
                   <span className="n-mu" data-two>
-                    Wherever Buyers Look.
+                    And In AI Answers.
                   </span>
                 </h2>
               </div>
               <div className="rt">
-                <p className="n-lead">Buyers look for you in more than one place. We work on each one, so you show up with the right details everywhere.</p>
+                <p className="n-lead">
+                  Buyers look for you in more than one place. We work on each one, so you show up with the right details on Google, on Maps and in AI answers.
+                </p>
               </div>
             </div>
-            <div className="s6-wf">
+            <RevealOnView items=".s6-wf article" margin="-12%" />
+            <ScrollAssemble className="s6-wf">
               <article className="gs n-r" style={{ "--d": "0" } as CSSProperties}>
                 <div className="tp">
                   <span className="lg">
@@ -145,7 +150,7 @@ export function SearchOptimizationSections() {
                 </div>
                 <h3>Google Search</h3>
                 <p>Your pages in the results for what buyers type, with clear titles and descriptions.</p>
-                <ul>
+                <ul data-seq="">
                   <li>
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
@@ -177,7 +182,7 @@ export function SearchOptimizationSections() {
                 </div>
                 <h3>Google Maps</h3>
                 <p>Your business in the map results when someone nearby searches.</p>
-                <ul>
+                <ul data-seq="">
                   <li>
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
@@ -209,7 +214,7 @@ export function SearchOptimizationSections() {
                 </div>
                 <h3>Google Business Profile</h3>
                 <p>Hours, photos, services and posts, complete and up to date.</p>
-                <ul>
+                <ul data-seq="">
                   <li>
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
@@ -244,7 +249,7 @@ export function SearchOptimizationSections() {
                 </div>
                 <h3>Directories</h3>
                 <p>Your name, address and phone, the same on every listing.</p>
-                <ul>
+                <ul data-seq="">
                   <li>
                     <svg className="" aria-hidden="true">
                       <use href="#i-check" />
@@ -265,6 +270,9 @@ export function SearchOptimizationSections() {
                     <span className="lo" title="ChatGPT">
                       <Image src={toolsOpenai} alt="" />
                     </span>
+                    <span className="lo" title="Claude">
+                      <Image src={toolsClaude} alt="" />
+                    </span>
                     <span className="lo" title="Gemini">
                       <Image src={toolsGemini} alt="" />
                     </span>
@@ -274,19 +282,27 @@ export function SearchOptimizationSections() {
                   </span>
                   <small>AI Answers</small>
                 </div>
-                <h3>ChatGPT, Gemini And Perplexity</h3>
-                <p>AI tools read search results too. To be named in their answers, add AI Search.</p>
-                <Link href={ROUTES.service.aeo}>
-                  See AI Search (AEO)
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-arrow-up-right" />
-                  </svg>
-                </Link>
+                <h3>AI Assistants</h3>
+                <p>ChatGPT, Claude, Gemini and Perplexity. When buyers ask them for a recommendation, your business named, with the right facts.</p>
+                <ul data-seq="">
+                  <li>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-check" />
+                    </svg>
+                    Named In Answers
+                  </li>
+                  <li>
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-check" />
+                    </svg>
+                    Correct Facts
+                  </li>
+                </ul>
               </article>
-            </div>
+            </ScrollAssemble>
           </div>
         </section>
-        <section className="n-sec mi sx6" aria-label="Local or nationwide">
+        <section className="n-sec mi sx6" aria-label="SEO, AEO or both">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>
@@ -295,103 +311,25 @@ export function SearchOptimizationSections() {
                   Project Types
                 </span>
                 <h2 className="n-h2">
-                  Local Or Nationwide,
+                  SEO, AEO Or Both,
                   <br />
                   <span className="n-mu" data-two>
-                    Built Around Your Buyers.
+                    Take What You Need.
                   </span>
                 </h2>
               </div>
               <div className="rt">
                 <p className="n-lead">
-                  Some businesses win customers nearby, on Google Maps. Others compete for searches across the country. Each one starts in a different place.
+                  Some buyers search Google. Others ask ChatGPT, Claude, Gemini or Perplexity. Take the one your buyers use, or run both on the same groundwork.
                 </p>
               </div>
             </div>
-            <div className="s6-lt">
-              <span className="or" aria-hidden="true">
-                Or
-              </span>
-              <article className="lg n-r" style={{ "--d": "0" } as CSSProperties}>
-                <div className="tp">
-                  <span className="ti" aria-hidden="true">
-                    <Image src={toolsGmaps} alt="" />
-                  </span>
-                  <small>Local SEO</small>
-                </div>
-                <h3>Found By Customers Nearby.</h3>
-                <div className="qy">
-                  <small>Your Buyer Searches, For Example</small>
-                  <p>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-search" />
-                    </svg>
-                    <b>emergency plumber near me</b>
-                  </p>
-                </div>
-                <small className="lb">Right For You If</small>
-                <ul className="ft">
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    Your customers come from a city or region.
-                  </li>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    Competitors show up on Google Maps and you do not.
-                  </li>
-                </ul>
-                <div className="st">
-                  <small>We Start With</small>
-                  <b>A local audit: your Business Profile, reviews and listings, checked against nearby competitors.</b>
-                </div>
-              </article>
-              <article className="nt n-r" style={{ "--d": "1" } as CSSProperties}>
-                <div className="tp">
-                  <span className="ti" aria-hidden="true">
-                    <Image src={toolsGoogle} alt="" />
-                  </span>
-                  <small>Nationwide SEO</small>
-                </div>
-                <h3>Ranking For What Buyers Search.</h3>
-                <div className="qy">
-                  <small>Your Buyer Searches, For Example</small>
-                  <p>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-search" />
-                    </svg>
-                    <b>payroll software for small business</b>
-                  </p>
-                </div>
-                <small className="lb">Right For You If</small>
-                <ul className="ft">
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    You sell to customers across the country.
-                  </li>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    Your site gets visits but few inquiries.
-                  </li>
-                </ul>
-                <div className="st">
-                  <small>We Start With</small>
-                  <b>A keyword map: the searches your buyers use, matched to the pages that should rank.</b>
-                </div>
-              </article>
-            </div>
+            <SeoPlans />
             <p className="s6-bo n-r">
               <svg className="" aria-hidden="true">
                 <use href="#i-compass" />
               </svg>
-              <span>Serve an area and sell further? We plan local and nationwide work together, in one monthly plan.</span>
+              <span>Local or nationwide? SEO covers both: Google Maps for customers nearby, and search results for buyers across the country.</span>
             </p>
           </div>
         </section>
@@ -404,563 +342,26 @@ export function SearchOptimizationSections() {
                   What We Do
                 </span>
                 <h2 className="n-h2">
-                  Three Layers Of Search,
+                  Three Layers Of Work,
                   <br />
                   <span className="n-mu" data-two>
-                    Built From The Ground Up.
+                    One Base For Google And AI.
                   </span>
                 </h2>
               </div>
               <div className="rt">
-                <p className="n-lead">Rankings hold when the foundation is right. We fix the technical base first, then add content, then build authority.</p>
+                <p className="n-lead">
+                  SEO and AEO are built on the same work. We fix the technical base first, then add content, then build authority. Each layer helps you rank on
+                  Google and get named in AI answers.
+                </p>
               </div>
             </div>
-            <div className="s6-ly">
-              <article className="ba b3 n-r" style={{ "--d": "0" } as CSSProperties}>
-                <div className="nm">
-                  <small>Layer 03</small>
-                  <h3>Authority And Local</h3>
-                  <p>Proof that others trust you, nearby and beyond.</p>
-                </div>
-                <ul>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Local Presence</b>
-                    <span>Google Business Profile and citations, where relevant.</span>
-                  </li>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Authority Building</b>
-                    <span>Links and mentions from relevant, trusted sites.</span>
-                  </li>
-                </ul>
-                <div className="ch">
-                  <small>What It Changes</small>
-                  <b>Google trusts you enough to rank you above competitors, on Maps and in search.</b>
-                  <div className="cw">
-                    <small>Checked With</small>
-                    <ul>
-                      <li>
-                        <Image src={toolsGbp} alt="" />
-                        Business Profile
-                      </li>
-                      <li>
-                        <Image src={toolsGmaps} alt="" />
-                        Google Maps
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-              <article className="ba b2 n-r" style={{ "--d": "1" } as CSSProperties}>
-                <div className="nm">
-                  <small>Layer 02</small>
-                  <h3>Content</h3>
-                  <p>Pages built around what your buyers search.</p>
-                </div>
-                <ul>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Keyword Strategy</b>
-                    <span>Search terms mapped to the pages that should rank.</span>
-                  </li>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>On-Page Optimization</b>
-                    <span>Titles, headings, copy and internal links.</span>
-                  </li>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Content Writing</b>
-                    <span>New pages and articles that answer real searches.</span>
-                  </li>
-                </ul>
-                <div className="ch">
-                  <small>What It Changes</small>
-                  <b>You show up for the searches your buyers actually make.</b>
-                  <div className="cw">
-                    <small>Checked With</small>
-                    <ul>
-                      <li>
-                        <Image src={toolsSemrush} alt="" />
-                        Semrush
-                      </li>
-                      <li>
-                        <Image src={toolsGanalytics} alt="" />
-                        Analytics
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-              <article className="ba b1 n-r" style={{ "--d": "2" } as CSSProperties}>
-                <div className="nm">
-                  <small>
-                    Layer 01<em>Start Here</em>
-                  </small>
-                  <h3>Technical</h3>
-                  <p>A site search engines can crawl and understand.</p>
-                </div>
-                <ul>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Technical Audit</b>
-                    <span>Speed, indexing, structure and errors, fixed in order.</span>
-                  </li>
-                  <li>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-check" />
-                    </svg>
-                    <b>Schema Markup</b>
-                    <span>Structured data that helps search engines understand you.</span>
-                  </li>
-                </ul>
-                <div className="ch">
-                  <small>What It Changes</small>
-                  <b>Google can find, load and understand every page.</b>
-                  <div className="cw">
-                    <small>Checked With</small>
-                    <ul>
-                      <li>
-                        <Image src={toolsGooglesearchconsole} alt="" />
-                        Search Console
-                      </li>
-                      <li>
-                        <Image src={toolsPagespeed} alt="" />
-                        PageSpeed Insights
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            </div>
+            <SeoLayers />
           </div>
         </section>
-        <section className="n-sec mi sx6" aria-label="How it works">
-          <div className="n-w">
-            <div className="n-hd n-r">
-              <div>
-                <span className="s-tag">
-                  <i />
-                  How It Works
-                </span>
-                <h2 className="n-h2">
-                  Set Up Once,
-                  <br />
-                  <span className="n-mu" data-two>
-                    Then Better Every Month.
-                  </span>
-                </h2>
-              </div>
-              <div className="rt">
-                <p className="n-lead">SEO is steady work, not a one-time fix. The first two steps set the base. The last two repeat every month.</p>
-              </div>
-            </div>
-            <div className="s6-sc">
-              <ol>
-                <li className="c1 n-r" style={{ "--d": "0" } as CSSProperties}>
-                  <div className="tx">
-                    <h3>Audit</h3>
-                    <p>We review your site, your content and your competitors, then give you a priority list.</p>
-                    <div className="us">
-                      <small>Checked With</small>
-                      <span>
-                        <i>
-                          <Image src={toolsGooglesearchconsole} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsPagespeed} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsSemrush} alt="" />
-                        </i>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="gt">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-badge-check" />
-                    </svg>
-                    <span>
-                      <small>You Approve</small>The Priority List
-                    </span>
-                  </div>
-                  <span className="nb">01</span>
-                </li>
-                <li className="c2 n-r" style={{ "--d": "1" } as CSSProperties}>
-                  <div className="tx">
-                    <h3>Fix</h3>
-                    <p>Technical issues and on-page basics are fixed first, most important first.</p>
-                    <div className="us">
-                      <small>On Your Current Site</small>
-                      <span>
-                        <i>
-                          <Image src={toolsWordpress} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsWebflow} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsShopify} alt="" />
-                        </i>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="gt">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-badge-check" />
-                    </svg>
-                    <span>
-                      <small>You Review</small>Every Change Made
-                    </span>
-                  </div>
-                  <span className="nb">02</span>
-                </li>
-                <li className="c3 n-r" style={{ "--d": "2" } as CSSProperties}>
-                  <div className="tx">
-                    <h3>Build</h3>
-                    <p>New pages, local work and trusted mentions, added every month.</p>
-                    <div className="us">
-                      <small>Published To</small>
-                      <span>
-                        <i>
-                          <Image src={toolsGoogle} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsGbp} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsGmaps} alt="" />
-                        </i>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="gt">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-badge-check" />
-                    </svg>
-                    <span>
-                      <small>You Approve</small>Every New Page
-                    </span>
-                  </div>
-                  <span className="nb">03</span>
-                </li>
-                <li className="c4 n-r" style={{ "--d": "3" } as CSSProperties}>
-                  <div className="tx">
-                    <h3>Report</h3>
-                    <p>What moved, what we did and what comes next, in plain English.</p>
-                    <div className="us">
-                      <small>Data From</small>
-                      <span>
-                        <i>
-                          <Image src={toolsGooglesearchconsole} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsGanalytics} alt="" />
-                        </i>
-                        <i>
-                          <Image src={toolsGbp} alt="" />
-                        </i>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="gt">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-badge-check" />
-                    </svg>
-                    <span>
-                      <small>You Receive</small>A Report Every Month
-                    </span>
-                  </div>
-                  <span className="nb">04</span>
-                </li>
-              </ol>
-              <div className="bk">
-                <span className="o">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-rocket" />
-                  </svg>
-                  Once, At The Start
-                </span>
-                <span className="m">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-repeat" />
-                  </svg>
-                  Every Month, Each Report Sets The Next Priorities
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="n-sec wh sx6" aria-label="Reporting">
-          <div className="n-w">
-            <div className="n-hd n-r">
-              <div>
-                <span className="s-tag">
-                  <i />
-                  Reporting
-                </span>
-                <h2 className="n-h2">
-                  One Report A Month,
-                  <br />
-                  <span className="n-mu" data-two>
-                    In Plain English.
-                  </span>
-                </h2>
-              </div>
-              <div className="rt">
-                <p className="n-lead">Every month you get one short report with the numbers that matter to your business. No jargon and no raw data exports.</p>
-              </div>
-            </div>
-            <div className="s6-rp">
-              <article className="tl n-r">
-                <small>Measured With</small>
-                <h3>Google’s Own Data.</h3>
-                <p>Rankings, visits and inquiries come straight from the tools Google and Semrush give us, never from guesses.</p>
-                <ul>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsGooglesearchconsole} alt="" />
-                    </span>
-                    <div>
-                      <b>Google Search Console</b>
-                      <span>What you rank for, page by page.</span>
-                    </div>
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsGanalytics} alt="" />
-                    </span>
-                    <div>
-                      <b>Google Analytics</b>
-                      <span>Which visits become calls and form inquiries.</span>
-                    </div>
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsSemrush} alt="" />
-                    </span>
-                    <div>
-                      <b>Semrush</b>
-                      <span>Keyword research and position tracking.</span>
-                    </div>
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsGbp} alt="" />
-                    </span>
-                    <div>
-                      <b>Google Business Profile</b>
-                      <span>Views, calls and direction requests from your profile.</span>
-                    </div>
-                  </li>
-                </ul>
-              </article>
-              <div className="qs n-r" style={{ "--d": "1" } as CSSProperties}>
-                <div className="qh">
-                  <span className="ti" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-file-text" />
-                    </svg>
-                  </span>
-                  <div>
-                    <small>Your Monthly Report</small>
-                    <h3>Six Questions, Answered.</h3>
-                  </div>
-                </div>
-                <ol>
-                  <li>
-                    <em>01</em>
-                    <b>Where Do We Rank?</b>
-                    <span>Positions for the searches that matter to you, and how they moved.</span>
-                  </li>
-                  <li>
-                    <em>02</em>
-                    <b>Are More People Finding Us?</b>
-                    <span>Visits from Google search, page by page.</span>
-                  </li>
-                  <li>
-                    <em>03</em>
-                    <b>Did It Bring Inquiries?</b>
-                    <span>Calls and form inquiries that came from search.</span>
-                  </li>
-                  <li>
-                    <em>04</em>
-                    <b>Are We Seen On Google Maps?</b>
-                    <span>Map views, calls and direction requests.</span>
-                  </li>
-                  <li>
-                    <em>05</em>
-                    <b>What Did You Do This Month?</b>
-                    <span>Every fix, new page and mention, listed.</span>
-                  </li>
-                  <li>
-                    <em>06</em>
-                    <b>What Comes Next?</b>
-                    <span>Next month’s priorities, for you to approve.</span>
-                  </li>
-                </ol>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="n-sec mi sx6" aria-label="Straight answers">
-          <div className="n-w">
-            <div className="n-hd n-r">
-              <div>
-                <span className="s-tag">
-                  <i />
-                  Straight Answers
-                </span>
-                <h2 className="n-h2">
-                  What We Promise,
-                  <br />
-                  <span className="n-mu" data-two>
-                    And What Nobody Can.
-                  </span>
-                </h2>
-              </div>
-              <div className="rt">
-                <p className="n-lead">SEO attracts big promises. Here is what you can hold us to, and what no honest agency should guarantee.</p>
-              </div>
-            </div>
-            <div className="s6-pm">
-              <article className="ys n-r">
-                <svg className="sl" viewBox="0 0 132 132" aria-hidden="true">
-                  <defs>
-                    <path id="s6-sc" d="M66,66 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0" />
-                  </defs>
-                  <circle cx="66" cy="66" r="63" fill="none" stroke="currentColor" strokeWidth="1.4" />
-                  <circle cx="66" cy="66" r="35" fill="none" stroke="currentColor" strokeWidth="1.4" />
-                  <text fontSize="9.6" fontWeight="600" fill="currentColor">
-                    <textPath href="#s6-sc" textLength="296" lengthAdjust="spacing">
-                      NAXIFIED · OUR PROMISE · IN WRITING ·
-                    </textPath>
-                  </text>
-                  <path d="M53 66.5l9 9 18-19" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="hh">
-                  <small>You Can Hold Us To</small>
-                  <h3>What We Promise.</h3>
-                </div>
-                <ul>
-                  <li>
-                    <i aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                    </i>
-                    <b>A clear priority list before any work starts.</b>
-                  </li>
-                  <li>
-                    <i aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                    </i>
-                    <b>Every change listed in your monthly report.</b>
-                  </li>
-                  <li>
-                    <i aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                    </i>
-                    <b>Content written in your voice and approved by you before it goes live.</b>
-                  </li>
-                  <li>
-                    <i aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                    </i>
-                    <b>Only methods that follow Google’s guidelines.</b>
-                  </li>
-                  <li>
-                    <i aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-check" />
-                      </svg>
-                    </i>
-                    <b>Your website, profiles and data stay in your name.</b>
-                  </li>
-                </ul>
-              </article>
-              <article className="no n-r" style={{ "--d": "1" } as CSSProperties}>
-                <div className="hh">
-                  <small>Nobody Honest Can Promise</small>
-                  <h3>What We Will Not Promise.</h3>
-                </div>
-                <ul>
-                  <li>
-                    <i aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-x" />
-                      </svg>
-                    </i>
-                    <div>
-                      <b>
-                        <s>First place on Google.</s>
-                      </b>
-                      <span>Google decides the order, not any agency.</span>
-                    </div>
-                  </li>
-                  <li>
-                    <i aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-x" />
-                      </svg>
-                    </i>
-                    <div>
-                      <b>
-                        <s>Results in the first week.</s>
-                      </b>
-                      <span>Technical fixes can show within weeks. Content and authority take months.</span>
-                    </div>
-                  </li>
-                  <li>
-                    <i aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-x" />
-                      </svg>
-                    </i>
-                    <div>
-                      <b>
-                        <s>A set number of new customers.</s>
-                      </b>
-                      <span>Rankings bring visits. Your offer and your follow-up turn them into customers.</span>
-                    </div>
-                  </li>
-                  <li>
-                    <i aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-x" />
-                      </svg>
-                    </i>
-                    <div>
-                      <b>
-                        <s>Rankings that never change.</s>
-                      </b>
-                      <span>Competitors publish and Google updates. That is why the work is monthly.</span>
-                    </div>
-                  </li>
-                </ul>
-              </article>
-            </div>
-          </div>
-        </section>
+        <SeoSteps />
+        <MonthlyReport />
+        <SeoPromise />
         <section className="n-sec wh" aria-label="Client reviews">
           <div className="n-w">
             <div className="n-hd n-r">
@@ -1090,7 +491,7 @@ export function SearchOptimizationSections() {
               <h2 className="n-h2">
                 Questions About
                 <br />
-                <span className="n-mu">SEO.</span>
+                <span className="n-mu">SEO &amp; AEO.</span>
               </h2>
               <div className="n-c wh">
                 <span className="n-avs">
@@ -1109,154 +510,26 @@ export function SearchOptimizationSections() {
               </div>
             </div>
             <div className="n-r">
-              <div className="n-fq on" data-tc="sq:0">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:0" aria-expanded="true" data-te="sq:0">
-                    How long does SEO take to work?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:0">
-                  <div className="qa">Technical fixes can show results within weeks. Content and authority usually take a few months to build momentum.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:1">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:1" aria-expanded="false" data-te="sq:1">
-                    How much does SEO cost?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:1" data-off="">
-                  <div className="qa">
-                    It depends on how competitive your market is, how many pages you need and whether you need local, nationwide or both. After the first call
-                    you get one monthly price, so you know the full cost before work starts.
+              {SEO_FAQ.map((item, index) => {
+                const open = index === 0;
+                return (
+                  <div key={item.question} className={open ? "n-fq on" : "n-fq"} data-tc={`sq:${index}`}>
+                    <h3 style={{ margin: "0" }}>
+                      <button type="button" data-tt={`sq:${index}`} aria-expanded={open} data-te={`sq:${index}`}>
+                        {item.question}
+                        <span className="pm">
+                          <svg className="" aria-hidden="true">
+                            <use href="#i-plus" />
+                          </svg>
+                        </span>
+                      </button>
+                    </h3>
+                    <div className="sv-if" data-to={`sq:${index}`} data-off={open ? undefined : ""}>
+                      <div className="qa">{item.answer}</div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:2">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:2" aria-expanded="false" data-te="sq:2">
-                    Is SEO a one-time job or ongoing?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:2" data-off="">
-                  <div className="qa">
-                    Both. The audit and technical fixes happen once, at the start. Content and authority are built month by month, because competitors keep
-                    publishing and Google keeps updating.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:3">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:3" aria-expanded="false" data-te="sq:3">
-                    Do you do local SEO or nationwide SEO?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:3" data-off="">
-                  <div className="qa">
-                    Both. Local SEO focuses on Google Maps and your Business Profile. Nationwide SEO focuses on pages that rank across the country. Many
-                    businesses need some of each.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:4">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:4" aria-expanded="false" data-te="sq:4">
-                    Do you write the content?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:4" data-off="">
-                  <div className="qa">Yes. We write pages and articles in your voice, and you approve everything before it goes live.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:5">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:5" aria-expanded="false" data-te="sq:5">
-                    Can you work on our current website?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:5" data-off="">
-                  <div className="qa">Yes. We work on WordPress, Webflow and Shopify sites, and most fixes happen inside the site you already have.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:6">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:6" aria-expanded="false" data-te="sq:6">
-                    Can you fix rankings lost after a redesign?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:6" data-off="">
-                  <div className="qa">Often, yes. We map old URLs, restore redirects and recover pages that should still rank.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:7">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:7" aria-expanded="false" data-te="sq:7">
-                    Does SEO help with AI search too?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:7" data-off="">
-                  <div className="qa">
-                    Partly, since AI tools also read search results. To be named in ChatGPT, Gemini and Perplexity answers, pair SEO with our AI Search service.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:8">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:8" aria-expanded="false" data-te="sq:8">
-                    What do you need from us to start?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:8" data-off="">
-                  <div className="qa">
-                    Access to your website, Google Search Console and Google Business Profile, plus a short call about your services and the areas you serve.
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -1275,35 +548,11 @@ export function SearchOptimizationSections() {
                 </h2>
               </div>
               <div className="rt">
-                <p className="n-lead">SEO pairs especially well with Answer Engine Optimization, so you show up on Google and in AI answers.</p>
+                <p className="n-lead">SEO and AEO pair especially well with Website Development, so your site is fast, clear and ready to rank from launch.</p>
               </div>
             </div>
             <ScrollPile list=".n-rel" item=".n-rl" anchor="last" peek={{ x: 44, y: 34 }} />
             <div className="n-rel">
-              <Link className="n-c n-rl" href={ROUTES.service.aeo}>
-                <span className="n-fr">
-                  <Image src={svcSvcAeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
-                  <span className="n-tab mi">
-                    <span className="n-ic sm" aria-hidden="true">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-message-circle" />
-                      </svg>
-                    </span>
-                    <span>Growth</span>
-                  </span>
-                </span>
-                <span className="tx">
-                  <span>
-                    <h3>Answer Engine Optimization</h3>
-                    <p>Named when people ask ChatGPT or Google AI.</p>
-                  </span>
-                  <span className="n-go" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-up-right" />
-                    </svg>
-                  </span>
-                </span>
-              </Link>
               <Link className="n-c n-rl" href={ROUTES.service.development}>
                 <span className="n-fr">
                   <Image src={svcSceneEmpowered} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
@@ -1320,6 +569,30 @@ export function SearchOptimizationSections() {
                   <span>
                     <h3>Website Development</h3>
                     <p>Fast websites your team can edit.</p>
+                  </span>
+                  <span className="n-go" aria-hidden="true">
+                    <svg className="" aria-hidden="true">
+                      <use href="#i-arrow-up-right" />
+                    </svg>
+                  </span>
+                </span>
+              </Link>
+              <Link className="n-c n-rl" href={ROUTES.service.uiUx}>
+                <span className="n-fr">
+                  <Image src={svcSceneAgg} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
+                  <span className="n-tab mi">
+                    <span className="n-ic sm" aria-hidden="true">
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-pen-tool" />
+                      </svg>
+                    </span>
+                    <span>Design</span>
+                  </span>
+                </span>
+                <span className="tx">
+                  <span>
+                    <h3>Website Design</h3>
+                    <p>Strategic website design &amp; UI/UX.</p>
                   </span>
                   <span className="n-go" aria-hidden="true">
                     <svg className="" aria-hidden="true">

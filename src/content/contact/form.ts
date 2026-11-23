@@ -6,8 +6,7 @@ export const CONTACT_SERVICES = [
   "Website Design",
   "Website Development",
   "E-commerce Development",
-  "SEO",
-  "Answer Engine Optimization",
+  "SEO & AEO",
   "AI Automation",
   "Not Sure Yet",
 ] as const;

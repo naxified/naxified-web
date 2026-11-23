@@ -1,0 +1,63 @@
+/* The Partnership page's corrections and additions on top of its canvas rules. */
+
+/* The site's base (Tailwind's preflight) lifts every sup by half an em and sets its line height to 0, and makes
+   every svg a block; the canvas had neither. The % of the 20 and the + of 130+ sit where the artboard draws
+   them, and the review's five stars stay in a row. */
+.pt-tn sup,
+.pt-stats b sup {
+  top: 0;
+  line-height: inherit;
+}
+.pt-q .n-stars svg {
+  display: inline;
+}
+
+/* The figures count up (CountUp, with the real figure for screen readers beside it): the digits are spans inside
+   the figure, which the canvas's rule for the label under it (.pt-stats span) must leave as they are. */
+.pt-stats b span {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* The application form's parts the artboard does not draw: the hidden field only bots fill in, the notice when
+   the application cannot be sent (with WhatsApp and email instead, as on the contact form), and the button
+   while it sends. */
+.pt-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.pt-fail {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fdf1ee;
+  font: 400 15px/1.5 var(--sans);
+  color: #8a3323;
+}
+.pt-fail a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pt-sb .btn[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* The privacy note beside the send button links the Privacy Policy (the artboard's note promised privacy
+   without a page to read): underlined, so it reads as a link. */
+.pt-sb p a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 122, 90, 0.35);
+  text-underline-offset: 3px;
+}
+.pt-sb p a:hover {
+  text-decoration-color: var(--emerald);
+}

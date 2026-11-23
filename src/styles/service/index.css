@@ -3,6 +3,10 @@
 @import "./01-design.css";
 @import "./02-additions.css";
 @import "./03-responsive.css";
+/* AI Automation's own design rules: right after the shared ones, before the animation files that build on them. */
+@import "./21-automation.css";
+/* SEO & AEO's own rules and its animations. */
+@import "./24-seo-aeo.css";
 @import "./05-desk.css";
 @import "./06-assemble.css";
 @import "./07-book.css";
@@ -16,3 +20,17 @@
 @import "./15-wire.css";
 @import "./16-launch.css";
 @import "./17-after.css";
+@import "./20-compare.css";
+@import "./22-orderflow.css";
+@import "./23-storeflow.css";
+@import "./19-ecom-animation.css";
+/* SEO & AEO, "Set Up Once, Then Better Every Month": its refinements and its animation, last. */
+@import "./27-seo-steps.css";
+/* SEO & AEO, "What We Promise, And What Nobody Can.": its animation, which builds on all of the above, last. */
+@import "./29-seo-promise.css";
+/* SEO & AEO, "Three Layers Of Work": the layer stack built with the scroll. */
+@import "./26-seo-layers.css";
+/* SEO & AEO's monthly report animation: last, as it builds on the shared rules and the page's own. */
+@import "./28-seo-report.css";
+/* SEO & AEO's plan picker ("SEO, AEO Or Both"). */
+@import "./25-seo-plans.css";

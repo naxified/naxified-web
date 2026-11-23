@@ -1,0 +1,416 @@
+/* SEO & AEO, "One Report A Month, In Plain English." (Report/MonthlyReport.tsx): the section's animations, all asked
+   by the client. Its design rules stay in 01-design.css (.s6-rp); everything here only moves or briefly shows things,
+   so once it has played the section is exactly as the canvas draws it. Reduced motion: it stands. */
+
+/* ---------- The tools: their logos pop in ----------
+   As each measuring tool scrolls into view its logo pops in; the four AI assistants of AI Answer Checks fill their
+   small grid one by one. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .s6-rp .tl li:not(.in) .lo {
+    opacity: 0;
+  }
+  .js .s6-rp .tl li.in .lo {
+    animation: s6r-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) 0.1s backwards;
+  }
+  .js .s6-rp .tl li:not(.in) .q4 img {
+    opacity: 0;
+  }
+  .js .s6-rp .tl li.in .q4 img {
+    animation: s6r-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.35s + var(--i, 0) * 0.12s) backwards;
+  }
+}
+.s6-rp .q4 img:nth-child(2) {
+  --i: 1;
+}
+.s6-rp .q4 img:nth-child(3) {
+  --i: 2;
+}
+.s6-rp .q4 img:nth-child(4) {
+  --i: 3;
+}
+@keyframes s6r-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* ---------- The tools light up one after another ----------
+   Side by side, the five rows usually come into view together, so their logos pop in one after another. Once the
+   paper is in view (ReportWires marks .s6-rp "run"), each tool lights up at its own time (--rt) as it sends its data:
+   a ring pings out of its logo and its row glows for a moment. The ring and the glow start and end unseen. */
+.s6-rp .tl li {
+  position: relative;
+  isolation: isolate;
+}
+.s6-rp .tl li::before,
+.s6-rp .tl .lo::after {
+  content: "";
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.s6-rp .tl li::before {
+  z-index: -1;
+  inset: 0 -16px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(95, 217, 158, 0.16), rgba(95, 217, 158, 0) 75%);
+}
+.s6-rp .tl .lo {
+  position: relative;
+}
+.s6-rp .tl .lo::after {
+  inset: -1px;
+  border-radius: 14px;
+  border: 1.5px solid var(--glow);
+  box-shadow: 0 0 18px rgba(95, 217, 158, 0.55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 1101px) {
+    .js .s6-rp .tl li.in .lo {
+      animation-delay: calc(0.1s + var(--n, 0) * 0.12s);
+    }
+  }
+  .s6-rp.run .tl li::before {
+    animation: s6r-lit 1.3s ease-out var(--rt) both;
+  }
+  .s6-rp.run .tl .lo::after {
+    animation: s6r-ping 1s ease-out var(--rt) both;
+  }
+}
+.s6-rp .tl li:nth-child(2) {
+  --n: 1;
+}
+.s6-rp .tl li:nth-child(3) {
+  --n: 2;
+}
+.s6-rp .tl li:nth-child(4) {
+  --n: 3;
+}
+.s6-rp .tl li:nth-child(5) {
+  --n: 4;
+}
+@keyframes s6r-lit {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  25%,
+  55% {
+    opacity: 1;
+  }
+}
+@keyframes s6r-ping {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+/* ---------- The data travels to the report ----------
+   The report's icon prints (it rises out of its tile like a page out of a printer) and the six questions print in
+   turn (--rh): a blank form, waiting for its answers. Each tool's data then runs along a wire (ReportWires, drawn
+   only while the cards stand side by side): out of its logo, along the rule above the tool, down the gutter between
+   the cards and along the rule above each question it answers, to land there as a raw figure (.rw, --rc), the kind of
+   number an export would give you. A second source bumps the figure (--rb); once it has all its data it gives way to
+   the answer (--rx). The wires and the figures start and end unseen. */
+.s6-rp {
+  position: relative;
+}
+.s6r-w {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.s6r-w .a {
+  stop-color: var(--glow);
+}
+.s6r-w .b {
+  stop-color: var(--gr);
+}
+.s6r-w path {
+  opacity: 0;
+}
+.s6r-w .tr {
+  stroke-width: 1.5;
+  stroke-dasharray: 1 1;
+}
+.s6r-w .pu {
+  stroke-width: 3;
+  stroke-dasharray: 0.09 2;
+  stroke-dashoffset: 0.09;
+  filter: drop-shadow(0 0 3px rgba(95, 217, 158, 0.9));
+}
+.s6-rp .qh .ti {
+  overflow: clip;
+}
+.s6-rp ol li {
+  position: relative;
+}
+.s6-rp ol .rw {
+  position: absolute;
+  grid-column: 3;
+  grid-row: 1;
+  top: 0;
+  left: 0;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--night);
+  color: var(--glow);
+  font:
+    500 12px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  font-style: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .s6-rp ol .rw {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s6-rp.armed:not(.run) .qh .ti svg {
+    transform: translateY(130%);
+  }
+  .s6-rp.armed:not(.run) ol li > :is(em, b, span) {
+    opacity: 0;
+  }
+  .s6-rp.run .qh .ti svg {
+    animation: s6r-print 0.8s var(--ease) backwards;
+  }
+  .s6-rp.run ol li > :is(em, b) {
+    animation: s6r-rise 0.5s var(--ease) var(--rh) backwards;
+  }
+  .s6-rp.run .s6r-w .tr {
+    animation:
+      s6r-draw var(--rv) cubic-bezier(0.45, 0, 0.55, 1) var(--rt) backwards,
+      s6r-trail calc(var(--rv) + 0.7s) ease-out var(--rt);
+  }
+  .s6-rp.run .s6r-w .pu {
+    animation: s6r-pulse var(--rv) cubic-bezier(0.45, 0, 0.55, 1) var(--rt);
+  }
+  .s6-rp.run ol .rw {
+    animation:
+      s6r-land 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) var(--rc) forwards,
+      s6r-bump 0.4s ease-out var(--rb, var(--rc)),
+      s6r-leave 0.3s ease-in var(--rx) forwards;
+  }
+}
+@keyframes s6r-print {
+  from {
+    transform: translateY(130%);
+  }
+}
+@keyframes s6r-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+}
+@keyframes s6r-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes s6r-trail {
+  0%,
+  60% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes s6r-pulse {
+  from {
+    opacity: 1;
+    stroke-dashoffset: 0.09;
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes s6r-land {
+  from {
+    opacity: 0;
+    transform: translateX(-8px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes s6r-bump {
+  40% {
+    transform: scale(1.12);
+  }
+}
+@keyframes s6r-leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+    filter: blur(3px);
+  }
+}
+
+/* ---------- The answers write themselves in plain English ----------
+   As a raw figure gives way (--rx), its answer writes in over it word by word (--w), each word rising out of a blur;
+   the two answers the team writes itself (05 and 06) need no data and simply write in after the rest. */
+.s6-rp ol .wd {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s6-rp.run ol .wd {
+    animation: s6r-word 0.45s var(--ease) calc(var(--rx) + 0.18s + var(--w, 0) * 0.04s) backwards;
+  }
+}
+@keyframes s6r-word {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(3px);
+  }
+}
+
+/* ---------- The finished report: the corner folds and the report is stamped ----------
+   The client's addition: a "No Jargon" stamp, the section's promise, under the six answers: in the room the canvas
+   leaves at the paper's foot from 1280px (the paper is as tall as the tools card there), on a line of its own below
+   that. Once the last answer is written the corner folds down (--rf) and the stamp comes down onto the paper,
+   settling at a slight tilt (--rs). */
+.s6r-st {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  margin: 6px 0 14px auto;
+  padding: 10px 15px 10px 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 11px;
+  box-shadow:
+    inset 0 0 0 2px var(--mist),
+    inset 0 0 0 3px rgba(31, 122, 90, 0.35);
+  color: var(--gr);
+  font: 700 12px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  rotate: -6deg;
+}
+/* from 1280px the paper, as tall as the tools card, leaves some 56px under its rows: the stamp sits in it */
+@media (min-width: 1280px) {
+  .s6r-st {
+    position: absolute;
+    right: 40px;
+    bottom: 18px;
+    margin: 0;
+  }
+}
+.s6r-st svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.s6-rp .qs::before {
+  transform-origin: 100% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s6-rp.armed:not(.run) .qs::before {
+    transform: scale(0);
+  }
+  .s6-rp.armed:not(.run) .s6r-st {
+    opacity: 0;
+  }
+  .s6-rp.run .qs::before {
+    animation: s6r-fold 0.6s cubic-bezier(0.3, 1.45, 0.5, 1) var(--rf) backwards;
+  }
+  .s6-rp.run .s6r-st {
+    animation: s6r-stamp 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) var(--rs) backwards;
+  }
+}
+@keyframes s6r-fold {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes s6r-stamp {
+  from {
+    opacity: 0;
+    rotate: -28deg;
+    scale: 1.8;
+  }
+  55% {
+    opacity: 1;
+  }
+}
+
+/* ---------- The data keeps flowing ----------
+   Once the report is written (--re), a fainter pulse keeps running along each wire, in the tools' order, every ten
+   seconds, as next month's data comes in. It pauses while the report is off screen (ReportWires marks it "on"). */
+.s6r-w .lp {
+  stroke-width: 2;
+  stroke-dasharray: 0.07 2;
+  stroke-dashoffset: 0.07;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s6-rp.run .s6r-w .lp {
+    animation: s6r-flow 10s linear calc(var(--re) + var(--rt)) infinite;
+  }
+  .s6-rp.run:not(.on) .s6r-w .lp {
+    animation-play-state: paused;
+  }
+}
+@keyframes s6r-flow {
+  0% {
+    opacity: 0.5;
+    stroke-dashoffset: 0.07;
+  }
+  9% {
+    opacity: 0.5;
+    stroke-dashoffset: -1;
+  }
+  9.1%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+
+/* ---------- Tablets and phones ----------
+   Stacked, the wires run down the margin the two cards share (ReportWires). Up to 760px the canvas puts each answer
+   under its question: between 641px and 760px the tablet layer still gave the row three columns, so the questions
+   wrapped in the middle one beside an empty third; they now take the full width, as on phones. And the answer now
+   sits close under its question rather than a full column gap below it. */
+@media (min-width: 641px) and (max-width: 760px) {
+  .svp .s6-rp ol li {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .svp .s6-rp ol li {
+    row-gap: 8px;
+  }
+}

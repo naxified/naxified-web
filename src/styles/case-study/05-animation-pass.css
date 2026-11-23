@@ -1,0 +1,74 @@
+/* The case study's own animation (asked by the client: every section moves, not only the headings). It serves
+   every case study, so it only uses parts each one has. Only opacity, the separate translate / scale
+   properties and clip-path move, and every animation keeps only its starting point (fill backwards), so once
+   it has played each element is exactly as the artboard draws it. Without JavaScript, and with reduced
+   motion, nothing here runs. */
+
+/* the order of the facts, however many a case study has */
+.cs .p-hero .p-facts > div:nth-child(2) {
+  --k: 1;
+}
+.cs .p-hero .p-facts > div:nth-child(3) {
+  --k: 2;
+}
+.cs .p-hero .p-facts > div:nth-child(4) {
+  --k: 3;
+}
+.cs .p-hero .p-facts > div:nth-child(5) {
+  --k: 4;
+}
+
+/* ---------- 1 The banner's facts: client, industry, location, services (asked by the client) ----------
+   As the page opens, after the heading: the rule above the facts draws itself across the column from the
+   left, and the facts rise in under it one after another. On the page's first paint, so CSS alone (only when
+   scripts run, like the rest of the page's motion); the list is marked data-no-reveal, so the site-wide reveal
+   does not move it a second time on a short screen. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .cs .p-hero .p-facts {
+    animation: csa-draw 1.2s var(--ease) 0.55s backwards;
+  }
+  .cs .p-hero .p-facts > div {
+    animation: csa-up 0.7s var(--ease) calc(0.75s + var(--k, 0) * 0.12s) backwards;
+  }
+}
+@keyframes csa-draw {
+  from {
+    clip-path: inset(-2px 100% -40px 0);
+  }
+  to {
+    clip-path: inset(-2px 0 -40px 0);
+  }
+}
+@keyframes csa-up {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+/* ---------- 5 The result: the pages laid out beside "The Result" (asked by the client) ----------
+   Once the picture scrolls into view (RevealOnView marks the section .js and the frame .in): the frame rises
+   in and the picture inside settles from a slight zoom, as the selected work does on the service pages. The
+   frame is marked data-no-reveal, so the site-wide reveal leaves it to this. */
+@media (prefers-reduced-motion: no-preference) {
+  .js.cs-res .p-wide:not(.in) {
+    opacity: 0;
+  }
+  .js.cs-res .p-wide.in {
+    animation: csa-rise 0.9s var(--ease) 0.1s backwards;
+  }
+  .js.cs-res .p-wide.in img {
+    animation: csa-settle 1.8s var(--ease) 0.1s backwards;
+  }
+}
+@keyframes csa-rise {
+  from {
+    opacity: 0;
+    translate: 0 64px;
+  }
+}
+@keyframes csa-settle {
+  from {
+    scale: 1.14;
+  }
+}

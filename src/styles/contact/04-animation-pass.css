@@ -1,0 +1,241 @@
+/* The Contact page's own animation (asked by the client: every section moves, not only the headings). Only
+   opacity, the separate translate / scale / rotate properties, a blur that clears and glows move, and every animation
+   keeps only its starting point (fill backwards) or loops back to the drawn state, so once it has played each
+   element is exactly as the artboard draws it and the hovers (which use transform) still work. The form is
+   never animated: its fields, focus and messages stay exactly as they are. Without JavaScript, and with
+   reduced motion, nothing here runs. */
+
+/* the order of the steps, photos, stars, rows and questions that come in one after another */
+:is(.xc-nx li, .xc-pf .av img, .xc-pf .g-stars .ico, .xc-dir li, .xc-acc .qi):nth-child(2) {
+  --k: 1;
+}
+:is(.xc-nx li, .xc-pf .av img, .xc-pf .g-stars .ico, .xc-dir li, .xc-acc .qi):nth-child(3) {
+  --k: 2;
+}
+:is(.xc-pf .av img, .xc-pf .g-stars .ico, .xc-acc .qi):nth-child(4) {
+  --k: 3;
+}
+:is(.xc-pf .g-stars .ico, .xc-acc .qi):nth-child(5) {
+  --k: 4;
+}
+.xc-acc .qi:nth-child(6) {
+  --k: 5;
+}
+.xc-acc .qi:nth-child(7) {
+  --k: 6;
+}
+.xc-acc .qi:nth-child(8) {
+  --k: 7;
+}
+
+/* ---------- 1 The banner, "Let's Talk About Your Project." (asked by the client) ----------
+   As the page opens, under the heading: "What Happens Next" and its three steps slide in one after another,
+   each number springing up with a soft green glow, then the client photos slide in, overlapping, and the
+   stars light one by one. The form beside it does not move. On the page's first paint, so CSS alone (only
+   when scripts run, like the rest of the page's motion). */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .xc-hero .xc-nx > span {
+    animation: xca-up 0.6s var(--ease) 0.45s backwards;
+  }
+  .xc-hero .xc-nx li {
+    animation: xca-left 0.7s var(--ease) calc(0.55s + var(--k, 0) * 0.13s) backwards;
+  }
+  .xc-hero .xc-nx li i {
+    animation:
+      xca-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.65s + var(--k, 0) * 0.13s) backwards,
+      xca-lit 1.2s ease calc(0.8s + var(--k, 0) * 0.13s) backwards;
+  }
+  .xc-hero .xc-pf .av img {
+    animation: xca-left 0.55s var(--ease) calc(1s + var(--k, 0) * 0.08s) backwards;
+  }
+  .xc-hero .xc-pf .g-stars .ico {
+    animation: xca-star 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(1.2s + var(--k, 0) * 0.07s) backwards;
+  }
+  .xc-hero .xc-pf .tx > span:last-child {
+    animation: xca-up 0.6s var(--ease) 1.25s backwards;
+  }
+}
+
+@keyframes xca-up {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes xca-rise {
+  from {
+    opacity: 0;
+    translate: 0 56px;
+  }
+}
+@keyframes xca-left {
+  from {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+@keyframes xca-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes xca-star {
+  from {
+    opacity: 0;
+    scale: 0.2;
+    rotate: -40deg;
+  }
+}
+/* a soft green glow that comes and goes, back to the drawn ring */
+@keyframes xca-lit {
+  40% {
+    box-shadow:
+      inset 0 0 0 1px rgba(31, 122, 90, 0.45),
+      0 0 0 6px rgba(95, 217, 158, 0.3);
+  }
+}
+
+/* ---------- 2 Direct contact, "Prefer To Talk Directly?" (asked by the client) ----------
+   Once the panel scrolls into view (RevealOnView marks the section .js and its parts .in): the label and the
+   line under the heading rise in, then the three ways to reach us slide in from the right one after another,
+   each icon springing up and its button after it. Habib's photo on "Book A Free Call" then keeps a slow
+   green ring going out from it, like someone available to talk. */
+@media (prefers-reduced-motion: no-preference) {
+  .xc-dir.js .pn > div:not(.in) :is(.xc-lb, .ld),
+  .xc-dir.js li:not(.in) {
+    opacity: 0;
+  }
+  .xc-dir.js .pn > div.in .xc-lb {
+    animation: xca-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  }
+  .xc-dir.js .pn > div.in .ld {
+    animation: xca-up 0.7s var(--ease) 0.35s backwards;
+  }
+  .xc-dir.js li.in {
+    animation: xca-right 0.75s var(--ease) calc(0.15s + var(--k, 0) * 0.13s) backwards;
+  }
+  .xc-dir.js li.in .bx {
+    animation: xca-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.35s + var(--k, 0) * 0.13s) backwards;
+  }
+  .xc-dir.js li.in :is(.go, .cp) {
+    animation: xca-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.55s + var(--k, 0) * 0.13s) backwards;
+  }
+  .xc-dir.js li.in:nth-child(3) .bx {
+    animation:
+      xca-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) 0.61s backwards,
+      xca-live 3.2s ease-out 1.8s infinite;
+  }
+}
+@keyframes xca-right {
+  from {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+@keyframes xca-live {
+  from {
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 12px rgba(95, 217, 158, 0);
+  }
+}
+
+/* ---------- 3 Offices, "Where To Find Us." (asked by the client) ----------
+   Once it scrolls into view (RevealOnView): the label and the line beside the heading rise in, then the two
+   office cards rise in, the second a beat later; on each the country and the clock come in, the city's name
+   rises out of a blur like the headings, then the line under it and the address. The green dot of each clock then
+   keeps beating softly, as the time it shows is live. */
+.xc-off .gr > article:nth-child(2) {
+  --d: 0.14s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xc-off.js .hd:not(.in) :is(.xc-lb, .hd > p),
+  .xc-off.js article:not(.in) {
+    opacity: 0;
+  }
+  .xc-off.js .hd.in .xc-lb {
+    animation: xca-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  }
+  .xc-off.js .hd.in > p {
+    animation: xca-up 0.7s var(--ease) 0.3s backwards;
+  }
+  .xc-off.js article.in {
+    animation: xca-rise 0.9s var(--ease) var(--d, 0s) backwards;
+  }
+  .xc-off.js article.in .tp > span {
+    animation: xca-left 0.6s var(--ease) calc(var(--d, 0s) + 0.3s) backwards;
+  }
+  .xc-off.js article.in .tm {
+    animation: xca-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d, 0s) + 0.4s) backwards;
+  }
+  .xc-off.js article.in h3 {
+    animation: xca-type 0.9s var(--ease) calc(var(--d, 0s) + 0.35s) backwards;
+  }
+  .xc-off.js article.in h3 + .xc-it {
+    animation: xca-up 0.7s var(--ease) calc(var(--d, 0s) + 0.55s) backwards;
+  }
+  .xc-off.js article.in .ad {
+    animation: xca-up 0.7s var(--ease) calc(var(--d, 0s) + 0.7s) backwards;
+  }
+  .xc-off.js article.in .tm i {
+    animation: xca-beat 2.4s ease-out calc(var(--d, 0s) + 1.2s) infinite;
+  }
+}
+/* the city's name rises out of a blur, as the site's headings do */
+@keyframes xca-type {
+  from {
+    opacity: 0;
+    translate: 0 0.3em;
+    filter: blur(10px);
+  }
+}
+@keyframes xca-beat {
+  from {
+    box-shadow:
+      0 0 0 3px rgba(95, 217, 158, 0.25),
+      0 0 0 3px rgba(95, 217, 158, 0.55);
+  }
+  to {
+    box-shadow:
+      0 0 0 3px rgba(95, 217, 158, 0.25),
+      0 0 0 11px rgba(95, 217, 158, 0);
+  }
+}
+
+/* ---------- 4 Questions, "Questions Before You Write?" (asked by the client) ----------
+   Once it scrolls into view (RevealOnView): the label, the line and the WhatsApp button rise in under the
+   heading, and the questions come in one after another down the list, each plus springing in. Then, whenever
+   a question opens, its answer fades in and settles under it instead of appearing at once. The list is what
+   gets .in, never a question: React rewrites a question's class as it opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .xc-faq.js .lt:not(.in) :is(.xc-lb, p, .btn),
+  .js .xc-acc:not(.in) .qi {
+    opacity: 0;
+  }
+  .xc-faq.js .lt.in .xc-lb {
+    animation: xca-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  }
+  .xc-faq.js .lt.in p {
+    animation: xca-up 0.7s var(--ease) 0.3s backwards;
+  }
+  .xc-faq.js .lt.in .btn {
+    animation: xca-up 0.7s var(--ease) 0.45s backwards;
+  }
+  .js .xc-acc.in .qi {
+    animation: xca-up 0.7s var(--ease) calc(var(--k, 0) * 0.08s) backwards;
+  }
+  .js .xc-acc.in .qi .pm {
+    animation: xca-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.2s + var(--k, 0) * 0.08s) backwards;
+  }
+  .js .xc-acc.in .qi.on .qa {
+    animation: xca-open 0.5s var(--ease) backwards;
+  }
+}
+@keyframes xca-open {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}

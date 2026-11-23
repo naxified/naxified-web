@@ -1,0 +1,254 @@
+/* The animation pass (asked by the client): the About sections that had no motion of their own now come in as they
+   scroll into view, in the site's own vocabulary (a line drawing itself, parts rising one after another, icons
+   popping with a small spring, a soft pulse on the key action). RevealOnView marks each section .js and each part .in
+   once it is in view; every animation only fills backwards, so once it has played the section is exactly as drawn.
+   Only opacity, translate, scale and clip-path move. Without JavaScript, or with reduced motion, nothing is hidden
+   and nothing moves. */
+
+/* the moves the sections below share */
+@keyframes ap-rise {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+@keyframes ap-left {
+  from {
+    opacity: 0;
+    translate: -22px 0;
+  }
+}
+@keyframes ap-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ap-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+/* left to right, as if a pen drew the hairline and uncovered what sits under it (the negative insets keep the
+   rising text and the focus ring inside the clip) */
+@keyframes ap-wipe {
+  from {
+    clip-path: inset(-24px 100% -48px -8px);
+  }
+  to {
+    clip-path: inset(-24px -8px -48px -8px);
+  }
+}
+
+/* ---------- What We Do (asked by the client) ----------
+   The three rows draw in one after another: each hairline runs out from the left and uncovers its row, the
+   number rises, the tools pop in one by one and the arrow button follows. The row that starts open (the first)
+   opens its picture upwards and brings its services in under the promise. Only the entrance: opening and closing
+   the rows keeps its own transitions (the row's name, tools and arrow are left to them; their wrappers and images
+   move). React owns each row's class (it toggles "on"), so RevealOnView marks the row's heading instead and the
+   row follows it (:has); where :has is not supported these rules drop out and the rows simply show. */
+/* the picture opening upwards from its bottom edge */
+@keyframes ap-unveil {
+  from {
+    clip-path: inset(100% 0 0 0 round 24px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 24px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ax-sv.js :is(.xr, .ind):not(.in),
+  .ax-sv.js .xr-r:not(:has(> h3.in)) {
+    opacity: 0;
+  }
+  .ax-sv.js .xr.in {
+    animation: ap-wipe 1.1s var(--ease) backwards;
+  }
+  .ax-sv.js .xr-r {
+    --d: 0s;
+  }
+  .ax-sv.js .xr-r:nth-child(2) {
+    --d: 0.16s;
+  }
+  .ax-sv.js .xr-r:nth-child(3) {
+    --d: 0.32s;
+  }
+  .ax-sv.js .xr-r:has(> h3.in) {
+    animation: ap-wipe 1.1s var(--ease) var(--d) backwards;
+  }
+  .ax-sv.js .xr-r > h3.in .no {
+    animation: ap-rise 0.6s var(--ease) calc(var(--d) + 0.15s) backwards;
+  }
+  .ax-sv.js .xr-r > h3.in .tl img {
+    animation: ap-pop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d) + 0.35s) backwards;
+  }
+  .ax-sv.js .xr-r > h3.in .tl span:nth-child(2) img {
+    animation-delay: calc(var(--d) + 0.42s);
+  }
+  .ax-sv.js .xr-r > h3.in .tl span:nth-child(3) img {
+    animation-delay: calc(var(--d) + 0.49s);
+  }
+  .ax-sv.js .xr-r > h3.in .tl span:nth-child(4) img {
+    animation-delay: calc(var(--d) + 0.56s);
+  }
+  .ax-sv.js .xr-r > h3.in .tl span:nth-child(5) img {
+    animation-delay: calc(var(--d) + 0.63s);
+  }
+  .ax-sv.js .xr-r > h3.in .ar {
+    animation: ap-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d) + 0.7s) backwards;
+  }
+  .ax-sv.js .xr-r:first-child:has(> h3.in) .xr-im img {
+    animation: ap-unveil 1.1s cubic-bezier(0.65, 0, 0.25, 1) 0.3s backwards;
+  }
+  .ax-sv.js .xr-r:first-child:has(> h3.in) .xr-tx li {
+    animation: ap-rise 0.6s var(--ease) 0.6s backwards;
+  }
+  .ax-sv.js .xr-r:first-child:has(> h3.in) .xr-tx li + li {
+    animation-delay: 0.72s;
+  }
+  .ax-sv.js .ind.in {
+    animation: ap-rise 0.7s var(--ease) 0.2s backwards;
+  }
+}
+
+/* ---------- Why Clients Keep Coming Back (asked by the client) ----------
+   The four reasons come in one after another: each one's hairline draws itself from the left and uncovers the
+   reason under it, its number springs up, then the title and the text rise in. */
+@media (prefers-reduced-motion: no-preference) {
+  .xa-why.js ol > li:not(.in) {
+    opacity: 0;
+  }
+  .xa-why.js ol > li {
+    --d: 0s;
+  }
+  .xa-why.js ol > li:nth-child(2) {
+    --d: 0.14s;
+  }
+  .xa-why.js ol > li:nth-child(3) {
+    --d: 0.28s;
+  }
+  .xa-why.js ol > li:nth-child(4) {
+    --d: 0.42s;
+  }
+  .xa-why.js ol > li.in {
+    animation: ap-wipe 1s var(--ease) var(--d) backwards;
+  }
+  .xa-why.js ol > li.in > i {
+    transform-origin: left bottom;
+    animation: ap-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d) + 0.2s) backwards;
+  }
+  .xa-why.js ol > li.in > h3 {
+    animation: ap-rise 0.7s var(--ease) calc(var(--d) + 0.32s) backwards;
+  }
+  .xa-why.js ol > li.in > p {
+    animation: ap-rise 0.7s var(--ease) calc(var(--d) + 0.44s) backwards;
+  }
+}
+
+/* ---------- Trusted By Clients In Six Countries: the country list (asked by the client) ----------
+   While the globe starts its calls, the six countries slide in from the left one after another, each flag popping
+   in with a small spring and its region following. The globe keeps its own motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .xa-mp.js .cl li:not(.in) {
+    opacity: 0;
+  }
+  .xa-mp.js .cl li {
+    --d: 0s;
+  }
+  .xa-mp.js .cl li:nth-child(2) {
+    --d: 0.08s;
+  }
+  .xa-mp.js .cl li:nth-child(3) {
+    --d: 0.16s;
+  }
+  .xa-mp.js .cl li:nth-child(4) {
+    --d: 0.24s;
+  }
+  .xa-mp.js .cl li:nth-child(5) {
+    --d: 0.32s;
+  }
+  .xa-mp.js .cl li:nth-child(6) {
+    --d: 0.4s;
+  }
+  .xa-mp.js .cl li.in {
+    animation: ap-left 0.7s var(--ease) var(--d) backwards;
+  }
+  .xa-mp.js .cl li.in img {
+    animation: ap-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d) + 0.18s) backwards;
+  }
+  .xa-mp.js .cl li.in span {
+    animation: ap-fade 0.6s ease calc(var(--d) + 0.35s) backwards;
+  }
+}
+
+/* ---------- In Our Clients' Own Words (asked by the client) ----------
+   The rating card rises in, its five stars pop in one after another and the reviewers' faces slide into their
+   stack; the reviews rise in column by column, each card's stars popping as it lands. The featured review's play
+   button then keeps a soft pulse, inviting the click. */
+@keyframes ap-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(95, 217, 158, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xa-rv.js :is(.sm, .wl .c):not(.in) {
+    opacity: 0;
+  }
+  .xa-rv.js .sm.in {
+    animation: ap-rise 0.7s var(--ease) backwards;
+  }
+  .xa-rv.js .sm.in .rs > b {
+    animation: ap-rise 0.6s var(--ease) 0.15s backwards;
+  }
+  .xa-rv.js .sm.in .av img {
+    animation: ap-left 0.6s var(--ease) 0.3s backwards;
+  }
+  .xa-rv.js .sm.in .av img:nth-child(2) {
+    animation-delay: 0.38s;
+  }
+  .xa-rv.js .sm.in .av img:nth-child(3) {
+    animation-delay: 0.46s;
+  }
+  .xa-rv.js .sm.in .av img:nth-child(4) {
+    animation-delay: 0.54s;
+  }
+  .xa-rv.js .sm.in .tx > span:last-child {
+    animation: ap-fade 0.7s ease 0.5s backwards;
+  }
+  .xa-rv.js :is(.sm, .wl .c) {
+    --d: 0s;
+  }
+  .xa-rv.js .wl .cl:nth-child(2) .c {
+    --d: 0.12s;
+  }
+  .xa-rv.js .wl .cl:nth-child(3) .c {
+    --d: 0.24s;
+  }
+  .xa-rv.js .wl .c.in {
+    animation: ap-rise 0.8s var(--ease) var(--d) backwards;
+  }
+  /* the stars, here and in the rating card, one after another */
+  .xa-rv.js :is(.sm, .wl .c).in .g-stars .ico {
+    --s: calc(var(--d) + 0.25s);
+    animation: ap-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) var(--s) backwards;
+  }
+  .xa-rv.js :is(.sm, .wl .c).in .g-stars .ico:nth-child(2) {
+    animation-delay: calc(var(--s) + 0.07s);
+  }
+  .xa-rv.js :is(.sm, .wl .c).in .g-stars .ico:nth-child(3) {
+    animation-delay: calc(var(--s) + 0.14s);
+  }
+  .xa-rv.js :is(.sm, .wl .c).in .g-stars .ico:nth-child(4) {
+    animation-delay: calc(var(--s) + 0.21s);
+  }
+  .xa-rv.js :is(.sm, .wl .c).in .g-stars .ico:nth-child(5) {
+    animation-delay: calc(var(--s) + 0.28s);
+  }
+  .xa-rv.js .wl .c.ft.in a.vd .c2 {
+    animation: ap-ping 2.6s ease-out calc(var(--d) + 1.4s) infinite;
+  }
+}

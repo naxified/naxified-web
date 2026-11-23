@@ -1,0 +1,592 @@
+/* ---------- E-commerce, "Four Steps To Your First Order": a stack of stage cards (asked by the client) ----------
+   After Website Design's stacked steps, made richer. On a laptop each stage card pins near the top (StepStack) and the
+   next slides up over it; the one behind settles back, dims, tilts a touch and is marked Done (--cover). As a card
+   reaches its place it is marked "in": its picture builds itself piece by piece and its approval is stamped. A large
+   outline number sits behind the words. Every value defaults to rest: below 1024px, without JavaScript and with
+   reduced motion, the stages stand one under another, each picture complete, each stamped. */
+section:has(> .n-w > .sk-stack) {
+  overflow: clip;
+}
+.sk-stack .cs {
+  display: grid;
+  gap: 28px;
+}
+.sk-stack .cd {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 44px;
+  align-items: center;
+  padding: 44px 48px;
+  border-radius: 34px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(11, 61, 46, 0.06),
+    0 40px 70px -50px rgba(11, 61, 46, 0.55);
+}
+.sk-stack .cd.p3 {
+  background: linear-gradient(160deg, #0f4a37, #082a20);
+}
+@media (min-width: 1024px) {
+  .sk-stack .cd {
+    position: sticky;
+    top: calc(104px + var(--k) * 22px);
+    height: 540px;
+    transform-origin: 50% 0;
+    scale: calc(1 - var(--cover, 0) * 0.07);
+    rotate: calc(var(--cover, 0) * -1.2deg);
+    filter: brightness(calc(1 - var(--cover, 0) * 0.12));
+  }
+}
+
+/* the big outline number behind the words */
+.sk-stack .big {
+  position: absolute;
+  left: 28px;
+  bottom: -40px;
+  font: 700 260px/1 var(--sans);
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(11, 61, 46, 0.08);
+  pointer-events: none;
+}
+.sk-stack .p3 .big {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Done, on a card the next one has covered */
+.sk-stack .dn {
+  position: absolute;
+  right: 30px;
+  top: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: #0b3d2e;
+  color: #8bf0c0;
+  font: 600 12.5px/1 var(--sans);
+  opacity: clamp(0, calc((var(--cover, 0) - 0.15) * 4), 1);
+  scale: clamp(0.6, calc(0.6 + var(--cover, 0) * 1.2), 1);
+}
+.sk-stack .p3 .dn {
+  display: none;
+}
+.sk-stack svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sk-stack .dn svg {
+  width: 14px;
+}
+
+/* the words */
+.sk-stack .tx {
+  position: relative;
+  z-index: 1;
+}
+.sk-stack .sn {
+  font: 600 12.5px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.sk-stack .sn i {
+  font-style: normal;
+  color: rgba(11, 61, 46, 0.35);
+}
+.sk-stack h3 {
+  margin: 14px 0 0;
+  font: 500 58px/1 var(--sans);
+  letter-spacing: -0.045em;
+  color: #0b3d2e;
+}
+.sk-stack .tx > p {
+  margin-top: 16px;
+  max-width: 420px;
+  font: 400 18px/1.5 var(--sans);
+  color: #4a5f57;
+}
+.sk-stack .pt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 20px;
+}
+.sk-stack .pt span {
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: #f3f8f5;
+  font: 500 13.5px/1.2 var(--sans);
+  color: #0b3d2e;
+}
+.sk-stack .gt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 14px 18px 14px 14px;
+  border-radius: 18px;
+  background: #f3f8f5;
+}
+.sk-stack .gt .ic {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #1f7a5a;
+  color: #fff;
+}
+.sk-stack .gt .ic svg {
+  width: 16px;
+}
+.sk-stack .gt > span:nth-child(2) {
+  display: grid;
+  gap: 3px;
+}
+.sk-stack .gt small {
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.sk-stack .gt b {
+  font: 600 16px/1.2 var(--sans);
+  color: #0b3d2e;
+}
+.sk-stack .stamp {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 2px solid var(--emerald);
+  border-radius: 9px;
+  rotate: -10deg;
+  font: 700 12.5px/1 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.sk-stack .p3 :is(h3, .gt b) {
+  color: #fff;
+}
+.sk-stack .p3 .sn {
+  color: var(--glow);
+}
+.sk-stack .p3 .sn i {
+  color: rgba(255, 255, 255, 0.35);
+}
+.sk-stack .p3 .tx > p {
+  color: rgba(255, 255, 255, 0.72);
+}
+.sk-stack .p3 :is(.pt span, .gt) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.sk-stack .p3 .gt small {
+  color: rgba(255, 255, 255, 0.6);
+}
+.sk-stack .p3 .gt .ic {
+  background: #5fd99e;
+  color: #06120e;
+}
+.sk-stack .p3 .stamp {
+  border-color: var(--glow);
+  color: var(--glow);
+}
+
+/* the picture */
+.sk-stack .vz {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 452px;
+  border-radius: 26px;
+  background:
+    radial-gradient(rgba(11, 61, 46, 0.07) 1px, transparent 1.3px) 0 0 / 18px 18px,
+    linear-gradient(135deg, #eef8f3 0%, #bfebd7 55%, #90e1ba 100%);
+  overflow: hidden;
+}
+.sk-stack .p3 .vz {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.3px) 0 0 / 18px 18px,
+    rgba(255, 255, 255, 0.04);
+}
+.sj-in {
+  display: block;
+}
+
+/* as a card reaches its place: its picture builds, then its approval is stamped */
+@media (prefers-reduced-motion: no-preference) {
+  .sk-stack.live .cd .sj-in {
+    opacity: 0;
+    translate: 0 16px;
+    transition:
+      opacity 0.45s ease,
+      translate 0.6s var(--ease);
+  }
+  .sk-stack.live .cd.in .sj-in {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(0.3s + var(--a) * 0.13s);
+  }
+  .sk-stack.live .cd .vz {
+    transition:
+      opacity 0.6s ease,
+      scale 0.8s var(--ease);
+  }
+  .sk-stack.live .cd:not(.in) .vz {
+    opacity: 0.4;
+    scale: 0.96;
+  }
+  .sk-stack.live .cd .stamp {
+    transition:
+      opacity 0.3s ease 1.4s,
+      scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.4s;
+  }
+  .sk-stack.live .cd:not(.in) .stamp {
+    opacity: 0;
+    scale: 2.4;
+  }
+  .sk-stack.live .cd .big {
+    transition: translate 1.2s var(--ease);
+  }
+  .sk-stack.live .cd:not(.in) .big {
+    translate: 0 60px;
+  }
+}
+
+/* Plan: the store plan */
+.sj-plan {
+  width: min(100%, 380px);
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 30px 50px -30px rgba(11, 61, 46, 0.6);
+}
+.sj-plan .hd {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+.sj-plan .hd b {
+  font: 600 18px/1.2 var(--sans);
+  color: #0b3d2e;
+}
+.sj-plan .hd small {
+  font-size: 13px;
+  color: var(--slate);
+}
+.sj-plan .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid rgba(11, 61, 46, 0.08);
+  font-size: 14px;
+  color: #0b3d2e;
+}
+.sj-plan .row small {
+  font-size: 13px;
+  color: var(--slate);
+}
+.sj-plan .sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #0b3d2e;
+  color: #8bf0c0;
+  font: 600 14px/1 var(--sans);
+}
+.sj-plan .sign svg {
+  width: 16px;
+}
+
+/* Design: the store's page */
+.sj-shop {
+  width: min(100%, 470px);
+  padding: 14px;
+  border-radius: 18px;
+  background: #f7f1e6;
+  box-shadow: 0 30px 50px -30px rgba(11, 61, 46, 0.6);
+  color: #2b1810;
+}
+.sj-shop .nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 6px 12px;
+  font-size: 12px;
+}
+.sj-shop .nav b {
+  margin-right: auto;
+  font:
+    700 16px/1 Georgia,
+    serif;
+}
+.sj-shop .nav i {
+  padding: 4px 9px;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px #2b1810;
+  font-style: normal;
+  font-weight: 600;
+}
+.sj-shop .hero {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 22px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #c9a47a, #b4572e);
+  color: #f7f1e6;
+}
+.sj-shop .hero b {
+  font:
+    600 22px/1.1 Georgia,
+    serif;
+}
+.sj-shop .cta {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #2b1810;
+  font: 600 12px/1 var(--sans);
+}
+.sj-shop .grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.sj-shop .pd {
+  padding: 6px;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 11.5px;
+}
+.sj-shop .pd .ph {
+  position: relative;
+  display: block;
+  height: 86px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #eadfcb;
+}
+.sj-shop .pd img {
+  object-fit: cover;
+}
+.sj-shop .pd b {
+  display: block;
+  margin-top: 6px;
+}
+.sj-shop .pd small {
+  color: #b4572e;
+  font-weight: 600;
+}
+.sj-shop .flt {
+  position: absolute;
+  right: 26px;
+  top: 30px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: #0b3d2e;
+  color: #8bf0c0;
+  font: 600 12px/1 var(--sans);
+}
+
+/* Build: test orders on a phone */
+.sj-phone {
+  width: 250px;
+  padding: 10px;
+  border-radius: 34px;
+  background: #0f1714;
+  box-shadow: 0 40px 60px -30px rgba(11, 61, 46, 0.8);
+}
+.sj-phone .scr {
+  display: grid;
+  gap: 6px;
+  padding: 16px 12px 18px;
+  border-radius: 26px;
+  background: #fff;
+}
+.sj-phone .hd {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+.sj-phone .hd small {
+  font-size: 10.5px;
+  color: var(--slate);
+}
+.sj-phone .hd b {
+  font: 600 15px/1.2 var(--sans);
+  color: #0b3d2e;
+}
+.sj-phone .ck {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: #f3f8f5;
+  font: 500 12px/1.25 var(--sans);
+  color: #0b3d2e;
+}
+.sj-phone .ck i {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--emerald);
+}
+.sj-phone .ck .ico {
+  width: 12px;
+  height: 12px;
+}
+.sj-phone .ck em {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1f7a5a;
+  color: #fff;
+}
+.sj-phone .ck em svg {
+  width: 11px;
+}
+
+/* Launch: the live store and its first order */
+.sj-live {
+  position: relative;
+  width: min(100%, 430px);
+}
+.sj-live .url {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font: 500 13px/1 var(--sans);
+}
+.sj-live .url i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5fd99e;
+  box-shadow: 0 0 0 4px rgba(95, 217, 158, 0.3);
+}
+.sj-live .url b {
+  margin-left: auto;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: #5fd99e;
+  color: #06120e;
+  font-size: 11px;
+}
+.sj-live > .ph {
+  position: relative;
+  display: block;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.sj-live > .ph img {
+  object-fit: cover;
+}
+.sj-live .note {
+  position: absolute;
+  left: -14px;
+  top: 150px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.6);
+}
+.sj-live .note .ic {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #1f7a5a;
+  color: #fff;
+}
+.sj-live .note .ic .ico {
+  width: 17px;
+  height: 17px;
+}
+.sj-live .note > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+.sj-live .note small {
+  font-size: 11px;
+  color: var(--slate);
+}
+.sj-live .note b {
+  font: 600 14px/1.2 var(--sans);
+  color: #0b3d2e;
+}
+.sj-live .team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: #fff;
+  font: 500 13.5px/1.3 var(--sans);
+}
+.sj-live .team svg {
+  width: 16px;
+  color: var(--glow);
+}
+
+.sk-ft {
+  margin-top: 22px;
+  font: 400 14px/1.5 var(--sans);
+  color: var(--slate);
+}
+@media (max-width: 1023px) {
+  .sk-stack .cd {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 30px 22px;
+  }
+  .sk-stack h3 {
+    font-size: 42px;
+  }
+  .sk-stack .vz {
+    height: auto;
+    padding: 28px 16px;
+  }
+  .sk-stack .big {
+    font-size: 180px;
+  }
+}
+@media (max-width: 640px) {
+  .sj-shop .flt {
+    display: none;
+  }
+  .sk-stack .stamp {
+    font-size: 11px;
+  }
+}

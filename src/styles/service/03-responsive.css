@@ -36,6 +36,10 @@
   .svp .n-faq {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* stacked over the questions, the sticky side column would ride down over them as the page scrolls */
+  .svp .n-faq .lf {
+    position: static;
+  }
   .svp .n-rel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -119,22 +123,25 @@
   .svp .e5-sy {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .svp .s6-ly .ba {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .s6-sc ol {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .svp .s6-sc .nb {
     font-size: 83px;
   }
+  /* two by two, the cards no longer sit over the two spans: the brackets go and the two labels stay, in order */
+  .svp .s6-sc .bk span {
+    padding-top: 4px;
+  }
+  .svp .s6-sc .bk span::before {
+    display: none;
+  }
+  /* the number, the question and its answer stay on one row, as on the canvas: two equal columns put the number
+     alone above the answer */
   .svp .s6-rp ol li {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.15fr);
   }
   .svp .s6-wf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .svp .s6-ly .ba {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -291,35 +298,11 @@
   .svp .e5-pt .rw {
     grid-template-columns: minmax(0, 1fr);
   }
-  .svp .e5-hw {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .e5-hw .tk li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .e5-hw .to h3 {
-    font-size: 25px;
-  }
   .svp .e5-sy {
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .e5-sy .or h3 {
     font-size: 24px;
-  }
-  .svp .s6-lt {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .s6-lt h3 {
-    font-size: 27px;
-  }
-  .svp .s6-ly .ba {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .s6-ly .nm h3 {
-    font-size: 24px;
-  }
-  .svp .s6-ly li {
-    grid-template-columns: minmax(0, 1fr);
   }
   .svp .s6-sc ol {
     grid-template-columns: minmax(0, 1fr);
@@ -336,8 +319,14 @@
   .svp .s6-rp .tl h3 {
     font-size: 24px;
   }
+  /* the number keeps a narrow column of its own: with one column the canvas's answer (column 2) made a second,
+     zero-wide one, and the numbers spilled under the questions */
   .svp .s6-rp ol li {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .svp .s6-sc .bk span {
+    text-align: center;
   }
   .svp .s6-pm {
     grid-template-columns: minmax(0, 1fr);
@@ -350,9 +339,6 @@
   }
   .svp .s6-wf .gs h3 {
     font-size: 24px;
-  }
-  .svp .s6-ly .ba {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 

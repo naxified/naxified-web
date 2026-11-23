@@ -1,0 +1,1567 @@
+/* The AI Automation service page (SiteSvcAuto on the design canvas): the canvas rules its own sections use,
+   pruned to the selectors the page has and minus what the shared service and Home stylesheets already style. */
+
+/* Shared by the page's own sections: the canvas's colour tokens for them. */
+.sx7 {
+  --fo: #0b3d2e;
+  --gr: #1f7a5a;
+  --tx: #4a5f57;
+  --bd: rgba(11, 61, 46, 0.1);
+  --ln: rgba(11, 61, 46, 0.18);
+  --nt: #06120e;
+  --mt: #7fe0ae;
+  --mg: linear-gradient(135deg, #eef8f3 0%, #bfebd7 55%, #90e1ba 100%);
+}
+.sx7 .n-w small {
+  font-style: normal;
+}
+.sx7 h3 {
+  font-family: var(--sans);
+}
+
+/* Where Leads Slip Away: the without and with automation table. */
+.a7-lk {
+  position: relative;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto repeat(6, auto) 10px;
+  column-gap: 14px;
+}
+.a7-lk::before,
+.a7-lk::after {
+  content: "";
+  grid-row: 1/-1;
+  border-radius: 30px;
+}
+.a7-lk::before {
+  grid-column: 2;
+  background: var(--mist);
+}
+.a7-lk::after {
+  grid-column: 3;
+  background: var(--nt);
+}
+.a7-lk .hr,
+.a7-lk .rw {
+  display: contents;
+}
+.a7-lk .hr > *,
+.a7-lk .rw > * {
+  position: relative;
+  z-index: 1;
+}
+.a7-lk .hr > * {
+  grid-row: 1;
+}
+.a7-lk .rw > * {
+  grid-row: var(--r);
+}
+.a7-lk .hr > span {
+  grid-column: 1;
+}
+.a7-lk .hr small {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 30px 34px 14px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.a7-lk .hr small svg {
+  width: 15px;
+  height: 15px;
+}
+.a7-lk .hr .wo {
+  grid-column: 2;
+  color: #7c8c86;
+}
+.a7-lk .hr .wi {
+  grid-column: 3;
+  color: var(--mt);
+}
+.a7-lk .mo {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 0;
+  border-top: 1px solid var(--bd);
+}
+.a7-lk .rw:nth-child(2) .mo {
+  border-top-color: transparent;
+}
+.a7-lk .ti {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  color: var(--gr);
+}
+.a7-lk .ti svg {
+  width: 20px;
+  height: 20px;
+}
+.a7-lk .mo b {
+  font: 600 18px/1.2 var(--sans);
+  letter-spacing: -0.015em;
+  color: var(--fo);
+}
+.a7-lk p {
+  display: flex;
+  align-items: center;
+  margin: 0 34px;
+  padding: 20px 0;
+  border-top: 1px dashed var(--ln);
+  font: 400 15.5px/1.45 var(--sans);
+}
+.a7-lk p.wo {
+  grid-column: 2;
+  color: var(--tx);
+}
+.a7-lk p.wi {
+  grid-column: 3;
+  border-top-color: rgba(255, 255, 255, 0.14);
+  font-weight: 500;
+  color: #fff;
+}
+.a7-lk .rw:nth-child(2) p {
+  border-top-color: transparent;
+}
+@media (max-width: 1100px) {
+  .a7-lk {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: 0;
+  }
+  .a7-lk::before,
+  .a7-lk::after,
+  .a7-lk .hr {
+    display: none;
+  }
+  .a7-lk .rw {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 20px;
+    border-radius: 24px;
+    background: var(--mist);
+  }
+  .a7-lk .mo,
+  .a7-lk p {
+    grid-column: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .a7-lk p.wi {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--nt);
+  }
+}
+.a7-lk p.wi {
+  position: relative;
+}
+.a7-lk .wi .to {
+  position: absolute;
+  top: 50%;
+  left: -55px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  color: var(--gr);
+  transform: translateY(-50%);
+}
+.a7-lk .wi .to svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 1100px) {
+  .a7-lk .wi .to {
+    display: none;
+  }
+}
+
+/* The Customer Journey: lead sources, the six stages and their workflows, the AI key. */
+.a7-jr {
+  padding: 32px 36px 0;
+  border-radius: 34px;
+  background: #fff;
+}
+.a7-jr .sr {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--bd);
+}
+.a7-jr .sr small,
+.a7-jr .wh small {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.a7-jr .sr small {
+  flex: none;
+}
+.a7-jr .sr ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.a7-jr .sr li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 99px;
+  background: var(--mist);
+  font: 500 14px/1 var(--sans);
+  color: var(--fo);
+}
+.a7-jr .sr .lo {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--gr);
+}
+.a7-jr .sr .lo img {
+  width: 15px;
+  height: 15px;
+}
+.a7-jr .sr .lo svg {
+  width: 14px;
+  height: 14px;
+}
+.a7-jr .st {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding-top: 30px;
+}
+.a7-jr .st > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 18px 4px;
+}
+.a7-jr .st > li + li {
+  border-left: 1px solid var(--bd);
+}
+.a7-jr .st > li:first-child {
+  padding-left: 0;
+}
+.a7-jr .st > li:last-child {
+  padding-right: 0;
+}
+.a7-jr .st > li::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ln);
+}
+.a7-jr .st > li:first-child::before {
+  left: 22px;
+}
+.a7-jr .st > li:last-child::before {
+  right: auto;
+  width: 40px;
+}
+.a7-jr .nd {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--ln),
+    0 0 0 8px #fff;
+}
+.a7-jr .nd em {
+  font: 600 14px/1 var(--sans);
+  font-style: normal;
+  color: var(--fo);
+}
+.a7-jr .ls .nd {
+  background: var(--nt);
+  box-shadow:
+    0 0 0 2px var(--nt),
+    0 0 0 8px #fff;
+}
+.a7-jr .ls .nd em {
+  color: var(--mt);
+}
+.a7-jr .st h3 {
+  margin-top: 22px;
+  font: 600 20px/1.15 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--fo);
+}
+.a7-jr .wh {
+  min-height: 83px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--mist);
+  font: 500 14px/1.4 var(--sans);
+  color: var(--fo);
+}
+.a7-jr .wh small {
+  margin-bottom: 7px;
+}
+.a7-jr .st ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 18px;
+}
+.a7-jr .st ul li {
+  display: flex;
+  gap: 9px;
+  font: 400 14.5px/1.4 var(--sans);
+  color: var(--tx);
+}
+.a7-jr .st ul svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--gr);
+}
+.a7-ky i {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 3px 6px 2px;
+  border-radius: 6px;
+  background: var(--nt);
+  font: 600 9.5px/1.2 var(--sans);
+  font-style: normal;
+  letter-spacing: 0.08em;
+  color: var(--mt);
+  vertical-align: 1px;
+}
+.a7-jr .lp {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+  padding: 20px 0 24px;
+  border-top: 1px dashed var(--ln);
+}
+.a7-jr .lp .ar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mg);
+  color: var(--fo);
+}
+.a7-jr .lp .ar svg {
+  width: 16px;
+  height: 16px;
+}
+.a7-jr .lp b {
+  flex: none;
+  font: 600 15.5px/1 var(--sans);
+  color: var(--fo);
+}
+.a7-jr .lp .ln {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--ln);
+}
+.a7-ky {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font: 400 14.5px/1.45 var(--sans);
+  color: var(--tx);
+}
+.a7-ky i {
+  margin-left: 0;
+}
+@media (max-width: 1100px) {
+  .a7-jr .sr {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .a7-jr .st {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 30px;
+  }
+  .a7-jr .st > li,
+  .a7-jr .st > li:first-child,
+  .a7-jr .st > li:last-child {
+    padding: 0 14px;
+  }
+}
+@media (max-width: 760px) {
+  .a7-jr {
+    padding: 24px 20px 0;
+  }
+  .a7-jr .st {
+    grid-template-columns: 1fr;
+  }
+}
+.a7-jr .gl {
+  min-height: 40px;
+  margin-top: 8px;
+  font: 500 15px/1.35 var(--sans);
+  color: var(--gr);
+}
+.a7-jr .wl {
+  display: block;
+  margin-top: 20px;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.a7-jr .st ul {
+  gap: 8px;
+  margin-top: 10px;
+}
+.a7-jr .st ul li {
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  font: 500 14px/1.3 var(--sans);
+  color: var(--fo);
+}
+.a7-jr .st ul li svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 0;
+  color: var(--gr);
+}
+.a7-jr .st ul li.ai {
+  background: var(--nt);
+  box-shadow: none;
+  color: #fff;
+}
+.a7-jr .st ul li.ai svg {
+  color: var(--mt);
+}
+
+/* Your AI Assistant: the business brain, the example conversation, the person in charge. */
+.a7-pc small {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.a7-pc {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 2.05fr);
+  gap: 48px;
+  align-items: start;
+  margin-top: 16px;
+  padding: 36px 40px 38px;
+  border-radius: 30px;
+  background: var(--mg);
+}
+.a7-pc small {
+  color: var(--gr);
+}
+.a7-pc h3 {
+  margin-top: 14px;
+  font: 600 28px/1.15 var(--sans);
+  letter-spacing: -0.025em;
+  color: var(--fo);
+}
+.a7-pc ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.a7-pc li {
+  display: flex;
+  flex-direction: column;
+}
+.a7-pc .ti {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #fff;
+  color: var(--gr);
+}
+.a7-pc .ti svg {
+  width: 19px;
+  height: 19px;
+}
+.a7-pc b {
+  margin-top: 16px;
+  font: 600 17px/1.25 var(--sans);
+  color: var(--fo);
+}
+.a7-pc li span:last-child {
+  margin-top: 7px;
+  font: 400 14.5px/1.5 var(--sans);
+  color: var(--tx);
+}
+@media (max-width: 1100px) {
+  .a7-pc {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .a7-pc ul {
+    grid-template-columns: 1fr;
+  }
+  .a7-pc {
+    padding: 28px 22px;
+  }
+}
+.a7-ai {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.a7-ai .bn {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 36px 36px;
+  border-radius: 30px;
+  background: var(--nt);
+  color: #fff;
+}
+.a7-ai .hh {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.a7-ai .bn .ti {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--mt);
+}
+.a7-ai .bn .ti svg {
+  width: 25px;
+  height: 25px;
+}
+.a7-ai .hh small,
+.a7-ai .lb {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mt);
+}
+.a7-ai .hh h3 {
+  margin-top: 9px;
+  font: 600 28px/1.1 var(--sans);
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.a7-ai .ds {
+  margin-top: 20px;
+  font: 400 15.5px/1.55 var(--sans);
+  color: rgba(255, 255, 255, 0.7);
+}
+.a7-ai .lb {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.5);
+}
+.a7-ai .kn {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+  margin-top: 16px;
+}
+.a7-ai .kn li {
+  display: flex;
+  gap: 9px;
+  font: 500 15px/1.35 var(--sans);
+  color: rgba(255, 255, 255, 0.9);
+}
+.a7-ai .kn svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  color: var(--mt);
+}
+.a7-ai .cl {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.a7-ai .cl li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  font: 500 14px/1 var(--sans);
+  color: #fff;
+}
+.a7-ai .cl .lo {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--gr);
+}
+.a7-ai .cl .lo img {
+  width: 15px;
+  height: 15px;
+}
+.a7-ai .cl .lo svg {
+  width: 14px;
+  height: 14px;
+}
+.a7-ai .cl .lo svg.ig {
+  width: 15px;
+  height: 15px;
+  color: #e4405f;
+}
+.a7-ai .cv {
+  display: flex;
+  flex-direction: column;
+  border-radius: 30px;
+  background: var(--mist);
+  overflow: hidden;
+}
+.a7-ai .ct {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  background: #fff;
+  border-bottom: 1px solid var(--bd);
+}
+.a7-ai .ct .lo {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mist);
+}
+.a7-ai .ct .lo img {
+  width: 22px;
+  height: 22px;
+}
+.a7-ai .ct b {
+  display: block;
+  font: 600 15.5px/1.2 var(--sans);
+  color: var(--fo);
+}
+.a7-ai .ct span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font: 400 13px/1 var(--sans);
+  color: var(--tx);
+}
+.a7-ai .ct span i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #25d366;
+}
+.a7-ai .ct small {
+  margin-left: auto;
+  padding: 7px 11px;
+  border-radius: 99px;
+  background: var(--mist);
+  font: 600 10px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.a7-ai .cv ol {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 26px 18px;
+}
+.a7-ai .cv li {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+}
+.a7-ai .cv li.c {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+.a7-ai .cv li.a {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.a7-ai .tm {
+  margin-bottom: 7px;
+  font: 500 12px/1 var(--sans);
+  color: #7c8c86;
+}
+.a7-ai .cv li p {
+  padding: 12px 16px;
+  font: 400 15px/1.45 var(--sans);
+}
+.a7-ai .cv li.c p {
+  border-radius: 18px 18px 18px 6px;
+  background: #fff;
+  color: var(--fo);
+}
+.a7-ai .cv li.a p {
+  border-radius: 18px 18px 6px 18px;
+  background: var(--nt);
+  color: #fff;
+}
+.a7-ai .tg {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+.a7-ai .tg em {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 99px;
+  background: var(--mg);
+  font: 600 11.5px/1 var(--sans);
+  font-style: normal;
+  color: var(--fo);
+}
+.a7-ai .tg svg {
+  width: 11px;
+  height: 11px;
+  color: var(--gr);
+}
+.a7-ai .sv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: auto 26px 0;
+  padding: 13px;
+  border-radius: 14px;
+  border: 1px dashed var(--ln);
+  font: 500 14px/1 var(--sans);
+  color: var(--fo);
+}
+.a7-ai .sv svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gr);
+}
+.a7-ai .nt {
+  margin: 14px 26px 22px;
+  text-align: center;
+  font: 400 13px/1.4 var(--sans);
+  color: #7c8c86;
+}
+.a7-ai + .a7-pc {
+  margin-top: 18px;
+}
+@media (max-width: 1100px) {
+  .a7-ai {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .a7-ai .kn {
+    grid-template-columns: 1fr;
+  }
+  .a7-ai .cv li {
+    max-width: 92%;
+  }
+}
+.a7-ai .do {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+.a7-ai .do li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px 7px 10px;
+  border-radius: 99px;
+  background: var(--mg);
+  font: 600 12.5px/1 var(--sans);
+  color: var(--fo);
+}
+.a7-ai .do svg {
+  width: 12px;
+  height: 12px;
+  color: var(--gr);
+}
+
+/* Workflows We Build: the eight workflow cards. */
+.a7-wk dt {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.a7-wk {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.a7-wk article {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  border-radius: 26px;
+  background: #fff;
+}
+.a7-wk .tp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.a7-wk .ti {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--mist);
+  color: var(--gr);
+}
+.a7-wk .ti svg {
+  width: 20px;
+  height: 20px;
+}
+.a7-wk .tp small {
+  padding: 7px 10px;
+  border-radius: 99px;
+  background: var(--mist);
+  font: 600 10px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gr);
+}
+.a7-wk h3 {
+  margin-top: 22px;
+  font: 600 20px/1.2 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--fo);
+}
+.a7-wk dl {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-top: 16px;
+}
+.a7-wk dd {
+  margin: 7px 0 0;
+}
+.a7-wk dd:first-of-type {
+  margin-bottom: 18px;
+}
+.a7-wk dd {
+  font: 400 14.5px/1.45 var(--sans);
+  color: var(--tx);
+}
+.a7-wk dt + dd + dt {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ln);
+}
+.a7-wk dd + dt {
+  margin-top: 14px;
+}
+.a7-wk dd:last-child {
+  font-weight: 500;
+  color: var(--fo);
+}
+.a7-wk .ai {
+  background: var(--nt);
+}
+.a7-wk .ai .ti,
+.a7-wk .ai .tp small {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--mt);
+}
+.a7-wk .ai h3,
+.a7-wk .ai dd:last-child {
+  color: #fff;
+}
+.a7-wk .ai dd {
+  color: rgba(255, 255, 255, 0.68);
+}
+.a7-wk .ai dt {
+  color: rgba(255, 255, 255, 0.5);
+}
+.a7-wk .ai dt + dd + dt {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+@media (max-width: 1100px) {
+  .a7-wk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .a7-wk {
+    grid-template-columns: 1fr;
+  }
+}
+.a7-wk article {
+  background: var(--mist);
+}
+.a7-wk .ti,
+.a7-wk .tp small {
+  background: #fff;
+}
+.a7-wk .tp small b {
+  margin-right: 7px;
+  font-weight: 700;
+  color: var(--fo);
+}
+.a7-wk .ai .tp small b {
+  color: #fff;
+}
+.a7-wk dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.a7-wk dt svg {
+  width: 12px;
+  height: 12px;
+  color: var(--gr);
+}
+.a7-wk .ai dt svg {
+  color: var(--mt);
+}
+.a7-wk article {
+  background: #fff;
+}
+.a7-wk .ti,
+.a7-wk .tp small {
+  background: var(--mist);
+}
+
+/* Inside A Workflow: the four parts and the example workflow. */
+.a7-in small {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.a7-in {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: start;
+}
+.a7-in .pt {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.a7-in .pt li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 20px;
+  padding: 26px 0;
+  border-top: 1px solid var(--bd);
+}
+.a7-in .pt li:first-child {
+  padding-top: 6px;
+  border-top: 0;
+}
+.a7-in .pt .ti {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--mist);
+  color: var(--gr);
+}
+.a7-in .pt .ti svg {
+  width: 22px;
+  height: 22px;
+}
+.a7-in .pt h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font: 600 22px/1.2 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--fo);
+}
+.a7-in .pt h3 em {
+  font: 600 13px/1 var(--sans);
+  font-style: normal;
+  color: var(--gr);
+}
+.a7-in .pt p {
+  margin-top: 8px;
+  font: 400 15.5px/1.5 var(--sans);
+  color: var(--tx);
+}
+.a7-in .pt li.ch {
+  margin-top: 10px;
+  padding: 24px 26px;
+  border-top: 0;
+  border-radius: 24px;
+  background: #fff;
+}
+.a7-in .pt li.ch .ti {
+  background: var(--mist);
+}
+.a7-in .pt li.ch small {
+  color: var(--gr);
+}
+.a7-in .pt li.ch p {
+  margin-top: 10px;
+  font-weight: 500;
+  color: var(--fo);
+}
+.a7-in .ex {
+  padding: 30px 32px 26px;
+  border-radius: 32px;
+  background: var(--mist);
+}
+.a7-in .eh h3 {
+  margin-top: 9px;
+  font: 600 24px/1.15 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--fo);
+}
+.a7-in .tr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 24px;
+}
+.a7-in .nd {
+  width: 300px;
+  max-width: 100%;
+  padding: 12px 16px 13px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+}
+.a7-in .nd small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gr);
+}
+.a7-in .nd small svg {
+  width: 13px;
+  height: 13px;
+}
+.a7-in .nd b {
+  display: block;
+  margin-top: 7px;
+  font: 600 15px/1.3 var(--sans);
+  color: var(--fo);
+}
+.a7-in .nd.tg {
+  background: var(--nt);
+  box-shadow: none;
+}
+.a7-in .nd.tg small {
+  color: var(--mt);
+}
+.a7-in .nd.tg b {
+  color: #fff;
+}
+.a7-in .nd.wt {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ln);
+  border: 0;
+}
+.a7-in .nd.wt b {
+  font-weight: 500;
+}
+.a7-in .nd.cd {
+  background: var(--mg);
+  box-shadow: none;
+}
+.a7-in .v {
+  display: block;
+  width: 2px;
+  height: 16px;
+  background: var(--ln);
+}
+.a7-in .br {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.a7-in .br::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 16px;
+  border: 2px solid var(--ln);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+}
+.a7-in .br::after {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 16px;
+  background: var(--ln);
+}
+.a7-in .br > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.a7-in .br .nd {
+  width: 100%;
+}
+.a7-in .pl {
+  margin-bottom: 10px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.a7-in .y .pl {
+  background: var(--nt);
+  color: var(--mt);
+}
+.a7-in .n .pl {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--ln);
+  color: var(--tx);
+}
+.a7-in .en {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  color: var(--gr);
+}
+.a7-in .en svg {
+  width: 14px;
+  height: 14px;
+}
+.a7-in .nt {
+  margin-top: 20px;
+  text-align: center;
+  font: 400 13.5px/1.4 var(--sans);
+  color: #7c8c86;
+}
+@media (max-width: 1100px) {
+  .a7-in {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .a7-in .br {
+    gap: 10px;
+  }
+}
+.a7-in .ex {
+  background: #fff;
+}
+.a7-in .nd.ac {
+  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.16);
+}
+.a7-in .pt .ti.tg {
+  background: var(--nt);
+  color: var(--mt);
+}
+.a7-in .pt .ti.ac {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.16);
+}
+.a7-in .pt .ti.wt {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ln);
+}
+.a7-in .pt .ti.cd {
+  background: var(--mg);
+  color: var(--fo);
+}
+.a7-in .ex,
+.a7-in .pt li.ch {
+  background: var(--mist);
+}
+.a7-in .pt li.ch .ti {
+  background: #fff;
+}
+
+/* How It Works: the four steps and the approval track. */
+.a7-hw small {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.a7-hw ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.a7-hw li {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 26px;
+  border-radius: 28px;
+  background: var(--mist);
+}
+.a7-hw li.lv {
+  background: var(--mg);
+}
+.a7-hw em {
+  align-self: flex-start;
+  padding: 7px 11px;
+  border-radius: 99px;
+  background: #fff;
+  font: 600 12.5px/1 var(--sans);
+  font-style: normal;
+  color: var(--gr);
+}
+.a7-hw h3 {
+  margin-top: 22px;
+  font: 600 22px/1.15 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--fo);
+}
+.a7-hw p {
+  margin-top: 9px;
+  font: 400 15px/1.5 var(--sans);
+  color: var(--tx);
+}
+.a7-hw .yg {
+  margin-top: auto;
+  padding-top: 20px;
+}
+.a7-hw .yg small {
+  padding-top: 18px;
+  border-top: 1px dashed var(--ln);
+}
+.a7-hw .yg b {
+  display: block;
+  margin-top: 9px;
+  font: 600 15.5px/1.35 var(--sans);
+  color: var(--fo);
+}
+.a7-hw .tk {
+  position: relative;
+  height: 40px;
+  margin-top: 20px;
+}
+.a7-hw .tk i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 56px;
+  height: 2px;
+  background: var(--ln);
+}
+.a7-hw .gt,
+.a7-hw .fl {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 99px;
+  font: 600 13px/1 var(--sans);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+.a7-hw .gt {
+  background: var(--nt);
+  color: #fff;
+}
+.a7-hw .gt svg {
+  width: 15px;
+  height: 15px;
+  color: var(--mt);
+}
+.a7-hw .g1 {
+  left: calc(25% - 4px);
+}
+.a7-hw .g2 {
+  left: 50%;
+}
+.a7-hw .g3 {
+  left: calc(75% + 4px);
+}
+.a7-hw .fl {
+  right: 0;
+  background: var(--mg);
+  color: var(--fo);
+  transform: translateY(-50%);
+}
+.a7-hw .fl svg {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 1100px) {
+  .a7-hw ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .a7-hw .tk {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .a7-hw ol {
+    grid-template-columns: 1fr;
+  }
+}
+.a7-hw .sd {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--nt);
+  transform: translateY(-50%);
+}
+.a7-hw li {
+  background: #fff;
+}
+.a7-hw li.lv {
+  background: var(--mg);
+}
+.a7-hw em {
+  background: var(--mist);
+}
+.a7-hw li.lv em {
+  background: #fff;
+}
+
+/* Tools We Connect: the four tool groups. */
+.a7-tg small {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.a7-tg {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.a7-tg article {
+  padding: 26px 26px 28px;
+  border-radius: 26px;
+  background: #fff;
+}
+.a7-tg ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+.a7-tg li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 15.5px/1.2 var(--sans);
+  color: var(--fo);
+}
+.a7-tg .lo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--mist);
+  color: var(--gr);
+}
+.a7-tg .lo img {
+  width: 21px;
+  height: 21px;
+}
+.a7-tg .lo svg {
+  width: 19px;
+  height: 19px;
+}
+@media (max-width: 1100px) {
+  .a7-tg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .a7-tg {
+    grid-template-columns: 1fr;
+  }
+}
+.a7-tg article {
+  display: flex;
+  flex-direction: column;
+}
+.a7-tg ul {
+  margin-bottom: 22px;
+}
+.a7-tg p {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ln);
+  font: 400 14px/1.45 var(--sans);
+  color: var(--tx);
+}
+.a7-tg article {
+  background: var(--mist);
+}
+.a7-tg .lo {
+  background: #fff;
+}
+
+/* Client reviews and FAQ: the reviews card's green ground, and the question buttons on a white section. The
+   canvas gives every page's 130+ card this ground (.hp .n-c.gl); the shared service rules never had it, so it is
+   held to this page here rather than changing the other five service pages unasked. */
+.hp:has(.sx7) .n-c.gl {
+  background: radial-gradient(420px 260px at 90% 0%, rgba(255, 255, 255, 0.5), transparent 62%), linear-gradient(165deg, #93f0c4 0%, #5fd99e 54%, #47c686 100%);
+  color: var(--forest);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 30px 60px -34px rgba(47, 168, 114, 0.75);
+}
+.n-sec.wh .n-fq .pm {
+  background: var(--mist);
+}
+
+/* ── Smaller screens ──────────────────────────────────────────────────────────────────────────────────────────
+   The artboard is desktop only (1440px). Its own rules above already stack the page at 1100 and 760; these
+   finish that work at the service pages' breakpoints (1360 fluid column, 1023 tablet, 640 phone, set for every
+   service page in 03-responsive.css). Nothing here applies at 1440. */
+
+/* Where the canvas stacks the table into one card per moment (1100), each row's parts kept the grid row of the
+   wide table (row and column) and sat side by side; they stack in the card instead. The journey's two columns lose the divider
+   in front of each row's first stage. */
+@media (max-width: 1100px) {
+  .svp .a7-lk .rw > * {
+    grid-row: auto;
+    grid-column: 1;
+  }
+  .svp .a7-jr .st > li:nth-child(odd) {
+    border-left: 0;
+  }
+}
+/* One stage per row (760): no dividers, no side padding. */
+@media (max-width: 760px) {
+  .svp .a7-jr .st > li,
+  .svp .a7-jr .st > li:first-child,
+  .svp .a7-jr .st > li:last-child {
+    padding: 0;
+    border-left: 0;
+  }
+}
+@media (max-width: 640px) {
+  .svp .a7-lk .rw {
+    padding: 18px;
+  }
+  .svp .a7-jr .lp b {
+    flex: 1 1 auto;
+    line-height: 1.3;
+  }
+  .svp .a7-jr .lp .ln {
+    display: none;
+  }
+  .svp .a7-ai .bn {
+    padding: 28px 22px 30px;
+  }
+  .svp .a7-ai .hh h3 {
+    font-size: 24px;
+  }
+  .svp .a7-ai .ct {
+    flex-wrap: wrap;
+    padding: 16px 18px;
+  }
+  .svp .a7-ai .ct small {
+    margin-left: 54px;
+  }
+  .svp .a7-ai .cv ol {
+    padding: 20px 18px 16px;
+  }
+  .svp .a7-ai .sv {
+    margin-inline: 18px;
+    line-height: 1.35;
+    text-align: center;
+  }
+  .svp .a7-ai .nt {
+    margin-inline: 18px;
+  }
+  .svp .a7-in .ex {
+    padding: 24px 18px 22px;
+  }
+  .svp .a7-pc h3 {
+    font-size: 24px;
+  }
+}

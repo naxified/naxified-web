@@ -1,9 +1,11 @@
 import Image from "next/image";
 import { CLIENT_COUNTRIES } from "@/content/about/clientCountries";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ClientGlobe } from "./ClientGlobe";
 
 // 7 International client base: the six countries, and a turning globe on which the studio calls them all at once (asked
-// by the client, after Hostinger's; the artboard had a flat dotted map).
+// by the client, after Hostinger's; the artboard had a flat dotted map). The countries slide in one after another as
+// the list scrolls into view (asked by the client).
 export function ClientMap() {
   return (
     <section className="xa-mp ondark" id="clients">
@@ -33,6 +35,7 @@ export function ClientMap() {
           <ClientGlobe />
         </div>
       </div>
+      <RevealOnView items=".cl li" margin="-10%" />
     </section>
   );
 }

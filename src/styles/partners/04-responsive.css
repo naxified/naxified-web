@@ -1,0 +1,423 @@
+/* The Partnership artboard is desktop only (1440px); the smaller layouts are ours, at the Home breakpoints: 1360
+   (fluid column), 1180 (the fixed side columns give way), 1023 (tablet: side-by-side heads and pairs stack, the
+   big type steps down) and 640 (phone: one column, tighter cards). The canvas's own rules at 1100 and 640 stay
+   in 01-design.css; these build on them. 1440 is untouched. */
+
+@media (max-width: 1360px) {
+  .ptp .n-w {
+    width: auto;
+    margin-inline: 40px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .ptp .n-hd {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 48px;
+  }
+  .ptp .n-faq {
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 56px;
+  }
+  .pt-af {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+    gap: 48px;
+  }
+  .pt-team {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 56px;
+  }
+  .pt-ap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+    gap: 56px;
+  }
+  .pt-cr {
+    grid-template-columns: 240px 1fr 1fr;
+  }
+  .pt-cr > * {
+    padding-inline: 24px;
+  }
+}
+
+/* The banner's h1 keeps the canvas's 116px down to 1100, where the canvas drops it to 60px; ours scales with the
+   screen instead, so it stays the banner's largest line on a tablet and still fits a phone. */
+@media (max-width: 1100px) {
+  .hp.ptp .n-shx .n-h1 {
+    font-size: clamp(42px, 11.4vw, 96px) !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ptp .n-sec {
+    padding: 96px 0;
+  }
+  .ptp .n-h2 {
+    font-size: 44px;
+  }
+  .ptp .n-hd {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-bottom: 48px;
+  }
+  .ptp .n-hd .rt {
+    padding-bottom: 0;
+  }
+  .ptp .n-hd .n-lead {
+    max-width: 640px;
+  }
+  .ptp .n-faq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .ptp .n-faq .lf {
+    position: static;
+  }
+  .pt-hero {
+    padding-bottom: 96px;
+  }
+  .pt-hv {
+    margin-top: 56px;
+  }
+  .pt-af,
+  .pt-team,
+  .pt-ap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt-cr {
+    grid-template-columns: 180px 1fr 1fr;
+  }
+  .pt-cr > * {
+    padding: 18px 20px;
+    font-size: 15.5px;
+  }
+  .pt-cr.hd > * {
+    padding-block: 22px;
+    font-size: 17px;
+  }
+  .pt-jr ol {
+    gap: 14px;
+  }
+}
+
+/* the two program cards stay side by side on a tablet held sideways */
+@media (min-width: 821px) and (max-width: 1100px) {
+  .pt-paths {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pt-path {
+    padding: 30px;
+  }
+  .pt-path h3 {
+    font-size: 36px;
+  }
+  .pt-path .btn {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 640px) {
+  .ptp .n-w {
+    margin-inline: 20px;
+  }
+  .ptp .n-sec {
+    padding: 72px 0;
+  }
+  .ptp .n-h2 {
+    font-size: 34px;
+  }
+  .ptp .n-lead {
+    font-size: 17px;
+  }
+  .ptp .n-hd {
+    margin-bottom: 36px;
+  }
+  .ptp .n-ic.lg {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+  }
+
+  /* the banner */
+  .ptp .n-shx {
+    padding: 128px 0 72px;
+  }
+  .ptp .n-shx .n-h1 {
+    margin-top: 22px;
+  }
+  .ptp .n-shx .rw {
+    margin-top: 28px;
+    padding-top: 28px;
+  }
+  .ptp .n-shx .rw .n-lead {
+    font-size: 17px;
+  }
+  .ptp .n-acts {
+    flex-wrap: wrap;
+  }
+  .pt-hv {
+    margin-top: 40px;
+  }
+  .pt-hw {
+    border-radius: 24px;
+  }
+  .pt-fr {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+  }
+  .pt-bar {
+    gap: 5px;
+    padding: 0 10px;
+  }
+  .pt-bar .u {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    margin-left: 6px;
+    padding: 0 10px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .pt-chip {
+    flex: none;
+    padding: 0 10px;
+  }
+  .pt-snav {
+    gap: 8px;
+    padding: 0 10px 0 14px;
+  }
+  .pt-snav .cm {
+    display: none;
+  }
+  .pt-tab {
+    left: 16px;
+    bottom: 16px;
+  }
+  .pt-ha {
+    padding: 24px;
+    border-radius: 24px;
+  }
+  .pt-refs li {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    column-gap: 10px;
+  }
+  .pt-refs .pt-st {
+    display: none;
+  }
+
+  /* the two programs */
+  .pt-path {
+    border-radius: 24px;
+  }
+  .pt-no {
+    font-size: 48px;
+  }
+  .pt-path .ds {
+    font-size: 16px;
+  }
+  .pt-ck li {
+    align-items: flex-start;
+    font-size: 15px;
+  }
+  .pt-earn b {
+    font-size: 18px;
+  }
+  .pt-path .btn {
+    align-self: stretch;
+    justify-content: space-between;
+    white-space: normal;
+    text-align: left;
+  }
+  .pt-svcs {
+    gap: 18px;
+    padding: 22px 20px;
+    border-radius: 22px;
+  }
+  .pt-sl a {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  /* the comparison: the label across the row, the two programs side by side under it */
+  .pt-cmp {
+    border-radius: 22px;
+  }
+  .pt-cr {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pt-cr.hd > span:first-child {
+    display: none;
+  }
+  .pt-cr > b {
+    grid-column: 1 / -1;
+    padding: 16px 16px 4px;
+    font-size: 14.5px;
+  }
+  .pt-cr > * {
+    padding: 8px 16px 16px;
+    font-size: 14px;
+  }
+  .pt-cr.hd > * {
+    gap: 8px;
+    padding: 16px;
+    font-size: 14px;
+  }
+  .pt-cr.hd .n-ic.sm {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+  }
+  .pt-cr .c1,
+  .pt-cr .c2 {
+    display: block;
+  }
+  .pt-cr.hl > * {
+    padding-top: 8px;
+    padding-bottom: 18px;
+  }
+  .pt-cr.hl > b {
+    padding-top: 18px;
+  }
+  .pt-cr.hl strong {
+    font-size: 19px;
+  }
+
+  /* your brand on everything */
+  .pt-sw {
+    padding: 14px;
+    border-radius: 24px;
+  }
+  .pt-seg button {
+    height: 44px;
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .pt-seg button svg {
+    display: none;
+  }
+  .pt-view {
+    min-height: 0;
+  }
+  .pt-doc {
+    padding: 16px;
+  }
+  .pt-doc-img {
+    height: 190px;
+  }
+  .pt-msg {
+    padding: 12px 16px;
+  }
+  .pt-slk-h {
+    padding: 12px 16px;
+  }
+  .pt-f {
+    gap: 16px;
+  }
+  .pt-f h3 {
+    font-size: 18px;
+  }
+
+  /* the steps, the affiliate and the commission */
+  .pt-s4 h3 {
+    font-size: 20px;
+  }
+  .pt-as li {
+    gap: 16px;
+    padding: 22px 0;
+  }
+  .pt-as h3 {
+    font-size: 22px;
+  }
+  .pt-as p {
+    font-size: 15.5px;
+  }
+  .pt-calc {
+    border-radius: 24px;
+  }
+  .pt-calc h3 {
+    font-size: 28px;
+  }
+  .pt-t {
+    min-height: 0;
+    padding: 26px;
+    border-radius: 22px;
+  }
+  .pt-t.hi {
+    padding: 28px;
+  }
+  .pt-t.hi h3 {
+    font-size: 24px;
+  }
+  .pt-jr {
+    border-radius: 22px;
+  }
+
+  /* the team */
+  .pt-faces img {
+    width: 44px;
+    height: 44px;
+    margin-left: -12px;
+    border-width: 2px;
+  }
+  .pt-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .pt-stats > div {
+    padding: 20px;
+    border-radius: 20px;
+  }
+  .pt-stats b {
+    font-size: 40px;
+  }
+  .pt-stats span {
+    font-size: 14px;
+  }
+  .pt-q {
+    padding: 24px;
+    border-radius: 20px;
+  }
+  .pt-q blockquote {
+    font-size: 17px;
+  }
+
+  /* the questions */
+  .ptp .n-fq button {
+    gap: 16px;
+    padding: 22px 0;
+    font-size: 18px;
+  }
+  .ptp .n-fq .qa {
+    padding: 0 0 24px;
+    font-size: 16px;
+  }
+
+  /* the application */
+  .pt-form {
+    padding: 22px 18px;
+    border-radius: 24px;
+  }
+  .pt-prog button {
+    height: 46px;
+  }
+  .pt-chs button {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .pt-sb {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pt-sb .btn {
+    justify-content: space-between;
+  }
+  .pt-done h3 {
+    font-size: 34px;
+  }
+  .pt-done .bt {
+    flex-wrap: wrap;
+  }
+}

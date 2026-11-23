@@ -1,10 +1,12 @@
 import Image from "next/image";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { CAMERA_REVIEWS } from "@/content/reviews/reviews";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 // 3 Seven clients on camera, on the dark ground: each card a video still, the client's words and who they are,
-// opening the video on Vimeo. The first card is the wide one.
+// opening the video on Vimeo. The first card is the wide one. Each card animates in once in view (RevealOnView;
+// the styles in 03-animation-pass.css).
 export function CameraReviews() {
   return (
     <section className="p-dk hz s-hz dkx rx-vw" id="videos" aria-labelledby="rx-vw-h">
@@ -70,6 +72,7 @@ export function CameraReviews() {
           ))}
         </div>
       </div>
+      <RevealOnView items=".rx-vc" />
     </section>
   );
 }

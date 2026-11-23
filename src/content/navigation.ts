@@ -31,8 +31,7 @@ export const SERVICE_NAV: ServiceGroup[] = [
   {
     title: "Growth & Optimization",
     links: [
-      { label: "Search Engine Optimization", href: ROUTES.service.seo },
-      { label: "Answer Engine Optimization", href: ROUTES.service.aeo },
+      { label: "SEO & AEO", href: ROUTES.service.seo },
       { label: "AI Automation", href: ROUTES.service.automation },
     ],
   },

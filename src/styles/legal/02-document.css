@@ -1,0 +1,514 @@
+/* The legal pages (Privacy Policy, Terms Of Use). There is no artboard for them: they follow the inner pages'
+   design (the banner, Mist and white grounds, Forest headings, the diamond bullets, Mint cards and the dark
+   contact panel of /contact). Desktop first, at 1440; the smaller layouts are in 03-responsive.css. */
+
+/* ---------- Hero: no buttons or review proof, the document's facts close it (as About's numbers do) ---------- */
+.lg .p-hero:not(#nx) {
+  padding-top: 196px;
+  padding-bottom: 96px;
+}
+.lg-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 32px;
+  width: 100%;
+  margin: 64px 0 0;
+}
+.lg-meta > div {
+  min-width: 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(11, 61, 46, 0.12);
+}
+.lg-meta dt {
+  font: 500 12px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.lg-meta dd {
+  margin: 12px 0 0;
+  font: 500 19px/1.3 var(--sans);
+  letter-spacing: -0.012em;
+  color: var(--forest);
+  overflow-wrap: anywhere;
+}
+.lg-meta dd a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 122, 90, 0.35);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+.lg-meta dd a:hover {
+  text-decoration-color: var(--emerald);
+}
+
+/* ---------- The document: the contents held beside it, the text in a reading width ---------- */
+.lg-doc {
+  padding: 40px 0 104px;
+  background: #fff;
+}
+/* The Home stylesheet skips rendering sections below the fold (09-performance.css) and guesses them 1200px tall
+   until they render. Here that made the page shrink by the Ask Us panel's difference while a contents link was
+   scrolling, so it landed short of its section. The document and the panel hold no endless animations: always
+   render them, so every section is where the contents measure it. */
+.hp.g.lg > main > :is(.lg-doc, .lg-ask):not(#nx) {
+  content-visibility: visible;
+}
+.lg-grid {
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr);
+  gap: 112px;
+  align-items: start;
+}
+.lg-side {
+  position: sticky;
+  top: 120px;
+}
+
+/* the contents */
+.lg-toc {
+  padding: 24px 22px 20px;
+  border-radius: 24px;
+  background: var(--mist);
+  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.06);
+}
+.lg-toc .hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px 16px;
+}
+.lg-toc .lb {
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.lg-toc .ct {
+  font: 400 13px/1 var(--sans);
+  color: var(--slate);
+}
+.lg-toc .ls {
+  position: relative;
+}
+/* the phone and tablet menu button (03-responsive.css shows it) */
+.lg-toc .tg {
+  display: none;
+}
+.lg-toc ol {
+  list-style: none;
+}
+.lg-toc li a {
+  display: flex;
+  gap: 12px;
+  padding: 7px 4px 7px 16px;
+  font: 400 14.5px/1.4 var(--sans);
+  color: var(--slate);
+  transition: color 0.25s;
+}
+.lg-toc li a .n {
+  flex: none;
+  width: 20px;
+  padding-top: 1px;
+  font: 600 12px/1.6 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: rgba(31, 122, 90, 0.55);
+  transition: color 0.25s;
+}
+.lg-toc li a:hover {
+  color: var(--forest);
+}
+/* the section being read, and the line that fills as the document is read (LegalContents sets --p, 0 to 1) */
+.lg-toc li a.on {
+  color: var(--forest);
+  font-weight: 500;
+}
+.lg-toc li a.on .n {
+  color: var(--emerald);
+}
+.lg-toc .tr {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: rgba(11, 61, 46, 0.1);
+}
+.lg-toc .tr i {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--p, 0) * 100%);
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--glow), var(--emerald));
+  box-shadow: 0 0 10px rgba(95, 217, 158, 0.55);
+}
+.lg-toc .rel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 16px 2px 0;
+  width: 100%;
+  border-top: 1px solid rgba(11, 61, 46, 0.1);
+  font: 500 14px/1.3 var(--sans);
+  color: var(--forest);
+}
+.lg-toc .rel .ico {
+  width: 15px;
+  height: 15px;
+  color: var(--emerald);
+  transition: transform 0.4s var(--ease);
+}
+.lg-toc .rel:hover .ico {
+  transform: translateX(3px);
+}
+
+/* the text */
+.lg-art {
+  max-width: 760px;
+  min-width: 0;
+}
+.lg-art p,
+.lg-art li {
+  font: 400 17px/1.75 var(--sans);
+  color: var(--slate);
+  text-wrap: pretty;
+}
+.lg-art a:not(.lg-next) {
+  color: var(--forest);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 122, 90, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: text-decoration-color 0.2s;
+}
+.lg-art a:not(.lg-next):hover {
+  text-decoration-color: var(--emerald);
+}
+
+/* at a glance: the four things worth knowing first */
+.lg-glance {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 72px;
+}
+.lg-glance li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: start;
+  padding: 22px 22px 22px 20px;
+  border-radius: 20px;
+  background: var(--mist);
+  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.06);
+}
+.lg-glance .bx {
+  grid-row: span 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--emerald);
+  box-shadow:
+    0 1px 2px rgba(14, 26, 22, 0.04),
+    0 8px 22px -12px rgba(31, 122, 90, 0.5),
+    inset 0 0 0 1px rgba(31, 122, 90, 0.14);
+}
+.lg-glance .bx .ico {
+  width: 19px;
+  height: 19px;
+}
+.lg-glance b {
+  font: 500 17px/1.3 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--forest);
+}
+.lg-art .lg-glance li > span:last-child {
+  font: 400 15px/1.55 var(--sans);
+  color: var(--slate);
+}
+
+/* a numbered section (a contents link lands it under the header through the site's own anchor offset and the
+   html scroll-padding-top, so it needs no scroll-margin of its own: Lenis would add it on top) */
+.lg-sec + .lg-sec {
+  margin-top: 64px;
+  padding-top: 64px;
+  border-top: 1px solid rgba(11, 61, 46, 0.1);
+}
+.lg-sec h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  font: 500 34px/1.15 var(--sans);
+  letter-spacing: -0.028em;
+  color: var(--forest);
+  text-wrap: balance;
+}
+.lg-sec h2 .n {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  margin-top: 4px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(31, 122, 90, 0.18);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 2px rgba(14, 26, 22, 0.04),
+    0 8px 22px -12px rgba(31, 122, 90, 0.5);
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--emerald);
+}
+.lg-sec > p {
+  margin-top: 20px;
+}
+.lg-sec > h2 + p {
+  margin-top: 24px;
+}
+
+/* In plain English: the section in one sentence, on Mint */
+.lg-sum {
+  margin-top: 28px;
+  padding: 20px 24px 22px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(191, 235, 215, 0.58), rgba(191, 235, 215, 0.34));
+  box-shadow: inset 0 0 0 1px rgba(31, 122, 90, 0.14);
+}
+.lg-sum .lb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 11.5px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.lg-sum .lb .ico {
+  width: 15px;
+  height: 15px;
+}
+.lg-art .lg-sum p {
+  margin-top: 10px;
+  font: 500 18px/1.55 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--forest);
+}
+
+/* a list, with the site's diamond bullets */
+.lg-ul {
+  list-style: none;
+  margin-top: 18px;
+}
+.lg-ul li {
+  position: relative;
+  padding-left: 28px;
+}
+.lg-ul li + li {
+  margin-top: 10px;
+}
+.lg-ul li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0.78em;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--glow);
+  box-shadow: 0 0 0 3px rgba(95, 217, 158, 0.18);
+}
+
+/* a few titled points side by side */
+.lg-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.lg-cards li {
+  padding: 22px 24px 24px;
+  border-radius: 20px;
+  background: var(--mist);
+  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.06);
+}
+.lg-cards h3 {
+  font: 500 17px/1.3 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--forest);
+}
+.lg-art .lg-cards p {
+  margin-top: 8px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+/* read next: the other legal page */
+.lg-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 80px;
+  padding: 28px 28px 28px 32px;
+  border-radius: 24px;
+  background: var(--mist);
+  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.06);
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.lg-next .tx {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.lg-next small {
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.lg-next b {
+  margin-top: 4px;
+  font: 500 28px/1.1 var(--sans);
+  letter-spacing: -0.025em;
+  color: var(--forest);
+}
+.lg-next .tx > span {
+  font: 400 15px/1.5 var(--sans);
+  color: var(--slate);
+}
+.lg-next .go {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #145440, #0b3d2e);
+  color: var(--glow);
+  box-shadow: 0 16px 34px -16px rgba(11, 61, 46, 0.8);
+  transition: transform 0.4s var(--ease);
+}
+.lg-next .go .ico {
+  width: 18px;
+  height: 18px;
+}
+.lg-next:hover {
+  background: rgba(191, 235, 215, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(31, 122, 90, 0.18);
+}
+.lg-next:hover .go {
+  transform: translateX(4px);
+}
+
+/* ---------- Ask us: the dark panel from /contact's "Prefer To Talk Directly?" ---------- */
+.lg-ask {
+  padding: 0 0 120px;
+  background: #fff;
+}
+.lg-ask .pn {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 560px;
+  gap: 64px;
+  align-items: center;
+  padding: 72px;
+  border-radius: 40px;
+  overflow: hidden;
+  color: #fff;
+}
+.lg-ask h2 {
+  margin-top: 24px;
+  font: 500 52px/1.04 var(--sans);
+  letter-spacing: -0.035em;
+  color: #fff;
+  text-wrap: balance;
+}
+.lg-ask h2 .it {
+  display: block;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--glow);
+}
+.lg-ask .ld {
+  margin-top: 22px;
+  max-width: 440px;
+  font: 400 18px/1.6 var(--sans);
+  color: rgba(255, 255, 255, 0.66);
+}
+.lg-ask ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lg-ask li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(191, 235, 215, 0.12);
+  transition: background 0.25s;
+}
+.lg-ask li:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.lg-ask li .bx {
+  width: 50px;
+  height: 50px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: rgba(95, 217, 158, 0.12);
+  color: var(--glow);
+}
+.lg-ask li .bx .ico {
+  width: 21px;
+  height: 21px;
+}
+.g .lg-ask li a.tx {
+  flex: 1;
+  min-width: 0;
+  color: #fff;
+}
+.lg-ask li .tx em {
+  display: block;
+  font: 500 12px/1 var(--sans);
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.lg-ask li .tx b {
+  display: block;
+  margin-top: 9px;
+  font: 500 21px/1.15 var(--sans);
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+}
+.lg-ask li .tx .ad {
+  display: block;
+  margin-top: 6px;
+  font: 400 14px/1.4 var(--sans);
+  color: rgba(255, 255, 255, 0.6);
+}

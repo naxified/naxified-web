@@ -168,6 +168,12 @@ export function deskStep(position: number, steps: number): number {
   return Math.max(0, Math.min(steps - 1, Math.floor(position)));
 }
 
+// A story that repeats one motion every step (the SEO & AEO monthly loop): how far through the step under way it is,
+// 0 to 1, the last step staying at 1 once it is done.
+export function stepPhase(position: number, steps: number): number {
+  return clamp(position - deskStep(position, steps));
+}
+
 // Brand Identity design desk: how far one drawing on the pad has come (0 to 1). It runs from `from` to `to` of its
 // own step (each 0 to 1), so a step can draw several things one after another.
 export function deskStroke(position: number, step: number, from: number, to: number): number {
@@ -238,4 +244,66 @@ export function tabProgress(progress: number, count: number): number {
   if (count <= 0) return 0;
   const index = bookPage(progress, count);
   return index === count - 1 && progress >= 1 ? 1 : clamp(clamp(progress) * count - index);
+}
+
+// E-commerce store build: when the k-th of `count` test-order checks is ticked, as a share of the pinned scroll. The
+// checks run through the Build stage (from `from` to `to` of the whole scroll), one after another.
+export function checkAt(index: number, count: number, from: number, to: number): number {
+  return from + ((to - from) * (index + 1)) / Math.max(1, count + 1);
+}
+
+// A horizontal track of `count` panels driven by the scroll: which panel is in front, as a position from 0 to
+// count - 1. Each panel rests for `rest` of its share before the track slides on, eased, to the next; the last rests
+// at the end.
+export function trackPosition(progress: number, count: number, rest = 0.55): number {
+  if (count <= 1) return 0;
+  const span = clamp(progress) * (count - 1);
+  const index = Math.min(count - 2, Math.floor(span));
+  const within = span - index;
+  const t = clamp((within - rest / 2) / Math.max(0.0001, 1 - rest));
+  return index + t * t * (3 - 2 * t);
+}
+
+// SEO & AEO layer stack: what the pinned scroll has built at a point of it (0 to 1). The first `lead` of the scroll
+// shows the empty plot; the rest is shared equally by the `count` layers, each laid at the start of its share and
+// open until the next one lands. `within` is how far through the open layer's share the page is (0 to 1), and the
+// stack counts as built (its results light up) once `settle` of the last layer's share has passed.
+export function layerStack(progress: number, count: number, lead = 0.06, settle = 0.35): { laid: number; open: number; within: number; built: boolean } {
+  const p = clamp(progress);
+  if (count <= 0 || p < lead) return { laid: 0, open: 0, within: 0, built: false };
+  const at = Math.min(count, ((p - lead) / Math.max(0.0001, 1 - lead)) * count);
+  const open = Math.min(count - 1, Math.floor(at));
+  return { laid: open + 1, open, within: clamp(at - open), built: at >= count - 1 + settle };
+}
+
+// SEO & AEO layer stack: where in the pinned scroll a layer's tab takes the page, the middle of its share, so the
+// layer has landed (and, for the last one, the stack is built).
+export function layerProgressFor(index: number, count: number, lead = 0.06): number {
+  return clamp(lead + ((1 - lead) * (index + 0.5)) / Math.max(1, count));
+}
+
+// Legal pages' contents: which section is being read. `tops` are the sections' tops relative to the viewport, in
+// order; the current one is the last whose top has risen past the reading line. Before the first, the first; once
+// the page has reached its end (`atEnd`), the last, which may be too short to ever reach the line.
+export function activeSection(tops: readonly number[], line: number, atEnd: boolean): number {
+  if (tops.length === 0) return -1;
+  if (atEnd) return tops.length - 1;
+  let current = 0;
+  tops.forEach((top, i) => {
+    if (top <= line) current = i;
+  });
+  return current;
+}
+
+// Legal pages' contents: how much of the document has been read, 0 while its top is still below the reading line
+// and 1 once its bottom is in view.
+export function documentProgress(top: number, height: number, line: number, viewportHeight: number): number {
+  return clamp((line - top) / Math.max(1, height - (viewportHeight - line)));
+}
+
+// Legal pages' contents: where a section counts as being read, a third of the way down the viewport and never
+// above 260px, so a section a contents link has just brought in under the header (224px from the top with the
+// smooth scroll, 112px without) is always the current one.
+export function readingLine(viewportHeight: number): number {
+  return Math.max(260, viewportHeight * 0.3);
 }

@@ -1,10 +1,12 @@
 import Image from "next/image";
 import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { CONTACT_FAQ } from "@/content/contact/contact";
 import { SITE } from "@/content/site";
 import { ContactFaq } from "./ContactFaq";
 
-// 4 Questions before you write: the common questions beside a way to ask on WhatsApp.
+// 4 Questions before you write: the common questions beside a way to ask on WhatsApp. Both sides animate in
+// once in view (RevealOnView; the styles in 04-animation-pass.css).
 export function ContactQuestions() {
   return (
     <section className="xc-faq" aria-labelledby="xc-faq-h">
@@ -29,6 +31,7 @@ export function ContactQuestions() {
         </div>
         <ContactFaq items={CONTACT_FAQ} />
       </div>
+      <RevealOnView items=".lt, .xc-acc" />
     </section>
   );
 }

@@ -1,0 +1,155 @@
+/* The Partnership page's motion (asked by the client: every page moves a little, the design never changes for
+   it). Animations only move opacity and position, or reveal a part with a clip that clears, so once they finish
+   every element is exactly as the artboard draws it. With reduced motion nothing here plays. */
+
+/* ---------- The banner's moving light ----------
+   As on the service pages, whose banner (.n-sh) this is: a soft Glow spot follows the pointer (HeroLight eases it
+   into --mx / --my), the flutes under it brighten, and the fluted ground drifts a few pixels the other way. Hidden
+   until the pointer is over the banner. */
+.n-sh {
+  isolation: isolate;
+}
+.n-sh::before {
+  /* a little wider than the banner, so the drift never shows an edge; the flutes start 40px further right,
+     so at rest they line up where the artboard draws them */
+  left: -40px;
+  right: -40px;
+  background-position: 40px 0 !important;
+  transform: translate3d(calc((var(--mx, 0.5) - 0.5) * -56px), calc((var(--my, 0.35) - 0.35) * -18px), 0);
+  will-change: transform;
+}
+.n-sh .p-light {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 900px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(
+    640px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.35) * 100%),
+    rgba(95, 217, 158, 0.45),
+    rgba(95, 217, 158, 0.14) 45%,
+    rgba(95, 217, 158, 0) 70%
+  );
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+}
+.n-sh .p-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--nx-flute), var(--nx-flute);
+  -webkit-mask-image: radial-gradient(460px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.35) * 100%), #000, transparent 70%);
+  mask-image: radial-gradient(460px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.35) * 100%), #000, transparent 70%);
+}
+.n-sh.lit .p-light {
+  opacity: 1;
+}
+
+/* ---------- The banner's two pictures ----------
+   Once seen (RevealOnView gives the section "js" and each picture "in"): the report's sparkline and the earnings
+   bars fill up from the bottom one after another, and the three referrals slide in. The clips are only there
+   while the animation runs, so the lit bar keeps its glow. With a mouse, resting on the client website scrolls
+   it down slowly, and it comes back up when the pointer leaves. */
+@keyframes pt-fill {
+  from {
+    clip-path: inset(100% -40px -40px -40px);
+  }
+  to {
+    clip-path: inset(0 -40px -40px -40px);
+  }
+}
+@keyframes pt-slide {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pt-hero.js :is(.pt-hw, .pt-ha):not(.in) :is(.pt-spark i, .pt-bars i) {
+    clip-path: inset(100% -40px -40px -40px);
+  }
+  .pt-hero.js .pt-ha:not(.in) .pt-refs li {
+    opacity: 0;
+  }
+  .pt-hero.js .pt-hw.in .pt-spark i {
+    animation: pt-fill 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(500ms + var(--i, 0) * 70ms);
+  }
+  .pt-hero.js .pt-ha.in .pt-bars i {
+    animation: pt-fill 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(250ms + var(--i, 0) * 55ms);
+  }
+  .pt-hero.js .pt-ha.in .pt-refs li {
+    animation: pt-slide 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(600ms + var(--i, 0) * 120ms);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pt-shot img {
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .pt-hw:hover .pt-shot img {
+    transform: translateY(-38%);
+    transition-duration: 9s;
+  }
+}
+/* ---------- From Brief To Launch ----------
+   Once seen (RevealOnView gives the section "js", and the steps and each card "in"): the dashed line between the
+   cards draws itself from the first step to the last, and each card's picture rises into place a beat after its
+   card, one card after another (--d). The line's clip is only there while it draws. */
+@keyframes pt-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-hw4:not(.in)::before {
+    clip-path: inset(0 100% 0 0);
+  }
+  .js .pt-hw4.in::before {
+    animation: pt-draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s backwards;
+  }
+  .js .pt-s4 .pt-vz > * {
+    transition:
+      opacity 0.6s ease,
+      translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(250ms + var(--d, 0) * 150ms);
+  }
+  .js .pt-s4:not(.in) .pt-vz > * {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+
+/* ---------- From Introduction To Payout ----------
+   PayoutLine fills the line as the journey scrolls up the screen (--fill, 0 to 1) and brings each stop up as the
+   line reaches it ("reach"); until then a stop waits a little lower and faint. Full and all up, it is the
+   artboard. */
+@media (prefers-reduced-motion: no-preference) {
+  .pt-jr ol.live::before {
+    clip-path: inset(0 calc((1 - var(--fill, 0)) * 100%) 0 0);
+  }
+  .pt-jr ol.live > li {
+    transition:
+      opacity 0.5s ease,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .pt-jr ol.live > li:not(.reach) {
+    opacity: 0.3;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n-sh::before {
+    transform: none;
+  }
+}

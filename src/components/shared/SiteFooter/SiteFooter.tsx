@@ -114,13 +114,10 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.service.seo}>SEO</Link>
+                <Link href={ROUTES.service.seo}>SEO &amp; AEO</Link>
               </li>
               <li>
-                <Link href={ROUTES.service.aeo}>Answer Engine Optimization</Link>
-              </li>
-              <li>
-                <Link href={ROUTES.services}>AI Automation</Link>
+                <Link href={ROUTES.service.automation}>AI Automation</Link>
               </li>
             </ul>
           </div>
@@ -130,7 +127,7 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.contact}>Partnership</Link>
+                <Link href={ROUTES.partners}>Partnership</Link>
               </li>
               <li>
                 <a href={SITE.links.bookCall} target="_blank" rel="noopener">
@@ -177,12 +174,8 @@ export function SiteFooter() {
         <div className="legal">
           <span>© 2026 Naxified LLC. All Rights Reserved.</span>
           <span>
-            <a href={SITE.links.privacy} target="_blank" rel="noopener">
-              Privacy Policy
-            </a>
-            <a href={SITE.links.terms} target="_blank" rel="noopener">
-              Terms Of Use
-            </a>
+            <Link href={ROUTES.privacy}>Privacy Policy</Link>
+            <Link href={ROUTES.terms}>Terms Of Use</Link>
           </span>
         </div>
       </div>
