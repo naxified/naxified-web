@@ -241,6 +241,18 @@ test.describe("Service pages", () => {
     await expect(run.locator(".ck-meter .dg2")).toHaveCSS("opacity", "1");
   });
 
+  test("hands the accounts over one by one and feeds in aftercare requests", async ({ page }) => {
+    await page.goto("/services/website-development");
+    const handover = page.locator(".af-ho");
+    const care = page.locator(".af-cr");
+    await expect(handover).toHaveClass(/\blive\b/);
+    await handover.locator(".af-rows").scrollIntoViewIfNeeded();
+    await expect(handover).toHaveAttribute("data-step", "2", { timeout: 8000 });
+    await expect(handover.locator(".af-rows > li.done")).toHaveCount(2);
+    await expect(care).toHaveAttribute("data-step", "1", { timeout: 8000 });
+    await expect(page.locator(".af-cta")).toHaveAttribute("href", "/contact");
+  });
+
   test("switches the platform panel on the development page", async ({ page }) => {
     await page.goto("/services/website-development");
     const tab = page.locator('[data-tt="pv:2"]').first();

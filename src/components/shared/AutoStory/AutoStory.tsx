@@ -29,7 +29,7 @@ type AutoStoryProps = {
 // build): the steps play through, the finished state rests, then it clears and starts again; it pauses while off
 // screen. Each frame it writes, on everything marked data-k="step:from:to", how far it has come in (--u, 0 to 1), on
 // everything marked data-x how far it has gone again (--o), and marks "on" what is only shown meanwhile (data-on). It
-// puts the step on the story (data-step) for the CSS, marks the children of every [data-steps] list "cur" or "done"
+// puts the step on the story (data-step, and --step as a number) for the CSS, marks the children of every [data-steps] list "cur" or "done"
 // and of every [data-caps] list "cur", and moves the pointer along `path` (--cx / --cy). At the end, --end runs over
 // the first 30% of the last step and --hl over 55% to 85% of it. Without JavaScript, or with reduced motion, none of
 // this runs: data-step starts on the last step and every value defaults to the finished state in the CSS.
@@ -58,6 +58,7 @@ export function AutoStory({ className, steps, stepMs, holdStart = 700, holdEnd =
         else item.el.style.setProperty(item.prop, u.toFixed(4));
       }
       story.dataset.step = String(current);
+      story.style.setProperty("--step", String(current));
       for (const items of lists) {
         items.forEach((item, index) => {
           item.classList.toggle("cur", index === current);
