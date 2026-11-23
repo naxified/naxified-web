@@ -131,7 +131,7 @@ export function WireHub() {
               y={190}
               w={68}
               h={42}
-              className={`chip${index === 3 ? "pick" : ""}`}
+              className={index === 3 ? "chip pick" : "chip"}
               at={index === 3 ? k(1, 0.14, 0.18) : undefined}
             >
               {day}
@@ -144,7 +144,7 @@ export function WireHub() {
               y={252 + Math.floor(index / 3) * 50}
               w={116}
               h={40}
-              className={`chip${index === 4 ? "pick" : ""}`}
+              className={index === 4 ? "chip pick" : "chip"}
               at={index === 4 ? k(1, 0.25, 0.29) : undefined}
             >
               {time}
