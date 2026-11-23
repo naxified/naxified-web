@@ -15,11 +15,14 @@ type LegalContentsProps = {
 };
 
 // The contents beside the document: every section, numbered as in the text, the one being read marked, and a
-// thin line along them that fills as the document is read. The text itself stays server-rendered; this only
-// measures where the sections are and writes the result.
+// thin line along them that fills as the document is read. Below 1024px they fold into an "On This Page" menu
+// above the text that names the section being read, and close again once a section is picked (or on Escape).
+// The text itself stays server-rendered; this only measures where the sections are and writes the result.
 export function LegalContents({ sections, related }: LegalContentsProps) {
   const [current, setCurrent] = useState(0);
+  const [open, setOpen] = useState(false);
   const track = useRef<HTMLSpanElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const article = document.querySelector<HTMLElement>(".lg-art");
@@ -57,19 +60,47 @@ export function LegalContents({ sections, related }: LegalContentsProps) {
   }, [sections]);
 
   return (
-    <nav className="lg-toc" aria-label="On this page">
+    <nav
+      className={open ? "lg-toc open" : "lg-toc"}
+      aria-label="On this page"
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || !open) return;
+        setOpen(false);
+        toggle.current?.focus();
+      }}
+    >
       <div className="hd">
         <span className="lb">On This Page</span>
         <span className="ct">{sections.length} Sections</span>
       </div>
-      <div className="ls">
+      {/* below 1024px the contents fold into this menu, which says where the reader is */}
+      <button type="button" className="tg" ref={toggle} aria-expanded={open} aria-controls="lg-toc-ls" onClick={() => setOpen((was) => !was)}>
+        <span className="tx">
+          <span className="lb">On This Page</span>
+          <span className="cur">
+            <span className="n">{sectionNumber(Math.max(0, current))}</span>
+            {sections[current]?.title}
+          </span>
+        </span>
+        <span className="ch" aria-hidden="true">
+          <svg className="ico">
+            <use href="#i-chevron-down" />
+          </svg>
+        </span>
+      </button>
+      <div className="ls" id="lg-toc-ls">
         <span className="tr" ref={track} aria-hidden="true">
           <i />
         </span>
         <ol>
           {sections.map((section, i) => (
             <li key={section.id}>
-              <a href={`#${section.id}`} className={i === current ? "on" : undefined} aria-current={i === current ? "location" : undefined}>
+              <a
+                href={`#${section.id}`}
+                className={i === current ? "on" : undefined}
+                aria-current={i === current ? "location" : undefined}
+                onClick={() => setOpen(false)}
+              >
                 <span className="n">{sectionNumber(i)}</span>
                 <span className="t">{section.title}</span>
               </a>

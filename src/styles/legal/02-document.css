@@ -86,6 +86,10 @@
 .lg-toc .ls {
   position: relative;
 }
+/* the phone and tablet menu button (03-responsive.css shows it) */
+.lg-toc .tg {
+  display: none;
+}
 .lg-toc ol {
   list-style: none;
 }
