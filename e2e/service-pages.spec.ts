@@ -39,6 +39,69 @@ test.describe("Service pages", () => {
     await expect(second).toHaveAttribute("aria-expanded", "false");
   });
 
+  test("answers the SEO & AEO questions from the header menu, and publishes them as FAQ data", async ({ page }) => {
+    await page.goto("/services");
+    await page.getByRole("button", { name: "Services" }).first().click();
+    const menuLink = page.locator("#g-mm").getByRole("link", { name: /SEO & AEO/ });
+    await expect(menuLink).toHaveAttribute("href", "/services/seo");
+    // AEO is part of this page now: no separate item in the menu or the footer
+    await expect(page.locator("#g-mm").getByRole("link", { name: /Answer Engine/ })).toHaveCount(0);
+    await expect(page.locator("footer").getByRole("link", { name: /Answer Engine/ })).toHaveCount(0);
+    await menuLink.click();
+    await expect(page).toHaveURL(/\/services\/seo$/);
+    await expect(page).toHaveTitle("SEO & AEO Optimization · Naxified");
+    const questions = page.locator(".n-fq button[data-tt]");
+    await expect(questions).toHaveCount(10);
+    const difference = page.getByRole("button", { name: "What is the difference between SEO and AEO?" });
+    await difference.click();
+    await expect(difference).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator('[data-to="sq:1"]')).toContainText("AEO builds on SEO.");
+    const graph = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
+    const faq = graph["@graph"].find((thing: { "@type": string }) => thing["@type"] === "FAQPage");
+    expect(faq.mainEntity).toHaveLength(10);
+    expect(faq.mainEntity[1].name).toBe("What is the difference between SEO and AEO?");
+  });
+
+  test("plays the SEO plus AEO sum once it scrolls into view, ending as drawn", async ({ page }) => {
+    await page.goto("/services/seo");
+    const sum = page.locator(".s6-eq");
+    await expect(sum).not.toHaveClass(/\bin\b/);
+    await sum.scrollIntoViewIfNeeded();
+    await expect(sum).toHaveClass(/\bin\b/);
+    await expect(sum.locator(".op")).toHaveText(["+", "="]);
+    // the last step, the plan's three chips, settles fully drawn
+    const chips = sum.locator(".bt .cb li");
+    await expect(chips).toHaveText(["Google Search", "Google Maps", "AI Answers"]);
+    await expect.poll(() => chips.last().evaluate((li) => getComputedStyle(li).opacity), { timeout: 6000 }).toBe("1");
+    await expect
+      .poll(
+        () =>
+          sum
+            .locator(".bt .lo")
+            .last()
+            .evaluate((el) => getComputedStyle(el).transform),
+        { timeout: 6000 },
+      )
+      .toBe("none");
+  });
+
+  test("shows the SEO & AEO page whole without motion", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await context.newPage();
+    await page.goto("/services/seo");
+    for (const part of [".s6-eq .op", ".s6-eq .bt .cb li", ".s6-wf .ai .lo", ".s6-pm .sl", ".s6-rp .q4 img"]) {
+      await page.locator(part).first().scrollIntoViewIfNeeded();
+      expect(
+        await page
+          .locator(part)
+          .first()
+          .evaluate((el) => getComputedStyle(el).animationName),
+      ).toBe("none");
+      await expect(page.locator(part).first()).toBeVisible();
+    }
+    await context.close();
+  });
+
   test("answers the AI Automation questions one at a time, from the footer's link", async ({ page }) => {
     await page.goto("/services");
     await page.locator("footer").getByRole("link", { name: "AI Automation" }).click();
