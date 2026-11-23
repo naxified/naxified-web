@@ -1,5 +1,5 @@
 /* ---------- Brand Identity, "Rules Anyone Can Follow": the book turned by the scroll (asked by the client) ----------
-   On a laptop or larger, BookScroll marks the run .live: the book pins while the page scrolls past a little over
+   On a laptop or larger, ScrollTabs marks the run .live: the book pins while the page scrolls past a little over
    half a screen per page, opening 2.1 to 2.4 in turn, then the page moves on. Each page that opens turns in over the
    spine (the right-hand page from the right going forwards, the left-hand page from the left going back). Below
    1024px, and with reduced motion, it is the artboard's tabbed book. */
@@ -15,7 +15,7 @@ section:has(> .n-w > .gd-run) {
     display: block;
     height: 200vh;
   }
-  .gd-run.live .gd-pin {
+  .gd-run.live .st-pin {
     position: sticky;
     top: max(96px, calc(50vh - 290px));
   }
@@ -66,5 +66,54 @@ section:has(> .n-w > .gd-run) {
   }
   to {
     opacity: 1;
+  }
+}
+
+/* ---------- Website Development, "Built On The Platform": the platforms turned by the scroll (asked by the client) ----------
+   The same as the book: on a laptop the block pins and WordPress to Next.js open in turn, then the page moves on.
+   The panel that opens fades up into place. Below 1024px, and with reduced motion, it is the artboard's tabs. */
+section:has(> .n-w > .pv-run) {
+  overflow: clip;
+}
+@media (min-width: 1024px) {
+  .pv-run.live::after {
+    content: "";
+    display: block;
+    height: 240vh;
+  }
+  .pv-run.live .st-pin {
+    position: sticky;
+    top: max(96px, calc(50vh - 260px));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pv-run .n-plat .sv-if:not([data-off]) .pn {
+    animation: pv-in 0.6s var(--ease) backwards;
+  }
+  .pv-run .n-plat .sv-if:not([data-off]) .pn .hd2 {
+    animation: pv-in 0.6s var(--ease) 0.08s backwards;
+  }
+  .pv-run .n-plat .sv-if:not([data-off]) .pn dl > * {
+    animation: pv-in 0.6s var(--ease) 0.2s backwards;
+  }
+  .pv-run .n-plat .sv-if:not([data-off]) .pn .wm {
+    animation: pv-mark 0.9s var(--ease) 0.1s backwards;
+  }
+}
+@keyframes pv-in {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes pv-mark {
+  from {
+    opacity: 0;
+    translate: 40px 40px;
+    rotate: -12deg;
   }
 }

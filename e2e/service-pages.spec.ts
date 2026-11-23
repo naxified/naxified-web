@@ -118,7 +118,7 @@ test.describe("Service pages", () => {
       await expect.poll(open).toBe(tab);
     }
     // pinned: the book stays on screen while its pages turn
-    const pinTop = await page.locator(".gd-pin").evaluate((el) => el.getBoundingClientRect().top);
+    const pinTop = await page.locator(".gd-run .st-pin").evaluate((el) => el.getBoundingClientRect().top);
     expect(pinTop).toBeGreaterThan(0);
     expect(pinTop).toBeLessThan(400);
   });

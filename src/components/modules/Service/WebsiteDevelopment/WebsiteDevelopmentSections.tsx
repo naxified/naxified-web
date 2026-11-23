@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
+import { ScrollTabs } from "@/components/shared/ScrollTabs/ScrollTabs";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
 import { SITE } from "@/content/site";
@@ -132,252 +133,254 @@ export function WebsiteDevelopmentSections() {
                 <p className="n-lead">We are not tied to one tool. Select a platform to see where it fits, what your team edits and what we take care of.</p>
               </div>
             </div>
-            <div className="n-plat n-r">
-              <div className="tabs">
-                <div className="on" data-tc="pv:0">
-                  <button type="button" data-tt="pv:0" aria-pressed="true" data-te="pv:0">
-                    <span className="lg">
-                      <Image src={toolsWordpress} alt="" />
-                    </span>
-                    <span>
-                      <b>WordPress</b>
-                      <small>Content-heavy sites and blogs</small>
-                    </span>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="" data-tc="pv:1">
-                  <button type="button" data-tt="pv:1" aria-pressed="false" data-te="pv:1">
-                    <span className="lg">
-                      <Image src={toolsWebflow} alt="" />
-                    </span>
-                    <span>
-                      <b>Webflow</b>
-                      <small>Marketing sites that change often</small>
-                    </span>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="" data-tc="pv:2">
-                  <button type="button" data-tt="pv:2" aria-pressed="false" data-te="pv:2">
-                    <span className="lg">
-                      <Image src={toolsFramer} alt="" />
-                    </span>
-                    <span>
-                      <b>Framer</b>
-                      <small>Design-led sites that launch fast</small>
-                    </span>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="" data-tc="pv:3">
-                  <button type="button" data-tt="pv:3" aria-pressed="false" data-te="pv:3">
-                    <span className="lg">
-                      <Image src={toolsShopify} alt="" />
-                    </span>
-                    <span>
-                      <b>Shopify</b>
-                      <small>Stores that need reliable checkout</small>
-                    </span>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="" data-tc="pv:4">
-                  <button type="button" data-tt="pv:4" aria-pressed="false" data-te="pv:4">
-                    <span className="lg">
-                      <Image src={toolsWooMark} alt="" />
-                    </span>
-                    <span>
-                      <b>WooCommerce</b>
-                      <small>A store inside WordPress</small>
-                    </span>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="" data-tc="pv:5">
-                  <button type="button" data-tt="pv:5" aria-pressed="false" data-te="pv:5">
-                    <span className="lg">
-                      <Image src={toolsNextjs} alt="" />
-                    </span>
-                    <span>
-                      <b>Next.js</b>
-                      <small>Custom features and portals</small>
-                    </span>
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <div className="n-c pn d4-hz">
-                <div className="sv-if" data-to="pv:0">
-                  <div className="pi">
-                    <Image className="wm" src={toolsWordpress} alt="" />
-                    <div className="hd2">
-                      <span>
+            <ScrollTabs group="pv" className="pv-run">
+              <div className="n-plat">
+                <div className="tabs">
+                  <div className="on" data-tc="pv:0">
+                    <button type="button" data-tt="pv:0" aria-pressed="true" data-te="pv:0">
+                      <span className="lg">
                         <Image src={toolsWordpress} alt="" />
                       </span>
-                      <h3>WordPress</h3>
-                    </div>
-                    <p className="bf">The right fit when you publish often and your team already knows the dashboard.</p>
-                    <dl>
-                      <div>
-                        <dt>You Edit</dt>
-                        <dd>Pages, posts, menus and images from a familiar editor.</dd>
-                      </div>
-                      <div>
-                        <dt>We Handle</dt>
-                        <dd>A custom theme, lean plugins, speed and security setup.</dd>
-                      </div>
-                      <div>
-                        <dt>Good To Know</dt>
-                        <dd>A huge plugin library for bookings, forms and memberships.</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-                <div className="sv-if" data-to="pv:1" data-off="">
-                  <div className="pi">
-                    <Image className="wm" src={toolsWebflow} alt="" />
-                    <div className="hd2">
                       <span>
+                        <b>WordPress</b>
+                        <small>Content-heavy sites and blogs</small>
+                      </span>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="" data-tc="pv:1">
+                    <button type="button" data-tt="pv:1" aria-pressed="false" data-te="pv:1">
+                      <span className="lg">
                         <Image src={toolsWebflow} alt="" />
                       </span>
-                      <h3>Webflow</h3>
-                    </div>
-                    <p className="bf">The right fit for polished marketing sites your team updates without a developer.</p>
-                    <dl>
-                      <div>
-                        <dt>You Edit</dt>
-                        <dd>Text, images and CMS items, right on the page.</dd>
-                      </div>
-                      <div>
-                        <dt>We Handle</dt>
-                        <dd>A clean class system, CMS structure, interactions and hosting.</dd>
-                      </div>
-                      <div>
-                        <dt>Good To Know</dt>
-                        <dd>Hosting, backups and SSL are part of the platform.</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-                <div className="sv-if" data-to="pv:2" data-off="">
-                  <div className="pi">
-                    <Image className="wm" src={toolsFramer} alt="" />
-                    <div className="hd2">
                       <span>
+                        <b>Webflow</b>
+                        <small>Marketing sites that change often</small>
+                      </span>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="" data-tc="pv:2">
+                    <button type="button" data-tt="pv:2" aria-pressed="false" data-te="pv:2">
+                      <span className="lg">
                         <Image src={toolsFramer} alt="" />
                       </span>
-                      <h3>Framer</h3>
-                    </div>
-                    <p className="bf">The right fit for design-led marketing sites and landing pages your team edits visually.</p>
-                    <dl>
-                      <div>
-                        <dt>You Edit</dt>
-                        <dd>Text, images and CMS items in a visual editor.</dd>
-                      </div>
-                      <div>
-                        <dt>We Handle</dt>
-                        <dd>Responsive layouts, CMS collections, animations and domain setup.</dd>
-                      </div>
-                      <div>
-                        <dt>Good To Know</dt>
-                        <dd>Hosting and SSL come with the platform.</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-                <div className="sv-if" data-to="pv:3" data-off="">
-                  <div className="pi">
-                    <Image className="wm" src={toolsShopify} alt="" />
-                    <div className="hd2">
                       <span>
+                        <b>Framer</b>
+                        <small>Design-led sites that launch fast</small>
+                      </span>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="" data-tc="pv:3">
+                    <button type="button" data-tt="pv:3" aria-pressed="false" data-te="pv:3">
+                      <span className="lg">
                         <Image src={toolsShopify} alt="" />
                       </span>
-                      <h3>Shopify</h3>
-                    </div>
-                    <p className="bf">The right fit when selling online is the main job of the site.</p>
-                    <dl>
-                      <div>
-                        <dt>You Edit</dt>
-                        <dd>Products, prices, collections and discounts.</dd>
-                      </div>
-                      <div>
-                        <dt>We Handle</dt>
-                        <dd>Theme build, apps, payments, shipping and tax setup.</dd>
-                      </div>
-                      <div>
-                        <dt>Good To Know</dt>
-                        <dd>Checkout, security and updates are handled by the platform.</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-                <div className="sv-if" data-to="pv:4" data-off="">
-                  <div className="pi">
-                    <Image className="wm" src={toolsWooMark} alt="" />
-                    <div className="hd2">
                       <span>
+                        <b>Shopify</b>
+                        <small>Stores that need reliable checkout</small>
+                      </span>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="" data-tc="pv:4">
+                    <button type="button" data-tt="pv:4" aria-pressed="false" data-te="pv:4">
+                      <span className="lg">
                         <Image src={toolsWooMark} alt="" />
                       </span>
-                      <h3>WooCommerce</h3>
-                    </div>
-                    <p className="bf">The right fit when you want your store and your content site in one WordPress dashboard.</p>
-                    <dl>
-                      <div>
-                        <dt>You Edit</dt>
-                        <dd>Products, orders, coupons and pages in WordPress.</dd>
-                      </div>
-                      <div>
-                        <dt>We Handle</dt>
-                        <dd>Store setup, payments, shipping, tax and a custom theme.</dd>
-                      </div>
-                      <div>
-                        <dt>Good To Know</dt>
-                        <dd>You own the store and its data, with extensions for subscriptions, bookings and more.</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </div>
-                <div className="sv-if" data-to="pv:5" data-off="">
-                  <div className="pi">
-                    <Image className="wm" src={toolsNextjs} alt="" />
-                    <div className="hd2">
                       <span>
+                        <b>WooCommerce</b>
+                        <small>A store inside WordPress</small>
+                      </span>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="" data-tc="pv:5">
+                    <button type="button" data-tt="pv:5" aria-pressed="false" data-te="pv:5">
+                      <span className="lg">
                         <Image src={toolsNextjs} alt="" />
                       </span>
-                      <h3>Next.js</h3>
+                      <span>
+                        <b>Next.js</b>
+                        <small>Custom features and portals</small>
+                      </span>
+                      <svg className="" aria-hidden="true">
+                        <use href="#i-arrow-right" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div className="n-c pn d4-hz">
+                  <div className="sv-if" data-to="pv:0">
+                    <div className="pi">
+                      <Image className="wm" src={toolsWordpress} alt="" />
+                      <div className="hd2">
+                        <span>
+                          <Image src={toolsWordpress} alt="" />
+                        </span>
+                        <h3>WordPress</h3>
+                      </div>
+                      <p className="bf">The right fit when you publish often and your team already knows the dashboard.</p>
+                      <dl>
+                        <div>
+                          <dt>You Edit</dt>
+                          <dd>Pages, posts, menus and images from a familiar editor.</dd>
+                        </div>
+                        <div>
+                          <dt>We Handle</dt>
+                          <dd>A custom theme, lean plugins, speed and security setup.</dd>
+                        </div>
+                        <div>
+                          <dt>Good To Know</dt>
+                          <dd>A huge plugin library for bookings, forms and memberships.</dd>
+                        </div>
+                      </dl>
                     </div>
-                    <p className="bf">The right fit when you need custom features, logins or the fastest possible pages.</p>
-                    <dl>
-                      <div>
-                        <dt>You Edit</dt>
-                        <dd>Content through a simple CMS connected to the site.</dd>
+                  </div>
+                  <div className="sv-if" data-to="pv:1" data-off="">
+                    <div className="pi">
+                      <Image className="wm" src={toolsWebflow} alt="" />
+                      <div className="hd2">
+                        <span>
+                          <Image src={toolsWebflow} alt="" />
+                        </span>
+                        <h3>Webflow</h3>
                       </div>
-                      <div>
-                        <dt>We Handle</dt>
-                        <dd>Custom build, hosting, integrations and performance.</dd>
+                      <p className="bf">The right fit for polished marketing sites your team updates without a developer.</p>
+                      <dl>
+                        <div>
+                          <dt>You Edit</dt>
+                          <dd>Text, images and CMS items, right on the page.</dd>
+                        </div>
+                        <div>
+                          <dt>We Handle</dt>
+                          <dd>A clean class system, CMS structure, interactions and hosting.</dd>
+                        </div>
+                        <div>
+                          <dt>Good To Know</dt>
+                          <dd>Hosting, backups and SSL are part of the platform.</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                  <div className="sv-if" data-to="pv:2" data-off="">
+                    <div className="pi">
+                      <Image className="wm" src={toolsFramer} alt="" />
+                      <div className="hd2">
+                        <span>
+                          <Image src={toolsFramer} alt="" />
+                        </span>
+                        <h3>Framer</h3>
                       </div>
-                      <div>
-                        <dt>Good To Know</dt>
-                        <dd>Built for your exact needs, with nothing you will not use.</dd>
+                      <p className="bf">The right fit for design-led marketing sites and landing pages your team edits visually.</p>
+                      <dl>
+                        <div>
+                          <dt>You Edit</dt>
+                          <dd>Text, images and CMS items in a visual editor.</dd>
+                        </div>
+                        <div>
+                          <dt>We Handle</dt>
+                          <dd>Responsive layouts, CMS collections, animations and domain setup.</dd>
+                        </div>
+                        <div>
+                          <dt>Good To Know</dt>
+                          <dd>Hosting and SSL come with the platform.</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                  <div className="sv-if" data-to="pv:3" data-off="">
+                    <div className="pi">
+                      <Image className="wm" src={toolsShopify} alt="" />
+                      <div className="hd2">
+                        <span>
+                          <Image src={toolsShopify} alt="" />
+                        </span>
+                        <h3>Shopify</h3>
                       </div>
-                    </dl>
+                      <p className="bf">The right fit when selling online is the main job of the site.</p>
+                      <dl>
+                        <div>
+                          <dt>You Edit</dt>
+                          <dd>Products, prices, collections and discounts.</dd>
+                        </div>
+                        <div>
+                          <dt>We Handle</dt>
+                          <dd>Theme build, apps, payments, shipping and tax setup.</dd>
+                        </div>
+                        <div>
+                          <dt>Good To Know</dt>
+                          <dd>Checkout, security and updates are handled by the platform.</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                  <div className="sv-if" data-to="pv:4" data-off="">
+                    <div className="pi">
+                      <Image className="wm" src={toolsWooMark} alt="" />
+                      <div className="hd2">
+                        <span>
+                          <Image src={toolsWooMark} alt="" />
+                        </span>
+                        <h3>WooCommerce</h3>
+                      </div>
+                      <p className="bf">The right fit when you want your store and your content site in one WordPress dashboard.</p>
+                      <dl>
+                        <div>
+                          <dt>You Edit</dt>
+                          <dd>Products, orders, coupons and pages in WordPress.</dd>
+                        </div>
+                        <div>
+                          <dt>We Handle</dt>
+                          <dd>Store setup, payments, shipping, tax and a custom theme.</dd>
+                        </div>
+                        <div>
+                          <dt>Good To Know</dt>
+                          <dd>You own the store and its data, with extensions for subscriptions, bookings and more.</dd>
+                        </div>
+                      </dl>
+                    </div>
+                  </div>
+                  <div className="sv-if" data-to="pv:5" data-off="">
+                    <div className="pi">
+                      <Image className="wm" src={toolsNextjs} alt="" />
+                      <div className="hd2">
+                        <span>
+                          <Image src={toolsNextjs} alt="" />
+                        </span>
+                        <h3>Next.js</h3>
+                      </div>
+                      <p className="bf">The right fit when you need custom features, logins or the fastest possible pages.</p>
+                      <dl>
+                        <div>
+                          <dt>You Edit</dt>
+                          <dd>Content through a simple CMS connected to the site.</dd>
+                        </div>
+                        <div>
+                          <dt>We Handle</dt>
+                          <dd>Custom build, hosting, integrations and performance.</dd>
+                        </div>
+                        <div>
+                          <dt>Good To Know</dt>
+                          <dd>Built for your exact needs, with nothing you will not use.</dd>
+                        </div>
+                      </dl>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollTabs>
           </div>
         </section>
         <section className="n-sec mi d4" aria-label="Integrations">
