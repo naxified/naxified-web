@@ -225,3 +225,60 @@
     rotate: -24deg;
   }
 }
+
+/* ---------- 4 Written reviews, "Word For Word, From Real Clients." (asked by the client) ----------
+   Each card rises in as it scrolls into view (RevealOnView), the second and third columns a beat later; on
+   every review the five stars light one after another and the quote mark springs in. The overall rating's
+   score rises, its stars and the six flags follow, and on the "Start Your Project" card the paper plane flies
+   in and then, every few seconds, gives a small nudge as if sending. */
+.rx-wg > .rx-col:nth-child(2) {
+  --d: 0.1s;
+}
+.rx-wg > .rx-col:nth-child(3) {
+  --d: 0.2s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .rx-wg :is(.rx-sum, .rx-w, .rx-nx):not(.in) {
+    opacity: 0;
+  }
+  .js .rx-wg :is(.rx-sum, .rx-w, .rx-nx).in {
+    animation: rxa-rise 0.85s var(--ease) var(--d, 0s) backwards;
+  }
+  .js .rx-wg .rx-w.in .rx-st svg {
+    animation: rxa-star 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d, 0s) + 0.35s + var(--k, 0) * 0.07s) backwards;
+  }
+  .js .rx-wg .rx-w.in .rx-qm {
+    animation: rxa-quote 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d, 0s) + 0.55s) backwards;
+  }
+  .js .rx-wg .rx-sum.in > b {
+    animation: rxa-up 0.7s var(--ease) calc(var(--d, 0s) + 0.25s) backwards;
+  }
+  .js .rx-wg .rx-sum.in .rx-st svg {
+    animation: rxa-star 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d, 0s) + 0.45s + var(--k, 0) * 0.07s) backwards;
+  }
+  .js .rx-wg .rx-sum.in .rx-flags img {
+    animation: rxa-flag 0.5s var(--ease) calc(var(--d, 0s) + 0.7s + var(--k, 0) * 0.07s) backwards;
+  }
+  .js .rx-wg .rx-nx.in .rx-nxi {
+    animation:
+      rxa-fly 0.8s var(--ease) calc(var(--d, 0s) + 0.3s) backwards,
+      rxa-send 5s ease-in-out calc(var(--d, 0s) + 2s) infinite;
+  }
+}
+@keyframes rxa-fly {
+  from {
+    opacity: 0;
+    translate: -26px 26px;
+    rotate: -20deg;
+  }
+}
+@keyframes rxa-send {
+  0%,
+  78%,
+  100% {
+    translate: 0 0;
+  }
+  86% {
+    translate: 3px -3px;
+  }
+}

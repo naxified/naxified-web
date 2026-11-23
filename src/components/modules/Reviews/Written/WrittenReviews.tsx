@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import flagsAe from "@/assets/flags/ae.svg";
 import flagsAu from "@/assets/flags/au.svg";
 import flagsCa from "@/assets/flags/ca.svg";
@@ -52,7 +53,7 @@ function Review({ review }: { review: WrittenReview }) {
 
 // 4 Written reviews, word for word, in three columns: the overall rating heads the first, the call to start a
 // project closes the second. (The artboard's note asking for links to the review profiles is left out until
-// those links exist.)
+// those links exist.) Each card animates in once in view (RevealOnView; the styles in 03-animation-pass.css).
 export function WrittenReviews() {
   const [first = [], second = [], third = []] = WRITTEN_COLUMNS;
   return (
@@ -126,6 +127,7 @@ export function WrittenReviews() {
           </div>
         </div>
       </div>
+      <RevealOnView items=".rx-sum, .rx-w, .rx-nx" />
     </section>
   );
 }
