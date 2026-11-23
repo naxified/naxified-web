@@ -16,7 +16,6 @@ export const ROUTES = {
     ecommerce: "/services/ecommerce-development",
     brand: "/services/brand-identity-design",
     seo: "/services/seo",
-    aeo: "/services/answer-engine-optimization",
     automation: "/services/ai-automation",
   },
 } as const;

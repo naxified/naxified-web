@@ -48,6 +48,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
+  // Answer engine optimization is part of the SEO & AEO page now (client request): its old address, linked from
+  // the menus before the merge, moves there for good (308), so links and search results that kept it still land.
+  async redirects() {
+    return [{ source: "/services/answer-engine-optimization", destination: "/services/seo", permanent: true }];
+  },
 };
 
 export default nextConfig;

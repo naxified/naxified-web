@@ -4,7 +4,7 @@ import { ROUTES } from "@/lib/routes";
 
 // The service pages built so far, from the service artboards on the design canvas: each one's address, its page
 // title and its description for search and sharing. SEO and AEO (answer engine optimization) are one service and
-// one page, at the SEO address.
+// one page, at the SEO address; the old AEO address redirects there (next.config.ts).
 export type ServicePage = {
   key: "uiUx" | "brand" | "development" | "seo" | "ecommerce" | "automation";
   slug: string;

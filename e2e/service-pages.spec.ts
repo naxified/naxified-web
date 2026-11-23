@@ -293,6 +293,15 @@ test.describe("Service pages", () => {
     await expect(page.locator('[data-to="pv:0"]')).toHaveAttribute("data-off");
   });
 
+  test("sends the old AEO address to SEO & AEO for good", async ({ page, request }) => {
+    const response = await request.get("/services/answer-engine-optimization", { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    expect(response.headers()["location"]).toMatch(/\/services\/seo$/);
+    await page.goto("/services/answer-engine-optimization");
+    await expect(page).toHaveURL(/\/services\/seo$/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("SEO & AEO");
+  });
+
   test("answers 404 for a service page that is not built yet", async ({ page }) => {
     const response = await page.goto("/services/no-such-service");
     expect(response?.status()).toBe(404);
