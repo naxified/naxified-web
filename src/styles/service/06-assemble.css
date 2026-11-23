@@ -252,3 +252,20 @@
     box-shadow: 0 0 0 0 rgba(95, 217, 158, 0);
   }
 }
+
+/* Website Development, "Sites We Designed And Developed": the three sites start as one stack on the first card, the
+   two behind it peeking out up and to the right like a copy icon, and spread into the row as the page scrolls; the
+   panel behind them keeps its full size throughout (asked by the client). ScrollPile writes --s on the row and the
+   way to the first card on each. On a phone they simply stand in their column. */
+.d4-live > .lv {
+  translate: calc(var(--dx, 0px) * var(--s, 0)) calc(var(--dy, 0px) * var(--s, 0));
+  scale: calc(1 - (1 - var(--sc, 1)) * var(--s, 0));
+  filter: brightness(calc(1 - var(--dim, 0) * 0.4 * var(--s, 0)));
+}
+@media (max-width: 760px) {
+  .d4-live > .lv {
+    translate: none;
+    scale: none;
+    filter: none;
+  }
+}

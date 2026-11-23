@@ -499,7 +499,8 @@ export function WebsiteDevelopmentSections() {
                 </Link>
               </div>
             </div>
-            <div className="d4-live n-r">
+            <ScrollPile list=".d4-live" item=".d4-live > .lv" anchor="first" peek={{ x: 28, y: -24 }} />
+            <div className="d4-live">
               <Link className="lv" href={ROUTES.projects} style={{ "--t": "30s", "--dl": "0s" } as CSSProperties}>
                 <span className="lh">
                   <span className="no">01</span>
