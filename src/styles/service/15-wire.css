@@ -1,0 +1,220 @@
+/* ---------- Website Development, "Connected To The Tools You Already Use": events on the wire (asked by the client) ----------
+   After Aceternity's animated beam and card spotlight. Once the panel scrolls into view (RevealOnView marks the
+   section .js and the panel .in): the visitor's events slide in from the left, the tools from the right, the wires
+   draw themselves and the Tested badges pop. Then it keeps playing, one row after another (every two seconds, a ten
+   second loop): the event is pressed, a beam runs along the wire and lights it, the tool's logo bounces as it lands,
+   the card glows, a chip says what arrived, and the Tested light blinks. Everything else keeps only its starting
+   point, so the panel ends as drawn. Reduced motion: it stands, with the wires and badges as drawn. */
+.d4-wire .row {
+  --t: calc(var(--i) * 2s);
+}
+.d4-wire .to {
+  position: relative;
+}
+.d4-wire .ln em,
+.d4-wire .ch {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* coming in */
+  .js .d4-wire:not(.in) .row > * {
+    opacity: 0;
+  }
+  .js .d4-wire.in .ev {
+    animation: wr-left 0.7s var(--ease) calc(0.2s + var(--i) * 0.1s) backwards;
+  }
+  .js .d4-wire.in .to {
+    animation: wr-right 0.7s var(--ease) calc(0.3s + var(--i) * 0.1s) backwards;
+  }
+  .js .d4-wire.in .ln {
+    transform-origin: 0 50%;
+    animation: wr-draw 0.6s var(--ease) calc(0.6s + var(--i) * 0.1s) backwards;
+  }
+  .js .d4-wire.in .ok {
+    animation: wr-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.9s + var(--i) * 0.1s) backwards;
+  }
+
+  /* then the events, one row after another */
+  .js .d4-wire.in .ev {
+    animation:
+      wr-left 0.7s var(--ease) calc(0.2s + var(--i) * 0.1s) backwards,
+      wr-press 10s ease calc(1.6s + var(--t)) infinite;
+  }
+  .js .d4-wire.in .ln i {
+    width: 46px;
+    height: 6px;
+    margin: -3px 0 0 -46px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, rgba(95, 217, 158, 0), #1f7a5a 70%, #5fd99e);
+    box-shadow:
+      0 0 12px 2px rgba(95, 217, 158, 0.8),
+      0 0 0 0 transparent;
+    opacity: 0;
+    animation: wr-beam 10s cubic-bezier(0.55, 0, 0.35, 1) calc(1.6s + var(--t)) infinite;
+  }
+  .js .d4-wire.in .ln em {
+    display: block;
+    position: absolute;
+    inset: -1px 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(31, 122, 90, 0.15), #1f7a5a);
+    transform-origin: 0 50%;
+    opacity: 0;
+    animation: wr-lit 10s cubic-bezier(0.55, 0, 0.35, 1) calc(1.6s + var(--t)) infinite;
+  }
+  .js .d4-wire.in .to {
+    animation:
+      wr-right 0.7s var(--ease) calc(0.3s + var(--i) * 0.1s) backwards,
+      wr-land 10s ease calc(1.6s + var(--t)) infinite;
+  }
+  .js .d4-wire.in .lgs span:first-child {
+    animation: wr-bounce 10s cubic-bezier(0.3, 1.6, 0.5, 1) calc(1.6s + var(--t)) infinite;
+  }
+  .js .d4-wire.in .ch {
+    display: block;
+    position: absolute;
+    left: 74px;
+    top: -14px;
+    padding: 5px 11px;
+    border-radius: 99px;
+    background: #0b3d2e;
+    color: #8bf0c0;
+    font: 600 12px/1.2 var(--sans);
+    white-space: nowrap;
+    box-shadow: 0 10px 20px -10px rgba(11, 61, 46, 0.7);
+    opacity: 0;
+    pointer-events: none;
+    animation: wr-chip 10s ease calc(1.6s + var(--t)) infinite;
+  }
+  .js .d4-wire.in .ok::before {
+    animation: wr-blink 10s ease calc(1.6s + var(--t)) infinite;
+  }
+}
+@keyframes wr-left {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
+}
+@keyframes wr-right {
+  from {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+@keyframes wr-draw {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes wr-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+/* the loop: 0-4% the press, 4-16% the beam, 15-22% the landing, 16-30% the chip */
+@keyframes wr-press {
+  0%,
+  8%,
+  100% {
+    scale: 1;
+    box-shadow: 0 0 0 0 rgba(31, 122, 90, 0);
+  }
+  2.5% {
+    scale: 0.97;
+    box-shadow: 0 0 0 3px rgba(31, 122, 90, 0.35);
+  }
+}
+@keyframes wr-beam {
+  0%,
+  3% {
+    left: 0;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  15% {
+    left: calc(100% + 2px);
+    opacity: 1;
+  }
+  17%,
+  100% {
+    left: calc(100% + 2px);
+    opacity: 0;
+  }
+}
+@keyframes wr-lit {
+  0%,
+  3% {
+    scale: 0 1;
+    opacity: 1;
+  }
+  15% {
+    scale: 1 1;
+    opacity: 1;
+  }
+  28%,
+  100% {
+    scale: 1 1;
+    opacity: 0;
+  }
+}
+@keyframes wr-land {
+  0%,
+  14%,
+  32%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0);
+  }
+  18% {
+    box-shadow:
+      0 0 0 3px rgba(95, 217, 158, 0.7),
+      0 18px 40px -16px rgba(31, 122, 90, 0.55);
+  }
+}
+@keyframes wr-bounce {
+  0%,
+  14%,
+  24%,
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  17% {
+    scale: 1.18;
+    rotate: -6deg;
+  }
+}
+@keyframes wr-chip {
+  0%,
+  15% {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.8;
+  }
+  18%,
+  27% {
+    opacity: 1;
+    translate: 0 -8px;
+    scale: 1;
+  }
+  32%,
+  100% {
+    opacity: 0;
+    translate: 0 -20px;
+    scale: 1;
+  }
+}
+@keyframes wr-blink {
+  0%,
+  15%,
+  30%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0);
+  }
+  18% {
+    box-shadow: 0 0 0 6px rgba(95, 217, 158, 0.55);
+  }
+}

@@ -427,7 +427,8 @@ export function WebsiteDevelopmentSections() {
                 <p className="n-lead">Forms, bookings, chat and analytics are connected during the build, then tested end to end before launch.</p>
               </div>
             </div>
-            <div className="d4-wire n-r">
+            <RevealOnView items=".d4-wire" margin="-15%" />
+            <div className="d4-wire">
               <div className="cols" aria-hidden="true">
                 <small>On Your Website</small>
                 <small>Lands In</small>
@@ -439,6 +440,7 @@ export function WebsiteDevelopmentSections() {
                 </div>
                 <span className="ln" aria-hidden="true">
                   <i />
+                  <em />
                 </span>
                 <div className="to">
                   <span className="lgs">
@@ -451,6 +453,9 @@ export function WebsiteDevelopmentSections() {
                     <small>Saved as a new contact in your CRM</small>
                   </span>
                   <span className="ok">Tested</span>
+                  <span className="ch" aria-hidden="true">
+                    {"+1 new contact"}
+                  </span>
                 </div>
               </div>
               <div className="row" style={{ "--i": "1" } as CSSProperties}>
@@ -460,6 +465,7 @@ export function WebsiteDevelopmentSections() {
                 </div>
                 <span className="ln" aria-hidden="true">
                   <i />
+                  <em />
                 </span>
                 <div className="to">
                   <span className="lgs">
@@ -472,6 +478,9 @@ export function WebsiteDevelopmentSections() {
                     <small>Added to your calendar and pipeline</small>
                   </span>
                   <span className="ok">Tested</span>
+                  <span className="ch" aria-hidden="true">
+                    {"Booked · Thu 3:30 PM"}
+                  </span>
                 </div>
               </div>
               <div className="row" style={{ "--i": "2" } as CSSProperties}>
@@ -481,6 +490,7 @@ export function WebsiteDevelopmentSections() {
                 </div>
                 <span className="ln" aria-hidden="true">
                   <i />
+                  <em />
                 </span>
                 <div className="to">
                   <span className="lgs">
@@ -493,6 +503,9 @@ export function WebsiteDevelopmentSections() {
                     <small>Opens a chat with your team</small>
                   </span>
                   <span className="ok">Tested</span>
+                  <span className="ch" aria-hidden="true">
+                    {"New chat from Sam"}
+                  </span>
                 </div>
               </div>
               <div className="row" style={{ "--i": "3" } as CSSProperties}>
@@ -502,6 +515,7 @@ export function WebsiteDevelopmentSections() {
                 </div>
                 <span className="ln" aria-hidden="true">
                   <i />
+                  <em />
                 </span>
                 <div className="to">
                   <span className="lgs">
@@ -514,6 +528,9 @@ export function WebsiteDevelopmentSections() {
                     <small>Visits and form sends tracked as events</small>
                   </span>
                   <span className="ok">Tested</span>
+                  <span className="ch" aria-hidden="true">
+                    {"form_submit · +1 event"}
+                  </span>
                 </div>
               </div>
               <div className="row" style={{ "--i": "4" } as CSSProperties}>
@@ -523,6 +540,7 @@ export function WebsiteDevelopmentSections() {
                 </div>
                 <span className="ln" aria-hidden="true">
                   <i />
+                  <em />
                 </span>
                 <div className="to">
                   <span className="lgs">
@@ -538,6 +556,9 @@ export function WebsiteDevelopmentSections() {
                     <small>Linked to the rest of your apps</small>
                   </span>
                   <span className="ok">Tested</span>
+                  <span className="ch" aria-hidden="true">
+                    {"Workflow ran · 4 apps"}
+                  </span>
                 </div>
               </div>
               <p className="nt">Examples shown. Tell us the tools you use and we plan each connection into the build.</p>
