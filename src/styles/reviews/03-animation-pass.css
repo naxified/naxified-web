@@ -181,3 +181,47 @@
     outline-offset: 22px;
   }
 }
+
+/* ---------- 3 Video reviews, "Seven Clients, On Camera." (asked by the client) ----------
+   Each card rises in as it scrolls into view (RevealOnView), the right-hand one of a row a beat after the left;
+   inside it the still settles from a slight zoom and its play button springs up, the number slides in, the
+   quote mark springs in with a small turn, then the quote, the line under it and the client follow. */
+.rx-vg > .rx-vc:nth-child(2n + 3) {
+  --d: 0.12s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .rx-vc:not(.in) {
+    opacity: 0;
+  }
+  .js .rx-vc.in {
+    animation: rxa-rise 0.9s var(--ease) var(--d, 0s) backwards;
+  }
+  .js .rx-vc.in .rx-vm img {
+    animation: rxa-settle 1.5s var(--ease) var(--d, 0s) backwards;
+  }
+  .js .rx-vc.in .rx-pl {
+    animation: rxa-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--d, 0s) + 0.5s) backwards;
+  }
+  .js .rx-vc.in .rx-no {
+    animation: rxa-flag 0.6s var(--ease) calc(var(--d, 0s) + 0.3s) backwards;
+  }
+  .js .rx-vc.in .rx-qi {
+    animation: rxa-quote 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d, 0s) + 0.4s) backwards;
+  }
+  .js .rx-vc.in .rx-vq {
+    animation: rxa-up 0.7s var(--ease) calc(var(--d, 0s) + 0.5s) backwards;
+  }
+  .js .rx-vc.in .rx-vd {
+    animation: rxa-up 0.7s var(--ease) calc(var(--d, 0s) + 0.6s) backwards;
+  }
+  .js .rx-vc.in .rx-vf {
+    animation: rxa-up 0.7s var(--ease) calc(var(--d, 0s) + 0.7s) backwards;
+  }
+}
+@keyframes rxa-quote {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -24deg;
+  }
+}
