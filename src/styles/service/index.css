@@ -26,3 +26,5 @@
 @import "./19-ecom-animation.css";
 /* SEO & AEO, "Set Up Once, Then Better Every Month": its refinements and its animation, last. */
 @import "./27-seo-steps.css";
+/* SEO & AEO, "What We Promise, And What Nobody Can.": its animation, which builds on all of the above, last. */
+@import "./29-seo-promise.css";
