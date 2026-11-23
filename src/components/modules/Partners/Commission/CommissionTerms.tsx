@@ -2,9 +2,11 @@ import type { CSSProperties } from "react";
 import { CountUp } from "@/components/shared/CountUp/CountUp";
 import { COMMISSION_HEADLINE, COMMISSION_RATE, COMMISSION_TERMS, PAYOUT_JOURNEY } from "@/content/partners/affiliate";
 import { Icon } from "../Icon";
+import { PayoutLine } from "./PayoutLine";
 
 // Clear Rules, No Surprises: the commission in five terms (the rate itself large, in Glow, counting up as it
-// comes into view) and the referral's journey from introduction to payout, the last stop lit.
+// comes into view) and the referral's journey from introduction to payout, the last stop lit, played along its
+// line as it scrolls into view (PayoutLine).
 export function CommissionTerms() {
   const last = PAYOUT_JOURNEY.length - 1;
   const rate = Math.round(COMMISSION_RATE * 100);
@@ -57,6 +59,7 @@ export function CommissionTerms() {
           ))}
         </div>
         <div className="pt-jr n-r">
+          <PayoutLine />
           <div className="pt-jr-t">
             <span className="n-k">From Introduction To Payout</span>
             <p>
