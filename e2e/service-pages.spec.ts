@@ -253,18 +253,16 @@ test.describe("Service pages", () => {
     await expect(page.locator(".af-cta")).toHaveAttribute("href", "/contact");
   });
 
-  test("walks the store build sideways with the scroll", async ({ page }) => {
+  test("stacks the store-build stages, marking each covered one Done", async ({ page }) => {
     await page.goto("/services/ecommerce-development");
-    const run = page.locator(".sf-run");
-    await expect(run).toHaveClass(/\blive\b/);
-    const { top, height } = await run.evaluate((el) => ({ top: el.getBoundingClientRect().top + window.scrollY, height: el.getBoundingClientRect().height }));
-    const pin = await run.locator(".sf-pin").evaluate((el) => el.getBoundingClientRect().height);
-    await page.evaluate((y) => window.scrollTo(0, y), top - 150 + (height - pin) * 0.1);
-    await expect(run).toHaveAttribute("data-stage", "0");
-    await page.evaluate((y) => window.scrollTo(0, y), top - 150 + (height - pin) * 0.95);
-    await expect(run).toHaveAttribute("data-stage", "3");
-    // the track has moved sideways to the last stage, which is in view
-    await expect.poll(() => run.locator(".sj-p.p3").evaluate((el) => Math.round(el.getBoundingClientRect().left))).toBeLessThan(200);
+    const stack = page.locator(".sk-stack");
+    await expect(stack).toHaveClass(/\blive\b/);
+    const cards = stack.locator(".cd");
+    await expect(cards).toHaveCount(4);
+    const top = await stack.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+    await page.evaluate((y) => window.scrollTo(0, y), top + 900);
+    await expect.poll(() => cards.nth(0).evaluate((el) => Number(el.style.getPropertyValue("--cover")))).toBeGreaterThan(0.5);
+    await expect(cards.nth(1)).toHaveClass(/\bin\b/);
   });
 
   test("switches the platform panel on the development page", async ({ page }) => {
