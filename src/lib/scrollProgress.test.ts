@@ -3,6 +3,7 @@ import {
   layerStack,
   layerProgressFor,
   activeSection,
+  readingLine,
   documentProgress,
   trackPosition,
   checkAt,
@@ -522,5 +523,12 @@ describe("documentProgress", () => {
     expect(documentProgress(160, 3000, 160, 900)).toBe(0);
     expect(documentProgress(160 - 1130, 3000, 160, 900)).toBeCloseTo(0.5);
     expect(documentProgress(-3000, 3000, 160, 900)).toBe(1);
+  });
+});
+
+describe("readingLine", () => {
+  it("sits a third of the way down, never above where a contents link lands a section", () => {
+    expect(readingLine(1200)).toBe(360);
+    expect(readingLine(700)).toBe(260);
   });
 });

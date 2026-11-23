@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { sectionNumber } from "@/lib/legal";
-import { activeSection, documentProgress } from "@/lib/scrollProgress";
-
-// Where a section counts as being read: a little under the scrolled header, below where a contents link lands it
-// (112px, the smooth scroll's anchor offset and the sections' scroll-margin-top).
-const READING_LINE = 160;
+import { activeSection, documentProgress, readingLine } from "@/lib/scrollProgress";
 
 type LegalContentsProps = {
   sections: readonly { id: string; title: string }[];
@@ -33,6 +30,7 @@ export function LegalContents({ sections, related }: LegalContentsProps) {
     const measure = () => {
       frame = 0;
       const viewport = window.innerHeight;
+      const line = readingLine(viewport);
       const atEnd = window.scrollY + viewport >= document.documentElement.scrollHeight - 4;
       const box = article.getBoundingClientRect();
       // the end of the document, not of the page: the last section is current once the article's end is in view
@@ -40,11 +38,11 @@ export function LegalContents({ sections, related }: LegalContentsProps) {
       setCurrent(
         activeSection(
           targets.map((el) => el.getBoundingClientRect().top),
-          READING_LINE,
+          line,
           atEnd || articleDone,
         ),
       );
-      track.current?.style.setProperty("--p", documentProgress(box.top, box.height, READING_LINE, viewport).toFixed(4));
+      track.current?.style.setProperty("--p", documentProgress(box.top, box.height, line, viewport).toFixed(4));
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -99,7 +97,8 @@ export function LegalContents({ sections, related }: LegalContentsProps) {
                 href={`#${section.id}`}
                 className={i === current ? "on" : undefined}
                 aria-current={i === current ? "location" : undefined}
-                onClick={() => setOpen(false)}
+                // close the menu before the jump, so the smooth scroll measures the section where it will be
+                onClick={() => flushSync(() => setOpen(false))}
               >
                 <span className="n">{sectionNumber(i)}</span>
                 <span className="t">{section.title}</span>

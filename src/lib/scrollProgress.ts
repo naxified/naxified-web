@@ -300,3 +300,10 @@ export function activeSection(tops: readonly number[], line: number, atEnd: bool
 export function documentProgress(top: number, height: number, line: number, viewportHeight: number): number {
   return clamp((line - top) / Math.max(1, height - (viewportHeight - line)));
 }
+
+// Legal pages' contents: where a section counts as being read, a third of the way down the viewport and never
+// above 260px, so a section a contents link has just brought in under the header (224px from the top with the
+// smooth scroll, 112px without) is always the current one.
+export function readingLine(viewportHeight: number): number {
+  return Math.max(260, viewportHeight * 0.3);
+}
