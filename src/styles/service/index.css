@@ -54,3 +54,5 @@
 @import "./42-anim2-dev.css";
 /* Animation pass 2 (asked by the client): the shared service blocks and the E-commerce and SEO & AEO banners. */
 @import "./45-anim2-shared.css";
+/* AI Automation: the workflow cards and the tool-group cards brought in with the scroll (asked by the client). */
+@import "./37-auto-cards-scroll.css";

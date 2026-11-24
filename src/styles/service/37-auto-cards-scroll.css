@@ -1,0 +1,4 @@
+/* AI Automation: the workflow cards and the tool-group cards brought in with the scroll (asked by the client). Every
+   rule here applies only once the section's script has chosen how its cards arrive (data-fly on the bento or the
+   tools block), and only without reduced motion, so without JavaScript, with reduced motion and once a card has
+   landed, each section stands exactly as drawn in 34-auto-workflows.css and 36-auto-tools.css. */
