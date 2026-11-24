@@ -3,3 +3,83 @@
    the separate translate / scale / rotate properties, clip-path, masks and glows move, and every animation keeps
    only its starting point (fill backwards) or ends invisible, so once it has played each element is exactly as
    the artboard draws it. Without JavaScript, and with reduced motion, nothing here runs. */
+
+/* ---------- 4 The full page, "Every Section, Desktop And Mobile." ----------
+   Until it is seen the homepage waits at its top, so the visitor always watches it scroll from the first screen
+   down. Once the screens scroll into view (RevealOnView marks the section .js and the screens .in): the desktop
+   window rises in and the page inside settles from a slight zoom, the phone follows from further down,
+   straightening from a slight turn, and a soft glint passes over each glass, the desktop's first. The screens
+   are marked data-no-reveal, so the site-wide reveal leaves them to this. */
+.cs .p-dk .p-phone {
+  position: relative;
+}
+.cs .p-dk :is(.p-tall, .p-phone)::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 22px;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.22);
+  -webkit-mask: linear-gradient(105deg, transparent 40%, #000 50%, transparent 60%) 100% 0 / 300% 100% no-repeat;
+  mask: linear-gradient(105deg, transparent 40%, #000 50%, transparent 60%) 100% 0 / 300% 100% no-repeat;
+}
+.cs .p-dk .p-phone::after {
+  inset: 10px;
+  border-radius: 32px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs .p-dk.js .p-show:not(.in) {
+    opacity: 0;
+  }
+  .cs .p-dk.js .p-show:not(.in) .p-tall img {
+    animation-play-state: paused;
+  }
+  .cs .p-dk.js .p-show.in .p-tall {
+    animation: csb-rise 1s var(--ease) backwards;
+  }
+  .cs .p-dk.js .p-show.in .p-tall .qin {
+    transform-origin: 50% 0;
+    animation: csb-settle 1.8s var(--ease) 0.1s backwards;
+  }
+  .cs .p-dk.js .p-show.in .p-phone {
+    animation: csb-phone 1.1s var(--ease) 0.35s backwards;
+  }
+  .cs .p-dk.js .p-show.in .p-tall::after {
+    animation: csb-glint 1.4s ease-in-out 0.9s;
+  }
+  .cs .p-dk.js .p-show.in .p-phone::after {
+    animation: csb-glint 1.2s ease-in-out 1.35s;
+  }
+}
+@keyframes csb-rise {
+  from {
+    opacity: 0;
+    translate: 0 64px;
+  }
+}
+@keyframes csb-settle {
+  from {
+    scale: 1.06;
+  }
+}
+@keyframes csb-phone {
+  from {
+    opacity: 0;
+    translate: 0 120px;
+    rotate: 5deg;
+  }
+}
+/* a band of light crosses the glass once, left to right */
+@keyframes csb-glint {
+  from {
+    opacity: 1;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    opacity: 1;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
