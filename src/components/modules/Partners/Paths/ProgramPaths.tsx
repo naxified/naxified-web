@@ -1,11 +1,12 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { PARTNER_PROGRAMS, PARTNER_SERVICES } from "@/content/partners/programs";
 import { Icon } from "../Icon";
 
 // Pick The Way That Fits How You Work: the two programs as cards (white label on Ink, affiliate on Mist), and
 // the six services both programs cover. Each card's button scrolls to the application with its program
-// chosen (ApplyForm reads data-program).
+// chosen (ApplyForm reads data-program). Once seen (RevealOnView), each card fills in and the services follow.
 export function ProgramPaths() {
   return (
     <section className="n-sec wh" aria-label="Choose your partnership" id="paths">
@@ -30,6 +31,7 @@ export function ProgramPaths() {
             </p>
           </div>
         </div>
+        <RevealOnView items=".pt-ph, .pt-ck, .pt-earn, .pt-best, .pt-path > .btn, .pt-svcs" margin="-12%" />
         <div className="pt-paths">
           {PARTNER_PROGRAMS.map((program, i) => {
             const dark = program.key === "white-label";

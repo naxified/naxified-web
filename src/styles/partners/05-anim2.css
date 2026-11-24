@@ -3,3 +3,139 @@
    exactly the artboard. Nothing runs with reduced motion, and the parts only hide once RevealOnView has marked their
    section "js", so without JavaScript everything simply shows. The .n-r parts keep their own scroll-driven rise, so
    only their children are animated here. */
+
+/* Shared by the blocks below. */
+@keyframes pt2-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes pt2-left {
+  from {
+    opacity: 0;
+    translate: -16px 0;
+  }
+}
+@keyframes pt2-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pt2-clear {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    filter: blur(8px);
+  }
+}
+@keyframes pt2-pop {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.14;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes pt2-tick {
+  0% {
+    opacity: 0;
+    scale: 0.2;
+    rotate: -50deg;
+  }
+  65% {
+    opacity: 1;
+    scale: 1.2;
+    rotate: 6deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes pt2-drop {
+  from {
+    opacity: 0;
+    translate: 0 -0.45em;
+    filter: blur(6px);
+  }
+}
+.pt-ck li:nth-child(2),
+.pt-best em:nth-of-type(2),
+.pt-sl a:nth-child(2) {
+  --i: 1;
+}
+.pt-ck li:nth-child(3),
+.pt-best em:nth-of-type(3),
+.pt-sl a:nth-child(3) {
+  --i: 2;
+}
+.pt-ck li:nth-child(4),
+.pt-best em:nth-of-type(4),
+.pt-sl a:nth-child(4) {
+  --i: 3;
+}
+.pt-ck li:nth-child(5),
+.pt-best em:nth-of-type(5),
+.pt-sl a:nth-child(5) {
+  --i: 4;
+}
+.pt-sl a:nth-child(6) {
+  --i: 5;
+}
+
+/* ---------- "Pick The Way That Fits How You Work": the two programs ----------
+   Each card is filled in like a form being completed as it scrolls up, the second a beat after the first: its icon
+   pops and its big number drops into place, the promises are ticked one by one, "You Earn" clears out of a blur, the
+   "Best For" tags pop in a row and the button rises. Then the six services both programs cover come in one after
+   another along the strip below. Each part plays as it comes into view (the cards are taller than some screens). */
+.pt-path {
+  --t: calc(var(--d, 0) * 0.2s);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-ph:not(.in) > *,
+  .js .pt-ck:not(.in) li,
+  .js .pt-earn:not(.in),
+  .js .pt-best:not(.in) > *,
+  .js .pt-path > .btn:not(.in),
+  .js .pt-svcs:not(.in) .pt-sl a {
+    opacity: 0;
+  }
+  .js .pt-ph.in .n-ic {
+    animation: pt2-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--t) + 0.1s) backwards;
+  }
+  .js .pt-ph.in .pt-no {
+    animation: pt2-drop 0.9s var(--ease) calc(var(--t) + 0.2s) backwards;
+  }
+  .js .pt-ck.in li {
+    animation: pt2-left 0.6s var(--ease) calc(var(--t) + 0.1s + var(--i, 0) * 0.14s) backwards;
+  }
+  .js .pt-ck.in svg {
+    animation: pt2-tick 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--t) + 0.2s + var(--i, 0) * 0.14s) backwards;
+  }
+  .js .pt-earn.in {
+    animation: pt2-rise 0.7s var(--ease) calc(var(--t) + 0.1s) backwards;
+  }
+  .js .pt-earn.in b {
+    animation: pt2-clear 0.8s var(--ease) calc(var(--t) + 0.3s) backwards;
+  }
+  .js .pt-best.in span {
+    animation: pt2-fade 0.5s ease calc(var(--t) + 0.1s) backwards;
+  }
+  .js .pt-best.in em {
+    animation: pt2-pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--t) + 0.15s + var(--i, 0) * 0.08s) backwards;
+  }
+  .js .pt-path > .btn.in {
+    animation: pt2-rise 0.7s var(--ease) calc(var(--t) + 0.15s) backwards;
+  }
+  .js .pt-svcs.in .pt-sl a {
+    animation: pt2-pop 0.55s cubic-bezier(0.3, 1.3, 0.5, 1) calc(0.25s + var(--i, 0) * 0.09s) backwards;
+  }
+}
