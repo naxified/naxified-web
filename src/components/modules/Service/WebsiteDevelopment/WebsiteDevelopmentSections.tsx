@@ -37,7 +37,7 @@ export function WebsiteDevelopmentSections() {
   return (
     <>
       <div>
-        <section className="n-sh n-shx" aria-labelledby="h1">
+        <section className="n-sh n-shx" data-a2="dev" aria-labelledby="h1">
           <HeroLight />
           <div className="n-w">
             <nav className="n-crumb" aria-label="Breadcrumb">
