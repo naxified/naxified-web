@@ -124,7 +124,7 @@ export function AutoJourney() {
                 </p>
                 <div className="wk">
                   <small className="wl">Workflows</small>
-                  <ul className="wf">
+                  <ul className="wo">
                     {stage.workflows.map((workflow, k) => (
                       <li key={workflow.name} className={workflow.ai ? "ai" : undefined} style={{ "--i": k } as CSSProperties}>
                         <JourneyIcon name={workflow.icon} />
