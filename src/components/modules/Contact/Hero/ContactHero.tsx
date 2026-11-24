@@ -4,6 +4,7 @@ import avatarsA1 from "@/assets/home/avatars/a1.webp";
 import avatarsA2 from "@/assets/home/avatars/a2.webp";
 import avatarsA4 from "@/assets/home/avatars/a4.webp";
 import avatarsA5 from "@/assets/home/avatars/a5.webp";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ROUTES } from "@/lib/routes";
 import { ContactForm } from "./ContactForm";
 
@@ -14,7 +15,8 @@ const NEXT = [
 ];
 
 // 1 The contact banner from the artboard: the promise, what happens next and the review proof on the left, the
-// project form on the right.
+// project form on the right. Once the form is on screen a light runs round its edge (RevealOnView; the styles
+// in 05-anim2.css); its fields never move.
 export function ContactHero() {
   return (
     <section className="xc-hero">
@@ -74,6 +76,7 @@ export function ContactHero() {
           <ContactForm />
         </div>
       </div>
+      <RevealOnView items=".xc-form" />
     </section>
   );
 }
