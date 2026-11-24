@@ -209,17 +209,17 @@
 /* a light running in from a tool to the hub (.in) or out from the hub to a tool, while its connection plays */
 .tc-sp .cm {
   position: absolute;
-  top: -1.5px;
-  left: calc(24% + var(--u, 1) * 45%);
-  width: 18%;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, transparent, #5fd99e 60%, #f2fff8);
-  box-shadow: 0 0 10px rgba(127, 224, 174, 0.8);
+  top: -2px;
+  left: calc(24% + var(--u, 1) * 41%);
+  width: 22%;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent, #5fd99e 55%, #f2fff8);
+  box-shadow: 0 0 14px 1px rgba(127, 224, 174, 0.85);
   opacity: 0;
 }
 .tc-sp .cm.in {
-  left: calc(69% - var(--u, 1) * 45%);
+  left: calc(65% - var(--u, 1) * 41%);
   background: linear-gradient(270deg, transparent, #5fd99e 60%, #f2fff8);
 }
 .tc-sp .cm.on {
