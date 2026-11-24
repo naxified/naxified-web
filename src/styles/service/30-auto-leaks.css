@@ -1,0 +1,858 @@
+/* AI Automation, "Most Leads Are Not Lost, They Are Left Waiting.": the lead board (asked by the client, in place of
+   the artboard's three-column table; Leaks/ in the Automation module). The six moments are six example leads in one
+   week. Without automation each lead waits, its clock running, and is lost; then a line sweeps down the board and
+   every lead it passes shows its answered version, a scoreboard beside it counting the leads answered. It keeps the
+   table's mist and near-black columns, the section's type, greens and radii, and the site's icon sprite.
+
+   Two layouts. Without JavaScript, or with reduced motion, the board is never "live": each lead is one row with
+   both versions side by side under the table's two column heads, nothing hidden and nothing moving. Live, the two
+   versions of a lead lie one over the other and the line decides which shows (--c, how much of the row it has
+   passed); the scoreboard, the rail, the line and its handle only show then. */
+
+.lk {
+  --lk-r: 22px;
+  --lk-node: 56px;
+  --lk-pad: 26px;
+  margin-top: 8px;
+}
+
+/* ---------- the leads (both layouts) ---------- */
+.lk-rows {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lk-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.lk-node {
+  display: none;
+}
+.lk-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.lk-wo,
+.lk-wi {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-areas: "ic who" "ln ln" "st st";
+  align-content: start;
+  gap: 12px 14px;
+  padding: 20px 24px;
+  border-radius: var(--lk-r);
+}
+.lk-wo {
+  background: var(--mist);
+}
+.lk-wi {
+  grid-template-areas: "ln" "st";
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--nt);
+  color: #fff;
+}
+.lk-wi > .lk-ic,
+.lk-wi > .lk-who {
+  display: none;
+}
+.lk-ic {
+  grid-area: ic;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  color: var(--gr);
+}
+.lk-ic svg {
+  width: 19px;
+  height: 19px;
+}
+.lk-who {
+  grid-area: who;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  align-self: center;
+}
+.lk-who b {
+  font: 600 16.5px/1.2 var(--sans);
+  letter-spacing: -0.015em;
+  color: var(--fo);
+}
+.sx7 .lk-who small {
+  font: 500 12.5px/1.35 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--tx);
+}
+.lk-ln {
+  grid-area: ln;
+  margin: 0;
+  font: 400 15px/1.45 var(--sans);
+  color: var(--tx);
+}
+.lk-wi .lk-ln {
+  font-weight: 500;
+  color: #fff;
+}
+.lk-st {
+  grid-area: st;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.lk-st > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font: 600 12.5px/1.3 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.lk-st svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+}
+.lk-clock {
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  color: var(--fo);
+}
+.lk-lost {
+  box-shadow: inset 0 0 0 1px var(--ln);
+  color: var(--tx);
+}
+.lk-reply {
+  border-radius: 12px 12px 12px 4px !important;
+  background: rgba(127, 224, 174, 0.13);
+  color: var(--mt);
+}
+.lk-won {
+  background: var(--mt);
+  color: var(--nt);
+}
+
+/* the table's two column heads, over the two versions */
+.lk-hd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.lk-hd small {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 24px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.lk-hd svg {
+  width: 15px;
+  height: 15px;
+}
+.lk-hd .wo {
+  color: #7c8c86;
+}
+.lk-hd .wi {
+  color: var(--gr);
+}
+.sx7 .lk-fn {
+  margin: 18px 0 0;
+  font: 400 14px/1.5 var(--sans);
+  color: var(--tx);
+  text-align: center;
+}
+
+/* the scoreboard and the line only exist live */
+.lk:not(.live) .lk-score,
+.lk:not(.live) .lk-rail,
+.lk:not(.live) .lk-beam,
+.lk:not(.live) .lk-knob {
+  display: none;
+}
+
+/* ---------- live: the scoreboard beside the board ---------- */
+.lk.live {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.lk.live .lk-hd {
+  display: none;
+}
+.lk-score {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px 28px 28px;
+  border-radius: 30px;
+  background: var(--nt);
+  color: #fff;
+  overflow: clip;
+}
+/* a light that comes up once every lead is answered */
+.lk-score::before {
+  content: "";
+  position: absolute;
+  inset: -30% -40% auto auto;
+  z-index: -1;
+  width: 120%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgba(95, 217, 158, 0.34), rgba(95, 217, 158, 0) 70%);
+  opacity: 0.25;
+  transition: opacity 0.9s ease;
+}
+.lk.all .lk-score::before {
+  opacity: 1;
+}
+.sx7 .lk-ex {
+  font: 600 11px/1.3 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+/* the two sides, a pill sliding under them as the line goes down (white without, mint with) */
+.lk-sw {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+.lk-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mt) calc(var(--sw, 1) * 100%), #fff);
+  translate: calc(var(--sw, 1) * 100%) 0;
+  box-shadow: 0 8px 20px -10px rgba(127, 224, 174, 0.7);
+}
+.lk-sw button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: 600 14.5px/1 var(--sans);
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.lk-sw button svg {
+  width: 14px;
+  height: 14px;
+}
+.lk-sw button:hover {
+  color: #fff;
+}
+.lk-sw button[aria-pressed="true"] {
+  color: var(--nt);
+}
+.lk-sw button:focus-visible {
+  outline: 2px solid var(--mt);
+  outline-offset: 3px;
+}
+.sx7 .lk-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -6px 0 0;
+  font: 400 13px/1.4 var(--sans);
+  color: rgba(255, 255, 255, 0.5);
+}
+.lk-hint svg {
+  width: 14px;
+  height: 14px;
+  color: var(--mt);
+}
+
+/* the count: leads answered, a pip per lead, and the leads lost */
+.lk-tally {
+  margin-top: auto;
+  display: grid;
+  gap: 12px;
+}
+.lk-tally p {
+  margin: 0;
+}
+.lk-count {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  overflow: clip;
+}
+.lk-count b {
+  display: inline-block;
+  min-width: 0.62em;
+  font: 600 116px/0.95 var(--sans);
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.lk-count span {
+  font: 500 30px/1 var(--sans);
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.4);
+}
+.lk-cap {
+  font: 500 16px/1.3 var(--sans);
+  color: rgba(255, 255, 255, 0.8);
+}
+.lk-pips {
+  display: flex;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lk-pips li {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.lk-pips li.lost {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.lk-pips li.got {
+  background: var(--mt);
+  box-shadow: 0 0 12px rgba(127, 224, 174, 0.55);
+}
+.sx7 .lk-gone {
+  font: 400 14px/1.4 var(--sans);
+  color: rgba(255, 255, 255, 0.55);
+}
+.lk-gone b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+/* ---------- live: the board ---------- */
+.lk.live .lk-board {
+  position: relative;
+  padding: var(--lk-pad) 16px var(--lk-pad) 0;
+  border-radius: 30px;
+  background: var(--mist);
+  box-shadow: inset 0 0 0 1px var(--bd);
+  transition: box-shadow 0.6s ease;
+}
+.lk.live.all .lk-board {
+  box-shadow: inset 0 0 0 1px rgba(95, 217, 158, 0.55);
+}
+.lk.live .lk-row {
+  grid-template-columns: var(--lk-node) minmax(0, 1fr);
+}
+/* a lead comes into the board (--a, while the week plays on its own) */
+.lk.live .lk-row > * {
+  opacity: var(--a, 1);
+  translate: 0 calc((1 - var(--a, 1)) * 14px);
+}
+/* the two versions of a lead, one over the other; the answered one shows above the line */
+.lk.live .lk-card {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-radius: var(--lk-r);
+  overflow: clip;
+}
+.lk.live .lk-wo,
+.lk.live .lk-wi {
+  grid-area: 1 / 1;
+  grid-template-columns: 44px minmax(0, 12.5em) minmax(0, 1fr) minmax(0, 12em);
+  grid-template-areas: "ic who ln st";
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px 16px 16px;
+}
+.lk.live .lk-wo {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--bd);
+}
+.lk.live .lk-wi {
+  clip-path: inset(0 0 calc(100% - var(--c, 0) * 100%) 0);
+}
+.lk.live .lk-wi > .lk-ic,
+.lk.live .lk-wi > .lk-who {
+  display: grid;
+}
+.lk.live .lk-ln {
+  font-size: 14.5px;
+}
+.lk.live .lk-st {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.lk-wo .lk-ic {
+  background: var(--mist);
+  box-shadow: none;
+}
+.lk-wi .lk-ic {
+  background: rgba(127, 224, 174, 0.12);
+  box-shadow: none;
+  color: var(--mt);
+}
+.lk-wi .lk-who b {
+  color: #fff;
+}
+.sx7 .lk-wi .lk-who small {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+/* waiting: the clock's dot beats; lost: the lead fades and drifts away, its outcome comes up */
+.lk-clock::before {
+  content: "";
+  display: none;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gr);
+}
+.lk.live .lk-clock svg {
+  display: none;
+}
+.lk.live .lk-clock::before {
+  display: block;
+}
+.lk.live.run .lk-row:not(.lost) .lk-clock::before {
+  animation: lk-beat 1s ease-in-out infinite;
+}
+.lk.live .lk-wo > :not(.lk-st),
+.lk.live .lk-lost {
+  transition:
+    opacity 0.5s ease,
+    translate 0.6s var(--ease);
+}
+.lk.live .lk-lost {
+  opacity: 0;
+  translate: -8px 0;
+}
+.lk.live .lk-row.lost .lk-lost {
+  opacity: 1;
+  translate: 0 0;
+}
+.lk.live .lk-row.lost .lk-wo > :not(.lk-st) {
+  opacity: 0.45;
+  translate: 10px 0;
+}
+.lk.live .lk-row.lost .lk-clock {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ln);
+  color: var(--tx);
+}
+.lk.live .lk-row.lost .lk-clock::before {
+  background: var(--ln);
+}
+
+/* answered: the reply goes out, then the outcome */
+.lk.live .lk-reply,
+.lk.live .lk-won {
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 0.35s ease,
+    translate 0.5s var(--ease);
+}
+.lk.live .lk-row.got .lk-reply {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.08s;
+}
+.lk.live .lk-row.got .lk-won {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.38s;
+}
+
+/* each lead's node on the rail: open while it waits, crossed when lost, ticked when answered */
+.lk.live .lk-node {
+  position: relative;
+  z-index: 2;
+  justify-self: center;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--ln);
+  color: var(--tx);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+.lk-node svg {
+  grid-area: 1 / 1;
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.lk.live .lk-row.lost .lk-node {
+  background: #e7eeea;
+  box-shadow: none;
+}
+.lk.live .lk-row.lost:not(.got) .lk-node svg:first-child,
+.lk.live .lk-row.got .lk-node svg:last-child {
+  opacity: 1;
+}
+.lk.live .lk-row.got .lk-node {
+  background: var(--glow);
+  box-shadow: 0 0 0 4px rgba(95, 217, 158, 0.22);
+  color: var(--nt);
+}
+.lk.live .lk-row.got .lk-node::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--glow);
+  opacity: 0;
+  animation: lk-ping 0.8s var(--ease);
+}
+
+/* the rail down the board (dashed), filled down to the handle */
+.lk-rail {
+  position: absolute;
+  top: var(--y0, 0);
+  left: calc(var(--lk-node) / 2 - 1px);
+  width: 2px;
+  height: calc(var(--y1, 0px) - var(--y0, 0px));
+  background: repeating-linear-gradient(to bottom, var(--ln) 0 5px, transparent 5px 10px);
+  pointer-events: none;
+}
+.lk-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--y, 0px) - var(--y0, 0px));
+  border-radius: 2px;
+  background: linear-gradient(to bottom, rgba(127, 224, 174, 0.2), var(--glow));
+  box-shadow: 0 0 10px rgba(95, 217, 158, 0.5);
+}
+
+/* the line across the board, its glow and its sparks; a mouse can drag it anywhere along its length */
+.lk-beam {
+  position: absolute;
+  z-index: 3;
+  top: var(--y, 0);
+  left: calc(var(--lk-node) / 2);
+  right: 16px;
+  height: 28px;
+  translate: 0 -50%;
+  cursor: ns-resize;
+}
+.lk-beam::before {
+  content: "";
+  position: absolute;
+  inset: 13px 0 auto;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--glow), var(--mt) 70%, rgba(127, 224, 174, 0.35));
+  box-shadow:
+    0 0 12px 1px rgba(95, 217, 158, 0.65),
+    0 0 2px rgba(255, 255, 255, 0.9);
+}
+.lk-beam::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 14px;
+  height: 36px;
+  background: linear-gradient(to top, rgba(95, 217, 158, 0.22), rgba(95, 217, 158, 0));
+  pointer-events: none;
+}
+.lk-beam i {
+  position: absolute;
+  top: 12px;
+  left: calc(var(--k) * 1%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px var(--mt);
+  opacity: 0;
+}
+.lk-beam i:nth-child(1) {
+  --k: 8;
+  --d: 0s;
+}
+.lk-beam i:nth-child(2) {
+  --k: 22;
+  --d: 0.7s;
+}
+.lk-beam i:nth-child(3) {
+  --k: 37;
+  --d: 0.25s;
+}
+.lk-beam i:nth-child(4) {
+  --k: 51;
+  --d: 1.1s;
+}
+.lk-beam i:nth-child(5) {
+  --k: 64;
+  --d: 0.5s;
+}
+.lk-beam i:nth-child(6) {
+  --k: 78;
+  --d: 0.9s;
+}
+.lk-beam i:nth-child(7) {
+  --k: 91;
+  --d: 0.15s;
+}
+.lk.run .lk-beam i {
+  animation: lk-spark 1.6s ease-out var(--d) infinite;
+}
+
+/* the handle: a slider, one step per lead */
+.lk-knob {
+  position: absolute;
+  z-index: 4;
+  top: var(--y, 0);
+  left: calc(var(--lk-node) / 2);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--nt);
+  color: var(--mt);
+  box-shadow:
+    0 0 0 2px var(--mt),
+    0 0 0 7px rgba(95, 217, 158, 0.2),
+    0 12px 24px -8px rgba(6, 18, 14, 0.6);
+  translate: -50% -50%;
+  cursor: grab;
+  touch-action: none;
+}
+.lk-knob svg {
+  width: 16px;
+  height: 16px;
+}
+.lk-knob:focus-visible {
+  outline: 2px solid var(--gr);
+  outline-offset: 6px;
+}
+.lk.drag,
+.lk.drag .lk-knob,
+.lk.drag .lk-beam {
+  cursor: grabbing;
+  user-select: none;
+}
+/* it calls for a hand until it gets one */
+.lk.run:not(.held) .lk-knob::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--mt);
+  animation: lk-call 2.2s ease-out infinite;
+}
+
+@keyframes lk-beat {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes lk-ping {
+  0% {
+    opacity: 0.9;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.9;
+  }
+}
+@keyframes lk-call {
+  0% {
+    opacity: 0.7;
+    scale: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+@keyframes lk-spark {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 18px -14px;
+  }
+}
+
+/* ---------- smaller screens (the service pages' breakpoints; nothing here applies at 1440) ---------- */
+@media (max-width: 1360px) {
+  .lk.live {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .lk.live .lk-wo,
+  .lk.live .lk-wi {
+    grid-template-columns: 44px minmax(0, 11em) minmax(0, 1fr) minmax(0, 11.5em);
+    gap: 16px;
+  }
+  .lk-count b {
+    font-size: 100px;
+  }
+}
+/* the scoreboard goes over the board, its count to the right */
+@media (max-width: 1180px) {
+  .lk.live {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lk-score {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    grid-template-areas: "ex tally" "sw tally" "hint tally";
+    align-content: start;
+    gap: 16px 40px;
+  }
+  .lk-ex {
+    grid-area: ex;
+  }
+  .lk-sw {
+    grid-area: sw;
+  }
+  .sx7 .lk-hint {
+    grid-area: hint;
+    margin: 0;
+  }
+  .lk-tally {
+    grid-area: tally;
+    align-self: end;
+    margin: 0;
+    justify-self: end;
+    width: min(100%, 360px);
+  }
+  .lk-count b {
+    font-size: 84px;
+  }
+}
+/* tablet: each lead's line goes under its name, the outcome to the right */
+@media (max-width: 1023px) {
+  .lk-card,
+  .lk-hd {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .lk-hd {
+    display: none;
+  }
+  .lk.live .lk-wo,
+  .lk.live .lk-wi {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    grid-template-areas: "ic who st" ". ln ln";
+    gap: 10px 14px;
+  }
+  .lk.live .lk-st {
+    align-items: flex-end;
+  }
+}
+/* phone: the scoreboard in one column, each lead's parts one under the other */
+@media (max-width: 640px) {
+  .lk {
+    --lk-node: 38px;
+    --lk-pad: 22px;
+    --lk-r: 18px;
+  }
+  .lk-wo,
+  .lk-wi {
+    padding: 18px;
+  }
+  .lk-score {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "ex" "sw" "hint" "tally";
+    gap: 14px;
+    padding: 24px 20px 22px;
+    border-radius: 24px;
+  }
+  .lk-tally {
+    justify-self: stretch;
+    width: auto;
+    margin-top: 6px;
+  }
+  .lk-count b {
+    font-size: 64px;
+  }
+  .lk-count span {
+    font-size: 22px;
+  }
+  .lk.live .lk-board {
+    padding-right: 10px;
+    border-radius: 24px;
+  }
+  .lk.live .lk-wo,
+  .lk.live .lk-wi {
+    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-areas: "ic who" "ln ln" "st st";
+    gap: 10px 12px;
+    padding: 14px;
+  }
+  .lk.live .lk-ic {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+  .lk.live .lk-st {
+    flex-direction: row;
+    align-items: center;
+  }
+  .lk.live .lk-node {
+    width: 22px;
+    height: 22px;
+  }
+  .lk-beam {
+    right: 10px;
+  }
+  .lk-knob {
+    width: 34px;
+    height: 34px;
+  }
+  .lk-knob svg {
+    width: 14px;
+    height: 14px;
+  }
+}

@@ -35,7 +35,7 @@ export const AUTO_LEAKS: AutoLeak[] = [
     wait: 13 * 60 + 18,
     lost: "Called a competitor",
     with: "They get a text back right away, with a link to book.",
-    reply: "Text sent in 8s · Booking link",
+    reply: "Texted back in 8s",
     won: "Booked",
   },
   {
@@ -63,7 +63,7 @@ export const AUTO_LEAKS: AutoLeak[] = [
     wait: 9 * 1440,
     lost: "Took another quote",
     with: "Polite follow-ups by text and email until they answer.",
-    reply: "Follow-up 2 of 3 · Day 4",
+    reply: "Followed up on day 4",
     won: "Quote accepted",
   },
   {
@@ -77,7 +77,7 @@ export const AUTO_LEAKS: AutoLeak[] = [
     wait: 3 * 1440,
     lost: "Did not show up",
     with: "Reminders before the call, and a link to rebook if they miss it.",
-    reply: "Reminded 24h and 1h before",
+    reply: "Reminded 24h and 1h ahead",
     won: "Showed up",
   },
   {
@@ -91,7 +91,7 @@ export const AUTO_LEAKS: AutoLeak[] = [
     wait: 30 * 1440,
     lost: "No review left",
     with: "A review request goes out after every job.",
-    reply: "Review link sent 2h after",
+    reply: "Review asked 2h after",
     won: "Five-star review",
   },
   {
@@ -105,7 +105,7 @@ export const AUTO_LEAKS: AutoLeak[] = [
     wait: 8 * 43200,
     lost: "Booked a competitor",
     with: "Check-ins and offers that bring them back.",
-    reply: "Check-in sent at 6 months",
+    reply: "Checked in at 6 months",
     won: "Booked again",
   },
 ];

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
+import { AutoLeaks } from "./Leaks/AutoLeaks";
 import { SITE } from "@/content/site";
 import { AutoJourney } from "./Journey/AutoJourney";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
@@ -132,139 +133,7 @@ export function AutomationSections() {
                 </p>
               </div>
             </div>
-            <div className="a7-lk n-r">
-              <div className="hr">
-                <span />
-                <small className="wo">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-x" />
-                  </svg>
-                  Without Automation
-                </small>
-                <small className="wi">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-check" />
-                  </svg>
-                  With Automation
-                </small>
-              </div>
-              <div className="rw" style={{ "--r": "2" } as CSSProperties}>
-                <div className="mo">
-                  <span className="ti">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="m16 2 6 6" />
-                      <path d="m22 2-6 6" />
-                      <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
-                    </svg>
-                  </span>
-                  <b>A Missed Call</b>
-                </div>
-                <p className="wo">The call goes to voicemail after hours, and the caller tries the next business.</p>
-                <p className="wi">
-                  <span className="to" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </span>
-                  They get a text back right away, with a link to book.
-                </p>
-              </div>
-              <div className="rw" style={{ "--r": "3" } as CSSProperties}>
-                <div className="mo">
-                  <span className="ti">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-inbox" />
-                    </svg>
-                  </span>
-                  <b>A New Form</b>
-                </div>
-                <p className="wo">The inquiry waits in the inbox until someone has time.</p>
-                <p className="wi">
-                  <span className="to" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </span>
-                  An instant reply, and the lead saved to your CRM.
-                </p>
-              </div>
-              <div className="rw" style={{ "--r": "4" } as CSSProperties}>
-                <div className="mo">
-                  <span className="ti">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-file-text" />
-                    </svg>
-                  </span>
-                  <b>A Sent Quote</b>
-                </div>
-                <p className="wo">The quote goes out, and nobody follows up.</p>
-                <p className="wi">
-                  <span className="to" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </span>
-                  Polite follow-ups by text and email until they answer.
-                </p>
-              </div>
-              <div className="rw" style={{ "--r": "5" } as CSSProperties}>
-                <div className="mo">
-                  <span className="ti">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-calendar-check" />
-                    </svg>
-                  </span>
-                  <b>A Booked Call</b>
-                </div>
-                <p className="wo">The call is forgotten, and they never show up.</p>
-                <p className="wi">
-                  <span className="to" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </span>
-                  Reminders before the call, and a link to rebook if they miss it.
-                </p>
-              </div>
-              <div className="rw" style={{ "--r": "6" } as CSSProperties}>
-                <div className="mo">
-                  <span className="ti">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-star" />
-                    </svg>
-                  </span>
-                  <b>A Finished Job</b>
-                </div>
-                <p className="wo">A happy customer is never asked for a review.</p>
-                <p className="wi">
-                  <span className="to" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </span>
-                  A review request goes out after every job.
-                </p>
-              </div>
-              <div className="rw" style={{ "--r": "7" } as CSSProperties}>
-                <div className="mo">
-                  <span className="ti">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-repeat" />
-                    </svg>
-                  </span>
-                  <b>Months Later</b>
-                </div>
-                <p className="wo">Past customers never hear from you again.</p>
-                <p className="wi">
-                  <span className="to" aria-hidden="true">
-                    <svg className="" aria-hidden="true">
-                      <use href="#i-arrow-right" />
-                    </svg>
-                  </span>
-                  Check-ins and offers that bring them back.
-                </p>
-              </div>
-            </div>
+            <AutoLeaks />
           </div>
         </section>
         <section className="n-sec mi sx7" aria-label="The customer journey">
