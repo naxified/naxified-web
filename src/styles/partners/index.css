@@ -4,3 +4,5 @@
 @import "./02-additions.css";
 @import "./03-motion.css";
 @import "./04-responsive.css";
+/* The second animation pass, last: it builds on all of the above. */
+@import "./05-anim2.css";

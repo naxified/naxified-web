@@ -42,3 +42,5 @@
 @import "./40-anim2-design.css";
 @import "./41-anim2-brand.css";
 @import "./42-anim2-dev.css";
+/* Animation pass 2 (asked by the client): the shared service blocks and the E-commerce and SEO & AEO banners. */
+@import "./45-anim2-shared.css";

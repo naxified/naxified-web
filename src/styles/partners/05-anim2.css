@@ -1,0 +1,5 @@
+/* The Partnership page's second animation pass (asked by the client): each still section gets a motion of its own.
+   Every keyframe keeps only its starting point (fill backwards) or ends on the drawn state, so at rest the page is
+   exactly the artboard. Nothing runs with reduced motion, and the parts only hide once RevealOnView has marked their
+   section "js", so without JavaScript everything simply shows. The .n-r parts keep their own scroll-driven rise, so
+   only their children are animated here. */
