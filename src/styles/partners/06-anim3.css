@@ -458,3 +458,263 @@
     animation: pt3-tm-rise 0.6s var(--ease) 2.15s backwards;
   }
 }
+
+/* ---------- "Questions About Partnering.": the answers come back like a conversation ----------
+   Once seen, the questions come in one after another like messages, each sliding in with its button turning into
+   place. Every answer then arrives as a reply: three typing dots show where it will be, and the answer unfolds
+   from its first line down out of them. The first answer does so as the list comes in, and every answer the
+   visitor opens does the same. Beside them, the "Still have a question?" card pops Habib's photo in and pings a
+   ring out from it as if he were coming online, types its question in, raises its note and nudges its arrow
+   towards the call. The dots and rings end invisible, so at rest the block is as drawn. */
+@keyframes pt3-fq-in {
+  from {
+    opacity: 0;
+    translate: -18px 6px;
+  }
+}
+@keyframes pt3-fq-turn {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -180deg;
+  }
+}
+@keyframes pt3-fq-typing {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.85;
+  }
+  18%,
+  78% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes pt3-fq-dot {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+@keyframes pt3-fq-unfold {
+  from {
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  to {
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+/* the same reply, under another name, so the first answer plays it again as the list comes in */
+@keyframes pt3-fq-unfold-in {
+  from {
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  to {
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+@keyframes pt3-fq-typing-in {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.85;
+  }
+  18%,
+  78% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes pt3-fq-pop {
+  0% {
+    opacity: 0;
+    scale: 0.5;
+  }
+  65% {
+    opacity: 1;
+    scale: 1.12;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes pt3-fq-ping {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+@keyframes pt3-fq-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes pt3-fq-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes pt3-fq-nudge {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 4px -4px;
+  }
+}
+
+/* the scene's own parts: at rest, and without JavaScript, they are not there */
+.ptp .n-fq .qa,
+.ptp .n-faq .lf .n-avs {
+  position: relative;
+}
+.ptp .n-fq .qa::before,
+.ptp .n-faq .lf .n-avs::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.ptp .n-fq .qa::before {
+  left: 0;
+  top: 0;
+  width: 50px;
+  height: 26px;
+  border-radius: 13px 13px 13px 4px;
+  background:
+    radial-gradient(circle, var(--slate) 2.6px, transparent 3.2px) 9px 50% / 10px 10px no-repeat,
+    radial-gradient(circle, var(--slate) 2.6px, transparent 3.2px) 20px 50% / 10px 10px no-repeat,
+    radial-gradient(circle, var(--slate) 2.6px, transparent 3.2px) 31px 50% / 10px 10px no-repeat,
+    #fff;
+  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.1);
+  transform-origin: left bottom;
+}
+.ptp .n-faq .lf .n-avs::after {
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--glow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* every answer the visitor opens comes back as a reply */
+  .ptp .n-fq .qa {
+    animation: pt3-fq-unfold 0.9s cubic-bezier(0.45, 0, 0.3, 1) 0.5s backwards;
+  }
+  .ptp .n-fq .qa::before {
+    animation: pt3-fq-typing 0.65s ease;
+  }
+
+  /* the list comes in like messages, the first answer as a reply */
+  .ptp .js .n-faq:not(.in) :is(.n-fq, .lf .n-c > *) {
+    opacity: 0;
+  }
+  .ptp .js .n-faq.in .n-fq {
+    --k: 9;
+    animation: pt3-fq-in 0.6s var(--ease) calc(0.1s + var(--k) * 0.08s) backwards;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(1) {
+    --k: 0;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(2) {
+    --k: 1;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(3) {
+    --k: 2;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(4) {
+    --k: 3;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(5) {
+    --k: 4;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(6) {
+    --k: 5;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(7) {
+    --k: 6;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(8) {
+    --k: 7;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(9) {
+    --k: 8;
+  }
+  .ptp .js .n-faq.in .n-fq .pm {
+    animation: pt3-fq-turn 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) calc(0.4s + var(--k) * 0.08s) backwards;
+  }
+  .ptp .js .n-faq.in .n-fq:first-child .qa {
+    animation: pt3-fq-unfold-in 0.9s cubic-bezier(0.45, 0, 0.3, 1) 0.6s backwards;
+  }
+  .ptp .js .n-faq.in .n-fq:first-child .qa::before {
+    animation: pt3-fq-typing-in 0.65s ease 0.1s;
+  }
+
+  /* Habib comes online */
+  .ptp .js .n-faq.in .lf .n-avs {
+    animation: pt3-fq-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.35s backwards;
+  }
+  .ptp .js .n-faq.in .lf .n-avs::after {
+    animation: pt3-fq-ping 1.2s ease-out 0.85s 2;
+  }
+  .ptp .js .n-faq.in .lf .n-c > p {
+    animation: pt3-fq-type 0.9s steps(22, end) 0.7s backwards;
+  }
+  .ptp .js .n-faq.in .lf .n-c > p small {
+    animation: pt3-fq-rise 0.6s var(--ease) 1.55s backwards;
+  }
+  .ptp .js .n-faq.in .lf .n-c > a {
+    animation: pt3-fq-rise 0.3s ease 1.5s backwards;
+  }
+  .ptp .js .n-faq.in .lf .n-c > a .n-go {
+    animation:
+      pt3-fq-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 1.5s backwards,
+      pt3-fq-nudge 0.9s var(--ease) 2.3s 2;
+  }
+}
