@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { AUTO_WORKFLOW_EXAMPLE, AUTO_WORKFLOWS, type AutoWorkflowId } from "@/content/services/autoWorkflows";
 import { Icon, MissedCallIcon, ReceiptIcon } from "./icons";
+import { WorkflowBoard } from "./WorkflowBoard";
 import { WorkflowDemo } from "./WorkflowDemo";
 
 const ICONS: Record<AutoWorkflowId, ReactNode> = {
@@ -45,12 +46,13 @@ export function AutoWorkflows() {
             </p>
           </div>
         </div>
-        <div className="aw">
+        <WorkflowBoard className="aw">
           {AUTO_WORKFLOWS.map((workflow) => (
             <article key={workflow.id} className={`aw-c aw-${workflow.id}`} data-ms={RUN_MS[workflow.id]}>
               <div className="tp">
                 <span className="ti">{ICONS[workflow.id]}</span>
                 <small>
+                  <i className="lv" aria-hidden="true" />
                   <b>{workflow.stage.n}</b>
                   {workflow.stage.label}
                 </small>
@@ -70,7 +72,7 @@ export function AutoWorkflows() {
               </div>
             </article>
           ))}
-        </div>
+        </WorkflowBoard>
         <p className="aw-note">{AUTO_WORKFLOW_EXAMPLE.note}</p>
       </div>
     </section>
