@@ -19,6 +19,32 @@ type Controls = {
 };
 
 const SPARKS = 7;
+// how many events the feed keeps (the last one fades out under the others)
+const FEED = 5;
+
+type FeedKind = "in" | "lost" | "got";
+const FEED_ICON: Record<FeedKind, string> = { in: "bell", lost: "arrow-up-right", got: "check" };
+const SVG = "http://www.w3.org/2000/svg";
+
+// One event in the scoreboard's feed: a lead came in, was lost, or was answered.
+function feedItem(kind: FeedKind, title: string, sub: string): HTMLLIElement {
+  const item = document.createElement("li");
+  item.className = kind;
+  const icon = document.createElement("span");
+  const svg = document.createElementNS(SVG, "svg");
+  const use = document.createElementNS(SVG, "use");
+  use.setAttribute("href", `#i-${FEED_ICON[kind]}`);
+  svg.append(use);
+  icon.append(svg);
+  const text = document.createElement("span");
+  const head = document.createElement("b");
+  head.textContent = title;
+  const small = document.createElement("small");
+  small.textContent = sub;
+  text.append(head, small);
+  item.append(icon, text);
+  return item;
+}
 
 // The lead board's moving part. It plays the week on its own while on screen: the leads arrive one after another,
 // their clocks run and they are lost (the scoreboard counts them), then a line sweeps down the board like a scanner
@@ -47,6 +73,38 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
     const lostCount = box.querySelector<HTMLElement>("[data-lost]");
     const pips = [...box.querySelectorAll<HTMLElement>(".lk-pips > li")];
     const sides = [...box.querySelectorAll<HTMLButtonElement>(".lk-sw button")];
+    const feed = box.querySelector<HTMLElement>(".lk-feed");
+    // what each lead showed last frame, so each change goes into the feed once
+    const was = rowEls.map(() => ({ in: false, lost: false, got: false }));
+
+    // a new event goes in on top, the others slide down under it
+    const post = (kind: FeedKind, row: HTMLElement) => {
+      if (!feed) return;
+      const { who = "", lead = "", lost = "", won = "", reply = "", after = "" } = row.dataset;
+      const item =
+        kind === "in"
+          ? feedItem(kind, lead, `${who} · waiting`)
+          : kind === "lost"
+            ? feedItem(kind, lost, `${who} · after ${after}`)
+            : feedItem(kind, won, `${who} · ${reply}`);
+      const below = [...feed.children];
+      feed.prepend(item);
+      const shift = item.offsetHeight + (parseFloat(getComputedStyle(feed).rowGap) || 0);
+      const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+      for (const old of below) old.animate([{ translate: `0 ${-shift}px` }, { translate: "0 0" }], { duration: 380, easing: ease });
+      item.animate(
+        [
+          { opacity: 0, translate: "0 -10px", scale: "0.96" },
+          { opacity: 1, translate: "0 0", scale: "1" },
+        ],
+        { duration: 440, delay: 150, easing: ease, fill: "backwards" },
+      );
+      while (feed.children.length > FEED) feed.lastElementChild?.remove();
+    };
+    const clearFeed = () => {
+      feed?.replaceChildren();
+      for (const state of was) Object.assign(state, { in: false, lost: false, got: false });
+    };
 
     box.classList.add("live");
 
@@ -70,6 +128,8 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
     let auto = true;
     let shown = -1;
     let side = -2;
+    // where the board is heading: the side it shows once there (0 without automation, `rows` with it)
+    let target = 0;
     let move: { from: number; to: number; t: number; ms: number } | null = null;
     let waiting: { from: number; t: number; ms: number } | null = null;
     let dragging = false;
@@ -77,7 +137,6 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
     const draw = () => {
       const y = lineAt(p, stops);
       board.style.setProperty("--y", `${y.toFixed(1)}px`);
-      box.style.setProperty("--sw", (p / rows).toFixed(4));
       let answered = 0;
       let lost = 0;
       rowEls.forEach((row, index) => {
@@ -98,6 +157,13 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
         }
         if (got) answered += 1;
         else if (lead.lost) lost += 1;
+        // into the feed: a lead arriving (while it plays on its own), a lead lost, a lead answered
+        const state = was[index]!;
+        const now = { in: !auto || lead.arrive >= 0.6, lost: lead.lost && !got, got };
+        if (auto && now.in && !state.in && !got) post("in", row);
+        if (now.lost && !state.lost) post("lost", row);
+        if (now.got && !state.got) post("got", row);
+        Object.assign(state, now);
         pips[index]?.classList.toggle("got", got);
         pips[index]?.classList.toggle("lost", !got && lead.lost);
       });
@@ -119,9 +185,11 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
         shown = answered;
       }
       if (lostCount) lostCount.textContent = String(lost);
-      const now = p >= rows - 0.001 ? 1 : p <= 0.001 ? 0 : -1;
+      // the side it is heading to is pressed; on the way to a lead in between, neither is
+      const now = target >= rows ? 1 : target <= 0 ? 0 : -1;
       if (now !== side) {
         sides.forEach((button, index) => button.setAttribute("aria-pressed", String(index === now)));
+        box.dataset.side = String(now);
         side = now;
       }
     };
@@ -131,12 +199,17 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
     let last = 0;
     let elapsed = 0;
     let inView = false;
+    let cycle = 0;
     const tick = (now: number) => {
       const step = last ? Math.min(100, now - last) : 0;
       last = now;
       if (auto) {
         elapsed += step;
-        ({ p, w, show } = leakFrame(elapsed, rows));
+        const at = leakFrame(elapsed, rows);
+        // a new week starts on an empty feed
+        if (at.cycle !== cycle) clearFeed();
+        cycle = at.cycle;
+        ({ p, w, show, target } = at);
       } else {
         if (move) {
           move.t += step;
@@ -168,6 +241,7 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
       if (w < 1) waiting = { from: w, t: 0, ms: 1800 };
     };
     const glideTo = (to: number) => {
+      target = to;
       move = { from: p, to, t: 0, ms: glideMs(p, to) };
     };
     const pointerAt = (clientY: number) => positionAt(clientY - board.getBoundingClientRect().top, stops);
@@ -194,11 +268,13 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
         move = null;
         box.classList.add("drag");
         p = pointerAt(clientY);
+        target = p;
         kick();
       },
       drag: (clientY) => {
         if (!dragging) return;
         p = pointerAt(clientY);
+        target = p;
       },
       drop: () => {
         if (!dragging) return;
@@ -251,7 +327,7 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
   const drag = { onPointerDown: onGrab, onPointerMove: onDrag, onPointerUp: onDrop, onPointerCancel: onDrop };
 
   return (
-    <div className="lk" ref={root} data-no-reveal>
+    <div className="leaks" ref={root} data-side="1" data-no-reveal>
       <div className="lk-score">
         <small className="lk-ex">Example Week · Kordal Plumbing</small>
         <div className="lk-sw" role="group" aria-label="Show the week">
@@ -269,6 +345,16 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
             With<span className="sr-only"> automation</span>
           </button>
         </div>
+        <p className="lk-hint">
+          <svg aria-hidden="true">
+            <use href="#i-mouse-pointer-2" />
+          </svg>
+          Drag the line, or pick a side.
+        </p>
+        <div className="lk-live" aria-hidden="true">
+          <small>As It Happens</small>
+          <ol className="lk-feed" />
+        </div>
         <div className="lk-tally">
           <p className="lk-count">
             <b data-count>{rows}</b>
@@ -284,12 +370,6 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
             <b data-lost>0</b> lost to the next business
           </p>
         </div>
-        <p className="lk-hint">
-          <svg aria-hidden="true">
-            <use href="#i-mouse-pointer-2" />
-          </svg>
-          Drag the line, or pick a side.
-        </p>
       </div>
       <div className="lk-board">
         <span className="lk-rail" aria-hidden="true" />

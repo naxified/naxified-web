@@ -9,10 +9,10 @@
    versions of a lead lie one over the other and the line decides which shows (--c, how much of the row it has
    passed); the scoreboard, the rail, the line and its handle only show then. */
 
-.lk {
+.leaks {
   --lk-r: 22px;
   --lk-node: 56px;
-  --lk-pad: 26px;
+  --lk-pad: 30px;
   margin-top: 8px;
 }
 
@@ -114,6 +114,7 @@
 }
 .lk-st > span {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 6px;
   max-width: 100%;
@@ -180,21 +181,21 @@
 }
 
 /* the scoreboard and the line only exist live */
-.lk:not(.live) .lk-score,
-.lk:not(.live) .lk-rail,
-.lk:not(.live) .lk-beam,
-.lk:not(.live) .lk-knob {
+.leaks:not(.live) .lk-score,
+.leaks:not(.live) .lk-rail,
+.leaks:not(.live) .lk-beam,
+.leaks:not(.live) .lk-knob {
   display: none;
 }
 
 /* ---------- live: the scoreboard beside the board ---------- */
-.lk.live {
+.leaks.live {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: 16px;
   align-items: stretch;
 }
-.lk.live .lk-hd {
+.leaks.live .lk-hd {
   display: none;
 }
 .lk-score {
@@ -221,7 +222,7 @@
   opacity: 0.25;
   transition: opacity 0.9s ease;
 }
-.lk.all .lk-score::before {
+.leaks.all .lk-score::before {
   opacity: 1;
 }
 .sx7 .lk-ex {
@@ -231,7 +232,8 @@
   color: rgba(255, 255, 255, 0.58);
 }
 
-/* the two sides, a pill sliding under them as the line goes down (white without, mint with) */
+/* the two sides, a pill sliding under the one the board is heading to (white without, mint with); on the way to a
+   lead in between, neither */
 .lk-sw {
   position: relative;
   display: grid;
@@ -248,9 +250,21 @@
   left: 4px;
   width: calc(50% - 4px);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--mt) calc(var(--sw, 1) * 100%), #fff);
-  translate: calc(var(--sw, 1) * 100%) 0;
+  background: #fff;
+  box-shadow: 0 8px 20px -10px rgba(255, 255, 255, 0.5);
+  transition:
+    translate 0.55s var(--ease),
+    background 0.4s ease,
+    box-shadow 0.4s ease,
+    opacity 0.3s ease;
+}
+.leaks[data-side="1"] .lk-pill {
+  translate: 100% 0;
+  background: var(--mt);
   box-shadow: 0 8px 20px -10px rgba(127, 224, 174, 0.7);
+}
+.leaks[data-side="-1"] .lk-pill {
+  opacity: 0;
 }
 .lk-sw button {
   position: relative;
@@ -294,6 +308,103 @@
   width: 14px;
   height: 14px;
   color: var(--mt);
+}
+
+/* the feed: each lead as it comes in, is lost or is answered, the newest on top */
+.lk-live {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-height: 0;
+}
+.sx7 .lk-live > small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+.lk-live > small::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--glow);
+  box-shadow: 0 0 8px var(--glow);
+}
+.leaks.run .lk-live > small::before {
+  animation: lk-beat 1.4s ease-in-out infinite;
+}
+.lk-feed {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 236px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: clip;
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+}
+.lk-feed li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px 9px 9px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+.lk-feed li > span:first-child {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.75);
+}
+.lk-feed li.lost > span:first-child {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.6);
+}
+.lk-feed li.got {
+  background: rgba(127, 224, 174, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(127, 224, 174, 0.22);
+}
+.lk-feed li.got > span:first-child {
+  background: var(--mt);
+  color: var(--nt);
+}
+.lk-feed svg {
+  width: 14px;
+  height: 14px;
+}
+.lk-feed li > span:last-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.lk-feed b,
+.sx7 .lk-feed small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.lk-feed b {
+  font: 600 14px/1.25 var(--sans);
+  color: #fff;
+}
+.lk-feed li.lost b {
+  color: rgba(255, 255, 255, 0.72);
+}
+.sx7 .lk-feed small {
+  font: 400 12.5px/1.3 var(--sans);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 /* the count: leads answered, a pip per lead, and the leads lost */
@@ -363,7 +474,7 @@
 }
 
 /* ---------- live: the board ---------- */
-.lk.live .lk-board {
+.leaks.live .lk-board {
   position: relative;
   padding: var(--lk-pad) 16px var(--lk-pad) 0;
   border-radius: 30px;
@@ -371,48 +482,48 @@
   box-shadow: inset 0 0 0 1px var(--bd);
   transition: box-shadow 0.6s ease;
 }
-.lk.live.all .lk-board {
+.leaks.live.all .lk-board {
   box-shadow: inset 0 0 0 1px rgba(95, 217, 158, 0.55);
 }
-.lk.live .lk-row {
+.leaks.live .lk-row {
   grid-template-columns: var(--lk-node) minmax(0, 1fr);
 }
 /* a lead comes into the board (--a, while the week plays on its own) */
-.lk.live .lk-row > * {
+.leaks.live .lk-row > * {
   opacity: var(--a, 1);
   translate: 0 calc((1 - var(--a, 1)) * 14px);
 }
 /* the two versions of a lead, one over the other; the answered one shows above the line */
-.lk.live .lk-card {
+.leaks.live .lk-card {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
   border-radius: var(--lk-r);
   overflow: clip;
 }
-.lk.live .lk-wo,
-.lk.live .lk-wi {
+.leaks.live .lk-wo,
+.leaks.live .lk-wi {
   grid-area: 1 / 1;
-  grid-template-columns: 44px minmax(0, 12.5em) minmax(0, 1fr) minmax(0, 12em);
+  grid-template-columns: 44px minmax(0, 13em) minmax(0, 1fr) minmax(0, 12.5em);
   grid-template-areas: "ic who ln st";
   align-items: center;
   gap: 18px;
   padding: 16px 20px 16px 16px;
 }
-.lk.live .lk-wo {
+.leaks.live .lk-wo {
   background: #fff;
   box-shadow: inset 0 0 0 1px var(--bd);
 }
-.lk.live .lk-wi {
+.leaks.live .lk-wi {
   clip-path: inset(0 0 calc(100% - var(--c, 0) * 100%) 0);
 }
-.lk.live .lk-wi > .lk-ic,
-.lk.live .lk-wi > .lk-who {
+.leaks.live .lk-wi > .lk-ic,
+.leaks.live .lk-wi > .lk-who {
   display: grid;
 }
-.lk.live .lk-ln {
+.leaks.live .lk-ln {
   font-size: 14.5px;
 }
-.lk.live .lk-st {
+.leaks.live .lk-st {
   flex-direction: column;
   align-items: flex-start;
 }
@@ -442,64 +553,67 @@
   border-radius: 50%;
   background: var(--gr);
 }
-.lk.live .lk-clock svg {
+.leaks.live .lk-clock svg {
   display: none;
 }
-.lk.live .lk-clock::before {
+.leaks.live .lk-clock::before {
   display: block;
 }
-.lk.live.run .lk-row:not(.lost) .lk-clock::before {
+.leaks.live.run .lk-row:not(.lost) .lk-clock::before {
   animation: lk-beat 1s ease-in-out infinite;
 }
-.lk.live .lk-wo > :not(.lk-st),
-.lk.live .lk-lost {
+.leaks.live .lk-wo > :not(.lk-st),
+.leaks.live .lk-lost {
   transition:
     opacity 0.5s ease,
     translate 0.6s var(--ease);
 }
-.lk.live .lk-lost {
+.leaks.live .lk-lost {
   opacity: 0;
   translate: -8px 0;
 }
-.lk.live .lk-row.lost .lk-lost {
+.leaks.live .lk-row.lost .lk-lost {
   opacity: 1;
   translate: 0 0;
 }
-.lk.live .lk-row.lost .lk-wo > :not(.lk-st) {
-  opacity: 0.45;
-  translate: 10px 0;
+.leaks.live .lk-row.lost .lk-wo > :not(.lk-st) {
+  opacity: 0.5;
+  translate: 8px 0;
 }
-.lk.live .lk-row.lost .lk-clock {
+.leaks.live .lk-row.lost .lk-wo > .lk-ln {
+  opacity: 0.85;
+}
+.leaks.live .lk-row.lost .lk-clock {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--ln);
   color: var(--tx);
 }
-.lk.live .lk-row.lost .lk-clock::before {
+.leaks.live .lk-row.lost .lk-clock::before {
   background: var(--ln);
 }
 
 /* answered: the reply goes out, then the outcome */
-.lk.live .lk-reply,
-.lk.live .lk-won {
+.leaks.live .lk-reply,
+.leaks.live .lk-won {
   opacity: 0;
   translate: 0 6px;
   transition:
     opacity 0.35s ease,
     translate 0.5s var(--ease);
 }
-.lk.live .lk-row.got .lk-reply {
+.leaks.live .lk-row.got .lk-reply {
   opacity: 1;
   translate: 0 0;
   transition-delay: 0.08s;
 }
-.lk.live .lk-row.got .lk-won {
+.leaks.live .lk-row.got .lk-won {
   opacity: 1;
   translate: 0 0;
   transition-delay: 0.38s;
 }
 
 /* each lead's node on the rail: open while it waits, crossed when lost, ticked when answered */
-.lk.live .lk-node {
+.leaks.live .lk-node {
   position: relative;
   z-index: 2;
   justify-self: center;
@@ -523,20 +637,20 @@
   opacity: 0;
   transition: opacity 0.25s ease;
 }
-.lk.live .lk-row.lost .lk-node {
+.leaks.live .lk-row.lost .lk-node {
   background: #e7eeea;
   box-shadow: none;
 }
-.lk.live .lk-row.lost:not(.got) .lk-node svg:first-child,
-.lk.live .lk-row.got .lk-node svg:last-child {
+.leaks.live .lk-row.lost:not(.got) .lk-node svg:first-child,
+.leaks.live .lk-row.got .lk-node svg:last-child {
   opacity: 1;
 }
-.lk.live .lk-row.got .lk-node {
+.leaks.live .lk-row.got .lk-node {
   background: var(--glow);
   box-shadow: 0 0 0 4px rgba(95, 217, 158, 0.22);
   color: var(--nt);
 }
-.lk.live .lk-row.got .lk-node::after {
+.leaks.live .lk-row.got .lk-node::after {
   content: "";
   position: absolute;
   inset: -2px;
@@ -592,7 +706,7 @@
   content: "";
   position: absolute;
   inset: auto 0 14px;
-  height: 36px;
+  height: 24px;
   background: linear-gradient(to top, rgba(95, 217, 158, 0.22), rgba(95, 217, 158, 0));
   pointer-events: none;
 }
@@ -635,7 +749,7 @@
   --k: 91;
   --d: 0.15s;
 }
-.lk.run .lk-beam i {
+.leaks.run .lk-beam i {
   animation: lk-spark 1.6s ease-out var(--d) infinite;
 }
 
@@ -668,14 +782,14 @@
   outline: 2px solid var(--gr);
   outline-offset: 6px;
 }
-.lk.drag,
-.lk.drag .lk-knob,
-.lk.drag .lk-beam {
+.leaks.drag,
+.leaks.drag .lk-knob,
+.leaks.drag .lk-beam {
   cursor: grabbing;
   user-select: none;
 }
 /* it calls for a hand until it gets one */
-.lk.run:not(.held) .lk-knob::after {
+.leaks.run:not(.held) .lk-knob::after {
   content: "";
   position: absolute;
   inset: -2px;
@@ -726,12 +840,12 @@
 
 /* ---------- smaller screens (the service pages' breakpoints; nothing here applies at 1440) ---------- */
 @media (max-width: 1360px) {
-  .lk.live {
-    grid-template-columns: 300px minmax(0, 1fr);
+  .leaks.live {
+    grid-template-columns: 290px minmax(0, 1fr);
   }
-  .lk.live .lk-wo,
-  .lk.live .lk-wi {
-    grid-template-columns: 44px minmax(0, 11em) minmax(0, 1fr) minmax(0, 11.5em);
+  .leaks.live .lk-wo,
+  .leaks.live .lk-wi {
+    grid-template-columns: 44px minmax(0, 11.5em) minmax(0, 1fr) minmax(0, 11.5em);
     gap: 16px;
   }
   .lk-count b {
@@ -740,15 +854,21 @@
 }
 /* the scoreboard goes over the board, its count to the right */
 @media (max-width: 1180px) {
-  .lk.live {
+  .leaks.live {
     grid-template-columns: minmax(0, 1fr);
   }
   .lk-score {
     display: grid;
-    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-    grid-template-areas: "ex tally" "sw tally" "hint tally";
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 280px);
+    grid-template-areas: "ex live tally" "sw live tally" "hint live tally";
     align-content: start;
-    gap: 16px 40px;
+    gap: 16px 32px;
+  }
+  .lk-live {
+    grid-area: live;
+  }
+  .lk-feed {
+    height: 150px;
   }
   .lk-ex {
     grid-area: ex;
@@ -764,8 +884,7 @@
     grid-area: tally;
     align-self: end;
     margin: 0;
-    justify-self: end;
-    width: min(100%, 360px);
+    justify-self: stretch;
   }
   .lk-count b {
     font-size: 84px;
@@ -773,6 +892,13 @@
 }
 /* tablet: each lead's line goes under its name, the outcome to the right */
 @media (max-width: 1023px) {
+  .lk-score {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "ex tally" "sw tally" "hint tally";
+  }
+  .lk-live {
+    display: none;
+  }
   .lk-card,
   .lk-hd {
     grid-template-columns: minmax(0, 1fr);
@@ -781,19 +907,19 @@
   .lk-hd {
     display: none;
   }
-  .lk.live .lk-wo,
-  .lk.live .lk-wi {
+  .leaks.live .lk-wo,
+  .leaks.live .lk-wi {
     grid-template-columns: 44px minmax(0, 1fr) auto;
     grid-template-areas: "ic who st" ". ln ln";
     gap: 10px 14px;
   }
-  .lk.live .lk-st {
+  .leaks.live .lk-st {
     align-items: flex-end;
   }
 }
 /* phone: the scoreboard in one column, each lead's parts one under the other */
 @media (max-width: 640px) {
-  .lk {
+  .leaks {
     --lk-node: 38px;
     --lk-pad: 22px;
     --lk-r: 18px;
@@ -820,27 +946,27 @@
   .lk-count span {
     font-size: 22px;
   }
-  .lk.live .lk-board {
+  .leaks.live .lk-board {
     padding-right: 10px;
     border-radius: 24px;
   }
-  .lk.live .lk-wo,
-  .lk.live .lk-wi {
+  .leaks.live .lk-wo,
+  .leaks.live .lk-wi {
     grid-template-columns: 38px minmax(0, 1fr);
     grid-template-areas: "ic who" "ln ln" "st st";
     gap: 10px 12px;
     padding: 14px;
   }
-  .lk.live .lk-ic {
+  .leaks.live .lk-ic {
     width: 38px;
     height: 38px;
     border-radius: 12px;
   }
-  .lk.live .lk-st {
+  .leaks.live .lk-st {
     flex-direction: row;
     align-items: center;
   }
-  .lk.live .lk-node {
+  .leaks.live .lk-node {
     width: 22px;
     height: 22px;
   }

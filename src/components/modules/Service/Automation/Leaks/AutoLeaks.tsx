@@ -28,7 +28,16 @@ function MomentIcon({ icon }: { icon: AutoLeakIcon }) {
 // happens without automation and what happens with it.
 function LeadRow({ leak, index }: { leak: AutoLeak; index: number }) {
   return (
-    <li className="lk-row" style={{ "--i": index } as CSSProperties}>
+    <li
+      className="lk-row"
+      style={{ "--i": index } as CSSProperties}
+      data-who={leak.who}
+      data-lead={leak.lead}
+      data-lost={leak.lost}
+      data-after={formatWait(leak.wait)}
+      data-won={leak.won}
+      data-reply={leak.reply}
+    >
       <span className="lk-node" aria-hidden="true">
         <Sprite id="x" />
         <Sprite id="check" />
@@ -51,7 +60,9 @@ function LeadRow({ leak, index }: { leak: AutoLeak; index: number }) {
           <span className="lk-st">
             <span className="lk-clock">
               <Sprite id="clock" />
-              {leak.waitLabel} · <span data-wait={leak.wait}>{formatWait(leak.wait)}</span>
+              <span>
+                {leak.waitLabel} · <span data-wait={leak.wait}>{formatWait(leak.wait)}</span>
+              </span>
             </span>
             <span className="lk-lost">
               <Sprite id="arrow-up-right" />

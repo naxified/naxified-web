@@ -77,7 +77,7 @@ export const AUTO_LEAKS: AutoLeak[] = [
     wait: 3 * 1440,
     lost: "Did not show up",
     with: "Reminders before the call, and a link to rebook if they miss it.",
-    reply: "Reminded 24h and 1h ahead",
+    reply: "Two reminders sent",
     won: "Showed up",
   },
   {
