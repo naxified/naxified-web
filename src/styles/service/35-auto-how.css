@@ -270,6 +270,8 @@
   stroke: #1f7a5a;
   stroke-width: 1.5;
   opacity: 0.75;
+  /* drawn whole; the clip the drawing opens ends here (a little wider, so no stroke is cut) */
+  clip-path: inset(0 -10% 0 0);
 }
 .ahv-map .pa path.lk {
   stroke: var(--ah-red);
@@ -716,9 +718,6 @@
 @keyframes ah-draw {
   from {
     clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 -10% 0 0);
   }
 }
 @keyframes ah-ping {
