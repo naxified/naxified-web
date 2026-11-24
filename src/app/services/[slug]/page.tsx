@@ -5,6 +5,7 @@ import { AutomationSections } from "@/components/modules/Service/Automation/Auto
 import { BrandIdentitySections } from "@/components/modules/Service/BrandIdentity/BrandIdentitySections";
 import { EcommerceSections } from "@/components/modules/Service/Ecommerce/EcommerceSections";
 import { SearchOptimizationSections } from "@/components/modules/Service/SearchOptimization/SearchOptimizationSections";
+import { ServiceMotion } from "@/components/modules/Service/Motion/ServiceMotion";
 import { ServiceToggles } from "@/components/modules/Service/ServiceToggles";
 import { WebsiteDesignSections } from "@/components/modules/Service/WebsiteDesign/WebsiteDesignSections";
 import { WebsiteDevelopmentSections } from "@/components/modules/Service/WebsiteDevelopment/WebsiteDevelopmentSections";
@@ -73,6 +74,7 @@ export default async function ServicePageRoute(props: PageProps<"/services/[slug
         <ServiceToggles>
           <Sections />
         </ServiceToggles>
+        <ServiceMotion />
       </main>
       <SiteFooter />
       <IconSprite />
