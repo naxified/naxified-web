@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes";
@@ -22,15 +21,6 @@ import reviewersRcsmit09 from "@/assets/home/reviewers/rcsmit09.webp";
 import svcSceneAgg from "@/assets/services/pages/scene-agg.webp";
 import svcSceneEmpowered from "@/assets/services/pages/scene-empowered.webp";
 import svcSvcSeoB from "@/assets/services/pages/svc-seo-b.webp";
-import toolsFacebook from "@/assets/tools/facebook.svg";
-import toolsGemini from "@/assets/tools/gemini.svg";
-import toolsGoogle from "@/assets/tools/google.svg";
-import toolsHubspot from "@/assets/tools/hubspot.svg";
-import toolsMake from "@/assets/tools/make.svg";
-import toolsN8n from "@/assets/tools/n8n.svg";
-import toolsOpenai from "@/assets/tools/openai.svg";
-import toolsGbp from "@/assets/tools/gbp.svg";
-import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
 
 // The "AI Automation" service page's sections, from its artboard on the design canvas (converted from the design's
 // markup; the questions carry data-t* attributes that ServiceToggles drives).
