@@ -5,8 +5,7 @@ const PAGE = "/services/ai-automation";
 
 const allFinished = (page: Page, selector: string, timeout = 10_000) =>
   page.waitForFunction(
-    (sel) =>
-      [...document.querySelectorAll(sel)].every((root) => root.getAnimations({ subtree: true }).every((animation) => animation.playState !== "running")),
+    (sel) => [...document.querySelectorAll(sel)].every((root) => root.getAnimations({ subtree: true }).every((animation) => animation.playState !== "running")),
     selector,
     { timeout },
   );
@@ -64,7 +63,8 @@ test.describe("AI Automation workflows", () => {
     await invoice.hover();
     await expect(invoice).toHaveClass(/\bnow\b/);
     await expect(board.locator(":scope > article.now")).toHaveCount(1);
-    expect(await invoice.evaluate((el) => getComputedStyle(el, "::after").opacity)).not.toBe("0");
+    // the light fades in round the pointed card
+    await expect.poll(() => invoice.evaluate((el) => Number(getComputedStyle(el, "::after").opacity))).toBeGreaterThan(0);
     // its invoice is stamped paid again, ending exactly as drawn
     await allFinished(page, ".aw-invoice .awd-invoice");
     expect(await invoice.locator(".stp").evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
@@ -79,7 +79,16 @@ test.describe("AI Automation workflows", () => {
     await board.scrollIntoViewIfNeeded();
     await page.waitForTimeout(600);
     await expect(board).not.toHaveClass(/\bjs\b/);
-    for (const part of [".awd-lead .bb", ".awd-call .ok", ".awd-ai .bk", ".awd-nurture .sk b", ".awd-remind .rb", ".awd-invoice .stp", ".awd-review .sr i", ".awd-winback .ok"]) {
+    for (const part of [
+      ".awd-lead .bb",
+      ".awd-call .ok",
+      ".awd-ai .bk",
+      ".awd-nurture .sk b",
+      ".awd-remind .rb",
+      ".awd-invoice .stp",
+      ".awd-review .sr i",
+      ".awd-winback .ok",
+    ]) {
       const el = board.locator(part).last();
       expect(await el.evaluate((node) => getComputedStyle(node).animationName)).toBe("none");
       await expect(el).toBeVisible();
@@ -167,8 +176,22 @@ test.describe("AI Automation tools", () => {
     await expect(crm).toHaveAttribute("aria-pressed", "true");
     await page.mouse.move(5, 5);
     await expect(tools).toHaveAttribute("data-cat", "crm");
-    await expect.poll(() => tools.locator('.tc-n[data-g="crm"] .up').first().evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
-    await expect.poll(() => tools.locator('.tc-n[data-g="messages"] .up').first().evaluate((el) => Number(getComputedStyle(el).opacity))).toBeLessThan(0.5);
+    await expect
+      .poll(() =>
+        tools
+          .locator('.tc-n[data-g="crm"] .up')
+          .first()
+          .evaluate((el) => getComputedStyle(el).opacity),
+      )
+      .toBe("1");
+    await expect
+      .poll(() =>
+        tools
+          .locator('.tc-n[data-g="messages"] .up')
+          .first()
+          .evaluate((el) => Number(getComputedStyle(el).opacity)),
+      )
+      .toBeLessThan(0.5);
     // another group takes over, and pressing it again shows every tool
     const ai = page.getByRole("button", { name: "AI Models", exact: true });
     await ai.focus();
