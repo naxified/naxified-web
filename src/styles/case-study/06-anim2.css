@@ -187,3 +187,68 @@
     mask-position: 0 0;
   }
 }
+
+/* ---------- 5b The next-project band ----------
+   Once it scrolls into view (RevealOnView marks the band .in): the dark band rises in and its green light comes
+   up from the corner, the label springs up, then the next project's name slides in from the right out of a
+   blur, as the next slide of a deck would, its line following; the two buttons spring in one after another and
+   the arrow on "View Case Study" flicks up and out once and back, pointing the way on. The band is marked
+   data-no-reveal, so the site-wide reveal leaves it to this. */
+@media (prefers-reduced-motion: no-preference) {
+  .js.cs-res .p-band:not(.in) {
+    opacity: 0;
+  }
+  .js.cs-res .p-band.in {
+    animation: csb-rise 0.9s var(--ease) backwards;
+  }
+  .js.cs-res .p-band.in .hz-fx::before,
+  .js.cs-res .p-band.in .hz-fx::after {
+    animation: csb-light 2.2s var(--ease) 0.2s backwards;
+  }
+  .js.cs-res .p-band.in .s-tag {
+    animation: csb-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.3s backwards;
+  }
+  .js.cs-res .p-band.in h3 {
+    animation: csb-next 0.9s var(--ease) 0.42s backwards;
+  }
+  .js.cs-res .p-band.in p {
+    animation: csb-next 0.8s var(--ease) 0.58s backwards;
+  }
+  .js.cs-res .p-band.in .qacts .btn {
+    animation: csb-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.75s backwards;
+  }
+  .js.cs-res .p-band.in .qacts .btn + .btn {
+    animation-delay: 0.87s;
+  }
+  .js.cs-res .p-band.in .qacts .btn:first-child .ic svg {
+    animation: csb-flick 0.9s var(--ease) 1.4s;
+  }
+}
+@keyframes csb-light {
+  from {
+    opacity: 0;
+    translate: 18% 30%;
+  }
+}
+@keyframes csb-next {
+  from {
+    opacity: 0;
+    translate: 48px 0;
+    filter: blur(8px);
+  }
+}
+/* the arrow leaves up and out, and comes back in from the opposite corner */
+@keyframes csb-flick {
+  45% {
+    opacity: 0;
+    translate: 9px -9px;
+  }
+  46% {
+    opacity: 0;
+    translate: -9px 9px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
