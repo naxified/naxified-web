@@ -179,6 +179,33 @@
   color: var(--tx);
   text-align: center;
 }
+/* on a laptop the still board reads as the artboard's table: the lead, then what happens without automation
+   beside its name, then with it in the dark column */
+@media (min-width: 1024px) {
+  .leaks:not(.live) .lk-card,
+  .leaks:not(.live) .lk-hd {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  }
+  .leaks:not(.live) .lk-wo {
+    grid-template-columns: 44px 190px minmax(0, 1fr);
+    grid-template-areas: "ic who ln" "ic who st";
+    align-items: center;
+    gap: 10px 14px;
+  }
+  .leaks:not(.live) .lk-wo > .lk-ln {
+    align-self: end;
+  }
+  .leaks:not(.live) .lk-wo > .lk-st {
+    align-self: start;
+  }
+  .leaks:not(.live) .lk-wi {
+    align-content: center;
+    gap: 10px;
+  }
+  .leaks:not(.live) .lk-hd .wo {
+    padding-left: calc(24px + 44px + 190px + 28px);
+  }
+}
 
 /* the scoreboard and the line only exist live */
 .leaks:not(.live) .lk-score,
@@ -906,6 +933,31 @@
   }
   .lk-hd {
     display: none;
+  }
+  /* still, one lead's two versions stack: they keep the column heads on themselves, a clear gap between leads */
+  .leaks:not(.live) .lk-rows {
+    gap: 22px;
+  }
+  .leaks:not(.live) .lk-wo {
+    grid-template-areas: "hd hd" "ic who" "ln ln" "st st";
+  }
+  .leaks:not(.live) .lk-wi {
+    grid-template-areas: "hd" "ln" "st";
+  }
+  .leaks:not(.live) .lk-wo::before,
+  .leaks:not(.live) .lk-wi::before {
+    grid-area: hd;
+    font: 600 10.5px/1 var(--sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .leaks:not(.live) .lk-wo::before {
+    content: "Without Automation" / "";
+    color: #7c8c86;
+  }
+  .leaks:not(.live) .lk-wi::before {
+    content: "With Automation" / "";
+    color: var(--mt);
   }
   .leaks.live .lk-wo,
   .leaks.live .lk-wi {
