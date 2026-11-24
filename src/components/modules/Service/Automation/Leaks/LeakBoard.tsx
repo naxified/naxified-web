@@ -19,8 +19,10 @@ type Controls = {
 };
 
 const SPARKS = 7;
-// how many events the feed keeps (the last one fades out under the others)
+// how many events the feed keeps (the last one fades out under the others), and the least time between two (ms):
+// events that come closer wait their turn, so each one is seen
 const FEED = 5;
+const FEED_GAP = 360;
 
 type FeedKind = "in" | "lost" | "got";
 const FEED_ICON: Record<FeedKind, string> = { in: "bell", lost: "arrow-up-right", got: "check" };
@@ -78,7 +80,7 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
     const was = rowEls.map(() => ({ in: false, lost: false, got: false }));
 
     // a new event goes in on top, the others slide down under it
-    const post = (kind: FeedKind, row: HTMLElement) => {
+    const enter = (kind: FeedKind, row: HTMLElement) => {
       if (!feed) return;
       const { who = "", lead = "", lost = "", won = "", reply = "", after = "" } = row.dataset;
       const item =
@@ -97,11 +99,24 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
           { opacity: 0, translate: "0 -10px", scale: "0.96" },
           { opacity: 1, translate: "0 0", scale: "1" },
         ],
-        { duration: 440, delay: 150, easing: ease, fill: "backwards" },
+        { duration: 420, delay: 120, easing: ease, fill: "backwards" },
       );
       while (feed.children.length > FEED) feed.lastElementChild?.remove();
     };
+    let queue: { kind: FeedKind; row: HTMLElement }[] = [];
+    let posted = 0;
+    const post = (kind: FeedKind, row: HTMLElement) => {
+      queue = [...queue, { kind, row }].slice(-FEED);
+    };
+    const flush = (now: number) => {
+      const next = queue[0];
+      if (!next || now - posted < FEED_GAP) return;
+      queue = queue.slice(1);
+      posted = now;
+      enter(next.kind, next.row);
+    };
     const clearFeed = () => {
+      queue = [];
       feed?.replaceChildren();
       for (const state of was) Object.assign(state, { in: false, lost: false, got: false });
     };
@@ -201,7 +216,8 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
     let inView = false;
     let cycle = 0;
     const tick = (now: number) => {
-      const step = last ? Math.min(100, now - last) : 0;
+      // real time even at a low frame rate, but never a leap (a long pause is not played through)
+      const step = last ? Math.min(250, now - last) : 0;
       last = now;
       if (auto) {
         elapsed += step;
@@ -223,7 +239,8 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
         }
       }
       draw();
-      const busy = auto ? inView : Boolean(move || waiting || dragging);
+      flush(now);
+      const busy = auto ? inView : Boolean(move || waiting || dragging || queue.length);
       frame = busy ? requestAnimationFrame(tick) : 0;
     };
     const kick = () => {
