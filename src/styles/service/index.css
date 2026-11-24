@@ -48,3 +48,7 @@
 @import "./35-auto-how.css";
 /* AI Automation, "Built On Tools You Trust, Connected To The Ones You Use.": the tools on their orbits round the hub. */
 @import "./36-auto-tools.css";
+/* Animation pass 2, one file per page, each scoped to its own page: last. */
+@import "./40-anim2-design.css";
+@import "./41-anim2-brand.css";
+@import "./42-anim2-dev.css";
