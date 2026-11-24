@@ -10,6 +10,8 @@ const BOOM_MS = 620;
 // The grid the projects land in, three across, so each can fly out from the middle of it.
 const COLUMNS = 3;
 const ALL = "all";
+// How far up the screen a folder must reach before it files its screens in, as a share of the screen's height.
+const SEEN_AT = 0.8;
 
 type Folder = { id: string; name: string; line: string; count: number; peeks: ReactNode[] };
 
@@ -36,6 +38,31 @@ export function ProjectExplorer({ folders, cardFolders, cards }: ProjectExplorer
   const timer = useRef(0);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  // The folders file their screens in once seen (04-anim2.css): until this runs they are hidden (the CSS, only
+  // when scripts run), then each plays as it reaches the screen (data-in), a beat after the one to its left, the
+  // ones already on screen at once. Coming back from an open folder, or with reduced motion, they all show with
+  // their own entrance (data-back).
+  useEffect(() => {
+    const box = root.current;
+    if (!box) return;
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      box.dataset.back = "";
+      return;
+    }
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          (entry.target as HTMLElement).dataset.in = "";
+          seen.unobserve(entry.target);
+        }
+      },
+      { rootMargin: `0px 0px -${Math.round((1 - SEEN_AT) * 100)}% 0px` },
+    );
+    box.querySelectorAll(".pj-fw").forEach((folder) => seen.observe(folder));
+    return () => seen.disconnect();
+  }, []);
 
   // keyboard and screen reader users land on "All Folders" when a folder opens, and back on its folder after
   useEffect(() => {
@@ -65,6 +92,8 @@ export function ProjectExplorer({ folders, cardFolders, cards }: ProjectExplorer
   };
 
   const closeFolder = () => {
+    // the folders come back with their own entrance, never waiting for a scroll
+    if (root.current) root.current.dataset.back = "";
     setOpen(null);
     bringIntoView();
   };
