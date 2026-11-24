@@ -290,3 +290,66 @@
       a2-nudge 0.9s var(--ease) 1.6s 2;
   }
 }
+
+/* ---------- Related services ("Works Even Better Together"): a beam on hover ----------
+   The cards already spread out of a pile (ScrollPile) and zoom their picture on hover. With a mouse, the card under
+   the pointer now also gets a border beam: a short Glow light running round its edge while the pointer rests on it
+   (or while it has keyboard focus), and its label's icon gives a small turn. Hidden at rest, so the cards are as
+   drawn; not on touch, nor with reduced motion. */
+@property --a2-beam {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes a2-beam {
+  to {
+    --a2-beam: 360deg;
+  }
+}
+@keyframes a2-tilt {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  35% {
+    rotate: -12deg;
+  }
+  70% {
+    rotate: 6deg;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .n-rel .n-rl::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(
+      from var(--a2-beam),
+      transparent 0deg,
+      transparent 250deg,
+      rgba(95, 217, 158, 0.6) 310deg,
+      var(--glow) 345deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  .n-rel .n-rl:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    animation: a2-beam 2.6s linear infinite;
+  }
+  .n-rel .n-rl:is(:hover, :focus-visible) .n-tab .n-ic svg {
+    animation: a2-tilt 0.8s var(--ease);
+  }
+}
