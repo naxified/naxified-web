@@ -101,3 +101,89 @@
     animation: a2-star 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) calc(1.6s + var(--i, 0) * 0.09s) backwards;
   }
 }
+
+/* ---------- Client reviews ("What Clients Say After Launch"), once seen ----------
+   ServiceMotion counts the 130 up from 0; its "+" fades in as the count lands, the four clients' faces slide into
+   their stack and the card's five stars light one after another. Each review then lights its own stars, its words
+   are written in from the first line down (a soft edge sweeping over them), and the reviewer comes in last, like a
+   signature. The cards themselves keep their scroll-driven rise (.n-r). */
+@keyframes a2-pop {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.15;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes a2-write {
+  from {
+    -webkit-mask-image: linear-gradient(172deg, #000 33%, transparent 60%);
+    mask-image: linear-gradient(172deg, #000 33%, transparent 60%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  to {
+    -webkit-mask-image: linear-gradient(172deg, #000 33%, transparent 60%);
+    mask-image: linear-gradient(172deg, #000 33%, transparent 60%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+.n-rv :is(.n-avs img, .n-stars svg):nth-child(2) {
+  --i: 1;
+}
+.n-rv :is(.n-avs img, .n-stars svg):nth-child(3) {
+  --i: 2;
+}
+.n-rv :is(.n-avs img, .n-stars svg):nth-child(4) {
+  --i: 3;
+}
+.n-rv .n-stars svg:nth-child(5) {
+  --i: 4;
+}
+.n-rv > .n-q {
+  --t: 0.5s;
+}
+.n-rv > .n-q ~ .n-q {
+  --t: 0.8s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .n-rv[data-a2="wait"] :is(.n-num, .n-avs img, .n-stars svg, .n-q blockquote, .n-q figcaption) {
+    opacity: 0;
+  }
+  .n-rv[data-a2="on"] .rate .n-num {
+    animation: a2-fade 0.4s ease backwards;
+  }
+  .n-rv[data-a2="on"] .rate .n-num sup {
+    animation: a2-fade 0.5s ease 1.3s backwards;
+  }
+  .n-rv[data-a2="on"] .rate .n-avs img {
+    animation: a2-face 0.6s var(--ease) calc(0.5s + var(--i, 0) * 0.1s) backwards;
+  }
+  .n-rv[data-a2="on"] .rate .n-stars svg {
+    animation: a2-star 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.95s + var(--i, 0) * 0.1s) backwards;
+  }
+  .n-rv[data-a2="on"] .n-q .n-stars svg {
+    animation: a2-star 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--t) + var(--i, 0) * 0.1s) backwards;
+  }
+  .n-rv[data-a2="on"] .n-q blockquote {
+    animation: a2-write 1.8s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--t) + 0.5s) backwards;
+  }
+  .n-rv[data-a2="on"] .n-q figcaption {
+    animation: a2-rise 0.7s var(--ease) calc(var(--t) + 1.9s) backwards;
+  }
+}
