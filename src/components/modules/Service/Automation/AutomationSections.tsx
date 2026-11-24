@@ -10,6 +10,7 @@ import { AutoJourney } from "./Journey/AutoJourney";
 import { AssistantPersonInCharge, AutoAssistant } from "./Assistant/AutoAssistant";
 import { AutoInside } from "./Inside/AutoInside";
 import { AutoWorkflows } from "./Workflows/AutoWorkflows";
+import { AutoHow } from "./How/AutoHow";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
 import avatarsA2 from "@/assets/home/avatars/a2.webp";
 import avatarsA4 from "@/assets/home/avatars/a4.webp";
@@ -224,100 +225,7 @@ export function AutomationSections() {
             <AutoInside />
           </div>
         </section>
-        <section className="n-sec mi sx7" aria-label="How it works">
-          <div className="n-w">
-            <div className="n-hd n-r">
-              <div>
-                <span className="s-tag">
-                  <i />
-                  How It Works
-                </span>
-                <h2 className="n-h2">
-                  Mapped, Built And Tested,
-                  <br />
-                  <span className="n-mu" data-two>
-                    Before Anything Goes Live.
-                  </span>
-                </h2>
-              </div>
-              <div className="rt">
-                <p className="n-lead">
-                  You approve the plan, the business brain and the wording of every message before a customer sees anything. After launch, we keep watching
-                  every workflow.
-                </p>
-              </div>
-            </div>
-            <div className="a7-hw n-r">
-              <ol>
-                <li className="">
-                  <em>01</em>
-                  <h3>Map</h3>
-                  <p>We trace how leads reach you today and where they slip away.</p>
-                  <div className="yg">
-                    <small>You Get</small>
-                    <b>A journey map</b>
-                  </div>
-                </li>
-                <li className="">
-                  <em>02</em>
-                  <h3>Teach And Write</h3>
-                  <p>We build your business brain and write every text and email in your voice.</p>
-                  <div className="yg">
-                    <small>You Get</small>
-                    <b>Your brain and messages</b>
-                  </div>
-                </li>
-                <li className="">
-                  <em>03</em>
-                  <h3>Build And Test</h3>
-                  <p>We connect your tools and run test leads through every path.</p>
-                  <div className="yg">
-                    <small>You Get</small>
-                    <b>A working system to try</b>
-                  </div>
-                </li>
-                <li className="lv">
-                  <em>04</em>
-                  <h3>Launch And Watch</h3>
-                  <p>We go live, watch the first weeks and adjust. Alerts tell us if a step fails.</p>
-                  <div className="yg">
-                    <small>You Get</small>
-                    <b>Documentation and training</b>
-                  </div>
-                </li>
-              </ol>
-              <div className="tk">
-                <i aria-hidden="true" />
-                <span className="sd" aria-hidden="true" />
-                <span className="gt g1">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-shield-check" />
-                  </svg>
-                  You Approve The Map
-                </span>
-                <span className="gt g2">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-shield-check" />
-                  </svg>
-                  You Approve The Brain And Wording
-                </span>
-                <span className="gt g3">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-shield-check" />
-                  </svg>
-                  You Test It Yourself
-                </span>
-                <span className="fl">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
-                    <line x1="4" x2="4" y1="22" y2="15" />
-                  </svg>
-                  Live
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
+        <AutoHow />
         <section className="n-sec wh sx7" aria-label="Tools we connect">
           <div className="n-w">
             <div className="n-hd n-r">

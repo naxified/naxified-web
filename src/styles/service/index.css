@@ -44,3 +44,5 @@
 @import "./33-auto-inside.css";
 /* AI Automation, "Eight Workflows, That Do The Chasing For You.": the workflows bento, each card running its workflow. */
 @import "./34-auto-workflows.css";
+/* AI Automation, "Mapped, Built And Tested, Before Anything Goes Live.": the timeline drawn with the scroll. */
+@import "./35-auto-how.css";
