@@ -88,3 +88,71 @@
     translate: 0 0;
   }
 }
+
+/* ---------- 1c The confirmation, "Thanks, Jane. Your Message Is In." ----------
+   When a message has gone (the form gives way to it): the green tick springs up, its mark drawn in from the
+   left, and sends out one ring, as delivered; the thanks rise out of a blur like the site's headings, the line
+   with the visitor's email follows, the summary of what they asked for comes in row by row, and the two ways on
+   last. It appears only after a send, so CSS alone. */
+.ct .xc-done dl > div:nth-child(2) {
+  --k: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct .xc-done .ok {
+    animation:
+      xcb-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.1s backwards,
+      xcb-ring 1.4s ease-out 0.6s;
+  }
+  .ct .xc-done .ok .ico {
+    animation: xcb-tick 0.5s var(--ease) 0.45s backwards;
+  }
+  .ct .xc-done h2 {
+    animation: xcb-blur 0.9s var(--ease) 0.3s backwards;
+  }
+  .ct .xc-done > p {
+    animation: xcb-up 0.7s var(--ease) 0.55s backwards;
+  }
+  .ct .xc-done dl > div {
+    animation: xcb-up 0.6s var(--ease) calc(0.7s + var(--k, 0) * 0.1s) backwards;
+  }
+  .ct .xc-done .bt {
+    animation: xcb-up 0.7s var(--ease) 0.95s backwards;
+  }
+}
+@keyframes xcb-pop {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+/* one ring out from the tick, back to none */
+@keyframes xcb-ring {
+  from {
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 22px rgba(95, 217, 158, 0);
+  }
+}
+/* the tick is drawn in, left to right */
+@keyframes xcb-tick {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes xcb-blur {
+  from {
+    opacity: 0;
+    translate: 0 0.3em;
+    filter: blur(10px);
+  }
+}
+@keyframes xcb-up {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
