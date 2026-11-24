@@ -718,3 +718,344 @@
       pt3-fq-nudge 0.9s var(--ease) 2.3s 2;
   }
 }
+
+/* ---------- "Become A Partner In Two Minutes.": the steps light up, the application assembles and flies ----------
+   Once seen, the three next steps light up along a path: each number is stamped on with a ring, its words come in,
+   and a light runs down to the next one; the path fades once the last ("You Are In") has lit. Beside them, the
+   form assembles itself from the top down: each label drops in, the program switch slides its choice into place,
+   every field is drawn across from the left, the chips are laid down one after another, and the send button comes
+   last, its paper plane gliding in to land on it. (Switching the program later changes the choices in place,
+   without playing again.) When an application goes out, the paper plane flies off the form up into the tick, which
+   lands with a ring as "Your Application Is In." writes itself in, its details and buttons following. */
+@keyframes pt3-ap-stamp {
+  0% {
+    opacity: 0;
+    scale: 1.8;
+    rotate: -14deg;
+  }
+  55% {
+    opacity: 1;
+    scale: 0.92;
+    rotate: 2deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes pt3-ap-ring {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.9;
+  }
+}
+@keyframes pt3-ap-left {
+  from {
+    opacity: 0;
+    translate: -14px 0;
+  }
+}
+@keyframes pt3-ap-draw {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes pt3-ap-gone {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pt3-ap-drop {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes pt3-ap-field {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0 round 16px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 16px);
+  }
+}
+@keyframes pt3-ap-slide {
+  from {
+    opacity: 0;
+    translate: 30% 0;
+  }
+}
+@keyframes pt3-ap-chip {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+    translate: 0 8px;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.06;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+@keyframes pt3-ap-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes pt3-ap-glide {
+  from {
+    opacity: 0;
+    translate: -26px 18px;
+    rotate: -24deg;
+  }
+}
+@keyframes pt3-ap-fly {
+  0% {
+    opacity: 1;
+    scale: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.04;
+  }
+}
+@keyframes pt3-ap-arc {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  40% {
+    translate: -20px -60px;
+    rotate: -12deg;
+  }
+  100% {
+    translate: 0 0;
+    rotate: -30deg;
+  }
+}
+@keyframes pt3-ap-clear {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    filter: blur(8px);
+  }
+}
+@keyframes pt3-ap-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* the scene's own parts: at rest, and without JavaScript, they are not there */
+.pt-nx li,
+.pt-nx i,
+.pt-done,
+.pt-done .ok {
+  position: relative;
+}
+.pt-nx li:not(:last-child)::after,
+.pt-nx i::after,
+.pt-done .ok::after,
+.pt-sent {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.pt-nx li:not(:last-child)::after {
+  content: "";
+  left: 16px;
+  width: 2px;
+  top: 40px;
+  bottom: -16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(31, 122, 90, 0.25), var(--emerald) 80%, var(--glow));
+  transform-origin: top;
+}
+.pt-nx i::after,
+.pt-done .ok::after {
+  content: "";
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--glow);
+}
+.pt-sent {
+  inset: 0;
+  transform-origin: 32px 32px;
+}
+.pt-sent svg {
+  position: absolute;
+  right: 40px;
+  bottom: 30px;
+  width: 26px;
+  height: 26px;
+  color: var(--emerald);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-nx:not(.in) li > *,
+  .js .pt-form:not(.in) form > * {
+    opacity: 0;
+  }
+
+  /* the steps light up along their path */
+  .pt-nx li:nth-child(2) {
+    --j: 1;
+  }
+  .pt-nx li:nth-child(3) {
+    --j: 2;
+  }
+  .js .pt-nx.in li {
+    --s: calc(0.15s + var(--j, 0) * 0.75s);
+  }
+  .js .pt-nx.in i {
+    animation: pt3-ap-stamp 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) var(--s) backwards;
+  }
+  .js .pt-nx.in i::after {
+    animation: pt3-ap-ring 0.9s ease-out calc(var(--s) + 0.3s);
+  }
+  .js .pt-nx.in li > div {
+    animation: pt3-ap-left 0.6s var(--ease) calc(var(--s) + 0.15s) backwards;
+  }
+  .js .pt-nx.in li:not(:last-child)::after {
+    animation:
+      pt3-ap-draw 0.5s cubic-bezier(0.55, 0, 0.35, 1) calc(var(--s) + 0.3s) both,
+      pt3-ap-gone 0.6s ease 2.6s backwards;
+  }
+
+  /* the form assembles */
+  .pt-form form > :nth-child(2) {
+    --k: 1;
+  }
+  .pt-form form > :nth-child(3) {
+    --k: 2;
+  }
+  .pt-form form > :nth-child(4) {
+    --k: 3;
+  }
+  .pt-form form > :nth-child(5) {
+    --k: 4;
+  }
+  .pt-form form > :nth-child(6) {
+    --k: 5;
+  }
+  .pt-form form > :nth-child(7) {
+    --k: 6;
+  }
+  .pt-form form > :nth-child(8) {
+    --k: 7;
+  }
+  .pt-form form > :nth-child(9) {
+    --k: 8;
+  }
+  .pt-form form > :nth-child(10) {
+    --k: 9;
+  }
+  .pt-form form > :nth-child(n + 11) {
+    --k: 10;
+  }
+  .pt-chs button:nth-child(2) {
+    --c: 1;
+  }
+  .pt-chs button:nth-child(3) {
+    --c: 2;
+  }
+  .pt-chs button:nth-child(4) {
+    --c: 3;
+  }
+  .pt-chs button:nth-child(5) {
+    --c: 4;
+  }
+  .pt-chs button:nth-child(n + 6) {
+    --c: 5;
+  }
+  .js .pt-form.in form:not(.sw) > * {
+    --f: calc(0.15s + var(--k, 0) * 0.14s);
+    animation: pt3-ap-drop 0.5s var(--ease) var(--f) backwards;
+  }
+  .js .pt-form.in form:not(.sw) > .pt-g2,
+  .js .pt-form.in form:not(.sw) > .pt-chs,
+  .js .pt-form.in form:not(.sw) > .pt-in {
+    animation: none;
+  }
+  .js .pt-form.in form:not(.sw) .pt-prog button.on {
+    animation: pt3-ap-slide 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.1) calc(var(--f) + 0.1s) backwards;
+  }
+  .js .pt-form.in form:not(.sw) .pt-prog {
+    animation: pt3-ap-drop 0.5s var(--ease) var(--f) backwards;
+  }
+  .js .pt-form.in form:not(.sw) :is(.pt-g2, form > .pt-in) label {
+    animation: pt3-ap-drop 0.45s var(--ease) var(--f) backwards;
+  }
+  .js .pt-form.in form:not(.sw) :is(.pt-g2, form > .pt-in) :is(input, textarea) {
+    animation: pt3-ap-field 0.7s cubic-bezier(0.6, 0, 0.25, 1) calc(var(--f) + 0.1s) backwards;
+  }
+  .js .pt-form.in form:not(.sw) .pt-g2 .pt-in:nth-child(2) :is(label, input) {
+    animation-delay: calc(var(--f) + 0.12s);
+  }
+  .js .pt-form.in form:not(.sw) .pt-g2 .pt-in:nth-child(3) :is(label, input) {
+    animation-delay: calc(var(--f) + 0.24s);
+  }
+  .js .pt-form.in form:not(.sw) .pt-chs button {
+    animation: pt3-ap-chip 0.45s cubic-bezier(0.3, 1.3, 0.5, 1) calc(var(--f) + var(--c, 0) * 0.06s) backwards;
+  }
+  .js .pt-form.in form:not(.sw) .pt-sb {
+    animation: pt3-ap-rise 0.6s var(--ease) var(--f) backwards;
+  }
+  .js .pt-form.in form:not(.sw) .pt-sb .btn .ic svg {
+    animation: pt3-ap-glide 0.8s cubic-bezier(0.2, 0.8, 0.3, 1.1) calc(var(--f) + 0.35s) backwards;
+  }
+
+  /* the application flies into the tick */
+  .pt-done .pt-sent {
+    animation: pt3-ap-fly 0.9s cubic-bezier(0.5, 0, 0.6, 1);
+  }
+  .pt-done .pt-sent svg {
+    animation: pt3-ap-arc 0.9s cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  .pt-done .ok {
+    animation: pt3-ap-stamp 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) 0.75s backwards;
+  }
+  .pt-done .ok::after {
+    animation: pt3-ap-ring 0.9s ease-out 1.05s;
+  }
+  .pt-done h3 {
+    animation: pt3-ap-clear 0.7s var(--ease) 1s backwards;
+  }
+  .pt-done p {
+    animation: pt3-ap-rise 0.6s var(--ease) 1.2s backwards;
+  }
+  .pt-done dl div {
+    animation: pt3-ap-wipe 0.6s cubic-bezier(0.6, 0, 0.3, 1) 1.35s backwards;
+  }
+  .pt-done dl div + div {
+    animation-delay: 1.5s;
+  }
+  .pt-done .bt {
+    animation: pt3-ap-rise 0.6s var(--ease) 1.65s backwards;
+  }
+}
