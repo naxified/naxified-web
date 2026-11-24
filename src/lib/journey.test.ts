@@ -41,7 +41,7 @@ describe("the loop", () => {
   });
 
   it("draws the same loop as an SVG path", () => {
-    expect(loopPath()).toBe("M330 326 V140 A44 44 0 0 1 374 96 H1132 A44 44 0 0 1 1176 140 V512 A44 44 0 0 1 1132 556 H374 A44 44 0 0 1 330 512 V326");
+    expect(loopPath()).toBe("M330 310 V116 A44 44 0 0 1 374 72 H1132 A44 44 0 0 1 1176 116 V504 A44 44 0 0 1 1132 548 H374 A44 44 0 0 1 330 504 V310");
   });
 
   it("spaces the stations evenly along the top, in order round the loop", () => {
@@ -141,17 +141,18 @@ describe("the lead's feed", () => {
 });
 
 describe("labelSide", () => {
-  it("keeps the label inside the stage and off the track", () => {
-    expect(labelSide({ x: 500, y: 96 })).toEqual({ flip: false, below: false });
-    expect(labelSide({ x: 1176, y: 300 })).toEqual({ flip: true, below: false });
-    expect(labelSide({ x: 700, y: 556 })).toEqual({ flip: false, below: true });
+  it("keeps the label clear of the stations and the open stage", () => {
+    expect(labelSide({ x: 330, y: 310 })).toBe("left");
+    expect(labelSide({ x: 500, y: 72 })).toBe("up");
+    expect(labelSide({ x: 1176, y: 300 })).toBe("up");
+    expect(labelSide({ x: 700, y: 548 })).toBe("down");
   });
 });
 
 describe("the sources and their beams", () => {
   it("centres the sources on where the leads come in, and bends each beam into it", () => {
-    expect([0, 1, 2, 3, 4, 5].map((k) => sourceY(k, 6))).toEqual([166, 230, 294, 358, 422, 486]);
-    expect(beamPath(0, 6)).toBe("M232 166 C281 166 281 326 330 326");
+    expect([0, 1, 2, 3, 4, 5].map((k) => sourceY(k, 6))).toEqual([150, 214, 278, 342, 406, 470]);
+    expect(beamPath(0, 6)).toBe("M232 150 C281 150 281 310 330 310");
     expect(beamPath(5, 6).endsWith(`${JOURNEY_ENTRY.x} ${JOURNEY_ENTRY.y}`)).toBe(true);
   });
 });

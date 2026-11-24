@@ -16,7 +16,7 @@ export const JOURNEY_STAGE = { w: 1200, h: 600 };
 
 // The loop: a rounded rectangle. The leads come in on its left side, half way down; the lead goes up, along the top
 // through the six stations, down the right side and back along the bottom to where she came in.
-export const JOURNEY_LOOP = { left: 330, right: 1176, top: 96, bottom: 556, r: 44 };
+export const JOURNEY_LOOP = { left: 330, right: 1176, top: 72, bottom: 548, r: 44 };
 // the first and the last station along the top
 export const JOURNEY_STATIONS = { first: 436, last: 1096 };
 
@@ -175,7 +175,9 @@ export function feedSlot(index: number, shown: number, rows = 4): { slot: number
   return { slot, in: index < shown && slot < rows };
 }
 
-// Where the lead's label goes beside her: to her left near the right-hand edge, and under her on the lower half.
-export function labelSide(point: Point): { flip: boolean; below: boolean } {
-  return { flip: point.x > JOURNEY_STAGE.w - 200, below: point.y > MID + 1 };
+// Where the lead's label goes beside her, clear of the stations and the open stage: to her left on the left side (over
+// the beams), under her along the bottom, and over her everywhere else.
+export function labelSide(point: Point): "left" | "up" | "down" {
+  if (point.x <= L + 0.5) return "left";
+  return point.y > B - r ? "down" : "up";
 }
