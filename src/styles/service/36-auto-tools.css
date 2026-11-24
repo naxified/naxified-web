@@ -152,9 +152,7 @@
   padding: 26px 26px 24px;
   overflow: hidden;
   border-radius: 30px;
-  background:
-    radial-gradient(520px 420px at 50% 42%, rgba(95, 217, 158, 0.14), transparent 70%),
-    var(--nt);
+  background: radial-gradient(520px 420px at 50% 42%, rgba(95, 217, 158, 0.14), transparent 70%), var(--nt);
 }
 .tc-st {
   position: relative;
