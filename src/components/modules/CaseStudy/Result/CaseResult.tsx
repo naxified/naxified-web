@@ -5,7 +5,8 @@ import type { CaseStudy } from "@/content/projects/caseStudies";
 import { ROUTES } from "@/lib/routes";
 
 // 5 The result beside the pages laid out, then the band that leads on to the next project. The picture rises
-// in and settles once in view (RevealOnView; the styles in 05-animation-pass.css).
+// in and settles once in view, and the band brings the next project in (RevealOnView; the styles in
+// 05-animation-pass.css and 06-anim2.css).
 export function CaseResult({ study }: { study: CaseStudy }) {
   const { result, next } = study;
   return (
@@ -25,7 +26,7 @@ export function CaseResult({ study }: { study: CaseStudy }) {
         </div>
       </div>
       <div className="zwrap">
-        <div className="p-band dkx hz" style={{ marginTop: 96 }}>
+        <div className="p-band dkx hz" style={{ marginTop: 96 }} data-no-reveal>
           <span className="hz-fx" aria-hidden="true">
             <span className="gr" />
           </span>
@@ -57,7 +58,7 @@ export function CaseResult({ study }: { study: CaseStudy }) {
           </div>
         </div>
       </div>
-      <RevealOnView items=".p-wide" />
+      <RevealOnView items=".p-wide, .p-band" />
     </section>
   );
 }
