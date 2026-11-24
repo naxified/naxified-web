@@ -1,0 +1,870 @@
+/* AI Automation, "Your AI Assistant": the live chat (asked by the client, in place of the artboard's still
+   conversation; Assistant/ in the Automation module). Three example conversations as tabs over the business brain
+   and a chat window. While one plays, the customer's message types into the box and is sent, the assistant checks
+   the brain (what it looks up lights there and a beam runs from it to the chat), its answer comes in word by word,
+   its tags pop, and the booking or the handover pops in last. It keeps the section's own dark brain card, chat
+   window, tags and greens (the a7-ai rules in 21-automation.css); this file adds the tabs, the order of the chat
+   (the assistant on the left, next to its brain), the outcome, the box and the animation. Every value defaults to
+   the finished conversation: without JavaScript, and with reduced motion, each shows whole. */
+
+/* ---------- the tabs and the pause button ---------- */
+.aa-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.aa-tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.aa-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 14px 18px 16px 14px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  color: var(--fo);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    translate 0.35s var(--ease);
+}
+.aa-tab:hover:not(.on) {
+  translate: 0 -2px;
+  box-shadow:
+    0 0 0 1px rgba(11, 61, 46, 0.2),
+    0 18px 30px -22px rgba(11, 61, 46, 0.55);
+}
+.aa-tab:focus-visible,
+.aa-pause:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 3px;
+}
+.aa-tab .lo {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mist);
+  color: var(--gr);
+}
+.aa-tab .lo img,
+.aa-tab .lo svg {
+  width: 19px;
+  height: 19px;
+}
+.aa-tab .lo svg.ig {
+  color: #e4405f;
+}
+.aa-tab .nm {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.aa-tab b {
+  font: 600 15.5px/1.2 var(--sans);
+}
+.aa-tab small {
+  font: 500 13px/1.25 var(--sans);
+  color: var(--tx);
+}
+.aa-tab.on {
+  background: var(--nt);
+  box-shadow: none;
+  color: #fff;
+}
+.aa-tab.on small {
+  color: var(--mt);
+}
+.aa-tab.on .lo {
+  background: #fff;
+}
+/* fills while its conversation plays (AssistantPlayer writes --p) */
+.aa-tab .bar {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 7px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(127, 224, 174, 0.18);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.aa-tab .bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mt);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+.aa.live:not([data-picked]) .aa-tab.on .bar {
+  opacity: 1;
+}
+.aa-pause {
+  display: none;
+  align-items: center;
+  gap: 9px;
+  padding: 0 20px 0 18px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  font: 600 13.5px/1 var(--sans);
+  color: var(--fo);
+  cursor: pointer;
+}
+.aa.live .aa-pause {
+  display: flex;
+}
+.aa-pause:hover {
+  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.25);
+}
+/* two bars, or a triangle once paused */
+.aa-pause .ic {
+  width: 12px;
+  height: 13px;
+  background:
+    linear-gradient(currentColor, currentColor) 1px 0 / 3.5px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) 7.5px 0 / 3.5px 100% no-repeat;
+}
+.aa-pause[aria-pressed="true"] .ic {
+  background: currentColor;
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+
+/* ---------- the stage: the brain beside the chat (the grid is .a7-ai's) ---------- */
+.aa-stage {
+  position: relative;
+  gap: 44px;
+}
+.aa-pns {
+  display: grid;
+  min-width: 0;
+}
+.aa-pn {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.aa-pn:not(.on) {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.aa-pn > .cv {
+  flex: 1;
+}
+
+/* the brain: what it knows, what it does, where it talks; while a conversation plays, they light as it uses them */
+.aa-brain .kn {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+.aa-brain .kn li {
+  position: relative;
+  align-items: center;
+  margin: 0 -12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    color 0.35s ease,
+    opacity 0.35s ease;
+}
+.aa-brain .kn svg {
+  margin-top: 0;
+}
+/* where a beam leaves the row */
+.aa-brain .kn .port {
+  margin-left: auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(127, 224, 174, 0.4);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.aa-brain .do li,
+.aa-brain .cl li {
+  transition:
+    opacity 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.aa-brain .ti {
+  position: relative;
+}
+
+/* the beam from what the brain looks up to the chat */
+.aa-beams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.aa-beams.on {
+  opacity: 1;
+}
+.aa-beams path {
+  fill: none;
+  stroke-linecap: round;
+}
+.aa-beams .trail {
+  stroke: rgba(127, 224, 174, 0.45);
+  stroke-width: 1.5;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--b, 1));
+}
+.aa-beams .head {
+  stroke: var(--mt);
+  stroke-width: 3;
+  stroke-dasharray: 0.16 1.3;
+  stroke-dashoffset: calc(0.16 - var(--b, 1) * 1.16);
+  filter: drop-shadow(0 0 5px rgba(127, 224, 174, 0.9));
+}
+.aa-beams circle {
+  fill: var(--mt);
+  opacity: clamp(0, calc(var(--b, 1) * 5 - 4), 1);
+  filter: drop-shadow(0 0 6px rgba(127, 224, 174, 0.95));
+}
+
+/* ---------- the chat window: the assistant on the left, beside its brain; the customer on the right ---------- */
+.aa-cv .ct .lo svg {
+  width: 21px;
+  height: 21px;
+  color: var(--gr);
+}
+.aa-cv .ct .lo svg.ig {
+  color: #e4405f;
+}
+.aa-cv .ct .st em {
+  font-style: normal;
+}
+.aa-cv .ct .st .s1,
+.aa-cv .ct .st .s2 {
+  display: none;
+}
+.aa-view {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.aa-scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 4px;
+}
+.aa-cv .aa-msgs {
+  flex: 1;
+}
+.aa-cv .aa-msgs li.c {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.aa-cv .aa-msgs li.c p {
+  border-radius: 18px 18px 6px 18px;
+  box-shadow: 0 0 0 1px var(--bd);
+}
+.aa-cv .aa-msgs li.a {
+  position: relative;
+  align-self: flex-start;
+  align-items: flex-start;
+}
+.aa-cv .aa-msgs li.a p {
+  border-radius: 18px 18px 18px 6px;
+}
+.aa-cv .aa-msgs li.a .tg {
+  justify-content: flex-start;
+}
+/* the thinking bubble: only while it plays */
+.aa-cv .th {
+  display: none;
+}
+
+/* the outcome: the booking on the calendar, or the chat passed to a person */
+.aa-out {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 26px 0;
+  padding: 12px 14px 12px 12px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--bd),
+    0 22px 40px -30px rgba(11, 61, 46, 0.6);
+}
+.aa-out .cal {
+  flex: none;
+  width: 62px;
+  height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 15px;
+  background: var(--nt);
+}
+.aa-out .cal small {
+  font: 600 10px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mt);
+}
+.aa-out .cal b {
+  font: 600 13.5px/1 var(--sans);
+  color: #fff;
+  white-space: nowrap;
+}
+.aa-out .av {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--mt);
+}
+.aa-out .av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.aa-out .tx {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.aa-out .tx small {
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gr);
+}
+.aa-out .tx b {
+  font: 600 15px/1.3 var(--sans);
+  color: var(--fo);
+}
+.aa-out .tx em {
+  font: 400 13.5px/1.3 var(--sans);
+  font-style: normal;
+  color: var(--tx);
+}
+.aa-out .ok {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mg);
+  color: var(--fo);
+}
+.aa-out .ok svg {
+  width: 17px;
+  height: 17px;
+}
+/* the handover comes as a toast from your team's side */
+.aa-out.ho {
+  background: var(--nt);
+  box-shadow: 0 22px 40px -26px rgba(6, 18, 14, 0.8);
+}
+.aa-out.ho .tx small {
+  color: var(--mt);
+}
+.aa-out.ho .tx b {
+  color: #fff;
+}
+.aa-out.ho .tx em {
+  color: rgba(255, 255, 255, 0.66);
+}
+.aa-cv .sv {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+/* the box the customer types in */
+.aa-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 26px 0;
+  padding: 6px 6px 6px 18px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  transition: box-shadow 0.3s ease;
+}
+.aa-box .in {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  min-height: 21px;
+  font: 400 14.5px/21px var(--sans);
+  color: var(--fo);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.aa-box .ty {
+  flex: none;
+}
+/* a message longer than the box shows its newest words */
+.aa-box.long .in {
+  justify-content: flex-end;
+}
+.aa-box .ph {
+  position: absolute;
+  inset: 0;
+  color: #93a39d;
+}
+.aa-box .go {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mist);
+  color: var(--gr);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.aa-box .go svg {
+  width: 16px;
+  height: 16px;
+}
+.aa-cv .nt {
+  margin-top: 12px;
+}
+
+/* ---------- the animation: only once AssistantPlayer runs (.live), never with reduced motion ---------- */
+.aa.live .aa-pn {
+  transition:
+    opacity 0.45s ease,
+    visibility 0s linear 0.45s;
+}
+.aa.live .aa-pn.on {
+  transition-delay: 0s;
+}
+
+/* the brain: dimmed at rest, what it looks up lights, what it has used stays brighter */
+.aa.live .aa-brain .kn li {
+  color: rgba(255, 255, 255, 0.55);
+}
+.aa.live .aa-brain .kn li svg {
+  opacity: 0.45;
+  transition: opacity 0.35s ease;
+}
+.aa.live .aa-brain .kn li.seen {
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(127, 224, 174, 0.07);
+}
+.aa.live .aa-brain .kn li.seen svg,
+.aa.live .aa-brain .kn li.lit svg {
+  opacity: 1;
+}
+.aa.live .aa-brain .kn li.lit .port {
+  background: var(--mt);
+  box-shadow: 0 0 10px 1px rgba(127, 224, 174, 0.9);
+}
+.aa.live .aa-brain .kn li.lit {
+  color: #fff;
+  background: rgba(127, 224, 174, 0.16);
+  box-shadow:
+    inset 0 0 0 1px rgba(127, 224, 174, 0.65),
+    0 0 26px -6px rgba(127, 224, 174, 0.7);
+}
+.aa.live .aa-brain .do li {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.6);
+}
+.aa.live .aa-brain .do li svg {
+  color: rgba(127, 224, 174, 0.6);
+}
+.aa.live .aa-brain .do li.lit {
+  background: var(--mt);
+  box-shadow: 0 0 24px -8px rgba(127, 224, 174, 0.9);
+  color: var(--fo);
+}
+.aa.live .aa-brain .do li.lit svg {
+  color: var(--gr);
+}
+.aa.live .aa-brain .cl li {
+  opacity: 0.5;
+}
+.aa.live .aa-brain .cl li.on {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 1px var(--mt),
+    0 0 22px -8px rgba(127, 224, 174, 0.8);
+}
+/* the brain's icon pulses while the assistant thinks */
+.aa.live .aa-brain .ti::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1.5px var(--mt);
+  opacity: 0;
+}
+.aa.live.thinking .aa-brain .ti::after {
+  animation: aa-pulse 1.1s ease-out infinite;
+}
+
+/* the header says what the assistant is doing */
+.aa.live .aa-pn[data-phase="thinking"] .ct .st .s0,
+.aa.live .aa-pn[data-phase="answering"] .ct .st .s0 {
+  display: none;
+}
+.aa.live .aa-pn[data-phase="thinking"] .ct .st .s1,
+.aa.live .aa-pn[data-phase="answering"] .ct .st .s2 {
+  display: inline;
+}
+.aa.live .aa-pn[data-phase="thinking"] .ct .st i,
+.aa.live .aa-pn[data-phase="answering"] .ct .st i {
+  animation: aa-blink 0.9s ease-in-out infinite;
+}
+
+/* the chat window keeps its height and scrolls like a real one (AssistantPlayer writes --sy) */
+/* it takes the brain's height beside it (at least 380px), whatever the conversation */
+.aa.live .aa-view {
+  flex: 1 1 0;
+  min-height: 380px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+}
+.aa.live .aa-scroll {
+  translate: 0 calc(var(--sy, 0) * -1px);
+  transition: translate 0.7s var(--ease);
+}
+
+/* the messages come in at their places */
+.aa.live .aa-msgs li.c {
+  transition:
+    opacity 0.35s ease,
+    translate 0.5s cubic-bezier(0.34, 1.4, 0.64, 1),
+    scale 0.5s cubic-bezier(0.34, 1.4, 0.64, 1);
+  transform-origin: 100% 100%;
+}
+.aa.live .aa-msgs li.c:not(.in) {
+  opacity: 0;
+  translate: 0 18px;
+  scale: 0.94;
+}
+.aa.live .aa-msgs li.a > p {
+  transition: opacity 0.3s ease;
+}
+.aa.live .aa-msgs li.a:not(.in) > p {
+  opacity: 0;
+}
+/* the answer, word by word: each word clears as the count passes it (--n, written by AssistantPlayer) */
+.aa.live .aa-msgs li.a p span {
+  --w: clamp(0, calc(var(--n, 999) - var(--i)), 1);
+  opacity: var(--w);
+  filter: blur(calc((1 - var(--w)) * 5px));
+}
+.aa.live .aa-msgs li.a .tg em {
+  transition:
+    opacity 0.3s ease calc(var(--i, 0) * 90ms),
+    scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 90ms);
+}
+.aa.live .aa-msgs li.a:not(.tags) .tg em {
+  opacity: 0;
+  scale: 0.6;
+  transition-delay: 0s;
+}
+
+/* the thinking bubble: three dots, then what it looks up, one after another */
+.aa.live .aa-cv .th {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  width: max-content;
+  max-width: min(420px, 100%);
+  padding: 11px 14px;
+  border-radius: 18px 18px 18px 6px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(127, 224, 174, 0.9),
+    0 0 0 5px rgba(127, 224, 174, 0.16);
+  opacity: 0;
+  scale: 0.92;
+  transform-origin: 0 100%;
+  transition:
+    opacity 0.25s ease,
+    scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.aa.live .aa-msgs li.a.think .th {
+  opacity: 1;
+  scale: 1;
+}
+.aa-cv .th .dots {
+  display: flex;
+  gap: 4px;
+}
+.aa-cv .th .dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gr);
+  animation: aa-dot 1s ease-in-out infinite;
+}
+.aa-cv .th .dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.aa-cv .th .dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.aa-cv .th small {
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gr);
+}
+.aa-cv .th .src {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-basis: 100%;
+}
+.aa-cv .th .src em {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 99px;
+  background: var(--nt);
+  font: 600 11.5px/1 var(--sans);
+  font-style: normal;
+  color: #fff;
+  opacity: 0;
+  scale: 0.7;
+  transition:
+    opacity 0.25s ease,
+    scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.aa-cv .th .src em svg {
+  width: 11px;
+  height: 11px;
+  color: var(--mt);
+}
+.aa-cv .th .src em.on {
+  opacity: 1;
+  scale: 1;
+}
+
+/* the box: the message types in, the send button lights, and it is sent */
+.aa.live .aa-box.typing {
+  box-shadow:
+    0 0 0 1.5px var(--gr),
+    0 0 0 5px rgba(31, 122, 90, 0.1);
+}
+.aa.live .aa-box.typing .ph {
+  opacity: 0;
+}
+.aa.live .aa-box.typing .ty::after {
+  content: "";
+  display: inline-block;
+  width: 1.5px;
+  height: 17px;
+  margin-left: 1px;
+  vertical-align: -3px;
+  background: var(--gr);
+  animation: aa-blink 0.8s steps(2, jump-none) infinite;
+}
+.aa.live .aa-box.ready .go {
+  background: var(--nt);
+  color: var(--mt);
+  scale: 1.12;
+}
+
+/* the outcome pops in last, then the line that says where it was saved */
+.aa.live .aa-out {
+  transition:
+    opacity 0.35s ease,
+    translate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: 50% 100%;
+}
+.aa.live .aa-pn:not(.out) .aa-out {
+  opacity: 0;
+  translate: 0 16px;
+  scale: 0.85;
+}
+.aa.live .aa-out .ok {
+  transition: scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
+}
+.aa.live .aa-pn:not(.out) .aa-out .ok {
+  scale: 0;
+  transition-delay: 0s;
+}
+.aa.live .aa-cv .sv {
+  transition:
+    opacity 0.4s ease,
+    translate 0.4s var(--ease);
+}
+.aa.live .aa-pn:not(.saved) .aa-cv .sv {
+  opacity: 0;
+  translate: 0 6px;
+}
+
+@keyframes aa-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+  40% {
+    opacity: 1;
+    translate: 0 -3px;
+  }
+}
+@keyframes aa-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes aa-pulse {
+  0% {
+    opacity: 0.9;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+
+/* ---------- without JavaScript: every conversation, one under the other ---------- */
+@media (scripting: none) {
+  .aa-bar {
+    display: none;
+  }
+  .aa-pns {
+    gap: 18px;
+  }
+  .aa-pn {
+    grid-area: auto;
+  }
+  .aa-pn:not(.on) {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px) {
+  /* the chat first, the brain under it; the beams only run side by side */
+  .aa-stage {
+    gap: 18px;
+  }
+  .aa-pns {
+    order: -1;
+  }
+  .aa-beams {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .aa-bar {
+    gap: 8px;
+  }
+  .aa-tabs {
+    gap: 6px;
+  }
+  .aa-tab {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px 12px 16px;
+    border-radius: 18px;
+  }
+  .aa-tab .lo {
+    width: 30px;
+    height: 30px;
+  }
+  .aa-tab .lo img,
+  .aa-tab .lo svg {
+    width: 16px;
+    height: 16px;
+  }
+  .aa-tab b {
+    font-size: 13.5px;
+  }
+  .aa-tab small {
+    display: none;
+  }
+  .aa-tab .bar {
+    left: 12px;
+    right: 12px;
+  }
+  .aa-pause {
+    width: 46px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 18px;
+  }
+  .aa-pause .lb {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .aa-out,
+  .aa-box {
+    margin-inline: 18px;
+  }
+  .aa.live .aa-view {
+    min-height: 420px;
+  }
+  .aa-out {
+    gap: 12px;
+  }
+  .aa-out .ok {
+    display: none;
+  }
+  .aa.live .aa-cv .th {
+    max-width: 100%;
+  }
+}
