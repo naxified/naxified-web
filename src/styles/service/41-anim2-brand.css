@@ -1,3 +1,138 @@
 /* Brand Identity, animation pass 2 (asked by the client): the sections that still stood still get an animation
    that tells what they are about. Every rule is scoped to the Brand Identity page; at rest, with reduced motion and
    without JavaScript each section is exactly as the canvas draws it. */
+
+/* ---------- The banner: the title set on its type grid ----------
+   Brand identity is a system of rules, so the title is set like a page of the guidelines: as it rises, the type
+   grid draws in behind it, a margin line down its left edge and, on every line, the cap height, the x-height and
+   a stronger baseline running left to right. The words land on those lines, the grid holds for a moment, then
+   lifts away. Around it the banner settles in: the lead and the buttons rise, the four faces slide into their
+   stack and the five stars light one after another. The grid is generated, sits behind the letters and ends
+   invisible, so at rest and with reduced motion the banner is exactly as drawn. */
+@media (prefers-reduced-motion: no-preference) {
+  .n-sh[data-a2="brand"] .n-h1 {
+    position: relative;
+  }
+  /* the guides of each line box (0.96em): cap height 0.12em, x-height 0.30em, baseline 0.83em down */
+  .n-sh[data-a2="brand"] .n-h1::before {
+    content: "" / "";
+    position: absolute;
+    inset: 0 0 0 -0.12em;
+    z-index: -1;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      180deg,
+      transparent 0 calc(0.12em - 1px),
+      rgba(31, 122, 90, 0.32) calc(0.12em - 1px) 0.12em,
+      transparent 0.12em calc(0.3em - 1px),
+      rgba(31, 122, 90, 0.32) calc(0.3em - 1px) 0.3em,
+      transparent 0.3em calc(0.828em - 1px),
+      rgba(31, 122, 90, 0.58) calc(0.828em - 1px) calc(0.828em + 0.5px),
+      transparent calc(0.828em + 0.5px) 0.96em
+    );
+    opacity: 0;
+    animation: a2b-guides 3s cubic-bezier(0.45, 0, 0.2, 1) 0.45s both;
+  }
+  /* the margin line the words align to, a little longer than the title */
+  .n-sh[data-a2="brand"] .n-h1::after {
+    content: "" / "";
+    position: absolute;
+    left: 0.02em;
+    top: -0.28em;
+    bottom: -0.28em;
+    width: 1px;
+    z-index: -1;
+    pointer-events: none;
+    background: rgba(31, 122, 90, 0.5);
+    opacity: 0;
+    animation: a2b-margin 3.1s cubic-bezier(0.45, 0, 0.2, 1) 0.3s both;
+  }
+
+  /* the rest of the banner settles in behind the title */
+  .n-sh[data-a2="brand"] .rw .n-lead {
+    animation: a2b-rise 0.9s var(--ease) 0.35s backwards;
+  }
+  .n-sh[data-a2="brand"] .n-acts > * {
+    animation: a2b-rise 0.8s var(--ease) 0.5s backwards;
+  }
+  .n-sh[data-a2="brand"] .n-acts > :nth-child(2) {
+    animation-delay: 0.6s;
+  }
+  .n-sh[data-a2="brand"] .n-trust > span:last-child {
+    animation: a2b-rise 0.8s var(--ease) 0.7s backwards;
+  }
+  .n-sh[data-a2="brand"] .n-trust .n-avs img {
+    animation: a2b-face 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.85s + var(--i, 0) * 0.09s) backwards;
+  }
+  .n-sh[data-a2="brand"] .n-trust .n-stars svg {
+    animation: a2b-star 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) calc(1.25s + var(--i, 0) * 0.1s) backwards;
+  }
+  .n-sh[data-a2="brand"] .n-trust :is(img, svg):nth-child(2) {
+    --i: 1;
+  }
+  .n-sh[data-a2="brand"] .n-trust :is(img, svg):nth-child(3) {
+    --i: 2;
+  }
+  .n-sh[data-a2="brand"] .n-trust :is(img, svg):nth-child(4) {
+    --i: 3;
+  }
+  .n-sh[data-a2="brand"] .n-trust :is(img, svg):nth-child(5) {
+    --i: 4;
+  }
+}
+@keyframes a2b-guides {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+  }
+  30% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  70% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes a2b-margin {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 0 100% 0);
+  }
+  22% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  72% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes a2b-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes a2b-face {
+  from {
+    opacity: 0;
+    translate: -12px 0;
+    scale: 0.7;
+  }
+}
+@keyframes a2b-star {
+  from {
+    opacity: 0.15;
+    scale: 0.4;
+    rotate: -40deg;
+  }
+}
