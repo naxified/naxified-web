@@ -3,12 +3,63 @@
 import { useEffect, useRef, useState } from "react";
 import { vimeoPlayerUrl } from "@/lib/vimeo";
 
-// Video reviews play inside the site (asked by the client) instead of taking the visitor to Vimeo. Every link to a
-// Vimeo video page, wherever it is on the site (the Home reel, About, the Reviews banner, the featured review and
-// the camera reviews), opens its player here, in a dialog over the page: Escape, the close button or a click
-// outside it closes it, and the page under it holds still meanwhile. The links themselves stay real links, so a
-// visitor without JavaScript, or one who opens it in a new tab on purpose (Ctrl, Cmd or Shift, or the middle
-// button), still reaches the video on Vimeo. A drag that the page cancels (the draggable rows) opens nothing.
+// Video reviews play inside the site, inside their own card (asked by the client): every link to a Vimeo video,
+// wherever it is (the Home reel, About, the Reviews banner, the featured review and the camera reviews), turns
+// its poster into the video's player, in place, playing at once. A small button over it stops it and brings the
+// poster back; starting another video stops the one playing. A text link with no poster of its own plays in the
+// card that shows the same video on the page (scrolled into view), and only a video shown nowhere on the page
+// opens in a dialog over it. The links stay real links, so a visitor without JavaScript, or one who opens it in a
+// new tab on purpose (Ctrl, Cmd or Shift, or the middle button), still reaches the video on Vimeo. A drag that
+// the page cancels (the draggable rows) plays nothing.
+
+const PLAYING = "data-video-playing";
+
+// the box the poster fills: the picture's own frame, made a positioning box if it was not one
+function posterBox(link: HTMLAnchorElement): HTMLElement | null {
+  const poster = link.querySelector("img");
+  const box = poster?.parentElement;
+  if (!box) return null;
+  if (getComputedStyle(box).position === "static") box.style.position = "relative";
+  return box;
+}
+
+function stopInline() {
+  for (const el of document.querySelectorAll(`[${PLAYING}]`)) {
+    el.removeAttribute(PLAYING);
+    el.querySelector(":scope > .nx-vp")?.remove();
+  }
+}
+
+function playInline(box: HTMLElement, src: string, title: string) {
+  stopInline();
+  const holder = document.createElement("span");
+  holder.className = "nx-vp absolute inset-0 z-30 block overflow-hidden rounded-[inherit] bg-night";
+  const frame = document.createElement("iframe");
+  frame.src = src;
+  frame.title = title;
+  frame.allow = "autoplay; fullscreen; picture-in-picture";
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.className = "block size-full border-0";
+  const stop = document.createElement("button");
+  stop.type = "button";
+  stop.setAttribute("aria-label", "Stop the video");
+  stop.className =
+    "absolute top-2.5 right-2.5 z-10 flex size-8 items-center justify-center rounded-full bg-white/90 text-forest shadow-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow";
+  stop.innerHTML =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  stop.addEventListener("click", (event) => {
+    // the button sits inside the video's link: it must not follow it
+    event.preventDefault();
+    event.stopPropagation();
+    stopInline();
+  });
+  holder.append(frame, stop);
+  box.setAttribute(PLAYING, "");
+  box.append(holder);
+  stop.focus({ preventScroll: true });
+}
+
 export function VideoLightbox() {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -22,12 +73,26 @@ export function VideoLightbox() {
       const src = vimeoPlayerUrl(link.href);
       if (!src) return;
       event.preventDefault();
-      opener.current = link;
       const label = link.getAttribute("aria-label") || link.textContent?.replace(/\s+/g, " ").trim() || "";
-      setVideo({ src, title: label ? `Video: ${label}` : "Video review" });
+      const title = label ? `Video: ${label}` : "Video review";
+      // the card itself, or the card on the page that shows the same video
+      let box = posterBox(link);
+      if (!box) {
+        const twin = [...document.querySelectorAll<HTMLAnchorElement>("a[href]")].find(
+          (other) => other !== link && other.href === link.href && other.querySelector("img"),
+        );
+        box = twin ? posterBox(twin) : null;
+        twin?.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+      if (box) return playInline(box, src, title);
+      opener.current = link;
+      setVideo({ src, title });
     };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("click", onClick);
+      stopInline();
+    };
   }, []);
 
   useEffect(() => {
