@@ -26,8 +26,8 @@ export function AutoHow() {
           </div>
           <div className="rt">
             <p className="n-lead">
-              You approve the plan, the business brain and the wording of every message before a customer sees anything. After launch, we keep watching
-              every workflow.
+              You approve the plan, the business brain and the wording of every message before a customer sees anything. After launch, we keep watching every
+              workflow.
             </p>
           </div>
         </div>

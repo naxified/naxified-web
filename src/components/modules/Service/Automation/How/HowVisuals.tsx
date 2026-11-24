@@ -27,7 +27,7 @@ function MapVisual() {
       <div className="mp">
         <ul className="src">
           {d.sources.map((source, index) => (
-            <li key={source} className={`h-in${d.leaks.some((leak) => leak.source === index) ? " lk" : ""}`} style={at(index * 110)}>
+            <li key={source} className={`h-in${d.leaks.some((leak) => leak.source === index) ? "lk" : ""}`} style={at(index * 110)}>
               {source}
             </li>
           ))}
@@ -102,7 +102,12 @@ function WriteVisual() {
 // 03 Build And Test: the tools connected, and test leads run through every path.
 function TestVisual() {
   const d = V.test;
-  const logos = [<Icon key="f" id="file-text" />, <Image key="n" src={toolsN8n} alt="" />, <Image key="h" src={toolsHubspot} alt="" />, <Icon key="t" id="message-circle" />];
+  const logos = [
+    <Icon key="f" id="file-text" />,
+    <Image key="n" src={toolsN8n} alt="" />,
+    <Image key="h" src={toolsHubspot} alt="" />,
+    <Icon key="t" id="message-circle" />,
+  ];
   return (
     <>
       <div className="pl">

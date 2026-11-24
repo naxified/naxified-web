@@ -129,8 +129,16 @@ export function AutoTools() {
                     <Spoke angle={outerPoint(flow.to).angle} r={OUTER}>
                       <i className="cm" data-k={k(step, 0.5, 0.86)} data-on={k(step, 0.5, 0.86)} />
                     </Spoke>
-                    <i className="pg" data-on={k(step, 0, 0.42)} style={{ "--x": `${outerPoint(flow.from).x}%`, "--y": `${outerPoint(flow.from).y}%` } as CSSProperties} />
-                    <i className="pg to" data-on={k(step, 0.8, 1)} style={{ "--x": `${outerPoint(flow.to).x}%`, "--y": `${outerPoint(flow.to).y}%` } as CSSProperties} />
+                    <i
+                      className="pg"
+                      data-on={k(step, 0, 0.42)}
+                      style={{ "--x": `${outerPoint(flow.from).x}%`, "--y": `${outerPoint(flow.from).y}%` } as CSSProperties}
+                    />
+                    <i
+                      className="pg to"
+                      data-on={k(step, 0.8, 1)}
+                      style={{ "--x": `${outerPoint(flow.to).x}%`, "--y": `${outerPoint(flow.to).y}%` } as CSSProperties}
+                    />
                   </span>
                 ))}
                 {AUTO_TOOL_ORBIT.map((id) => (

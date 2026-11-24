@@ -36,7 +36,14 @@ export function ToolFilter({ className, children }: { className: string; childre
   };
 
   return (
-    <div className={className} ref={root} data-cat={peek ?? chosen ?? undefined} onClick={onClick} onPointerOver={onPointerOver} onPointerLeave={() => setPeek(null)}>
+    <div
+      className={className}
+      ref={root}
+      data-cat={peek ?? chosen ?? undefined}
+      onClick={onClick}
+      onPointerOver={onPointerOver}
+      onPointerLeave={() => setPeek(null)}
+    >
       {children}
     </div>
   );

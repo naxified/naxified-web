@@ -16,19 +16,7 @@ import toolsZapier from "@/assets/tools/zapier.svg";
 // the hub; the rest sit on the outer orbit. AUTO_TOOL_FLOWS are example connections the constellation plays.
 export type AutoToolGroupId = "platforms" | "crm" | "messages" | "ai";
 export type AutoToolId =
-  | "n8n"
-  | "make"
-  | "zapier"
-  | "hubspot"
-  | "google"
-  | "crm"
-  | "text"
-  | "email"
-  | "whatsapp"
-  | "facebook"
-  | "claude"
-  | "chatgpt"
-  | "gemini";
+  "n8n" | "make" | "zapier" | "hubspot" | "google" | "crm" | "text" | "email" | "whatsapp" | "facebook" | "claude" | "chatgpt" | "gemini";
 
 export type AutoTool = { id: AutoToolId; name: string; logo?: StaticImageData; icon?: string };
 export type AutoToolGroup = { id: AutoToolGroupId; label: string; note: string; tools: AutoTool[] };
