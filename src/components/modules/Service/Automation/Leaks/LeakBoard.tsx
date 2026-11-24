@@ -70,7 +70,7 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
     });
     const knob = box.querySelector<HTMLElement>(".lk-knob");
     const count = box.querySelector<HTMLElement>("[data-count]");
-    const lostCount = box.querySelector<HTMLElement>("[data-lost]");
+    const lostCount = box.querySelector<HTMLElement>("[data-gone]");
     const pips = [...box.querySelectorAll<HTMLElement>(".lk-pips > li")];
     const sides = [...box.querySelectorAll<HTMLButtonElement>(".lk-sw button")];
     const feed = box.querySelector<HTMLElement>(".lk-feed");
@@ -184,7 +184,7 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
         box.classList.toggle("all", answered === rows);
         shown = answered;
       }
-      if (lostCount) lostCount.textContent = String(lost);
+      if (lostCount && lostCount.textContent !== String(lost)) lostCount.textContent = String(lost);
       // the side it is heading to is pressed; on the way to a lead in between, neither is
       const now = target >= rows ? 1 : target <= 0 ? 0 : -1;
       if (now !== side) {
@@ -255,7 +255,8 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
         kick();
       },
       key: (key) => {
-        const to = leakKey(p, key, rows);
+        // from where it is heading, so quick presses add up
+        const to = leakKey(move ? move.to : p, key, rows);
         if (to === null) return false;
         takeOver();
         glideTo(to);
@@ -367,7 +368,7 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
             ))}
           </ol>
           <p className="lk-gone">
-            <b data-lost>0</b> lost to the next business
+            <b data-gone>0</b> lost to the next business
           </p>
         </div>
       </div>
