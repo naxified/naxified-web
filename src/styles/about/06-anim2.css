@@ -1,0 +1,4 @@
+/* The second animation pass (asked by the client): the About sections that still stood still get a motion of their
+   own. Only opacity, translate, scale, clip-path and a blur that clears move; every animation fills backwards only,
+   so once it has played each section is exactly as drawn. Scoped to About (.ab): the banner is shared with other
+   pages. With reduced motion nothing moves. Loaded last. */

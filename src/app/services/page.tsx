@@ -29,7 +29,7 @@ export default async function ServicesPage() {
   const faq = await getHomeFaq();
 
   return (
-    <div className="hp g site" id="top">
+    <div className="hp g site svo" id="top">
       <JsonLd
         data={graph(
           breadcrumbJsonLd(origin, [
