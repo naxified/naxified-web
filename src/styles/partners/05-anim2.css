@@ -296,3 +296,61 @@
     animation: pt2-rise 0.7s var(--ease) 0.25s backwards;
   }
 }
+
+/* ---------- "Refer A Client. Earn 20% Of The Project.": three steps and the sum ----------
+   The three steps are taken one after another as they scroll into view: each icon pops, its step number slides in
+   and its words rise. The calculator then works its sum out: the sliders come in, the "Estimate" label is stamped
+   on, and the two results are worked out in turn, the per-referral figure and then the yearly one clearing out of
+   a blur, the yearly card lifting a little more as the answer, its monthly line and the note last. */
+@keyframes pt2-answer {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.94;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-as > li:not(.in) > *,
+  .js .pt-calc:not(.in) :is(.pt-ex, .pt-rg, .pt-out > div, .pt-out b, .pt-out .mo, .pt-note) {
+    opacity: 0;
+  }
+  .js .pt-as > li.in .n-ic {
+    animation: pt2-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.1s backwards;
+  }
+  .js .pt-as > li.in em {
+    animation: pt2-left 0.6s var(--ease) 0.25s backwards;
+  }
+  .js .pt-as > li.in :is(h3, p) {
+    animation: pt2-rise 0.7s var(--ease) 0.35s backwards;
+  }
+  .js .pt-as > li.in p {
+    animation-delay: 0.45s;
+  }
+  .js .pt-calc.in .pt-ex {
+    animation: pt2-stamp 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) 0.4s backwards;
+  }
+  .js .pt-calc.in .pt-rg {
+    animation: pt2-left 0.7s var(--ease) 0.3s backwards;
+  }
+  .js .pt-calc.in .pt-rg + .pt-rg {
+    animation-delay: 0.45s;
+  }
+  .js .pt-calc.in .pt-out > div {
+    animation: pt2-rise 0.7s var(--ease) 0.75s backwards;
+  }
+  .js .pt-calc.in .pt-out > div b {
+    animation: pt2-clear 0.8s var(--ease) 0.95s backwards;
+  }
+  .js .pt-calc.in .pt-out > .big {
+    animation: pt2-answer 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1) 1.05s backwards;
+  }
+  .js .pt-calc.in .pt-out > .big b {
+    animation-delay: 1.3s;
+  }
+  .js .pt-calc.in .pt-out .mo {
+    animation: pt2-fade 0.6s ease 1.6s backwards;
+  }
+  .js .pt-calc.in .pt-note {
+    animation: pt2-fade 0.7s ease 1.75s backwards;
+  }
+}

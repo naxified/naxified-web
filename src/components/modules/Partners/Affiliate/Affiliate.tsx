@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { AFFILIATE_STEPS } from "@/content/partners/affiliate";
 import { Icon } from "../Icon";
 import { EarningsCalculator } from "./EarningsCalculator";
 
-// Refer A Client, Earn 20% Of The Project: the three affiliate steps beside the earnings calculator.
+// Refer A Client, Earn 20% Of The Project: the three affiliate steps beside the earnings calculator. Once seen
+// (RevealOnView), the steps are taken one by one and the calculator works its sum out.
 export function Affiliate() {
   return (
     <section className="n-sec wh" aria-label="Affiliate partner" id="affiliate">
@@ -29,6 +31,7 @@ export function Affiliate() {
             </p>
           </div>
         </div>
+        <RevealOnView items=".pt-as > li, .pt-calc" margin="-15%" />
         <div className="pt-af">
           <ol className="pt-as">
             {AFFILIATE_STEPS.map((step, i) => (
