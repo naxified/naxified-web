@@ -652,3 +652,93 @@
       pt2-nudge 0.9s var(--ease) 1.6s 2;
   }
 }
+
+/* ---------- "Become A Partner In Two Minutes.": the application gets ready ----------
+   Once seen, the three next steps are counted off, each number stamped on before its words come in, and the form
+   lays itself out from the top down, field after field (switching the program later changes the choices in place,
+   without playing again); the send button comes last, its paper plane flying in to land on it. */
+@keyframes pt2-fly {
+  from {
+    opacity: 0;
+    translate: -14px 12px;
+    rotate: -20deg;
+  }
+}
+.pt-form form > :nth-child(2) {
+  --i: 1;
+}
+.pt-form form > :nth-child(3) {
+  --i: 2;
+}
+.pt-form form > :nth-child(4) {
+  --i: 3;
+}
+.pt-form form > :nth-child(5) {
+  --i: 4;
+}
+.pt-form form > :nth-child(6) {
+  --i: 5;
+}
+.pt-form form > :nth-child(7) {
+  --i: 6;
+}
+.pt-form form > :nth-child(8) {
+  --i: 7;
+}
+.pt-form form > :nth-child(9) {
+  --i: 8;
+}
+.pt-form form > :nth-child(10) {
+  --i: 9;
+}
+.pt-form form > :nth-child(11) {
+  --i: 10;
+}
+.pt-form form > :nth-child(12) {
+  --i: 11;
+}
+.pt-form form > :nth-child(13) {
+  --i: 12;
+}
+.pt-form form > :nth-child(14) {
+  --i: 13;
+}
+.pt-form form > :nth-child(n + 15) {
+  --i: 14;
+}
+.pt-nx li:nth-child(2) {
+  --j: 1;
+}
+.pt-nx li:nth-child(3) {
+  --j: 2;
+}
+.pt-nx li:nth-child(4) {
+  --j: 3;
+}
+.pt-nx li:nth-child(5) {
+  --j: 4;
+}
+.pt-nx li:nth-child(6) {
+  --j: 5;
+}
+.pt-nx li:nth-child(7) {
+  --j: 6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-nx:not(.in) li > *,
+  .js .pt-form:not(.in) form > * {
+    opacity: 0;
+  }
+  .js .pt-nx.in i {
+    animation: pt2-stamp 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) calc(0.15s + var(--j, 0) * 0.3s) backwards;
+  }
+  .js .pt-nx.in li > div {
+    animation: pt2-left 0.6s var(--ease) calc(0.3s + var(--j, 0) * 0.3s) backwards;
+  }
+  .js .pt-form.in form > * {
+    animation: pt2-rise 0.6s var(--ease) calc(0.15s + var(--i, 0) * 0.07s) backwards;
+  }
+  .js .pt-form.in .pt-sb .btn .ic svg {
+    animation: pt2-fly 0.7s var(--ease) calc(0.5s + var(--i, 0) * 0.07s) backwards;
+  }
+}
