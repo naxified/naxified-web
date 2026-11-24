@@ -3,3 +3,107 @@
    the separate translate / scale / rotate properties, clip-path, masks and glows move, and every animation keeps
    only its starting point (fill backwards) or ends invisible, so once it has played each element is exactly as
    the artboard draws it. Without JavaScript, and with reduced motion, nothing here runs. */
+
+/* ---------- 2 The brief and the approach ----------
+   Once the columns scroll into view (RevealOnView marks the section .js and each column .in): the brief's label
+   springs up, its heading rises out of a blur and its text is written in from the top down; then a light runs
+   along the labels' line from the brief across to the approach, and as it arrives the approach's label springs
+   up and its heading and text follow the same way. Side by side only on a laptop (above 1180px); stacked, each
+   column plays as it comes into view and the light is not drawn. The columns are marked data-no-reveal, so the
+   site-wide reveal leaves them to this. */
+.cs-story .p-two {
+  position: relative;
+  isolation: isolate;
+}
+.cs-story .p-two > div + div {
+  --d: 1.15s;
+}
+/* the light: a short comet along the labels' centre line, from the brief's label to the approach's */
+.cs-beam {
+  position: absolute;
+  left: 0;
+  top: 11px;
+  z-index: -1;
+  width: calc(50% + 32px);
+  height: 10px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+.cs-beam::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(95, 217, 158, 0) 0%, rgba(95, 217, 158, 0) 45%, rgba(95, 217, 158, 1) 92%, rgba(31, 122, 90, 1) 100%);
+  filter: drop-shadow(0 0 3px rgba(95, 217, 158, 0.9));
+  translate: -100% 0;
+}
+@media (max-width: 1180px) {
+  .cs-story .p-two > div + div {
+    --d: 0s;
+  }
+  .cs-beam {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs-story.js .p-two > div:not(.in) {
+    opacity: 0;
+  }
+  .cs-story.js .p-two > div.in .s-tag {
+    animation: csb-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0s) backwards;
+  }
+  .cs-story.js .p-two > div.in h3 {
+    animation: csb-blur 0.9s var(--ease) calc(var(--d, 0s) + 0.12s) backwards;
+  }
+  .cs-story.js .p-two > div.in p {
+    animation: csb-write 1.1s var(--ease) calc(var(--d, 0s) + 0.35s) backwards;
+  }
+  .cs-story.js .p-two > div.in ~ .cs-beam {
+    animation: csb-beam 1.1s ease-in-out 0.25s;
+  }
+  .cs-story.js .p-two > div.in ~ .cs-beam::before {
+    animation: csb-run 0.8s cubic-bezier(0.5, 0, 0.3, 1) 0.3s forwards;
+  }
+}
+@keyframes csb-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+/* rises out of a blur, as the site's headings do */
+@keyframes csb-blur {
+  from {
+    opacity: 0;
+    translate: 0 0.3em;
+    filter: blur(10px);
+  }
+}
+/* written in from the top down */
+@keyframes csb-write {
+  from {
+    opacity: 0.2;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* the light shows, runs across, and goes (the comet itself runs on the ::before) */
+@keyframes csb-beam {
+  10%,
+  80% {
+    opacity: 1;
+  }
+}
+@keyframes csb-run {
+  to {
+    translate: 0 0;
+  }
+}
