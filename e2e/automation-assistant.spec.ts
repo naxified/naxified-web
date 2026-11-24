@@ -11,7 +11,7 @@ test.describe("AI Automation, Your AI Assistant", () => {
     await page.goto(PAGE);
     const section = assistant(page);
     await section.locator(".aa-pns").scrollIntoViewIfNeeded();
-    await expect(section.locator(".aa")).toHaveClass(/live/);
+    await expect(section.locator(".aa-chat")).toHaveClass(/live/);
     const chat = section.locator("#aa-pn-cleaning");
     // the customer's message types into the box before it is sent
     await expect(chat.locator("[data-composer]")).toHaveText(/^Hi, do you/, { timeout: 8_000 });
@@ -66,7 +66,7 @@ test.describe("AI Automation, Your AI Assistant", () => {
     await page.goto(PAGE);
     const section = assistant(page);
     await section.locator(".aa-pns").scrollIntoViewIfNeeded();
-    await expect(section.locator(".aa")).not.toHaveClass(/live/);
+    await expect(section.locator(".aa-chat")).not.toHaveClass(/live/);
     await expect(section.getByRole("button", { name: /Pause/ })).toBeHidden();
     const chat = section.locator("#aa-pn-cleaning");
     await expect(chat.getByText("You are booked for Saturday at 2 PM.", { exact: false })).toBeVisible();
@@ -84,7 +84,7 @@ test.describe("AI Automation, Inside A Workflow", () => {
     await page.goto(PAGE);
     const section = workflow(page);
     await section.locator(".ai-canvas").scrollIntoViewIfNeeded();
-    await expect(section.locator(".ai")).toHaveClass(/live/);
+    await expect(section.locator(".ai-wf")).toHaveClass(/live/);
     await expect(section.locator('[data-node="form"]')).toHaveClass(/done/, { timeout: 6_000 });
     await expect(section.locator('.ai-log li.in[data-run="replies"]')).toHaveCount(1);
     await expect(section.locator('[data-node="text"]')).toHaveClass(/\brun\b/, { timeout: 6_000 });
@@ -132,7 +132,7 @@ test.describe("AI Automation, Inside A Workflow", () => {
     await page.goto(PAGE);
     const section = workflow(page);
     await section.locator(".ai-canvas").scrollIntoViewIfNeeded();
-    await expect(section.locator(".ai")).not.toHaveClass(/live/);
+    await expect(section.locator(".ai-wf")).not.toHaveClass(/live/);
     await expect(section.getByText("Owner notified on WhatsApp")).toBeVisible();
     await expect(section.locator('.ai-log li[data-run="replies"]:visible')).toHaveCount(7);
     await expect(section.locator(".ai-parts li")).toHaveCount(5);

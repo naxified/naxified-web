@@ -114,7 +114,7 @@
   transform: scaleX(var(--p, 0));
   transform-origin: 0 50%;
 }
-.aa.live:not([data-picked]) .aa-tab.on .bar {
+.aa-chat.live:not([data-picked]) .aa-tab.on .bar {
   opacity: 1;
 }
 .aa-pause {
@@ -130,7 +130,7 @@
   color: var(--fo);
   cursor: pointer;
 }
-.aa.live .aa-pause {
+.aa-chat.live .aa-pause {
   display: flex;
 }
 .aa-pause:hover {
@@ -470,69 +470,69 @@
 }
 
 /* ---------- the animation: only once AssistantPlayer runs (.live), never with reduced motion ---------- */
-.aa.live .aa-pn {
+.aa-chat.live .aa-pn {
   transition:
     opacity 0.45s ease,
     visibility 0s linear 0.45s;
 }
-.aa.live .aa-pn.on {
+.aa-chat.live .aa-pn.on {
   transition-delay: 0s;
 }
 
 /* the brain: dimmed at rest, what it looks up lights, what it has used stays brighter */
-.aa.live .aa-brain .kn li {
+.aa-chat.live .aa-brain .kn li {
   color: rgba(255, 255, 255, 0.55);
 }
-.aa.live .aa-brain .kn li svg {
+.aa-chat.live .aa-brain .kn li svg {
   opacity: 0.45;
   transition: opacity 0.35s ease;
 }
-.aa.live .aa-brain .kn li.seen {
+.aa-chat.live .aa-brain .kn li.seen {
   color: rgba(255, 255, 255, 0.92);
   background: rgba(127, 224, 174, 0.07);
 }
-.aa.live .aa-brain .kn li.seen svg,
-.aa.live .aa-brain .kn li.lit svg {
+.aa-chat.live .aa-brain .kn li.seen svg,
+.aa-chat.live .aa-brain .kn li.lit svg {
   opacity: 1;
 }
-.aa.live .aa-brain .kn li.lit .port {
+.aa-chat.live .aa-brain .kn li.lit .port {
   background: var(--mt);
   box-shadow: 0 0 10px 1px rgba(127, 224, 174, 0.9);
 }
-.aa.live .aa-brain .kn li.lit {
+.aa-chat.live .aa-brain .kn li.lit {
   color: #fff;
   background: rgba(127, 224, 174, 0.16);
   box-shadow:
     inset 0 0 0 1px rgba(127, 224, 174, 0.65),
     0 0 26px -6px rgba(127, 224, 174, 0.7);
 }
-.aa.live .aa-brain .do li {
+.aa-chat.live .aa-brain .do li {
   background: rgba(255, 255, 255, 0.04);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
   color: rgba(255, 255, 255, 0.6);
 }
-.aa.live .aa-brain .do li svg {
+.aa-chat.live .aa-brain .do li svg {
   color: rgba(127, 224, 174, 0.6);
 }
-.aa.live .aa-brain .do li.lit {
+.aa-chat.live .aa-brain .do li.lit {
   background: var(--mt);
   box-shadow: 0 0 24px -8px rgba(127, 224, 174, 0.9);
   color: var(--fo);
 }
-.aa.live .aa-brain .do li.lit svg {
+.aa-chat.live .aa-brain .do li.lit svg {
   color: var(--gr);
 }
-.aa.live .aa-brain .cl li {
+.aa-chat.live .aa-brain .cl li {
   opacity: 0.5;
 }
-.aa.live .aa-brain .cl li.on {
+.aa-chat.live .aa-brain .cl li.on {
   opacity: 1;
   box-shadow:
     inset 0 0 0 1px var(--mt),
     0 0 22px -8px rgba(127, 224, 174, 0.8);
 }
 /* the brain's icon pulses while the assistant thinks */
-.aa.live .aa-brain .ti::after {
+.aa-chat.live .aa-brain .ti::after {
   content: "";
   position: absolute;
   inset: -1px;
@@ -540,75 +540,75 @@
   box-shadow: 0 0 0 1.5px var(--mt);
   opacity: 0;
 }
-.aa.live.thinking .aa-brain .ti::after {
+.aa-chat.live.thinking .aa-brain .ti::after {
   animation: aa-pulse 1.1s ease-out infinite;
 }
 
 /* the header says what the assistant is doing */
-.aa.live .aa-pn[data-phase="thinking"] .ct .st .s0,
-.aa.live .aa-pn[data-phase="answering"] .ct .st .s0 {
+.aa-chat.live .aa-pn[data-phase="thinking"] .ct .st .s0,
+.aa-chat.live .aa-pn[data-phase="answering"] .ct .st .s0 {
   display: none;
 }
-.aa.live .aa-pn[data-phase="thinking"] .ct .st .s1,
-.aa.live .aa-pn[data-phase="answering"] .ct .st .s2 {
+.aa-chat.live .aa-pn[data-phase="thinking"] .ct .st .s1,
+.aa-chat.live .aa-pn[data-phase="answering"] .ct .st .s2 {
   display: inline;
 }
-.aa.live .aa-pn[data-phase="thinking"] .ct .st i,
-.aa.live .aa-pn[data-phase="answering"] .ct .st i {
+.aa-chat.live .aa-pn[data-phase="thinking"] .ct .st i,
+.aa-chat.live .aa-pn[data-phase="answering"] .ct .st i {
   animation: aa-blink 0.9s ease-in-out infinite;
 }
 
 /* the chat window keeps its height and scrolls like a real one (AssistantPlayer writes --sy) */
 /* it takes the brain's height beside it (at least 380px), whatever the conversation */
-.aa.live .aa-view {
+.aa-chat.live .aa-view {
   flex: 1 1 0;
   min-height: 380px;
   overflow: hidden;
   mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
 }
-.aa.live .aa-scroll {
+.aa-chat.live .aa-scroll {
   translate: 0 calc(var(--sy, 0) * -1px);
   transition: translate 0.7s var(--ease);
 }
 
 /* the messages come in at their places */
-.aa.live .aa-msgs li.c {
+.aa-chat.live .aa-msgs li.c {
   transition:
     opacity 0.35s ease,
     translate 0.5s cubic-bezier(0.34, 1.4, 0.64, 1),
     scale 0.5s cubic-bezier(0.34, 1.4, 0.64, 1);
   transform-origin: 100% 100%;
 }
-.aa.live .aa-msgs li.c:not(.in) {
+.aa-chat.live .aa-msgs li.c:not(.in) {
   opacity: 0;
   translate: 0 18px;
   scale: 0.94;
 }
-.aa.live .aa-msgs li.a > p {
+.aa-chat.live .aa-msgs li.a > p {
   transition: opacity 0.3s ease;
 }
-.aa.live .aa-msgs li.a:not(.in) > p {
+.aa-chat.live .aa-msgs li.a:not(.in) > p {
   opacity: 0;
 }
 /* the answer, word by word: each word clears as the count passes it (--n, written by AssistantPlayer) */
-.aa.live .aa-msgs li.a p span {
+.aa-chat.live .aa-msgs li.a p span {
   --w: clamp(0, calc(var(--n, 999) - var(--i)), 1);
   opacity: var(--w);
   filter: blur(calc((1 - var(--w)) * 5px));
 }
-.aa.live .aa-msgs li.a .tg em {
+.aa-chat.live .aa-msgs li.a .tg em {
   transition:
     opacity 0.3s ease calc(var(--i, 0) * 90ms),
     scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 90ms);
 }
-.aa.live .aa-msgs li.a:not(.tags) .tg em {
+.aa-chat.live .aa-msgs li.a:not(.tags) .tg em {
   opacity: 0;
   scale: 0.6;
   transition-delay: 0s;
 }
 
 /* the thinking bubble: three dots, then what it looks up, one after another */
-.aa.live .aa-cv .th {
+.aa-chat.live .aa-cv .th {
   position: absolute;
   top: 0;
   left: 0;
@@ -632,7 +632,7 @@
     opacity 0.25s ease,
     scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.aa.live .aa-msgs li.a.think .th {
+.aa-chat.live .aa-msgs li.a.think .th {
   opacity: 1;
   scale: 1;
 }
@@ -692,15 +692,15 @@
 }
 
 /* the box: the message types in, the send button lights, and it is sent */
-.aa.live .aa-box.typing {
+.aa-chat.live .aa-box.typing {
   box-shadow:
     0 0 0 1.5px var(--gr),
     0 0 0 5px rgba(31, 122, 90, 0.1);
 }
-.aa.live .aa-box.typing .ph {
+.aa-chat.live .aa-box.typing .ph {
   opacity: 0;
 }
-.aa.live .aa-box.typing .ty::after {
+.aa-chat.live .aa-box.typing .ty::after {
   content: "";
   display: inline-block;
   width: 1.5px;
@@ -710,38 +710,38 @@
   background: var(--gr);
   animation: aa-blink 0.8s steps(2, jump-none) infinite;
 }
-.aa.live .aa-box.ready .go {
+.aa-chat.live .aa-box.ready .go {
   background: var(--nt);
   color: var(--mt);
   scale: 1.12;
 }
 
 /* the outcome pops in last, then the line that says where it was saved */
-.aa.live .aa-out {
+.aa-chat.live .aa-out {
   transition:
     opacity 0.35s ease,
     translate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
     scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
   transform-origin: 50% 100%;
 }
-.aa.live .aa-pn:not(.out) .aa-out {
+.aa-chat.live .aa-pn:not(.out) .aa-out {
   opacity: 0;
   translate: 0 16px;
   scale: 0.85;
 }
-.aa.live .aa-out .ok {
+.aa-chat.live .aa-out .ok {
   transition: scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
 }
-.aa.live .aa-pn:not(.out) .aa-out .ok {
+.aa-chat.live .aa-pn:not(.out) .aa-out .ok {
   scale: 0;
   transition-delay: 0s;
 }
-.aa.live .aa-cv .sv {
+.aa-chat.live .aa-cv .sv {
   transition:
     opacity 0.4s ease,
     translate 0.4s var(--ease);
 }
-.aa.live .aa-pn:not(.saved) .aa-cv .sv {
+.aa-chat.live .aa-pn:not(.saved) .aa-cv .sv {
   opacity: 0;
   translate: 0 6px;
 }
@@ -855,7 +855,7 @@
   .aa-box {
     margin-inline: 18px;
   }
-  .aa.live .aa-view {
+  .aa-chat.live .aa-view {
     min-height: 420px;
   }
   .aa-out {
@@ -864,7 +864,7 @@
   .aa-out .ok {
     display: none;
   }
-  .aa.live .aa-cv .th {
+  .aa-chat.live .aa-cv .th {
     max-width: 100%;
   }
 }

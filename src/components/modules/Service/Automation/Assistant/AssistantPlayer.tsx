@@ -220,7 +220,7 @@ export function AssistantPlayer({ ids, tabs, brain, panels }: AssistantPlayerPro
   };
 
   return (
-    <div className="aa" ref={root} data-picked={picked || undefined}>
+    <div className="aa-chat" ref={root} data-picked={picked || undefined}>
       <div className="aa-bar">
         <div className="aa-tabs" role="tablist" aria-label="Example conversations" onKeyDown={onKeyDown}>
           {ids.map((id, index) => {

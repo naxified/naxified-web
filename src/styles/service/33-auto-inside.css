@@ -117,7 +117,7 @@
   font: 600 13.5px/1 var(--sans);
   cursor: pointer;
 }
-.ai.live .ai-play {
+.ai-wf.live .ai-play {
   display: flex;
 }
 .ai-play:hover {
@@ -253,12 +253,12 @@
   color: rgba(255, 255, 255, 0.38);
 }
 /* the chosen run's output; the nodes it does not pass through are dimmed */
-.ai[data-run="replies"] .ai-nd .out em[data-run="replies"],
-.ai[data-run="silent"] .ai-nd .out em[data-run="silent"] {
+.ai-wf[data-run="replies"] .ai-nd .out em[data-run="replies"],
+.ai-wf[data-run="silent"] .ai-nd .out em[data-run="silent"] {
   display: block;
 }
-.ai[data-run="replies"] .ai-nd:not([data-runs~="replies"]),
-.ai[data-run="silent"] .ai-nd:not([data-runs~="silent"]) {
+.ai-wf[data-run="replies"] .ai-nd:not([data-runs~="replies"]),
+.ai-wf[data-run="silent"] .ai-nd:not([data-runs~="silent"]) {
   opacity: 0.45;
 }
 .ai-nd .ok {
@@ -274,8 +274,8 @@
   width: 12px;
   height: 12px;
 }
-.ai[data-run="replies"] .ai-nd:not([data-runs~="replies"]) .ok,
-.ai[data-run="silent"] .ai-nd:not([data-runs~="silent"]) .ok {
+.ai-wf[data-run="replies"] .ai-nd:not([data-runs~="replies"]) .ok,
+.ai-wf[data-run="silent"] .ai-nd:not([data-runs~="silent"]) .ok {
   visibility: hidden;
 }
 .ai-nd .bar {
@@ -298,7 +298,7 @@
 }
 
 /* the connectors: lit along the chosen run's path */
-.ai .ln {
+.ai-wf .ln {
   display: block;
   flex: none;
   width: 2px;
@@ -306,10 +306,10 @@
   background: rgba(255, 255, 255, 0.14);
   transition: background 0.3s ease;
 }
-.ai .ln.up {
+.ai-wf .ln.up {
   height: 12px;
 }
-.ai .ln.tail {
+.ai-wf .ln.tail {
   height: 8px;
 }
 .ai-br {
@@ -334,23 +334,23 @@
   left: 50%;
   right: calc((100% - var(--g)) / 4);
 }
-.ai .pl {
+.ai-wf .pl {
   padding: 4px 11px;
   border-radius: 99px;
   font: 600 10.5px/1 var(--sans);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-.ai .y .pl {
+.ai-wf .y .pl {
   background: var(--mt);
   color: var(--nt);
 }
-.ai .n .pl {
+.ai-wf .n .pl {
   background: #0a1913;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
   color: #fff;
 }
-.ai .en {
+.ai-wf .en {
   width: 26px;
   height: 26px;
   display: grid;
@@ -364,21 +364,21 @@
     color 0.3s ease,
     scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.ai .en svg {
+.ai-wf .en svg {
   width: 12px;
   height: 12px;
 }
-.ai:not(.live)[data-run="replies"] [data-runs~="replies"].ln,
-.ai:not(.live)[data-run="replies"] [data-runs~="replies"].fh,
-.ai:not(.live)[data-run="silent"] [data-runs~="silent"].ln,
-.ai:not(.live)[data-run="silent"] [data-runs~="silent"].fh,
-.ai.live .ln.lit,
-.ai.live .fh.lit {
+.ai-wf:not(.live)[data-run="replies"] [data-runs~="replies"].ln,
+.ai-wf:not(.live)[data-run="replies"] [data-runs~="replies"].fh,
+.ai-wf:not(.live)[data-run="silent"] [data-runs~="silent"].ln,
+.ai-wf:not(.live)[data-run="silent"] [data-runs~="silent"].fh,
+.ai-wf.live .ln.lit,
+.ai-wf.live .fh.lit {
   background: var(--mt);
 }
-.ai:not(.live)[data-run="replies"] .en[data-end~="replies"],
-.ai:not(.live)[data-run="silent"] .en[data-end~="silent"],
-.ai.live .en.lit {
+.ai-wf:not(.live)[data-run="replies"] .en[data-end~="replies"],
+.ai-wf:not(.live)[data-run="silent"] .en[data-end~="silent"],
+.ai-wf.live .en.lit {
   background: var(--mt);
   box-shadow: none;
   color: var(--nt);
@@ -602,8 +602,8 @@
   grid-template-columns: auto 56px minmax(0, 1fr);
   gap: 12px;
 }
-.ai[data-run="replies"] .ai-log li[data-run="replies"],
-.ai[data-run="silent"] .ai-log li[data-run="silent"] {
+.ai-wf[data-run="replies"] .ai-log li[data-run="replies"],
+.ai-wf[data-run="silent"] .ai-log li[data-run="silent"] {
   display: grid;
 }
 .ai-log time {
@@ -717,29 +717,29 @@
 }
 
 /* ---------- the run playing: only once InsidePlayer runs (.live), never with reduced motion ---------- */
-.ai.live .ai-nd .ok {
+.ai-wf.live .ai-nd .ok {
   scale: 0;
   transition: scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.ai.live .ai-nd.done .ok {
+.ai-wf.live .ai-nd.done .ok {
   scale: 1;
 }
-.ai.live .ai-nd:not(.done) .out em:not(.no) {
+.ai-wf.live .ai-nd:not(.done) .out em:not(.no) {
   opacity: 0;
   translate: 0 4px;
 }
-.ai.live .ai-nd.done {
+.ai-wf.live .ai-nd.done {
   background: #133026;
   animation: ai-ping 0.8s ease-out;
 }
-.ai.live .ai-nd.run {
+.ai-wf.live .ai-nd.run {
   background: #133026;
 }
-.ai.live .ai-nd.run .bar {
+.ai-wf.live .ai-nd.run .bar {
   opacity: 1;
 }
 /* a light circles the node while it runs */
-.ai.live .ai-nd.run::before {
+.ai-wf.live .ai-nd.run::before {
   content: "";
   position: absolute;
   inset: -2px;
@@ -753,10 +753,10 @@
   animation: ai-spin 0.9s linear infinite;
 }
 /* a wait fast-forwards: a hand sweeps round its clock */
-.ai.live .ai-nd.k-wait .ti {
+.ai-wf.live .ai-nd.k-wait .ti {
   position: relative;
 }
-.ai.live .ai-nd.k-wait.run .ti::after {
+.ai-wf.live .ai-nd.k-wait.run .ti::after {
   content: "";
   position: absolute;
   left: calc(50% - 1px);
@@ -768,20 +768,20 @@
   transform-origin: 50% 100%;
   animation: ai-sweep 0.45s linear infinite;
 }
-.ai.live .ai-nd.k-wait.run .ti svg {
+.ai-wf.live .ai-nd.k-wait.run .ti svg {
   opacity: 0.35;
 }
-.ai.live .en.lit {
+.ai-wf.live .en.lit {
   animation: ai-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.ai.live .ai-log li:not(.in) {
+.ai-wf.live .ai-log li:not(.in) {
   display: none;
 }
-.ai.live .ai-log li.in {
+.ai-wf.live .ai-log li.in {
   animation: ai-line 0.4s ease-out;
 }
 /* the cursor waits under the last line */
-.ai.live .ai-log ol::after {
+.ai-wf.live .ai-log ol::after {
   content: "";
   display: block;
   width: 8px;
@@ -790,7 +790,7 @@
   background: var(--mt);
   animation: ai-blink 1s steps(2, jump-none) infinite;
 }
-.ai.live .ai-parts li.on {
+.ai-wf.live .ai-parts li.on {
   background: #fff;
   box-shadow:
     0 0 0 1.5px var(--gr),

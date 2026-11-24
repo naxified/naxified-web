@@ -237,7 +237,7 @@ export function InsidePlayer({ title, canvas, log, parts, note }: InsidePlayerPr
   const part = PART.get(node.kind)!;
 
   return (
-    <div className="ai" ref={root} data-run={WORKFLOW_RUNS[run]!.id}>
+    <div className="ai-wf" ref={root} data-run={WORKFLOW_RUNS[run]!.id}>
       <div className="ai-card">
         <div className="ai-top">
           {title}
