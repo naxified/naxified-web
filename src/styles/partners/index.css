@@ -6,3 +6,5 @@
 @import "./04-responsive.css";
 /* The second animation pass, last: it builds on all of the above. */
 @import "./05-anim2.css";
+/* The third animation pass, after it: it replaces the second pass's scenes for six sections. */
+@import "./06-anim3.css";

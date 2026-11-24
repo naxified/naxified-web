@@ -1,0 +1,6 @@
+/* The Partnership page's third animation pass (asked by the client, who found the second pass too plain on six
+   sections): each of those sections now plays one orchestrated scene that tells what it is about. As before,
+   every keyframe only keeps its starting point (fill backwards) or ends on the drawn state, and every part added
+   for a scene is decoration (aria-hidden) that ends invisible, so at rest the page is exactly the artboard. Nothing
+   runs with reduced motion, and parts only hide once their section is marked "js", so without JavaScript
+   everything simply shows. Each section's block can be dropped on its own. */
