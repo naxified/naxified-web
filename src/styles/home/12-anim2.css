@@ -211,3 +211,71 @@
     opacity: 0;
   }
 }
+
+/* ---------- Client Reviews: the rating gathers itself (asked by the client) ----------
+   The review rows already run; the rating beside the heading stood still. Now, as the head rises into view
+   (ScrollReveal marks it .rv, then .in), the rating pill opens from its left end, the five reviewers' faces slide
+   into their stack one after another, the stars light up in turn and the line with the countries follows. */
+@media (prefers-reduced-motion: no-preference) {
+  .hm .g-rvw .rv-hd.rv.in .rv-sum {
+    animation: rr-open 0.9s cubic-bezier(0.65, 0, 0.25, 1) 0.25s backwards;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum .fc img {
+    animation: rr-left 0.6s var(--ease) calc(0.5s + var(--k, 0) * 0.08s) backwards;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum :is(.fc img, .g-stars .ico):nth-child(2) {
+    --k: 1;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum :is(.fc img, .g-stars .ico):nth-child(3) {
+    --k: 2;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum :is(.fc img, .g-stars .ico):nth-child(4) {
+    --k: 3;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum :is(.fc img, .g-stars .ico):nth-child(5) {
+    --k: 4;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum .g-stars .ico {
+    animation: rr-star 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.8s + var(--k, 0) * 0.09s) backwards;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum .sm {
+    animation: rr-rise 0.7s var(--ease) 1.15s backwards;
+  }
+}
+/* the pill opens from its left end, keeping its round ends */
+@keyframes rr-open {
+  from {
+    clip-path: inset(0 100% 0 0 round 999px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+@keyframes rr-left {
+  from {
+    opacity: 0;
+    translate: -14px 0;
+  }
+}
+@keyframes rr-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+/* a star lands a little larger and settles, catching the light in its own colour */
+@keyframes rr-star {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -40deg;
+  }
+  60% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
