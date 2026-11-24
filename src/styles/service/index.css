@@ -42,3 +42,5 @@
 @import "./32-auto-assistant.css";
 /* AI Automation, "Inside A Workflow": the workflow canvas. */
 @import "./33-auto-inside.css";
+/* AI Automation, "Eight Workflows, That Do The Chasing For You.": the workflows bento, each card running its workflow. */
+@import "./34-auto-workflows.css";
