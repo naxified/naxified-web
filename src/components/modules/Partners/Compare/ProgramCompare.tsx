@@ -1,3 +1,4 @@
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { PROGRAM_COMPARISON, type CompareCell } from "@/content/partners/compare";
 import { PARTNER_PROGRAMS } from "@/content/partners/programs";
 import { Icon } from "../Icon";
@@ -22,7 +23,7 @@ function Cell({ cell, column }: { cell: CompareCell; column: "c1" | "c2" }) {
 }
 
 // Two Programs, Compared In One Minute: the artboard's table (ARIA table roles on its grid rows), white label
-// on the first column, affiliate on the second.
+// on the first column, affiliate on the second. Once seen (RevealOnView), it fills in row by row.
 export function ProgramCompare() {
   const [whiteLabel, affiliate] = PARTNER_PROGRAMS;
   return (
@@ -49,6 +50,7 @@ export function ProgramCompare() {
             </p>
           </div>
         </div>
+        <RevealOnView items=".pt-cmp" margin="-25%" />
         <div className="pt-cmp n-r" role="table" aria-label="White label and affiliate programs compared">
           <div className="pt-cr hd" role="row">
             <span role="columnheader" />
