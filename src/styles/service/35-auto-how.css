@@ -606,6 +606,166 @@
   color: var(--gr);
 }
 
+/* ---------- Built as the line reaches it (asked by the client) ----------
+   TraceLine marks the timeline .js and each stop .in as the line reaches it. Every moving part is held on its first
+   frame (paused, `both`) and runs, --t ms after its step is reached. The approvals wait, dimmed and outlined, and
+   stamp in. Only opacity, position, scale and a clip move, so everything ends exactly as drawn above. */
+.ah.js .ah-vs :is(.h-in, .h-pop, .h-draw, .h-ping, .h-fill, .h-run, .h-grow) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ah-ease);
+  animation-delay: calc(150ms + var(--t, 0) * 1ms);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+.ah.js .ah-s.in > .ah-cd .ah-vs :is(.h-in, .h-pop, .h-draw, .h-ping, .h-fill, .h-run, .h-grow) {
+  animation-play-state: running;
+}
+.ah.js .h-in {
+  animation-name: ah-in;
+}
+.ah.js .h-pop {
+  animation-name: ah-pop;
+}
+.ah.js .h-draw {
+  animation-name: ah-draw;
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+}
+.ah.js .h-ping {
+  animation-name: ah-ping;
+  animation-duration: 0.7s;
+}
+.ah.js .h-fill {
+  animation-name: ah-fill;
+  animation-duration: 0.8s;
+}
+.ah.js .h-run {
+  animation-name: ah-run;
+  animation-duration: 0.6s;
+  animation-iteration-count: 3;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+.ah.js .h-grow {
+  animation-name: ah-grow;
+  animation-duration: 0.7s;
+}
+/* the card rises in as its step is reached, and the step's words with it */
+.ah.js .ah-s > .ah-cd,
+.ah.js .ah-s > .ah-tx > * {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.6s var(--ah-ease),
+    translate 0.8s var(--ah-ease);
+}
+.ah.js .ah-s > .ah-tx > :nth-child(2) {
+  transition-delay: 0.06s;
+}
+.ah.js .ah-s > .ah-tx > :nth-child(3) {
+  transition-delay: 0.12s;
+}
+.ah.js .ah-s.in > .ah-cd,
+.ah.js .ah-s.in > .ah-tx > * {
+  opacity: 1;
+  translate: 0 0;
+}
+/* the approval waits, then stamps in */
+.ah.js .ah-gt:not(.in) b {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ln);
+  color: #7c8c86;
+  opacity: 0.6;
+}
+.ah.js .ah-gt:not(.in) b::before {
+  background: var(--ln);
+}
+.ah.js .ah-gt:not(.in) .sh {
+  background: #fff;
+  color: #7c8c86;
+  box-shadow:
+    inset 0 0 0 1.5px var(--ln),
+    0 0 0 6px var(--mist);
+}
+.ah.js .ah-gt.in b,
+.ah.js .ah-gt.in .sh {
+  animation: ah-stamp 0.5s cubic-bezier(0.3, 0, 0.4, 1) both;
+}
+.ah.js .ah-live:not(.in) .fl {
+  opacity: 0.45;
+}
+.ah.js .ah-live.in .fl {
+  animation: ah-pop 0.6s var(--ah-ease) both;
+}
+
+@keyframes ah-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes ah-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+@keyframes ah-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 -10% 0 0);
+  }
+}
+@keyframes ah-ping {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.5;
+  }
+}
+@keyframes ah-fill {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes ah-run {
+  from {
+    left: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  to {
+    left: calc(100% - 12px);
+    opacity: 0;
+  }
+}
+@keyframes ah-grow {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes ah-stamp {
+  from {
+    opacity: 0;
+    scale: 1.5;
+  }
+  70% {
+    opacity: 1;
+    scale: 0.95;
+  }
+}
+
 /* ---------- Smaller screens ----------
    Below the laptop the line moves to the left edge; each step's words, card and approval stack beside it. */
 @media (max-width: 1360px) {

@@ -43,14 +43,14 @@ describe("traceFill", () => {
 describe("traceReached", () => {
   const stops = [0, 0.3, 0.6, 0.9];
 
-  it("counts the stops the line has reached", () => {
-    expect(traceReached(0, stops)).toBe(1);
-    expect(traceReached(0.45, stops)).toBe(2);
-    expect(traceReached(1, stops)).toBe(4);
+  it("marks the stops the line has reached", () => {
+    expect(traceReached(0, stops)).toEqual([true, false, false, false]);
+    expect(traceReached(0.45, stops)).toEqual([true, true, false, false]);
+    expect(traceReached(1, stops)).toEqual([true, true, true, true]);
   });
 
-  it("reaches a stop exactly at it", () => {
-    expect(traceReached(0.6, stops)).toBe(3);
+  it("reaches a stop exactly at it, whatever the order", () => {
+    expect(traceReached(0.6, [0.9, 0.6, 0.3])).toEqual([false, true, true]);
   });
 });
 

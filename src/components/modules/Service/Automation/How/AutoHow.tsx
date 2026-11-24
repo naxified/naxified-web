@@ -1,5 +1,6 @@
 import { AUTO_HOW_LIVE, AUTO_HOW_NOTE, AUTO_HOW_STEPS } from "@/content/services/autoHow";
 import { HowVisual } from "./HowVisuals";
+import { TraceLine } from "./TraceLine";
 
 // AI Automation page, "Mapped, Built And Tested, Before Anything Goes Live." (the artboard's .a7-hw, redesigned at
 // the client's request): the four steps down a timeline, each beside its deliverable being made, with the
@@ -30,7 +31,7 @@ export function AutoHow() {
             </p>
           </div>
         </div>
-        <ol className="ah">
+        <TraceLine className="ah">
           {AUTO_HOW_STEPS.map((step) => (
             <li key={step.id} className={`ah-s ah-${step.id}`} data-stop>
               <span className="ah-dot" data-mark aria-hidden="true" />
@@ -67,7 +68,7 @@ export function AutoHow() {
               {AUTO_HOW_LIVE}
             </span>
           </li>
-        </ol>
+        </TraceLine>
         <p className="ah-note">{AUTO_HOW_NOTE}</p>
       </div>
     </section>

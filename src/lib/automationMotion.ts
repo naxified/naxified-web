@@ -20,11 +20,9 @@ export function traceFill(top: number, height: number, viewportHeight: number, a
   return clamp((viewportHeight * at - top) / Math.max(1, height));
 }
 
-// How it works: how many of the stops (each at its own fraction of the timeline, in order) the line has reached.
-export function traceReached(fill: number, stops: readonly number[]): number {
-  let reached = 0;
-  for (const stop of stops) if (fill + 1e-9 >= stop) reached += 1;
-  return reached;
+// How it works: which of the stops (each at its own fraction of the timeline) the line has reached.
+export function traceReached(fill: number, stops: readonly number[]): boolean[] {
+  return stops.map((stop) => fill + 1e-9 >= stop);
 }
 
 // Tools: where a tool sits on its orbit, as a percentage of the stage from its centre (the stage is square):
