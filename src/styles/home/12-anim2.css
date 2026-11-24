@@ -1,0 +1,5 @@
+/* The second animation pass (asked by the client): the Home sections that still stood still get a motion that tells
+   what they are about. Only opacity, translate, scale, clip-path, stroke-dashoffset and a blur that clears move; every
+   animation fills backwards only, so once it has played each section is exactly as the canvas draws it. Scoped to
+   Home (.hm): this stylesheet is loaded by every page. Without JavaScript or with reduced motion nothing moves.
+   Loaded last. */
