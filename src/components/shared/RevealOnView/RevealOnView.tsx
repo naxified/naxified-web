@@ -34,11 +34,17 @@ export function RevealOnView({ items, margin = "-8%" }: RevealOnViewProps) {
     );
     parts.forEach((part) => observer.observe(part));
 
+    // Only what a jump carried past (wholly above the screen), or what is on screen once the page has reached its
+    // end (where a part may never get far enough up), is caught up here; everything else waits for the observer,
+    // so a section starts playing when it is really in view, not as its first pixel peeks in at the bottom.
     let frame = 0;
     const catchUp = () => {
       frame = 0;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       for (const part of parts) {
-        if (!part.classList.contains("in") && part.getBoundingClientRect().top < window.innerHeight) show(part);
+        if (part.classList.contains("in")) continue;
+        const box = part.getBoundingClientRect();
+        if (box.bottom < 0 || (atEnd && box.top < window.innerHeight)) show(part);
       }
     };
     const onScroll = () => {
