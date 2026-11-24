@@ -83,6 +83,21 @@ export function stationFraction(index: number, count: number): number {
   return (upAndRound + stationX(index, count) - (L + r)) / LOOP_LENGTH;
 }
 
+// The lead sources stand in a column left of the loop, `SOURCE_GAP` apart and centred on where the leads come in; a
+// beam runs from each (from `SOURCE_EDGE`) and bends into the entry.
+export const SOURCE_GAP = 64;
+export const SOURCE_EDGE = 232;
+
+export function sourceY(index: number, count: number): number {
+  return MID + (index - (count - 1) / 2) * SOURCE_GAP;
+}
+
+export function beamPath(index: number, count: number): string {
+  const y = sourceY(index, count);
+  const bend = (L - SOURCE_EDGE) / 2;
+  return `M${SOURCE_EDGE} ${y} C${SOURCE_EDGE + bend} ${y} ${L - bend} ${MID} ${L} ${MID}`;
+}
+
 export const JOURNEY_TIMING = {
   // the scroll before the lead sets off, and the share at the end she takes to come back round (the last `hold` of
   // it she rests, home)

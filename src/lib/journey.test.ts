@@ -3,12 +3,14 @@ import {
   JOURNEY_ENTRY,
   JOURNEY_LOOP,
   LOOP_LENGTH,
+  beamPath,
   feedSlot,
   journeyAt,
   journeyProgressFor,
   labelSide,
   loopPath,
   loopPoint,
+  sourceY,
   seenCount,
   stageMarks,
   stationFraction,
@@ -143,5 +145,13 @@ describe("labelSide", () => {
     expect(labelSide({ x: 500, y: 96 })).toEqual({ flip: false, below: false });
     expect(labelSide({ x: 1176, y: 300 })).toEqual({ flip: true, below: false });
     expect(labelSide({ x: 700, y: 556 })).toEqual({ flip: false, below: true });
+  });
+});
+
+describe("the sources and their beams", () => {
+  it("centres the sources on where the leads come in, and bends each beam into it", () => {
+    expect([0, 1, 2, 3, 4, 5].map((k) => sourceY(k, 6))).toEqual([166, 230, 294, 358, 422, 486]);
+    expect(beamPath(0, 6)).toBe("M232 166 C281 166 281 326 330 326");
+    expect(beamPath(5, 6).endsWith(`${JOURNEY_ENTRY.x} ${JOURNEY_ENTRY.y}`)).toBe(true);
   });
 });
