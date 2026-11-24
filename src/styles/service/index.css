@@ -40,3 +40,5 @@
 @import "./30-auto-leaks.css";
 /* AI Automation, "Your AI Assistant": the live chat. */
 @import "./32-auto-assistant.css";
+/* AI Automation, "Inside A Workflow": the workflow canvas. */
+@import "./33-auto-inside.css";
