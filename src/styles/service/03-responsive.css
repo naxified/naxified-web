@@ -371,3 +371,30 @@
     min-height: 320px;
   }
 }
+
+/* Phones: the banner's longest words and its two buttons fit the screen. At 390px "Remembered." ran 18px past its
+   column and the two buttons, held on one line, squeezed "Book A Free Call" until its icon was cut; the platform tag
+   on Website Development ran off the screen. The heading now scales with the screen (60px from 444px up, as before),
+   the buttons wrap and share their rows, and a long tag wraps. */
+@media (max-width: 640px) {
+  /* !important: the canvas pins this banner heading to 60px with !important below 1100px (01-design.css) */
+  .svp .n-sh.n-shx .n-h1 {
+    font-size: clamp(40px, 13.5vw, 60px) !important;
+  }
+  .svp .n-sh .n-acts {
+    flex-wrap: wrap;
+  }
+  .svp .n-sh .n-acts > .btn {
+    flex: 1 1 auto;
+    justify-content: space-between;
+  }
+  .svp .n-sh .s-tag {
+    max-width: 100%;
+    height: auto;
+    padding-block: 7px;
+    border-radius: 18px;
+    line-height: 1.45;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
