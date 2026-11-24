@@ -1,0 +1,5 @@
+/* The case study's own animation, second pass (asked by the client: wherever a section suits a kind of
+   animation, give it that kind). It serves every case study, so it only uses parts each one has. Only opacity,
+   the separate translate / scale / rotate properties, clip-path, masks and glows move, and every animation keeps
+   only its starting point (fill backwards) or ends invisible, so once it has played each element is exactly as
+   the artboard draws it. Without JavaScript, and with reduced motion, nothing here runs. */

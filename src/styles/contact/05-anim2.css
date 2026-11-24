@@ -1,0 +1,5 @@
+/* The Contact page's own animation, second pass (asked by the client: wherever a section suits a kind of
+   animation, give it that kind). Only opacity, the separate translate / scale / rotate properties, masks and
+   glows move, and every animation keeps only its starting point (fill backwards) or ends invisible, so once it
+   has played each element is exactly as the artboard draws it. The form's fields are never animated: they can
+   be typed in from the first frame. Without JavaScript, and with reduced motion, nothing here runs. */
