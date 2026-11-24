@@ -24,7 +24,7 @@ export default function ProjectsPage() {
   const origin = getEnv().SITE_URL;
 
   return (
-    <div className="hp g site" id="top">
+    <div className="hp g site pj-site" id="top">
       <JsonLd
         data={graph(
           breadcrumbJsonLd(origin, [

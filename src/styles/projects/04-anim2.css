@@ -3,3 +3,87 @@
    move, and every animation keeps only its starting point (fill backwards), so once it has played each element
    is exactly as the artboard draws it and the hovers (which use transform) still work. Without JavaScript, and
    with reduced motion, nothing here runs. */
+
+/* the order of the photos and stars that come in one after another */
+.pj-site .p-mini :is(.qavs img, .qst svg):nth-child(2) {
+  --k: 1;
+}
+.pj-site .p-mini :is(.qavs img, .qst svg):nth-child(3) {
+  --k: 2;
+}
+.pj-site .p-mini .qst svg:nth-child(4) {
+  --k: 3;
+}
+.pj-site .p-mini .qst svg:nth-child(5) {
+  --k: 4;
+}
+
+/* ---------- 1 The banner, "Websites That Make Businesses Look Established." ----------
+   As the page opens, while the heading rises: the fluted ground comes up like first light, the breadcrumb
+   steps in from the left, the line under the heading rises, then the two buttons one after another, each icon
+   springing up. Last the review proof: the client photos slide in, overlapping, the stars light one by one
+   and the line beside them rises. On the page's first paint, so CSS alone (only when scripts run, like the
+   rest of the page's motion). */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .pj-site .p-hero .p-dawn {
+    animation: pja-dawn 1.6s ease-out backwards;
+  }
+  .pj-site .p-hero .p-crumb {
+    animation: pja-left 0.7s var(--ease) 0.1s backwards;
+  }
+  .pj-site .p-hero .s-lead {
+    animation: pja-up 0.8s var(--ease) 0.4s backwards;
+  }
+  .pj-site .p-hero .p-acts .btn {
+    animation: pja-up 0.7s var(--ease) 0.55s backwards;
+  }
+  .pj-site .p-hero .p-acts .btn + .btn {
+    animation-delay: 0.67s;
+  }
+  .pj-site .p-hero .p-acts .btn .ic {
+    animation: pja-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) 0.8s backwards;
+  }
+  .pj-site .p-hero .p-acts .btn + .btn .ic {
+    animation-delay: 0.92s;
+  }
+  .pj-site .p-hero .p-mini .qavs img {
+    animation: pja-left 0.55s var(--ease) calc(0.95s + var(--k, 0) * 0.08s) backwards;
+  }
+  .pj-site .p-hero .p-mini .qst svg {
+    animation: pja-star 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(1.15s + var(--k, 0) * 0.07s) backwards;
+  }
+  .pj-site .p-hero .p-mini > span:last-child {
+    animation: pja-up 0.6s var(--ease) 1.3s backwards;
+  }
+}
+
+@keyframes pja-dawn {
+  from {
+    opacity: 0.25;
+  }
+}
+@keyframes pja-up {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes pja-left {
+  from {
+    opacity: 0;
+    translate: -20px 0;
+  }
+}
+@keyframes pja-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes pja-star {
+  from {
+    opacity: 0;
+    scale: 0.2;
+    rotate: -40deg;
+  }
+}
