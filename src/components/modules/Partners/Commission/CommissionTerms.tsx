@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
 import { CountUp } from "@/components/shared/CountUp/CountUp";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { COMMISSION_HEADLINE, COMMISSION_RATE, COMMISSION_TERMS, PAYOUT_JOURNEY } from "@/content/partners/affiliate";
 import { Icon } from "../Icon";
 import { PayoutLine } from "./PayoutLine";
 
 // Clear Rules, No Surprises: the commission in five terms (the rate itself large, in Glow, counting up as it
 // comes into view) and the referral's journey from introduction to payout, the last stop lit, played along its
-// line as it scrolls into view (PayoutLine).
+// line as it scrolls into view (PayoutLine). Each term acts its rule out once seen (RevealOnView).
 export function CommissionTerms() {
   const last = PAYOUT_JOURNEY.length - 1;
   const rate = Math.round(COMMISSION_RATE * 100);
@@ -33,6 +34,7 @@ export function CommissionTerms() {
             </p>
           </div>
         </div>
+        <RevealOnView items=".pt-t" margin="-12%" />
         <div className="pt-terms">
           <div className="pt-t hi n-r" style={{ "--d": 0 } as CSSProperties}>
             <span className="pt-tn">
