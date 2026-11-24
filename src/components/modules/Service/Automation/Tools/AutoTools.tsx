@@ -4,6 +4,7 @@ import brandNaxifiedSymbolGlow from "@/assets/brand/naxified-symbol-glow.svg";
 import { AutoStory } from "@/components/shared/AutoStory/AutoStory";
 import { AUTO_TOOL_FLOWS, AUTO_TOOL_GROUPS, AUTO_TOOL_ORBIT, type AutoTool, type AutoToolGroupId, type AutoToolId } from "@/content/services/autoTools";
 import { orbitPoint } from "@/lib/automationMotion";
+import { ToolFilter } from "./ToolFilter";
 
 // the orbits' radii, as a percentage of the stage
 const INNER = 20;
@@ -80,7 +81,7 @@ export function AutoTools() {
             <p className="n-lead">We build on proven automation platforms and connect the apps you already run, so you keep the tools your team knows.</p>
           </div>
         </div>
-        <div className="tc">
+        <ToolFilter className="tc">
           <div className="tc-gs">
             {AUTO_TOOL_GROUPS.map((group) => (
               <article key={group.id} className="tc-g" data-g={group.id}>
@@ -174,7 +175,7 @@ export function AutoTools() {
               })}
             </ol>
           </AutoStory>
-        </div>
+        </ToolFilter>
       </div>
     </section>
   );
