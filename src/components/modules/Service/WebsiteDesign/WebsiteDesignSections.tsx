@@ -40,7 +40,7 @@ export function WebsiteDesignSections() {
   return (
     <>
       <div>
-        <section className="n-sh n-shx" aria-labelledby="h1">
+        <section className="n-sh n-shx" data-a2="design" aria-labelledby="h1">
           <HeroLight />
           <div className="n-w">
             <nav className="n-crumb" aria-label="Breadcrumb">
