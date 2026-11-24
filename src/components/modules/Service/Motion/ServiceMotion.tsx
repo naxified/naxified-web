@@ -5,7 +5,7 @@ import { countValue } from "@/lib/countUp";
 
 // The blocks every service page shares that play once seen (asked by the client). Each is armed (data-a2="wait",
 // so the CSS can hold its parts back) and set playing (data-a2="on") as its top comes a little way up the screen.
-const PARTS = [".n-rv"].join(",");
+const PARTS = [".n-rv", ".n-faq"].join(",");
 // How far above the bottom of the screen a block must reach, and how long the review count runs (ms).
 const MARGIN = "-20%";
 const COUNT_MS = 1600;
