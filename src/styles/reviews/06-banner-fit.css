@@ -1,0 +1,41 @@
+/* ---------- The Reviews banner on a laptop: a two-line heading and smaller video reviews (asked by the client) ----------
+   The heading ran to three lines ("130+ Five-Star / Reviews. / Every One Earned."); it now reads on two, the first
+   kept whole, at a size that fits its column. The fanned video reviews beside it, and their column, are about a
+   seventh smaller; the written review over them keeps its size. Below 1181px the banner's own phone and tablet
+   layout (02-responsive.css) stands as before. */
+@media (min-width: 1181px) {
+  .rx-hg {
+    grid-template-columns: minmax(0, 1fr) 482px;
+  }
+  .rx-ht .p-h1 {
+    font-size: clamp(44px, calc(10vw - 74px), 66px);
+  }
+  .rx-ht .p-h1 .rx-nw,
+  .rx-ht .p-h1 .rx-l1 {
+    white-space: nowrap;
+  }
+  .rx-hv {
+    height: 534px;
+  }
+  .rx-reel {
+    width: 182px;
+    height: 325px;
+    border-radius: 22px;
+  }
+  .rx-reel.r1 {
+    top: 83px;
+  }
+  .rx-reel.r2 {
+    left: 143px;
+    top: 7px;
+    width: 198px;
+    height: 352px;
+  }
+  .rx-reel.r3 {
+    top: 95px;
+  }
+  .rx-hq {
+    left: 16px;
+    right: 24px;
+  }
+}
