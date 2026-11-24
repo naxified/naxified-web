@@ -1,0 +1,5 @@
+/* Animation pass 2 (asked by the client): the blocks every service page shares (client reviews, FAQ, related
+   services) and the banners of E-commerce and SEO & AEO. Every keyframe keeps only its starting point (fill backwards)
+   or ends on the drawn state, so once it finishes each block is exactly as the artboard draws it. Nothing here runs
+   with reduced motion; the once-seen parts only after ServiceMotion has armed them (data-a2), so without JavaScript
+   they simply show. */
