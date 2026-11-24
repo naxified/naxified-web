@@ -700,7 +700,8 @@ test.describe("Service pages", () => {
     await handover.locator(".af-rows").scrollIntoViewIfNeeded();
     await expect(handover).toHaveAttribute("data-step", "2", { timeout: 8000 });
     await expect(handover.locator(".af-rows > li.done")).toHaveCount(2);
-    await expect(care).toHaveAttribute("data-step", "1", { timeout: 8000 });
+    // the feed has moved on from its first request (it keeps playing, so on a slow machine it may be further on)
+    await expect.poll(async () => Number(await care.getAttribute("data-step")), { timeout: 8000 }).toBeGreaterThanOrEqual(1);
     await expect(page.locator(".af-cta")).toHaveAttribute("href", "/contact");
   });
 
