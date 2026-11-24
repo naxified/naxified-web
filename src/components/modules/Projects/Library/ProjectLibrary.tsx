@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { PROJECT_FOLDERS, PROJECTS } from "@/content/projects/projects";
 import { SITE } from "@/content/site";
 import { ProjectCard } from "./ProjectCard";
@@ -35,7 +36,8 @@ export function ProjectLibrary() {
             <ProjectCard key={p.id} project={p} />
           ))}
         />
-        <div className="p-band dkx hz">
+        {/* its light, words and button come in once seen (RevealOnView, 04-anim2.css), so the scroll reveal leaves it */}
+        <div className="p-band dkx hz" data-no-reveal>
           <span className="hz-fx" aria-hidden="true">
             <span className="gr" />
           </span>
@@ -58,6 +60,7 @@ export function ProjectLibrary() {
           </div>
         </div>
       </div>
+      <RevealOnView items=".p-band" />
     </section>
   );
 }
