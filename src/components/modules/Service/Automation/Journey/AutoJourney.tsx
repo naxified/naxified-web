@@ -161,6 +161,7 @@ export function AutoJourney() {
               </span>
               <em>Live</em>
             </div>
+            <p className="wt">Nothing yet. Her form is on its way in.</p>
             <ul>
               {[...JOURNEY_STAGES.map((stage) => stage.seen), JOURNEY_RETURN.seen].map((seen, index) => (
                 <li key={seen.text} className={index === COUNT ? "rt" : undefined}>

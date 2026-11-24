@@ -642,7 +642,7 @@ section:has(> .n-w > .aj-run) {
     translate: 0 calc(18 * var(--u));
     pointer-events: none;
     transition:
-      opacity 0.35s,
+      opacity 0.2s,
       translate 0.55s var(--ease);
   }
   .aj-run.live .aj-st > li.done:not(.on) {
@@ -653,8 +653,8 @@ section:has(> .n-w > .aj-run) {
     translate: 0 0;
     pointer-events: auto;
     transition:
-      opacity 0.45s 0.12s,
-      translate 0.6s var(--ease) 0.12s;
+      opacity 0.45s 0.22s,
+      translate 0.6s var(--ease) 0.22s;
   }
   .aj-run.live .aj-st > li::before,
   .aj-run.live .aj-st .nd,
@@ -875,6 +875,25 @@ section:has(> .n-w > .aj-run) {
     border-radius: 50%;
     background: #5fd99e;
     box-shadow: 0 0 0 calc(3 * var(--u)) rgba(95, 217, 158, 0.25);
+  }
+  /* until her first moment lands, the feed says it is waiting for her */
+  .aj-feed .wt {
+    position: absolute;
+    left: calc(14 * var(--u));
+    right: calc(14 * var(--u));
+    top: calc(58 * var(--u));
+    height: calc(60 * var(--u));
+    display: grid;
+    place-items: center;
+    border: calc(1.5 * var(--u)) dashed rgba(11, 61, 46, 0.14);
+    border-radius: calc(14 * var(--u));
+    font: 500 calc(13 * var(--u)) / 1 var(--sans);
+    color: #7c8c86;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .aj-run.fresh .aj-feed .wt {
+    opacity: 1;
   }
   .aj-feed ul {
     position: relative;
