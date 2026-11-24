@@ -126,3 +126,77 @@
     translate: 0 0;
   }
 }
+
+/* ---------- Our Team: each portrait is issued like a studio pass (asked by the client) ----------
+   The cards used to rise in and stop. Now, as each card rises (RevealOnView marks it .in), its portrait comes up
+   out of the dark ground and settles from a slight zoom, the white name panel slides up into place over it, and
+   the details follow one after another: the name, the role, the number of the specialist, then the department
+   pill springs up and its dot gives one ping, like a badge being activated. On the left, the intro and the button
+   rise in after the heading. The cards' hover (lift of the photo, darker ground) is untouched. */
+@media (prefers-reduced-motion: no-preference) {
+  .ab .xt-tm.js .xt-l:not(.in) > :is(.xa-lb, p, .btn) {
+    opacity: 0;
+  }
+  .ab .xt-tm.js .xt-l.in > .xa-lb {
+    animation: tm-rise 0.7s var(--ease) backwards;
+  }
+  .ab .xt-tm.js .xt-l.in > p {
+    animation: tm-rise 0.8s var(--ease) 0.35s backwards;
+  }
+  .ab .xt-tm.js .xt-l.in > .btn {
+    animation: tm-rise 0.8s var(--ease) 0.5s backwards;
+  }
+  .ab .xt-tm.js .m.in img {
+    animation: tm-photo 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d, 0ms) + 0.1s) backwards;
+  }
+  .ab .xt-tm.js .m.in :is(.tb, .bd) {
+    animation: tm-panel 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--d, 0ms) + 0.35s) backwards;
+  }
+  .ab .xt-tm.js .m.in .cp h3 {
+    animation: tm-rise 0.7s var(--ease) calc(var(--d, 0ms) + 0.55s) backwards;
+  }
+  .ab .xt-tm.js .m.in .cp p {
+    animation: tm-rise 0.7s var(--ease) calc(var(--d, 0ms) + 0.63s) backwards;
+  }
+  .ab .xt-tm.js .m.in .cp .no {
+    animation: tm-rise 0.7s var(--ease) calc(var(--d, 0ms) + 0.72s) backwards;
+  }
+  .ab .xt-tm.js .m.in .cp .dc {
+    animation: tm-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d, 0ms) + 0.85s) backwards;
+  }
+  .ab .xt-tm.js .m.in .cp .dc::before {
+    animation: tm-ping 1.2s ease-out calc(var(--d, 0ms) + 1.15s) backwards;
+  }
+}
+@keyframes tm-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes tm-photo {
+  from {
+    opacity: 0;
+    scale: 1.12;
+    filter: blur(8px);
+  }
+}
+@keyframes tm-panel {
+  from {
+    translate: 0 56px;
+  }
+}
+@keyframes tm-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+@keyframes tm-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(45, 179, 122, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 7px rgba(45, 179, 122, 0);
+  }
+}
