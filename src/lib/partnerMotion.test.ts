@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GLIDE_TIMING, REBRAND_TIMING, glideEnd, glideProgress, glideValue, rebrandTimeline } from "./partnerMotion";
+import { GLIDE_TIMING, REBRAND_TIMING, constellation, dealCard, dealProgress, glideEnd, glideProgress, glideValue, rebrandTimeline } from "./partnerMotion";
 
 describe("rebrandTimeline", () => {
   it("swaps each mark as the light reaches it", () => {
@@ -57,6 +57,70 @@ describe("glideValue", () => {
   it("glides down as well as up", () => {
     expect(glideValue(10, 2, 0.5, 2)).toBe(6);
     expect(glideValue(10, 2, 1, 2)).toBe(2);
+  });
+});
+
+describe("dealProgress", () => {
+  it("runs from the grid's top reaching 95% of the screen to it reaching half way up", () => {
+    expect(dealProgress(990, 1000)).toBe(0);
+    expect(dealProgress(950, 1000)).toBe(0);
+    expect(dealProgress(725, 1000)).toBeCloseTo(0.5);
+    expect(dealProgress(500, 1000)).toBe(1);
+    expect(dealProgress(-2000, 1000)).toBe(1);
+  });
+});
+
+describe("dealCard", () => {
+  it("lands the first card once the deal has begun", () => {
+    expect(dealCard(0, 0, 4)).toBe(0);
+    expect(dealCard(0.12, 0, 4)).toBe(1);
+  });
+
+  it("deals the others one after another, after the first has landed", () => {
+    expect(dealCard(0.1, 1, 4)).toBe(0);
+    const mid = [1, 2, 3].map((k) => dealCard(0.5, k, 4));
+    expect(mid[0]).toBeGreaterThan(mid[1]!);
+    expect(mid[1]).toBeGreaterThan(mid[2]!);
+    expect(dealCard(0.3, 3, 4)).toBe(0);
+  });
+
+  it("has every card in place at the end of the deal", () => {
+    for (const k of [0, 1, 2, 3, 4]) expect(dealCard(1, k, 5)).toBe(1);
+    expect(dealCard(1, 1, 2)).toBe(1);
+  });
+});
+
+describe("constellation", () => {
+  it("spreads the faces out from the first one, each a little above or below the row", () => {
+    const { stars } = constellation(9);
+    expect(stars).toHaveLength(9);
+    expect(stars[0]!.x).toBe(0);
+    stars.forEach((star, i) => {
+      expect(star.x).toBeCloseTo(i * 1.2);
+      expect(star.y).toBeGreaterThanOrEqual(-0.3);
+      expect(star.y).toBeLessThanOrEqual(2.1);
+    });
+    expect(new Set(stars.map((star) => star.y)).size).toBeGreaterThan(4);
+  });
+
+  it("knows how far each face has to travel to its place in the row", () => {
+    constellation(9).stars.forEach((star, i) => {
+      expect(star.x - star.dx).toBeCloseTo(i);
+      expect(star.dy).toBe(star.y);
+    });
+  });
+
+  it("joins each face to the next and every other face to the one after", () => {
+    expect(constellation(5).links).toEqual([
+      [0, 1],
+      [1, 2],
+      [2, 3],
+      [3, 4],
+      [0, 2],
+      [2, 4],
+    ]);
+    expect(constellation(1)).toEqual({ stars: [{ x: 0, y: -0.15, dx: 0, dy: -0.15 }], links: [] });
+    expect(constellation(0)).toEqual({ stars: [], links: [] });
   });
 });
 
