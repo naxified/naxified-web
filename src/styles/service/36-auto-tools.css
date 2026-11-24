@@ -1,0 +1,511 @@
+/* AI Automation, "Built On Tools You Trust, Connected To The Ones You Use." (.tc, AutoTools): the artboard's four
+   tool groups beside a constellation, redesigned at the client's request (after Magic UI's orbiting circles and
+   animated beam). Without JavaScript or with reduced motion the orbits stand still, every tool shows and the
+   example connections are listed under the stage. */
+
+.tc {
+  --tc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tc-node: clamp(34px, 9cqw, 54px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: stretch;
+  gap: 16px;
+}
+
+/* ---------- The groups ---------- */
+.tc-gs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.tc-g {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 22px 24px;
+  border-radius: 26px;
+  background: var(--mist);
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition:
+    background 0.35s,
+    box-shadow 0.35s;
+}
+.tc-g h3 {
+  margin: 0 -12px;
+}
+.tc-g button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  font: 600 10.5px/1.2 var(--sans);
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+  color: #7c8c86;
+  cursor: default;
+}
+.tc-g button small {
+  display: none;
+}
+.tc-g ul {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 8px 0 22px;
+  list-style: none;
+}
+.tc-g li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 15px/1.2 var(--sans);
+  color: var(--fo);
+}
+.tc-g .lo {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--gr);
+}
+.tc-g .lo img {
+  width: 20px;
+  height: 20px;
+}
+.tc-g .lo svg {
+  width: 18px;
+  height: 18px;
+}
+.tc-g p {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ln);
+  font: 400 14px/1.45 var(--sans);
+  color: var(--tx);
+}
+/* with JavaScript each heading is a filter: it shows an eye, and the group it lights is marked */
+.tc.js .tc-g button {
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.tc.js .tc-g button:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+.tc.js .tc-g button:focus-visible {
+  outline: 2px solid var(--gr);
+  outline-offset: 2px;
+}
+.tc.js .tc-g button small {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--gr);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.tc.js .tc-g button small svg {
+  width: 14px;
+  height: 14px;
+}
+.tc.js .tc-g button[aria-pressed="true"] small {
+  background: var(--fo);
+  color: var(--mt);
+}
+.tc.js .tc-g button[aria-pressed="true"] {
+  color: var(--fo);
+}
+.tc:is([data-cat="platforms"], [data-cat="crm"], [data-cat="messages"], [data-cat="ai"]) .tc-g {
+  opacity: 0.62;
+}
+.tc[data-cat="platforms"] .tc-g[data-g="platforms"],
+.tc[data-cat="crm"] .tc-g[data-g="crm"],
+.tc[data-cat="messages"] .tc-g[data-g="messages"],
+.tc[data-cat="ai"] .tc-g[data-g="ai"] {
+  opacity: 1;
+  background: #eaf7f0;
+  box-shadow: inset 0 0 0 1.5px rgba(95, 217, 158, 0.7);
+}
+.tc-g {
+  transition:
+    opacity 0.35s,
+    background 0.35s,
+    box-shadow 0.35s;
+}
+
+/* ---------- The constellation ---------- */
+.tc-run {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 26px 26px 24px;
+  overflow: hidden;
+  border-radius: 30px;
+  background:
+    radial-gradient(520px 420px at 50% 42%, rgba(95, 217, 158, 0.14), transparent 70%),
+    var(--nt);
+}
+.tc-st {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+.tc-glow {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(95, 217, 158, 0.28), transparent);
+}
+.tc-o {
+  position: absolute;
+  inset: 0;
+}
+.tc-o .rg {
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.tc-o.in .rg {
+  inset: 30%;
+  box-shadow: inset 0 0 0 1px rgba(127, 224, 174, 0.22);
+}
+/* a spoke from the hub out to a tool: a faint line between the hub's edge and the tool's */
+.tc-sp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--r);
+  height: 0;
+  transform-origin: 0 0;
+  rotate: calc(var(--a) - 90deg);
+}
+.tc-sp::before {
+  content: "";
+  position: absolute;
+  top: -0.5px;
+  left: 24%;
+  right: 13%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(127, 224, 174, 0.22), rgba(255, 255, 255, 0.08));
+  transition: background 0.35s;
+}
+.tc-fl .tc-sp::before {
+  content: none;
+}
+/* a light running in from a tool to the hub (.in) or out from the hub to a tool, while its connection plays */
+.tc-sp .cm {
+  position: absolute;
+  top: -1.5px;
+  left: calc(24% + var(--u, 1) * 45%);
+  width: 18%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #5fd99e 60%, #f2fff8);
+  box-shadow: 0 0 10px rgba(127, 224, 174, 0.8);
+  opacity: 0;
+}
+.tc-sp .cm.in {
+  left: calc(69% - var(--u, 1) * 45%);
+  background: linear-gradient(270deg, transparent, #5fd99e 60%, #f2fff8);
+}
+.tc-sp .cm.on {
+  opacity: 1;
+}
+/* a tool: placed on its orbit, kept upright while the orbit turns */
+.tc-n {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  translate: -50% -50%;
+}
+.tc-n .up {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  transition: opacity 0.35s;
+}
+.tc-n .lo {
+  width: var(--tc-node);
+  height: var(--tc-node);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--gr);
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.06),
+    0 12px 24px -10px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.35s;
+}
+.tc-n .lo img,
+.tc-n .lo svg {
+  width: 46%;
+  height: 46%;
+}
+.tc-n small {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  font: 500 11px/1.2 var(--sans);
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.35s;
+}
+.tc-o.in .tc-n .lo {
+  --tc-node: clamp(30px, 7.4cqw, 44px);
+  background: #f2fff8;
+}
+/* where a connection starts (pulsing) and where it lands (lit) */
+.tc-fl .pg {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--tc-node) + 14px);
+  height: calc(var(--tc-node) + 14px);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #5fd99e;
+  translate: -50% -50%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tc-fl .pg.on {
+  opacity: 1;
+  animation: tc-ping 0.9s ease-out infinite;
+}
+.tc-fl .pg.to.on {
+  animation: none;
+  box-shadow:
+    0 0 0 2px #5fd99e,
+    0 0 24px 4px rgba(95, 217, 158, 0.5);
+}
+/* the hub */
+.tc-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 19%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #123228, #06120e 72%);
+  box-shadow:
+    inset 0 0 0 1px rgba(127, 224, 174, 0.4),
+    0 0 0 8px rgba(127, 224, 174, 0.06),
+    0 0 40px rgba(95, 217, 158, 0.3);
+  translate: -50% -50%;
+}
+.tc-hub img {
+  width: 40%;
+  height: auto;
+}
+.tc-hub small {
+  font: 600 8.5px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mt);
+}
+.tc-hub .hq {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #7fe0ae;
+  opacity: 0;
+}
+.tc-hub .hq.on {
+  animation: tc-ping 0.7s ease-out both;
+}
+
+/* filtering: the chosen group's tools lit and labelled, the rest dimmed */
+.tc:is([data-cat="platforms"], [data-cat="crm"], [data-cat="messages"], [data-cat="ai"]) .tc-n .up {
+  opacity: 0.25;
+}
+.tc[data-cat="platforms"] .tc-n[data-g="platforms"] .up,
+.tc[data-cat="crm"] .tc-n[data-g="crm"] .up,
+.tc[data-cat="messages"] .tc-n[data-g="messages"] .up,
+.tc[data-cat="ai"] .tc-n[data-g="ai"] .up {
+  opacity: 1;
+}
+.tc[data-cat="platforms"] .tc-n[data-g="platforms"] .lo,
+.tc[data-cat="crm"] .tc-n[data-g="crm"] .lo,
+.tc[data-cat="messages"] .tc-n[data-g="messages"] .lo,
+.tc[data-cat="ai"] .tc-n[data-g="ai"] .lo {
+  box-shadow:
+    0 0 0 4px rgba(95, 217, 158, 0.55),
+    0 0 30px 6px rgba(95, 217, 158, 0.35);
+}
+.tc[data-cat="platforms"] .tc-n[data-g="platforms"] small,
+.tc[data-cat="crm"] .tc-n[data-g="crm"] small,
+.tc[data-cat="messages"] .tc-n[data-g="messages"] small,
+.tc[data-cat="ai"] .tc-n[data-g="ai"] small {
+  color: #fff;
+}
+.tc[data-cat="crm"] .tc-sp[data-g="crm"]::before,
+.tc[data-cat="messages"] .tc-sp[data-g="messages"]::before,
+.tc[data-cat="ai"] .tc-sp[data-g="ai"]::before {
+  background: linear-gradient(90deg, #5fd99e, rgba(127, 224, 174, 0.35));
+}
+.tc[data-cat="platforms"] .tc-o.in .rg {
+  box-shadow:
+    inset 0 0 0 1.5px #5fd99e,
+    0 0 24px rgba(95, 217, 158, 0.35);
+}
+
+/* the connection playing, or with no motion every example */
+.tc-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  list-style: none;
+}
+.tc-cap li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 14.5px/1.4 var(--sans);
+  color: rgba(255, 255, 255, 0.86);
+}
+.tc-cap .pr {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.tc-cap .pr i {
+  width: 12px;
+  height: 1.5px;
+  background: rgba(127, 224, 174, 0.6);
+}
+.tc-cap .lo {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--gr);
+}
+.tc-cap .lo.hb {
+  background: #12322a;
+  box-shadow: inset 0 0 0 1px rgba(127, 224, 174, 0.45);
+}
+.tc-cap .lo img,
+.tc-cap .lo svg {
+  width: 14px;
+  height: 14px;
+}
+/* while it plays, one at a time, in a fixed box so the stage never moves */
+.tc-run.live .tc-cap {
+  display: grid;
+  min-height: 52px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.tc-run.live .tc-cap li {
+  grid-area: 1 / 1;
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 0.4s,
+    translate 0.5s var(--tc-ease);
+}
+.tc-run.live .tc-cap li.cur {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* the orbits turn (the platforms the other way, faster), each tool turned back so it stays upright */
+@media (prefers-reduced-motion: no-preference) {
+  .tc-o.out,
+  .tc-o.out .tc-n .up {
+    animation: tc-turn 140s linear infinite;
+  }
+  .tc-o.out .tc-n .up {
+    animation-direction: reverse;
+  }
+  .tc-o.in,
+  .tc-o.in .tc-n .up {
+    animation: tc-turn 70s linear infinite reverse;
+  }
+  .tc-o.in .tc-n .up {
+    animation-direction: normal;
+  }
+}
+
+@keyframes tc-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes tc-ping {
+  from {
+    opacity: 1;
+    scale: 0.85;
+  }
+  to {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+  .tc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tc-run {
+    order: -1;
+  }
+}
+@media (max-width: 760px) {
+  .tc-gs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .tc-run {
+    padding: 16px 12px 16px;
+    border-radius: 24px;
+  }
+  .tc-n small,
+  .tc-hub small {
+    display: none;
+  }
+  .tc[data-cat] .tc-n small {
+    display: block;
+    font-size: 9.5px;
+  }
+  .tc-cap li {
+    gap: 10px;
+    font-size: 13.5px;
+  }
+  .tc-cap .lo {
+    width: 24px;
+    height: 24px;
+  }
+  .tc-cap .pr i {
+    width: 7px;
+  }
+  .tc-g {
+    padding: 8px 18px 20px;
+  }
+}

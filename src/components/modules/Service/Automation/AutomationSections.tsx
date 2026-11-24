@@ -11,6 +11,7 @@ import { AssistantPersonInCharge, AutoAssistant } from "./Assistant/AutoAssistan
 import { AutoInside } from "./Inside/AutoInside";
 import { AutoWorkflows } from "./Workflows/AutoWorkflows";
 import { AutoHow } from "./How/AutoHow";
+import { AutoTools } from "./Tools/AutoTools";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
 import avatarsA2 from "@/assets/home/avatars/a2.webp";
 import avatarsA4 from "@/assets/home/avatars/a4.webp";
@@ -21,7 +22,6 @@ import reviewersRcsmit09 from "@/assets/home/reviewers/rcsmit09.webp";
 import svcSceneAgg from "@/assets/services/pages/scene-agg.webp";
 import svcSceneEmpowered from "@/assets/services/pages/scene-empowered.webp";
 import svcSvcSeoB from "@/assets/services/pages/svc-seo-b.webp";
-import toolsClaude from "@/assets/tools/claude.svg";
 import toolsFacebook from "@/assets/tools/facebook.svg";
 import toolsGemini from "@/assets/tools/gemini.svg";
 import toolsGoogle from "@/assets/tools/google.svg";
@@ -29,8 +29,8 @@ import toolsHubspot from "@/assets/tools/hubspot.svg";
 import toolsMake from "@/assets/tools/make.svg";
 import toolsN8n from "@/assets/tools/n8n.svg";
 import toolsOpenai from "@/assets/tools/openai.svg";
+import toolsGbp from "@/assets/tools/gbp.svg";
 import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
-import toolsZapier from "@/assets/tools/zapier.svg";
 
 // The "AI Automation" service page's sections, from its artboard on the design canvas (converted from the design's
 // markup; the questions carry data-t* attributes that ServiceToggles drives).
@@ -226,138 +226,7 @@ export function AutomationSections() {
           </div>
         </section>
         <AutoHow />
-        <section className="n-sec wh sx7" aria-label="Tools we connect">
-          <div className="n-w">
-            <div className="n-hd n-r">
-              <div>
-                <span className="s-tag">
-                  <i />
-                  Tools We Connect
-                </span>
-                <h2 className="n-h2">
-                  Built On Tools You Trust,
-                  <br />
-                  <span className="n-mu" data-two>
-                    Connected To The Ones You Use.
-                  </span>
-                </h2>
-              </div>
-              <div className="rt">
-                <p className="n-lead">We build on proven automation platforms and connect the apps you already run, so you keep the tools your team knows.</p>
-              </div>
-            </div>
-            <div className="a7-tg">
-              <article className="n-r" style={{ "--d": "0" } as CSSProperties}>
-                <small>Automation Platforms</small>
-                <ul>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsN8n} alt="" />
-                    </span>
-                    n8n
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsMake} alt="" />
-                    </span>
-                    Make
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsZapier} alt="" />
-                    </span>
-                    Zapier
-                  </li>
-                </ul>
-                <p>We pick one based on your tools and who will run it.</p>
-              </article>
-              <article className="n-r" style={{ "--d": "1" } as CSSProperties}>
-                <small>CRM And Calendars</small>
-                <ul>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsHubspot} alt="" />
-                    </span>
-                    HubSpot
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsGoogle} alt="" />
-                    </span>
-                    Google Workspace
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-database" />
-                      </svg>
-                    </span>
-                    Your Current CRM
-                  </li>
-                </ul>
-                <p>We start with the CRM you have, and suggest a change only when it helps.</p>
-              </article>
-              <article className="n-r" style={{ "--d": "2" } as CSSProperties}>
-                <small>Messages</small>
-                <ul>
-                  <li>
-                    <span className="lo">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-message-circle" />
-                      </svg>
-                    </span>
-                    Text Messages
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-mail" />
-                      </svg>
-                    </span>
-                    Email
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsWhatsapp} alt="" />
-                    </span>
-                    WhatsApp
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsFacebook} alt="" />
-                    </span>
-                    Facebook And Instagram
-                  </li>
-                </ul>
-                <p>Your assistant and your team answer on the same channels.</p>
-              </article>
-              <article className="n-r" style={{ "--d": "3" } as CSSProperties}>
-                <small>AI Models</small>
-                <ul>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsClaude} alt="" />
-                    </span>
-                    Claude
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsOpenai} alt="" />
-                    </span>
-                    ChatGPT
-                  </li>
-                  <li>
-                    <span className="lo">
-                      <Image src={toolsGemini} alt="" />
-                    </span>
-                    Gemini
-                  </li>
-                </ul>
-                <p>The engine behind your assistant, working from your business brain.</p>
-              </article>
-            </div>
-          </div>
-        </section>
+        <AutoTools />
         <section className="n-sec mi" aria-label="Client reviews">
           <div className="n-w">
             <div className="n-hd n-r">
