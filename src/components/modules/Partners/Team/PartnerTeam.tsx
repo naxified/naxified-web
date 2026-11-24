@@ -2,16 +2,18 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CountUp } from "@/components/shared/CountUp/CountUp";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { PARTNER_FACES, PARTNER_REVIEW, PARTNER_STATS } from "@/content/partners/team";
 import { ROUTES } from "@/lib/routes";
 import { Icon } from "../Icon";
 
 // A Real Team Behind Your Clients: the team's faces and a link to meet them, beside four figures (counting up
-// as they come into view) and a review.
+// as they come into view) and a review. Once seen (RevealOnView), the faces join the row and the review is written.
 export function PartnerTeam() {
   return (
     <section className="n-sec wh" aria-label="Who you partner with">
       <div className="n-w">
+        <RevealOnView items=".pt-faces, .pt-q" margin="-12%" />
         <div className="pt-team">
           <div className="lf n-r">
             <span className="s-tag">
