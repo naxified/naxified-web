@@ -5,6 +5,7 @@ import teamRakib from "@/assets/about/team/rakib.webp";
 import teamSharmin from "@/assets/about/team/sharmin.webp";
 import avatarsA3 from "@/assets/home/avatars/a3.webp";
 import partnersSceneGrace from "@/assets/partners/scene-grace.webp";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { CLIENT_SEES, PARTNER_BOARD, PARTNER_CHANNEL, WHITE_LABEL_PROMISES } from "@/content/partners/whiteLabel";
 import { Icon } from "../Icon";
 import { ViewSwitch } from "./ViewSwitch";
@@ -92,7 +93,7 @@ function BehindView() {
 }
 
 // Your Brand On Everything, Our Team Behind It: the switch between the client's view and behind the scenes,
-// beside the six white label promises.
+// beside the six white label promises. Once seen (RevealOnView), the review arrives and each promise turns in.
 export function WhiteLabel() {
   return (
     <section className="n-sec wh" aria-label="White label partner">
@@ -117,6 +118,7 @@ export function WhiteLabel() {
             </p>
           </div>
         </div>
+        <RevealOnView items=".pt-sw, .pt-f" margin="-15%" />
         <div className="pt-wl">
           <ViewSwitch client={<ClientView />} behind={<BehindView />} />
           <div className="pt-ft">

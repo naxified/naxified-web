@@ -217,3 +217,82 @@
     animation: pt2-tick 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--t) + 0.55s) backwards;
   }
 }
+
+/* ---------- "Your Brand On Everything. Our Team Behind It.": the review arrives under your brand ----------
+   Once seen, the client's view plays as the design review lands in their inbox: your agency's mark pops and its
+   name slides in, "Ready For Review" is stamped on, the homepage develops (it settles from a little large and soft
+   into focus), Sarah's note comes up under it, and the four things that carry your brand are ticked one by one.
+   Beside it, each of the six promises turns its icon in as it scrolls into view and its words follow. (Shown again
+   after "Behind The Scenes", the client's view plays its arrival again.) */
+@keyframes pt2-stamp {
+  0% {
+    opacity: 0;
+    scale: 1.9;
+    rotate: -14deg;
+  }
+  60% {
+    opacity: 1;
+    scale: 0.94;
+    rotate: 2deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes pt2-develop {
+  from {
+    opacity: 0.2;
+    scale: 1.08;
+    filter: blur(10px);
+  }
+}
+@keyframes pt2-flip {
+  from {
+    opacity: 0;
+    rotate: y 90deg;
+  }
+}
+.pt-tags li:nth-child(2) {
+  --i: 1;
+}
+.pt-tags li:nth-child(3) {
+  --i: 2;
+}
+.pt-tags li:nth-child(4) {
+  --i: 3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-sw:not(.in) :is(.pt-ylogo, .pt-st, .pt-doc-img img, .pt-doc-f, .pt-tags li),
+  .js .pt-f:not(.in) > * {
+    opacity: 0;
+  }
+  .js .pt-sw.in .pt-ylogo b {
+    animation: pt2-pop 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) 0.2s backwards;
+  }
+  .js .pt-sw.in .pt-ylogo {
+    animation: pt2-left 0.6s var(--ease) 0.25s backwards;
+  }
+  .js .pt-sw.in .pt-doc .pt-st {
+    animation: pt2-stamp 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) 0.55s backwards;
+  }
+  .js .pt-sw.in .pt-doc-img img {
+    animation: pt2-develop 1.2s var(--ease) 0.45s backwards;
+  }
+  .js .pt-sw.in .pt-doc-f {
+    animation: pt2-rise 0.7s var(--ease) 1s backwards;
+  }
+  .js .pt-sw.in .pt-tags li {
+    animation: pt2-rise 0.6s var(--ease) calc(1.2s + var(--i, 0) * 0.12s) backwards;
+  }
+  .js .pt-sw.in .pt-tags svg {
+    animation: pt2-tick 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) calc(1.3s + var(--i, 0) * 0.12s) backwards;
+  }
+  .js .pt-f.in .n-ic {
+    animation: pt2-flip 0.7s var(--ease) 0.1s backwards;
+  }
+  .js .pt-f.in > div {
+    animation: pt2-rise 0.7s var(--ease) 0.25s backwards;
+  }
+}
