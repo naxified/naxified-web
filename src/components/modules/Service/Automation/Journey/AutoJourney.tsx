@@ -81,9 +81,9 @@ export function AutoJourney() {
           <div className="aj-nav" role="group" aria-label="Stages">
             {JOURNEY_STAGES.map((stage, index) => (
               <button key={stage.number} type="button" data-s={index} aria-controls={id(stage.number)} style={place(stationX(index, COUNT), JOURNEY_LOOP.top)}>
-                <span className="nd" aria-hidden="true">
+                <span className="nd">
                   <em>{stage.number}</em>
-                  <svg>
+                  <svg aria-hidden="true">
                     <use href="#i-check" />
                   </svg>
                 </span>
