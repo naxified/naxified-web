@@ -1,8 +1,11 @@
 import Image from "next/image";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import type { CaseStudy } from "@/content/projects/caseStudies";
 
 // 4 The full page: the whole homepage scrolls slowly on the left, the phone version stands beside it. A case
-// study without a phone version shows the homepage alone, across the column.
+// study without a phone version shows the homepage alone, across the column. Once seen, the screens come in and the
+// homepage starts scrolling from its top (RevealOnView; the styles in 06-anim2.css), so the site-wide reveal leaves
+// them.
 export function FullPage({ study }: { study: CaseStudy }) {
   const { fullPage } = study;
   return (
@@ -29,7 +32,7 @@ export function FullPage({ study }: { study: CaseStudy }) {
             </p>
           </div>
         </div>
-        <div className={fullPage.phone ? "p-show" : "p-show solo"}>
+        <div className={fullPage.phone ? "p-show" : "p-show solo"} data-no-reveal>
           <div className="p-tall">
             <div className="qin">
               <Image
@@ -46,6 +49,7 @@ export function FullPage({ study }: { study: CaseStudy }) {
           )}
         </div>
       </div>
+      <RevealOnView items=".p-show" margin="-25%" />
     </section>
   );
 }
