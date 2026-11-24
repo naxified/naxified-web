@@ -38,3 +38,7 @@
 @import "./31-auto-journey.css";
 /* AI Automation, "Most Leads Are Not Lost, They Are Left Waiting.": the lead board, in place of the artboard's table. */
 @import "./30-auto-leaks.css";
+/* Animation pass 2, one file per page, each scoped to its own page: last. */
+@import "./40-anim2-design.css";
+@import "./41-anim2-brand.css";
+@import "./42-anim2-dev.css";
