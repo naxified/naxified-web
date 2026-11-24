@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ASSISTANT_CHATS } from "@/content/services/autoAssistant";
-import { CHAT_TIMING, chatFrame, chatSchedule, typingTime, wordsOf } from "./assistantChat";
+import { CHAT_TIMING, beamPath, chatFrame, chatSchedule, chatScroll, typingTime, wordsOf } from "./assistantChat";
 
 const TURNS = [
   { from: "customer" as const, text: "Hi there, open Saturday?" },
@@ -77,5 +77,26 @@ describe("chatFrame", () => {
     expect(at(plan.outcome + CHAT_TIMING.outcomePop / 2).outcome).toBe(0.5);
     expect(at(plan.saved - 1).saved).toBe(false);
     expect(at(plan.saved)).toMatchObject({ outcome: 1, saved: true });
+  });
+});
+
+describe("beamPath", () => {
+  it("leaves the brain level and arrives level in the chat", () => {
+    expect(beamPath({ x: 100, y: 200 }, { x: 500, y: 120.04 })).toBe("M100 200 C300 200 300 120 500 120");
+  });
+
+  it("keeps a little curve when the two are close", () => {
+    expect(beamPath({ x: 0, y: 0 }, { x: 10, y: 40 })).toBe("M0 0 C24 0 -14 40 10 40");
+  });
+});
+
+describe("chatScroll", () => {
+  it("stays at the top until the newest message reaches the bottom of the window", () => {
+    expect(chatScroll(200, 420)).toBe(0);
+    expect(chatScroll(402, 420)).toBe(0);
+  });
+
+  it("then scrolls so the newest message sits just above the bottom", () => {
+    expect(chatScroll(600.4, 420)).toBe(198);
   });
 });

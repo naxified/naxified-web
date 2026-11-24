@@ -142,3 +142,18 @@ export function chatFrame(turns: readonly ChatTurnShape[], schedule: ChatSchedul
   const outcome = clamp((t - schedule.outcome) / timing.outcomePop, 0, 1);
   return { turns: frames, phase, composer, beam, outcome, saved: t >= schedule.saved };
 }
+
+const r1 = (value: number) => Math.round(value * 10) / 10;
+
+// The beam from a look-up in the brain to the assistant's thinking bubble: out of the item's right edge and into the
+// bubble's left edge, a smooth S that leaves and arrives level, half the distance across for each handle.
+export function beamPath(from: { x: number; y: number }, to: { x: number; y: number }): string {
+  const handle = Math.max(24, (to.x - from.x) / 2);
+  return `M${r1(from.x)} ${r1(from.y)} C${r1(from.x + handle)} ${r1(from.y)} ${r1(to.x - handle)} ${r1(to.y)} ${r1(to.x)} ${r1(to.y)}`;
+}
+
+/** How far the chat scrolls so the newest message, whose bottom is `bottom` within the list, ends `pad` above the
+ * bottom of a window `height` tall; never above the first message. */
+export function chatScroll(bottom: number, height: number, pad = 18): number {
+  return Math.max(0, Math.round(bottom + pad - height));
+}
