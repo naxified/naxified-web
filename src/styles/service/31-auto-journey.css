@@ -1,0 +1,390 @@
+/* ---------- AI Automation, "One Journey, Automated From End To End.": one lead's journey (asked by the client) ----------
+   In place of the artboard's six columns. As drawn here (below 1024px, without JavaScript and with reduced motion)
+   the lead sources sit on top and the six stages stand complete as a timeline down a rail, each with what it is for,
+   what starts it, the workflows that run it and what the example lead sees of it. On a laptop JourneyRun pins it and
+   the scroll carries the lead round a loop through the stages (further down). The colours are the page's (.sx7). */
+.aj {
+  padding: 32px 36px 6px;
+  border-radius: 34px;
+  background: #fff;
+}
+/* only the journey on a laptop draws these */
+.aj-svg,
+.aj-nav,
+.aj-feed,
+.aj-tok,
+.aj-st .of,
+.aj-st .ok {
+  display: none;
+}
+.aj :is(.aj-src small, .wh small, .wl) {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+
+/* where leads come from */
+.aj-src {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--bd);
+}
+.aj-src small {
+  flex: none;
+}
+.aj-src ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.aj-src li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 99px;
+  background: var(--mist);
+  font: 500 14px/1 var(--sans);
+  color: var(--fo);
+}
+.aj .lo {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--gr);
+}
+.aj .lo img {
+  width: 15px;
+  height: 15px;
+}
+.aj .lo svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* the six stages down a rail: on a wide screen each a row, its parts side by side */
+.aj-st {
+  list-style: none;
+}
+.aj-st > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.05fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 26px;
+  padding: 26px 0;
+}
+.aj-st > li + li {
+  border-top: 1px solid var(--bd);
+}
+/* the rail, from node to node */
+.aj-st > li::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ln);
+}
+.aj-st > li:first-child::before {
+  top: 48px;
+}
+.aj-st > li:last-child::before {
+  bottom: auto;
+  height: 26px;
+}
+.aj-st .hh {
+  display: contents;
+}
+.aj-st .nd {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--ln),
+    0 0 0 8px #fff;
+}
+.aj-st .nd em {
+  font: 600 14px/1 var(--sans);
+  font-style: normal;
+  color: var(--fo);
+}
+.aj-st .ls .nd {
+  background: var(--nt);
+  box-shadow:
+    0 0 0 2px var(--nt),
+    0 0 0 8px #fff;
+}
+.aj-st .ls .nd em {
+  color: var(--mt);
+}
+.aj-st h3 {
+  grid-column: 2;
+  align-self: end;
+  padding-top: 2px;
+  font: 600 21px/1.15 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--fo);
+}
+.aj-st .gl {
+  grid-column: 2;
+  margin-top: 7px;
+  font: 500 15px/1.35 var(--sans);
+  color: var(--gr);
+}
+
+/* what starts it */
+.aj-st .wh {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: start;
+  display: flex;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--mist);
+  font: 500 14px/1.4 var(--sans);
+  color: var(--fo);
+}
+.aj-st .wh small {
+  margin-bottom: 7px;
+}
+.aj-st .bt {
+  position: relative;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--gr);
+}
+.aj-st .bt svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* the workflows that run it, an AI step dark (the key under the journey says so) */
+.aj-st .wk {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+}
+.aj-st .wf {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.aj-st .wf li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  font: 500 14px/1.3 var(--sans);
+  color: var(--fo);
+  overflow: hidden;
+}
+.aj-st .wf li > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gr);
+}
+.aj-st .wf em {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font: 500 12.5px/1.3 var(--sans);
+  font-style: normal;
+  color: var(--gr);
+}
+.aj-st .wf em svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.aj-st .wf li.ai {
+  background: var(--nt);
+  box-shadow: none;
+  color: #fff;
+}
+.aj-st .wf li.ai > svg,
+.aj-st .wf li.ai em {
+  color: var(--mt);
+}
+
+/* what the example lead sees of it */
+.aj-st .sn {
+  grid-column: 5;
+  grid-row: 1 / span 2;
+  align-self: start;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 4px;
+  padding: 12px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: linear-gradient(135deg, #eef8f3 0%, #dcf3e8 100%);
+  font: 400 14px/1.4 var(--sans);
+  color: var(--tx);
+}
+.aj :is(.sn, .aj-feed .fh, .aj-tok) i {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--nt);
+  font: 600 13px/1 var(--sans);
+  font-style: normal;
+  color: var(--mt);
+}
+.aj-st .sn i {
+  grid-row: 1 / span 2;
+}
+.aj-st .sn b {
+  font-weight: 600;
+  color: var(--fo);
+}
+.aj-st .sn time {
+  grid-column: 2;
+  font: 500 12px/1.2 var(--sans);
+  color: #7c8c86;
+}
+.aj .rs {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 6px;
+  vertical-align: -1px;
+  color: #f2b01e;
+}
+.aj .rs svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* and back to the start */
+.aj-lp {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 0 24px;
+  border-top: 1px dashed var(--ln);
+}
+.aj-lp .ar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mg);
+  color: var(--fo);
+}
+.aj-lp .ar svg {
+  width: 16px;
+  height: 16px;
+}
+.aj-lp b {
+  font: 600 15.5px/1.3 var(--sans);
+  color: var(--fo);
+}
+.aj-lp::after {
+  content: "";
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--ln);
+}
+
+/* a tablet or a phone: the stages' parts stack beside the rail */
+@media (max-width: 1100px) {
+  .aj-src {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .aj-st > li {
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-rows: none;
+    column-gap: 20px;
+    row-gap: 14px;
+  }
+  .aj-st .nd {
+    grid-row: 1 / span 2;
+  }
+  .aj-st h3 {
+    grid-row: 1;
+    align-self: center;
+  }
+  .aj-st .gl {
+    grid-row: 2;
+    margin-top: -8px;
+  }
+  .aj-st :is(.wh, .wk, .sn) {
+    grid-column: 2;
+    grid-row: auto;
+  }
+  .aj-st .wf {
+    flex-flow: row wrap;
+  }
+  .aj-st .sn {
+    justify-self: start;
+  }
+}
+@media (max-width: 640px) {
+  .aj {
+    padding: 24px 18px 4px;
+    border-radius: 28px;
+  }
+  .aj-src li {
+    font-size: 13.5px;
+  }
+  .aj-st > li {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 22px 0;
+  }
+  .aj-st > li::before {
+    left: 17px;
+  }
+  .aj-st .nd {
+    width: 36px;
+    height: 36px;
+  }
+  .aj-st .nd em {
+    font-size: 12.5px;
+  }
+  .aj-st h3 {
+    font-size: 19px;
+  }
+  .aj-st .wf li {
+    flex: 1 1 100%;
+  }
+  .aj-lp::after {
+    display: none;
+  }
+}
