@@ -5,6 +5,7 @@ import { AutoStory } from "@/components/shared/AutoStory/AutoStory";
 import { AUTO_TOOL_FLOWS, AUTO_TOOL_GROUPS, AUTO_TOOL_ORBIT, type AutoTool, type AutoToolGroupId, type AutoToolId } from "@/content/services/autoTools";
 import { orbitPoint } from "@/lib/automationMotion";
 import { ToolFilter } from "./ToolFilter";
+import { ToolsArrival } from "./ToolsArrival";
 
 // the orbits' radii, as a percentage of the stage
 const INNER = 20;
@@ -58,7 +59,9 @@ function Spoke({ angle, r, group, children }: { angle: number; r: number; group?
 // constellation, the Naxified hub in the middle, the automation platforms circling it and every other tool on the
 // outer orbit. One connection at a time, a light runs in from a tool, through the hub and out to another, and the
 // line under the stage says what happened (AutoStory). Each group's heading lights its tools on the orbits
-// (ToolFilter). The groups keep the artboard's tools and notes; the stage is decoration.
+// (ToolFilter). The groups keep the artboard's tools and notes; the stage is decoration. On a laptop the groups
+// come in with the scroll, each connected to the hub by a beam, and the orbits spin up once all four are in
+// (ToolsArrival).
 export function AutoTools() {
   return (
     <section className="n-sec wh sx7" aria-label="Tools we connect">
@@ -175,6 +178,7 @@ export function AutoTools() {
               })}
             </ol>
           </AutoStory>
+          <ToolsArrival count={AUTO_TOOL_GROUPS.length} />
         </ToolFilter>
       </div>
     </section>

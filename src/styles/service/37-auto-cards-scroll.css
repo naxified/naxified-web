@@ -37,3 +37,115 @@
     translate: 0 40px;
   }
 }
+
+/* ---------- "Built On Tools You Trust, Connected To The Ones You Use." (.tc, ToolsArrival) ----------
+   On a laptop beside the stage the four group cards come in with the scroll, the ones nearest the stage first. For
+   each, a beam is drawn out from the hub to the card's side (.tc-bm, under the cards), then the card is pulled out
+   from that side as if from behind the stage (--c: it slides by its own width, --d, cut off at its own edge), its
+   tools tick in one by one (--tk) and its note comes last (--nt); the beam fades as the card lands (.ld). The orbits
+   hold still until all four are in, then spin up (in the script) while the hub rings once (.tc-up). Below 1101px,
+   where the stage sits above the groups, each card simply rises in (.rise). Without JavaScript the beams never show. */
+.tc-bm {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tc[data-fly="scroll"] {
+    position: relative;
+  }
+  .tc[data-fly="scroll"] .tc-gs {
+    position: relative;
+    z-index: 2;
+  }
+  .tc[data-fly="scroll"] .tc-g {
+    position: relative;
+    z-index: 1;
+  }
+  /* the cards beside the stage stay in front of the ones that come out from behind them */
+  .tc[data-fly="scroll"] .tc-g:nth-child(2n) {
+    z-index: 2;
+  }
+  .tc[data-fly="scroll"] .tc-g:not(.ld) {
+    translate: calc(var(--d, 0px) * (1 - var(--c, 1))) 0;
+    clip-path: inset(-4px calc(var(--d, 0px) * (1 - var(--c, 1))) -4px -4px);
+  }
+  .tc[data-fly="scroll"] .tc-g:not(.ld) li {
+    opacity: var(--tk, 1);
+    translate: calc((1 - var(--tk, 1)) * 22px) 0;
+  }
+  .tc[data-fly="scroll"] .tc-g:not(.ld) li .lo {
+    scale: calc(0.4 + var(--tk, 1) * 0.6);
+  }
+  .tc[data-fly="scroll"] .tc-g:not(.ld) p {
+    opacity: var(--nt, 1);
+  }
+
+  /* the beams, drawn from the hub (pathLength 1): a line, and a bright head running along its tip */
+  .tc[data-fly="scroll"] .tc-bm {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .tc-bm g {
+    opacity: 0;
+  }
+  .tc-bm path {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .tc-bm .tr {
+    stroke: rgba(95, 217, 158, 0.7);
+    stroke-width: 1.5;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+  .tc-bm .hd {
+    stroke: #e9fff4;
+    stroke-width: 3;
+    stroke-dasharray: 0.1 2;
+    stroke-dashoffset: 0.1;
+    filter: drop-shadow(0 0 5px #5fd99e);
+  }
+  /* the hub rings once as the orbits spin up */
+  .tc-bm .hb {
+    fill: none;
+    stroke: #7fe0ae;
+    stroke-width: 2;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .tc.tc-up .tc-bm .hb {
+    animation: tcb-ring 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tc[data-fly="rise"] .tc-g:not(.ld) {
+    opacity: 0;
+  }
+  .tc[data-fly="rise"] .tc-g.rise {
+    animation: tcb-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .tc[data-fly="rise"] .tc-g.rise:nth-child(2n) {
+    animation-delay: 0.1s;
+  }
+}
+@keyframes tcb-ring {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+@keyframes tcb-rise {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
