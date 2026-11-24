@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextOnScreen, orbitPoint, traceFill, traceReached } from "./automationMotion";
+import { fanFrom, nextOnScreen, orbitPoint, traceFill, traceReached } from "./automationMotion";
 
 describe("nextOnScreen", () => {
   it("starts with the first card on screen", () => {
@@ -18,6 +18,31 @@ describe("nextOnScreen", () => {
   it("returns -1 when no card is on screen", () => {
     expect(nextOnScreen(0, [false, false])).toBe(-1);
     expect(nextOnScreen(-1, [])).toBe(-1);
+  });
+});
+
+describe("fanFrom", () => {
+  it("brings the cards at the edges in from their own side, turned that way", () => {
+    const left = fanFrom(100, 0, 1000);
+    const right = fanFrom(900, 0, 1000);
+    expect(left.dx).toBeCloseTo(-128);
+    expect(left.rot).toBeCloseTo(-5.6);
+    expect(right.dx).toBeCloseTo(128);
+    expect(right.rot).toBeCloseTo(5.6);
+    expect(left.dy).toBeCloseTo(right.dy);
+  });
+
+  it("raises a middle card almost straight up, from below", () => {
+    const middle = fanFrom(500, 0, 1000);
+    expect(middle.dx).toBeCloseTo(0);
+    expect(middle.rot).toBeCloseTo(0);
+    expect(middle.dy).toBe(90);
+  });
+
+  it("comes from further below the further out a card sits, and never past the reach", () => {
+    expect(fanFrom(950, 0, 1000).dy).toBeGreaterThan(fanFrom(600, 0, 1000).dy);
+    expect(fanFrom(5000, 0, 1000, 200)).toEqual({ dx: 200, dy: 130, rot: 7 });
+    expect(fanFrom(10, 0, 0).dx).toBeLessThanOrEqual(160);
   });
 });
 

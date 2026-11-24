@@ -2,3 +2,38 @@
    rule here applies only once the section's script has chosen how its cards arrive (data-fly on the bento or the
    tools block), and only without reduced motion, so without JavaScript, with reduced motion and once a card has
    landed, each section stands exactly as drawn in 34-auto-workflows.css and 36-auto-tools.css. */
+
+/* ---------- "Eight Workflows, That Do The Chasing For You." (.aw, WorkflowBoard) ----------
+   On a laptop the bento fans in with the scroll like a hand of cards being laid down: each card comes up from below,
+   the ones towards the edges from their own side and turned that way (--dx, --dy, --rot), tipped back and a little
+   small, and stands up into its place as it arrives (--g, 0 to 1); its small screen comes up a beat after it and its
+   words last. Once landed (.ld) nothing here applies, and the card's screen starts. Below 1024px each card simply
+   rises in. Individual transform properties, so the cards' own styling is untouched. */
+@media (prefers-reduced-motion: no-preference) {
+  .aw[data-fly="scroll"] > .aw-c:not(.ld) {
+    translate: calc(var(--dx, 0px) * (1 - var(--g, 1))) calc(var(--dy, 0px) * (1 - var(--g, 1)));
+    rotate: calc(var(--rot, 0deg) * (1 - var(--g, 1)));
+    scale: calc(0.9 + var(--g, 1) * 0.1);
+    transform: perspective(1400px) rotateX(calc((1 - var(--g, 1)) * 18deg));
+    transform-origin: 50% 100%;
+    opacity: clamp(0, calc(var(--g, 1) * 1.8), 1);
+  }
+  .aw[data-fly="scroll"] > .aw-c:not(.ld) .aw-demo {
+    opacity: clamp(0, calc(var(--g, 1) * 2.2 - 0.7), 1);
+    scale: calc(0.94 + var(--g, 1) * 0.06);
+  }
+  .aw[data-fly="scroll"] > .aw-c:not(.ld) .wd {
+    opacity: clamp(0, calc(var(--g, 1) * 2.5 - 1.4), 1);
+    translate: 0 calc((1 - var(--g, 1)) * 26px);
+  }
+
+  .aw[data-fly="rise"] > .aw-c {
+    transition:
+      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .aw[data-fly="rise"] > .aw-c:not(.ld) {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}

@@ -14,6 +14,15 @@ export function nextOnScreen(current: number, onScreen: readonly boolean[]): num
   return -1;
 }
 
+// Workflows: where a card of the bento flies in from as the page scrolls it into view (asked by the client). The
+// cards towards the bento's edges swing in from their own side, turned that way, the middle ones rise almost
+// straight up, so each row fans in like a hand of cards. `center` is the card's centre, `gridLeft` and `gridWidth`
+// the bento's; `reach` the furthest a card comes from sideways (px).
+export function fanFrom(center: number, gridLeft: number, gridWidth: number, reach = 160): { dx: number; dy: number; rot: number } {
+  const side = clamp(((center - gridLeft) / Math.max(1, gridWidth)) * 2 - 1, -1, 1);
+  return { dx: side * reach, dy: 90 + Math.abs(side) * 40, rot: side * 7 };
+}
+
 // How it works: how far the line has been drawn down the timeline (0 to 1). Its tip follows a reading line `at` of
 // the way down the screen: 0 while the timeline's top is below it, 1 once its bottom has risen above it.
 export function traceFill(top: number, height: number, viewportHeight: number, at = 0.6): number {
