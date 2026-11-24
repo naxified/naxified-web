@@ -5,38 +5,6 @@
 const round = (seconds: number) => Math.round(seconds * 100) / 100;
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
-// Your Brand On Everything: the rebrand. A light passes down the client's review, and each of Naxified's marks on it
-// (the logo, the staging link, the sender) is swapped for the agency's as the light reaches it; each tag under the
-// card is ticked just after the swap that proves it, and once the light has passed "Ready For Review" is stamped on.
-export const REBRAND_TIMING = {
-  /** when the light sets off from the top of the card */
-  start: 0.5,
-  /** how long the light takes from the top of the card to its foot */
-  sweep: 1.8,
-  /** how long after its swap a tag is ticked */
-  tick: 0.2,
-  /** pause between the last swap and the stamp */
-  stampGap: 0.45,
-} as const;
-
-export type RebrandTiming = { [K in keyof typeof REBRAND_TIMING]: number };
-
-export type RebrandTimeline = {
-  /** when each swap happens */
-  swaps: number[];
-  /** when each swap's tag is ticked */
-  ticks: number[];
-  /** when the stamp comes down */
-  stamp: number;
-};
-
-// `marks` is where each mark sits down the card, 0 (top) to 1 (foot).
-export function rebrandTimeline(marks: readonly number[], timing: RebrandTiming = REBRAND_TIMING): RebrandTimeline {
-  const swaps = marks.map((mark) => round(timing.start + clamp(mark) * timing.sweep));
-  const last = swaps.length ? Math.max(...swaps) : timing.start;
-  return { swaps, ticks: swaps.map((t) => round(t + timing.tick)), stamp: round(last + timing.stampGap) };
-}
-
 // Refer A Client: the earnings calculator's sliders glide once on their own, from the start of their tracks to where
 // the calculator starts, the project value first and the clients a beat after, so its sums tick up live.
 export const GLIDE_TIMING = {
@@ -65,25 +33,6 @@ export function glideValue(from: number, to: number, progress: number, step = 1)
 /** When the glide is over (ms). */
 export const glideEnd = (timing: { [K in keyof typeof GLIDE_TIMING]: number } = GLIDE_TIMING) =>
   Math.max(timing.valueAt + timing.valueFor, timing.clientsAt + timing.clientsFor);
-
-// Cards dealt with the scroll (the commission terms, From Brief To Launch): the first card lands, and the others
-// come out from behind it one after another into their places. `dealProgress` is how far the page has scrolled
-// the cards' grid up: 0 while its top is below `start` of the screen, 1 once it has reached `end`.
-export function dealProgress(top: number, viewportHeight: number, start = 0.95, end = 0.5): number {
-  return clamp((viewportHeight * start - top) / Math.max(1, viewportHeight * (start - end)));
-}
-
-// How far card k of `count` has come out to its place (0 behind the first card, 1 in place), eased in and out.
-// The first card does not travel: it lands once the deal reaches `landAt`. The others share the rest of the deal,
-// each taking `span` of it and starting evenly after the one before.
-export function dealCard(progress: number, k: number, count: number, span = 0.45, landAt = 0.12): number {
-  if (k <= 0) return progress >= landAt ? 1 : 0;
-  const movers = Math.max(1, count - 1);
-  const room = Math.max(0, 1 - landAt - span);
-  const start = landAt + (movers > 1 ? ((k - 1) * room) / (movers - 1) : 0);
-  const t = clamp((progress - start) / span);
-  return Math.round(t * t * (3 - 2 * t) * 10000) / 10000;
-}
 
 // A Real Team Behind Your Clients: the faces first appear as a constellation, spread out and joined by lines, then
 // gather into their overlapping row. Positions are in "steps", the distance from one face to the next in the row:
