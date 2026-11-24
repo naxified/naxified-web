@@ -75,7 +75,7 @@ export function Team() {
           </div>
         </div>
       </div>
-      <RevealOnView items=".m" />
+      <RevealOnView items=".m, .xt-l" />
     </section>
   );
 }

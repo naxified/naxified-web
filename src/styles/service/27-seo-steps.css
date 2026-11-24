@@ -280,55 +280,11 @@
 
 /* ---------- The monthly loop (asked by the client) ----------
    While Report is on screen, AutoStory plays a year a month at a time (--step, the month, 0 to 11; --sp, how far
-   through it, 0 to 1): Build's four additions come in one after another, a light carries the work along the
-   "Every Month" span to Report, whose badge takes it, whose month turns over and whose bar for the month fills;
-   then the report's next priorities run back along the span to Build, the span's arrows turning, and Build's badge
-   takes them. The year rests at month 12, clears and starts again; it pauses off screen. At rest --sp is 1 and every
+   through it, 0 to 1): Build's four additions come in one after another, Report's badge takes the month's work,
+   its month turns over and its bar for the month fills; then the span's arrows turn and Build's badge takes the
+   next priorities. (The light that ran back and forth along the span is gone: the client did not like it.) The year rests at month 12, clears and starts again; it pauses off screen. At rest --sp is 1 and every
    bump below is 0, so nothing moves from where the canvas draws it. Reduced motion, or no JavaScript: AutoStory
    never starts, and the card shows month 12 with every bar lit. */
-.s6-sc .bk .lt {
-  position: absolute;
-  top: 3px;
-  left: 8px;
-  right: 8px;
-  height: 12px;
-  overflow: hidden;
-  pointer-events: none;
-}
-.s6-sc .bk .lt b {
-  position: absolute;
-  inset: 0;
-  background: no-repeat 0 50% / 100% 2px linear-gradient(90deg, transparent 62%, rgba(47, 168, 114, 0.85));
-  /* how far it has run (0 to 1), eased in and out */
-  --e: calc(var(--a) * var(--a) * (3 - 2 * var(--a)));
-}
-.s6-sc .bk .lt b::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: -4px;
-  width: 8px;
-  height: 8px;
-  margin-top: -4px;
-  border-radius: 50%;
-  background: #2fa872;
-  box-shadow:
-    0 0 0 3px rgba(47, 168, 114, 0.18),
-    0 0 12px rgba(47, 168, 114, 0.7);
-}
-/* Build to Report: the head leads on the right */
-.s6-sc .bk .lt .go {
-  --a: clamp(0, (var(--sp, 1) - 0.14) / 0.32, 1);
-  translate: calc((var(--e) - 1) * 100%) 0;
-  opacity: clamp(0, min((var(--sp, 1) - 0.12) / 0.04, (0.5 - var(--sp, 1)) / 0.04), 1);
-}
-/* Report back to Build: the same light, turned round */
-.s6-sc .bk .lt .bc {
-  --a: clamp(0, (var(--sp, 1) - 0.58) / 0.32, 1);
-  translate: calc((1 - var(--e)) * 100%) 0;
-  scale: -1 1;
-  opacity: clamp(0, min((var(--sp, 1) - 0.56) / 0.04, (0.94 - var(--sp, 1)) / 0.04), 1);
-}
 /* the span's arrows turn once while the priorities run back (a whole turn: at rest they stand as drawn) */
 .s6-sc .bk .m > svg {
   rotate: calc(clamp(0, (var(--sp, 1) - 0.58) / 0.32, 1) * -360deg);
@@ -355,11 +311,5 @@
   }
   .s6-sc.live .mo .pp i::after {
     transition: scale 0.35s var(--ease);
-  }
-}
-/* the span is gone two by two: the light goes with it */
-@media (max-width: 1100px) {
-  .s6-sc .bk .lt {
-    display: none;
   }
 }

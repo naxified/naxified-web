@@ -1,0 +1,281 @@
+/* The second animation pass (asked by the client): the Home sections that still stood still get a motion that tells
+   what they are about. Only opacity, translate, scale, clip-path, stroke-dashoffset and a blur that clears move; every
+   animation fills backwards only, so once it has played each section is exactly as the canvas draws it. Scoped to
+   Home (.hm): this stylesheet is loaded by every page. Without JavaScript or with reduced motion nothing moves.
+   Loaded last. */
+
+/* ---------- Hero: the promise arrives with its proof (asked by the client) ----------
+   The heading rises out of its blur as before. Around it, the banner now assembles once on load: the badge's six
+   flags pop in one after another, as if the countries were being counted, and its line follows; the lead and the
+   two buttons rise; the reviewers' faces slide into their stack and the five stars light up in turn; then each of
+   the three platforms is awarded its laurels: the branch draws itself from the stem up, its leaves appearing
+   bottom to top, and the platform's mark rises between them (Clutch's own stars last). The client logos below fade
+   in once the banner is complete. Plays once, in about two and a half seconds; nothing is hidden without motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .hm .g-hero .n-bdg {
+    animation: h2-rise 0.8s var(--ease) 0.1s backwards;
+  }
+  .hm .g-hero .n-bdg .fl img {
+    animation: h2-pop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.22s + var(--k, 0) * 0.07s) backwards;
+  }
+  .hm .g-hero .n-bdg .fl img:nth-child(2) {
+    --k: 1;
+  }
+  .hm .g-hero .n-bdg .fl img:nth-child(3) {
+    --k: 2;
+  }
+  .hm .g-hero .n-bdg .fl img:nth-child(4) {
+    --k: 3;
+  }
+  .hm .g-hero .n-bdg .fl img:nth-child(5) {
+    --k: 4;
+  }
+  .hm .g-hero .n-bdg .fl img:nth-child(6) {
+    --k: 5;
+  }
+  .hm .g-hero .n-bdg .tx {
+    animation: h2-left 0.7s var(--ease) 0.55s backwards;
+  }
+  .hm .g-hero .g-lead {
+    animation: h2-clear 0.9s var(--ease) 0.4s backwards;
+  }
+  .hm .g-hero .acts > a {
+    animation: h2-rise 0.8s var(--ease) 0.58s backwards;
+  }
+  .hm .g-hero .acts > a + a {
+    animation-delay: 0.68s;
+  }
+  /* the proof: faces, stars, the count */
+  .hm .g-hero .n-rv .n-avs img {
+    animation: h2-left 0.6s var(--ease) calc(0.8s + var(--k, 0) * 0.07s) backwards;
+  }
+  .hm .g-hero .n-rv .n-avs img:nth-child(2),
+  .hm .g-hero .n-rv .n-stars svg:nth-child(2) {
+    --k: 1;
+  }
+  .hm .g-hero .n-rv .n-avs img:nth-child(3),
+  .hm .g-hero .n-rv .n-stars svg:nth-child(3) {
+    --k: 2;
+  }
+  .hm .g-hero .n-rv .n-avs img:nth-child(4),
+  .hm .g-hero .n-rv .n-stars svg:nth-child(4) {
+    --k: 3;
+  }
+  .hm .g-hero .n-rv .n-avs img:nth-child(5),
+  .hm .g-hero .n-rv .n-stars svg:nth-child(5) {
+    --k: 4;
+  }
+  .hm .g-hero .n-rv .n-stars svg {
+    animation: h2-star 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(1.05s + var(--k, 0) * 0.08s) backwards;
+  }
+  .hm .g-hero .n-rv .t2 {
+    animation: h2-rise 0.7s var(--ease) 1.3s backwards;
+  }
+  .hm .g-hero .n-pf .sep {
+    animation: h2-grow 0.8s var(--ease) 1.05s backwards;
+  }
+  /* the laurels, platform after platform */
+  .hm .g-hero .n-plt {
+    --b: 1.15s;
+  }
+  .hm .g-hero .n-plt.dr {
+    --b: 1.33s;
+  }
+  .hm .g-hero .n-plt.cl {
+    --b: 1.51s;
+  }
+  .hm .g-hero .n-plt .lr path {
+    animation: h2-branch 0.8s cubic-bezier(0.4, 0, 0.2, 1) var(--b) backwards;
+  }
+  .hm .g-hero .n-plt .lr ellipse {
+    animation: h2-leaf 0.4s ease-out calc(var(--b) + 0.12s + var(--k, 0) * 0.055s) backwards;
+  }
+  .hm .g-hero .n-plt .lr ellipse:nth-of-type(2) {
+    --k: 1;
+  }
+  .hm .g-hero .n-plt .lr ellipse:nth-of-type(3) {
+    --k: 2;
+  }
+  .hm .g-hero .n-plt .lr ellipse:nth-of-type(4) {
+    --k: 3;
+  }
+  .hm .g-hero .n-plt .lr ellipse:nth-of-type(5) {
+    --k: 4;
+  }
+  .hm .g-hero .n-plt .lr ellipse:nth-of-type(6) {
+    --k: 5;
+  }
+  .hm .g-hero .n-plt .lr ellipse:nth-of-type(7) {
+    --k: 6;
+  }
+  .hm .g-hero .n-plt .lr ellipse:nth-of-type(8) {
+    --k: 7;
+  }
+  .hm .g-hero .n-plt .lr ellipse:nth-of-type(9) {
+    --k: 8;
+  }
+  .hm .g-hero .n-plt .lr ellipse:nth-of-type(10) {
+    --k: 9;
+  }
+  .hm .g-hero .n-plt .c {
+    animation: h2-rise 0.7s var(--ease) calc(var(--b) + 0.3s) backwards;
+  }
+  .hm .g-hero .n-plt .st svg {
+    animation: h2-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--b) + 0.55s + var(--k, 0) * 0.05s) backwards;
+  }
+  .hm .g-hero .n-plt .st svg:nth-child(2) {
+    --k: 1;
+  }
+  .hm .g-hero .n-plt .st svg:nth-child(3) {
+    --k: 2;
+  }
+  .hm .g-hero .n-plt .st svg:nth-child(4) {
+    --k: 3;
+  }
+  .hm .g-hero .n-plt .st svg:nth-child(5) {
+    --k: 4;
+  }
+  /* the clients who back it */
+  .hm .g-hero .g-trust .lb {
+    animation: h2-fade 0.9s ease 1.6s backwards;
+  }
+  .hm .g-hero .g-trust .g-marq {
+    animation: h2-fade 1.2s ease 1.8s backwards;
+  }
+}
+@keyframes h2-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes h2-clear {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    filter: blur(6px);
+  }
+}
+@keyframes h2-left {
+  from {
+    opacity: 0;
+    translate: -14px 0;
+  }
+}
+@keyframes h2-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes h2-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+/* a star lands a little larger and settles, catching the light */
+@keyframes h2-star {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -40deg;
+  }
+  60% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes h2-grow {
+  from {
+    opacity: 0;
+    scale: 1 0;
+  }
+}
+/* the branch is about 38 units long: a 40-unit dash slides in from its stem */
+@keyframes h2-branch {
+  from {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes h2-leaf {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Client Reviews: the rating gathers itself (asked by the client) ----------
+   The review rows already run; the rating beside the heading stood still. Now, as the head rises into view
+   (ScrollReveal marks it .rv, then .in), the rating pill opens from its left end, the five reviewers' faces slide
+   into their stack one after another, the stars light up in turn and the line with the countries follows. */
+@media (prefers-reduced-motion: no-preference) {
+  .hm .g-rvw .rv-hd.rv.in .rv-sum {
+    animation: rr-open 0.9s cubic-bezier(0.65, 0, 0.25, 1) 0.25s backwards;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum .fc img {
+    animation: rr-left 0.6s var(--ease) calc(0.5s + var(--k, 0) * 0.08s) backwards;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum :is(.fc img, .g-stars .ico):nth-child(2) {
+    --k: 1;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum :is(.fc img, .g-stars .ico):nth-child(3) {
+    --k: 2;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum :is(.fc img, .g-stars .ico):nth-child(4) {
+    --k: 3;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum :is(.fc img, .g-stars .ico):nth-child(5) {
+    --k: 4;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum .g-stars .ico {
+    animation: rr-star 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.8s + var(--k, 0) * 0.09s) backwards;
+  }
+  .hm .g-rvw .rv-hd.rv.in .rv-sum .sm {
+    animation: rr-rise 0.7s var(--ease) 1.15s backwards;
+  }
+}
+/* the pill opens from its left end, keeping its round ends */
+@keyframes rr-open {
+  from {
+    clip-path: inset(0 100% 0 0 round 999px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+@keyframes rr-left {
+  from {
+    opacity: 0;
+    translate: -14px 0;
+  }
+}
+@keyframes rr-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+/* a star lands a little larger and settles, catching the light in its own colour */
+@keyframes rr-star {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -40deg;
+  }
+  60% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}

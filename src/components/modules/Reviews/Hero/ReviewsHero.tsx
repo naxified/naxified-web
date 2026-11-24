@@ -36,7 +36,8 @@ export function ReviewsHero() {
             <b aria-current="page">Reviews</b>
           </nav>
           <h1 className="p-h1" id="rx-h1">
-            <span className="rx-nw">130+ Five-Star</span> Reviews.<span className="it">Every One Earned.</span>
+            <span className="rx-nw">130+ Five-Star</span> <span className="rx-l1">Reviews.</span>
+            <span className="it">Every One Earned.</span>
           </h1>
           <p className="s-lead">
             Since 2020, clients in six countries have reviewed our work on camera and in writing. Here are fourteen of them, word for word, including clients

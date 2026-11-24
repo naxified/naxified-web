@@ -34,3 +34,25 @@
 @import "./28-seo-report.css";
 /* SEO & AEO's plan picker ("SEO, AEO Or Both"). */
 @import "./25-seo-plans.css";
+/* AI Automation, "One Journey, Automated From End To End.": one lead's journey round the loop, last. */
+@import "./31-auto-journey.css";
+/* AI Automation, "Most Leads Are Not Lost, They Are Left Waiting.": the lead board, in place of the artboard's table. */
+@import "./30-auto-leaks.css";
+/* AI Automation, "Your AI Assistant": the live chat. */
+@import "./32-auto-assistant.css";
+/* AI Automation, "Inside A Workflow": the workflow canvas. */
+@import "./33-auto-inside.css";
+/* AI Automation, "Eight Workflows, That Do The Chasing For You.": the workflows bento, each card running its workflow. */
+@import "./34-auto-workflows.css";
+/* AI Automation, "Mapped, Built And Tested, Before Anything Goes Live.": the timeline drawn with the scroll. */
+@import "./35-auto-how.css";
+/* AI Automation, "Built On Tools You Trust, Connected To The Ones You Use.": the tools on their orbits round the hub. */
+@import "./36-auto-tools.css";
+/* Animation pass 2, one file per page, each scoped to its own page: last. */
+@import "./40-anim2-design.css";
+@import "./41-anim2-brand.css";
+@import "./42-anim2-dev.css";
+/* Animation pass 2 (asked by the client): the shared service blocks and the E-commerce and SEO & AEO banners. */
+@import "./45-anim2-shared.css";
+/* AI Automation: the workflow cards and the tool-group cards brought in with the scroll (asked by the client). */
+@import "./37-auto-cards-scroll.css";

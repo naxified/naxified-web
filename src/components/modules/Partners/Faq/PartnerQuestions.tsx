@@ -1,14 +1,17 @@
 import Image from "next/image";
+import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import { PARTNER_FAQ } from "@/content/partners/faq";
 import { SITE } from "@/content/site";
 import { Icon } from "../Icon";
 import { PartnerFaq } from "./PartnerFaq";
 
-// Questions About Partnering: the questions beside a card that offers a free call with Habib.
+// Questions About Partnering: the questions beside a card that offers a free call with Habib. Once seen
+// (RevealOnView), the questions are written in and the card answers the call.
 export function PartnerQuestions() {
   return (
     <section className="n-sec mi" aria-label="Frequently asked questions">
+      <RevealOnView items=".n-faq" margin="-20%" />
       <div className="n-w n-faq">
         <div className="lf n-r">
           <span className="s-tag">

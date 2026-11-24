@@ -105,10 +105,6 @@ export function SeoSteps() {
                 <use href="#i-repeat" />
               </svg>
               Every Month, Each Report Sets The Next Priorities
-              <i className="lt" aria-hidden="true">
-                <b className="go" />
-                <b className="bc" />
-              </i>
             </span>
           </div>
         </AutoStory>

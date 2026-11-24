@@ -1,0 +1,865 @@
+/* AI Automation, "Mapped, Built And Tested, Before Anything Goes Live." (.ah, AutoHow): the artboard's four steps
+   and approval track, redesigned at the client's request as a timeline. Each step's words stay beside the line (and
+   ride down with it on a laptop), its deliverable being made in a card on the other side; the approvals sit on the
+   line between the steps and Live at its end. At rest, and without JavaScript or with reduced motion, the line is
+   drawn and every part stands complete. */
+
+.ah {
+  --ah-x: 396px; /* the line, from the timeline's left edge */
+  --ah-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ah-red: #d4483f;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  list-style: none;
+}
+/* the track, and the line drawn down it (--p, 0 to 1, from TraceLine; drawn at rest), its tip the brightest */
+.ah::before,
+.ah::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 22px;
+  left: calc(var(--ah-x) - 1px);
+  width: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.ah::before {
+  background: var(--ln);
+  opacity: 0.6;
+}
+.ah::after {
+  background: linear-gradient(180deg, rgba(95, 217, 158, 0.25), #1f7a5a 30%, #5fd99e 92%, #bfebd7);
+  box-shadow: 0 0 12px rgba(95, 217, 158, 0.55);
+  transform-origin: 50% 0;
+  scale: 1 var(--p, 1);
+}
+
+/* ---------- A step ---------- */
+.ah-s {
+  position: relative;
+  display: grid;
+  grid-template-columns: 360px 72px minmax(0, 1fr);
+  grid-template-areas:
+    "tx dot cd"
+    "gt gt gt";
+  align-items: start;
+  padding-bottom: 28px;
+}
+.ah-dot {
+  grid-area: dot;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--mist);
+  box-shadow:
+    inset 0 0 0 2px var(--ln),
+    0 0 0 6px var(--mist);
+  transition:
+    background 0.4s,
+    box-shadow 0.4s;
+}
+.ah-s.in .ah-dot,
+.ah:not(.js) .ah-dot {
+  background: var(--fo);
+  box-shadow:
+    inset 0 0 0 4px #5fd99e,
+    0 0 0 6px var(--mist),
+    0 0 0 10px rgba(95, 217, 158, 0.25);
+}
+.ah-tx {
+  grid-area: tx;
+  position: sticky;
+  top: 130px;
+  padding-right: 20px;
+}
+.ah-tx em {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 99px;
+  background: #fff;
+  font: 600 12.5px/1 var(--sans);
+  font-style: normal;
+  color: var(--gr);
+}
+.ah-tx h3 {
+  margin-top: 18px;
+  font: 600 30px/1.1 var(--sans);
+  letter-spacing: -0.03em;
+  color: var(--fo);
+}
+.ah-tx p {
+  margin-top: 12px;
+  max-width: 320px;
+  font: 400 16px/1.55 var(--sans);
+  color: var(--tx);
+}
+.ah-cd {
+  grid-area: cd;
+  padding: 16px 16px 18px;
+  border-radius: 28px;
+  background: #fff;
+}
+.ah-watch .ah-cd {
+  background: var(--mg);
+}
+.ah-cd .yg {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 0 8px;
+}
+.ah-cd .yg small {
+  flex: none;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.ah-cd .yg b {
+  font: 600 16px/1.3 var(--sans);
+  text-align: right;
+  color: var(--fo);
+}
+
+/* the approval closing a step, on the line */
+.ah-gt {
+  grid-area: gt;
+  display: grid;
+  grid-template-columns: 360px 72px minmax(0, 1fr);
+  align-items: center;
+  margin-top: 28px;
+}
+.ah-gt .sh {
+  grid-column: 2;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--nt);
+  color: var(--mt);
+  box-shadow: 0 0 0 6px var(--mist);
+}
+.ah-gt .sh svg {
+  width: 17px;
+  height: 17px;
+}
+.ah-gt b {
+  grid-column: 3;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 99px;
+  background: var(--nt);
+  font: 600 13.5px/1 var(--sans);
+  color: #fff;
+}
+.ah-gt b::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5fd99e;
+}
+
+/* Live, at the end of the line */
+.ah-live {
+  display: grid;
+  grid-template-columns: 360px 72px minmax(0, 1fr);
+}
+.ah-live .fl {
+  grid-column: 2;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border-radius: 99px;
+  background: var(--mg);
+  font: 600 14px/1 var(--sans);
+  white-space: nowrap;
+  color: var(--fo);
+  box-shadow:
+    0 0 0 6px var(--mist),
+    0 14px 30px -16px rgba(47, 168, 114, 0.8);
+}
+.ah-live .fl svg {
+  width: 15px;
+  height: 15px;
+}
+.ah-note {
+  margin-top: 22px;
+  font: 400 13.5px/1.5 var(--sans);
+  color: #7c8c86;
+}
+
+/* ---------- The small screens ---------- */
+.ah-vs {
+  position: relative;
+  min-height: 236px;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--mist);
+  font: 500 12.5px/1.35 var(--sans);
+  color: var(--fo);
+}
+.ah-watch .ah-vs {
+  background: rgba(255, 255, 255, 0.72);
+}
+.ah-vs svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.ah-vs img {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+/* 01 Map */
+.ahv-map .mp {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  grid-template-rows: 168px;
+  align-items: center;
+}
+.ahv-map .src {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  height: 100%;
+  list-style: none;
+}
+.ahv-map .src li {
+  align-self: center;
+  justify-self: start;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ahv-map .pa {
+  position: relative;
+  height: 100%;
+  margin: 0 8px;
+}
+.ahv-map .pa svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #1f7a5a;
+  stroke-width: 1.5;
+  opacity: 0.75;
+  /* drawn whole; the clip the drawing opens ends here (a little wider, so no stroke is cut) */
+  clip-path: inset(0 -10% 0 0);
+}
+.ahv-map .pa path.lk {
+  stroke: var(--ah-red);
+  stroke-dasharray: 4 4;
+}
+.ahv-map .lm {
+  position: absolute;
+  top: var(--y);
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ah-red);
+  font: 700 11px/1 var(--sans);
+  font-style: normal;
+  color: #fff;
+  translate: -50% -50%;
+  box-shadow: 0 0 0 5px rgba(212, 72, 63, 0.18);
+}
+.ahv-map .tm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--fo);
+  font: 600 13px/1 var(--sans);
+  white-space: nowrap;
+  color: #fff;
+}
+.ahv-map .tm svg {
+  color: var(--mt);
+}
+.ahv-map .lg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 16px;
+  list-style: none;
+}
+.ahv-map .lg li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.ahv-map .lg i {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ah-red);
+  font: 700 10px/1 var(--sans);
+  font-style: normal;
+  color: #fff;
+}
+
+/* 02 Teach And Write */
+.ahv-write {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 16px;
+}
+.ahv-write .br,
+.ahv-write .mg {
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff;
+}
+.ahv-write .br b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 14px/1.2 var(--sans);
+}
+.ahv-write .br b svg {
+  color: var(--gr);
+}
+.ahv-write .br ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  list-style: none;
+}
+.ahv-write .br li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.ahv-write .br small {
+  font: 600 11px/1 var(--sans);
+  color: var(--tx);
+}
+.ahv-write .br li i {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #1f7a5a, #5fd99e);
+  transform-origin: 0 50%;
+}
+.ahv-write .br li:nth-child(2) i {
+  width: 72%;
+}
+.ahv-write .br li:nth-child(3) i {
+  width: 58%;
+}
+.ahv-write .br li:nth-child(4) i {
+  width: 86%;
+}
+.ahv-write .mg small {
+  font: 600 10px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gr);
+}
+.ahv-write .mg p {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--fo);
+  font: 500 13px/1.45 var(--sans);
+  color: #fff;
+}
+.ahv-write .vc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 7px 11px;
+  border-radius: 99px;
+  background: var(--mg);
+  font: 600 11.5px/1 var(--sans);
+}
+.ahv-write .vc svg {
+  color: var(--gr);
+}
+
+/* 03 Build And Test */
+.ahv-test .pl {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ahv-test .pl::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  right: 20px;
+  border-top: 1.5px dashed rgba(31, 122, 90, 0.4);
+}
+.ahv-test .pl span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 99px;
+  background: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 rgba(11, 61, 46, 0.06);
+}
+.ahv-test .pl span svg {
+  color: var(--gr);
+}
+.ahv-test .dt {
+  position: absolute;
+  top: 50%;
+  left: calc(100% - 12px);
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #5fd99e;
+  box-shadow: 0 0 0 5px rgba(95, 217, 158, 0.3);
+  opacity: 0;
+}
+.ahv-test .rn {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 16px;
+  list-style: none;
+}
+.ahv-test .rn li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 7px 7px 12px;
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 600;
+}
+.ahv-test .rn small {
+  font: 600 9.5px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.ahv-test .rn b,
+.ahv-test .ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: var(--mg);
+  font: 600 11px/1 var(--sans);
+}
+.ahv-test .rn b svg,
+.ahv-test .ok svg {
+  width: 12px;
+  height: 12px;
+  color: var(--gr);
+}
+.ahv-test .ok {
+  margin-top: 10px;
+  background: var(--fo);
+  color: #fff;
+}
+.ahv-test .ok svg {
+  color: var(--mt);
+}
+
+/* 04 Launch And Watch */
+.ahv-watch .hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ahv-watch .lv {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: var(--fo);
+  font: 600 12px/1 var(--sans);
+  color: #fff;
+}
+.ahv-watch .lv i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5fd99e;
+  box-shadow: 0 0 0 3px rgba(95, 217, 158, 0.3);
+}
+.ahv-watch .hd small {
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.ahv-watch .st {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 16px;
+  margin-top: 14px;
+}
+.ahv-watch .st ul {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  list-style: none;
+}
+.ahv-watch .st li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 600;
+}
+.ahv-watch .st li b {
+  color: var(--gr);
+  white-space: nowrap;
+}
+.ahv-watch .ch {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: 6px;
+  height: 86px;
+}
+.ahv-watch .ch i {
+  height: var(--h);
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, #5fd99e, #1f7a5a);
+  transform-origin: 50% 100%;
+}
+.ahv-watch .al {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 600;
+}
+.ahv-watch .al span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ahv-watch .al span svg {
+  color: var(--ah-red);
+}
+.ahv-watch .al b {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: var(--mg);
+  font: 600 11px/1 var(--sans);
+}
+.ahv-watch .al b svg {
+  width: 12px;
+  height: 12px;
+  color: var(--gr);
+}
+
+/* ---------- Built as the line reaches it (asked by the client) ----------
+   TraceLine marks the timeline .js and each stop .in as the line reaches it. Every moving part is held on its first
+   frame (paused, `both`) and runs, --t ms after its step is reached. The approvals wait, dimmed and outlined, and
+   stamp in. Only opacity, position, scale and a clip move, so everything ends exactly as drawn above. */
+.ah.js .ah-vs :is(.h-in, .h-pop, .h-draw, .h-ping, .h-fill, .h-run, .h-grow) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ah-ease);
+  animation-delay: calc(150ms + var(--t, 0) * 1ms);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+.ah.js .ah-s.in > .ah-cd .ah-vs :is(.h-in, .h-pop, .h-draw, .h-ping, .h-fill, .h-run, .h-grow) {
+  animation-play-state: running;
+}
+.ah.js .h-in {
+  animation-name: ah-in;
+}
+.ah.js .h-pop {
+  animation-name: ah-pop;
+}
+.ah.js .h-draw {
+  animation-name: ah-draw;
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+}
+.ah.js .h-ping {
+  animation-name: ah-ping;
+  animation-duration: 0.7s;
+}
+.ah.js .h-fill {
+  animation-name: ah-fill;
+  animation-duration: 0.8s;
+}
+.ah.js .h-run {
+  animation-name: ah-run;
+  animation-duration: 0.6s;
+  animation-iteration-count: 3;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+.ah.js .h-grow {
+  animation-name: ah-grow;
+  animation-duration: 0.7s;
+}
+/* the card rises in as its step is reached, and the step's words with it */
+.ah.js .ah-s > .ah-cd,
+.ah.js .ah-s > .ah-tx > * {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.6s var(--ah-ease),
+    translate 0.8s var(--ah-ease);
+}
+.ah.js .ah-s > .ah-tx > :nth-child(2) {
+  transition-delay: 0.06s;
+}
+.ah.js .ah-s > .ah-tx > :nth-child(3) {
+  transition-delay: 0.12s;
+}
+.ah.js .ah-s.in > .ah-cd,
+.ah.js .ah-s.in > .ah-tx > * {
+  opacity: 1;
+  translate: 0 0;
+}
+/* the approval waits, then stamps in */
+.ah.js .ah-gt:not(.in) b {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ln);
+  color: #7c8c86;
+  opacity: 0.6;
+}
+.ah.js .ah-gt:not(.in) b::before {
+  background: var(--ln);
+}
+.ah.js .ah-gt:not(.in) .sh {
+  background: #fff;
+  color: #7c8c86;
+  box-shadow:
+    inset 0 0 0 1.5px var(--ln),
+    0 0 0 6px var(--mist);
+}
+.ah.js .ah-gt.in b,
+.ah.js .ah-gt.in .sh {
+  animation: ah-stamp 0.5s cubic-bezier(0.3, 0, 0.4, 1) both;
+}
+.ah.js .ah-live:not(.in) .fl {
+  opacity: 0.45;
+}
+.ah.js .ah-live.in .fl {
+  animation: ah-pop 0.6s var(--ah-ease) both;
+}
+
+@keyframes ah-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes ah-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+@keyframes ah-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes ah-ping {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.5;
+  }
+}
+@keyframes ah-fill {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes ah-run {
+  from {
+    left: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  to {
+    left: calc(100% - 12px);
+    opacity: 0;
+  }
+}
+@keyframes ah-grow {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes ah-stamp {
+  from {
+    opacity: 0;
+    scale: 1.5;
+  }
+  70% {
+    opacity: 1;
+    scale: 0.95;
+  }
+}
+
+/* ---------- Smaller screens ----------
+   Below the laptop the line moves to the left edge; each step's words, card and approval stack beside it. */
+@media (max-width: 1360px) {
+  .ah {
+    --ah-x: 336px;
+  }
+  .ah-s,
+  .ah-gt,
+  .ah-live {
+    grid-template-columns: 300px 72px minmax(0, 1fr);
+  }
+}
+@media (max-width: 1100px) {
+  .ah {
+    --ah-x: 18px;
+  }
+  .ah-s {
+    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-areas:
+      "dot tx"
+      ". cd"
+      "gt gt";
+    column-gap: 14px;
+  }
+  .ah-tx {
+    position: static;
+    padding: 0 0 18px;
+  }
+  .ah-tx p {
+    max-width: 560px;
+  }
+  .ah-gt,
+  .ah-live {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+  .ah-gt .sh {
+    grid-column: 1;
+  }
+  .ah-live .fl {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .ah-gt b {
+    grid-column: 2;
+  }
+  .ah-live .fl {
+    margin-left: 0;
+  }
+}
+@media (max-width: 640px) {
+  .ah-tx h3 {
+    font-size: 25px;
+  }
+  .ah-cd {
+    padding: 12px 12px 16px;
+    border-radius: 22px;
+  }
+  .ah-vs {
+    padding: 14px;
+  }
+  .ah-gt b {
+    padding: 10px 13px;
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+  .ahv-map .mp {
+    grid-template-columns: 104px minmax(0, 1fr) auto;
+  }
+  .ahv-map .src li {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+  .ahv-map .tm {
+    flex-direction: column;
+    padding: 10px;
+    font-size: 11.5px;
+  }
+  .ahv-write,
+  .ahv-watch .st {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ahv-test .pl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ahv-test .pl::before,
+  .ahv-test .dt {
+    display: none;
+  }
+  .ahv-test .rn li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ahv-test .rn small {
+    display: none;
+  }
+}

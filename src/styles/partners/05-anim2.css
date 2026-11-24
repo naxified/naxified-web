@@ -1,0 +1,744 @@
+/* The Partnership page's second animation pass (asked by the client): each still section gets a motion of its own.
+   Every keyframe keeps only its starting point (fill backwards) or ends on the drawn state, so at rest the page is
+   exactly the artboard. Nothing runs with reduced motion, and the parts only hide once RevealOnView has marked their
+   section "js", so without JavaScript everything simply shows. The .n-r parts keep their own scroll-driven rise, so
+   only their children are animated here. */
+
+/* Shared by the blocks below. */
+@keyframes pt2-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes pt2-left {
+  from {
+    opacity: 0;
+    translate: -16px 0;
+  }
+}
+@keyframes pt2-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pt2-clear {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    filter: blur(8px);
+  }
+}
+@keyframes pt2-pop {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.14;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes pt2-tick {
+  0% {
+    opacity: 0;
+    scale: 0.2;
+    rotate: -50deg;
+  }
+  65% {
+    opacity: 1;
+    scale: 1.2;
+    rotate: 6deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes pt2-drop {
+  from {
+    opacity: 0;
+    translate: 0 -0.45em;
+    filter: blur(6px);
+  }
+}
+.pt-ck li:nth-child(2),
+.pt-best em:nth-of-type(2),
+.pt-sl a:nth-child(2) {
+  --i: 1;
+}
+.pt-ck li:nth-child(3),
+.pt-best em:nth-of-type(3),
+.pt-sl a:nth-child(3) {
+  --i: 2;
+}
+.pt-ck li:nth-child(4),
+.pt-best em:nth-of-type(4),
+.pt-sl a:nth-child(4) {
+  --i: 3;
+}
+.pt-ck li:nth-child(5),
+.pt-best em:nth-of-type(5),
+.pt-sl a:nth-child(5) {
+  --i: 4;
+}
+.pt-sl a:nth-child(6) {
+  --i: 5;
+}
+
+/* ---------- "Pick The Way That Fits How You Work": the two programs ----------
+   Each card is filled in like a form being completed as it scrolls up, the second a beat after the first: its icon
+   pops and its big number drops into place, the promises are ticked one by one, "You Earn" clears out of a blur, the
+   "Best For" tags pop in a row and the button rises. Then the six services both programs cover come in one after
+   another along the strip below. Each part plays as it comes into view (the cards are taller than some screens). */
+.pt-path {
+  --t: calc(var(--d, 0) * 0.2s);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-ph:not(.in) > *,
+  .js .pt-ck:not(.in) li,
+  .js .pt-earn:not(.in),
+  .js .pt-best:not(.in) > *,
+  .js .pt-path > .btn:not(.in),
+  .js .pt-svcs:not(.in) .pt-sl a {
+    opacity: 0;
+  }
+  .js .pt-ph.in .n-ic {
+    animation: pt2-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--t) + 0.1s) backwards;
+  }
+  .js .pt-ph.in .pt-no {
+    animation: pt2-drop 0.9s var(--ease) calc(var(--t) + 0.2s) backwards;
+  }
+  .js .pt-ck.in li {
+    animation: pt2-left 0.6s var(--ease) calc(var(--t) + 0.1s + var(--i, 0) * 0.14s) backwards;
+  }
+  .js .pt-ck.in svg {
+    animation: pt2-tick 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--t) + 0.2s + var(--i, 0) * 0.14s) backwards;
+  }
+  .js .pt-earn.in {
+    animation: pt2-rise 0.7s var(--ease) calc(var(--t) + 0.1s) backwards;
+  }
+  .js .pt-earn.in b {
+    animation: pt2-clear 0.8s var(--ease) calc(var(--t) + 0.3s) backwards;
+  }
+  .js .pt-best.in span {
+    animation: pt2-fade 0.5s ease calc(var(--t) + 0.1s) backwards;
+  }
+  .js .pt-best.in em {
+    animation: pt2-pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--t) + 0.15s + var(--i, 0) * 0.08s) backwards;
+  }
+  .js .pt-path > .btn.in {
+    animation: pt2-rise 0.7s var(--ease) calc(var(--t) + 0.15s) backwards;
+  }
+  .js .pt-svcs.in .pt-sl a {
+    animation: pt2-pop 0.55s cubic-bezier(0.3, 1.3, 0.5, 1) calc(0.25s + var(--i, 0) * 0.09s) backwards;
+  }
+}
+
+/* ---------- "Two Programs, Compared In One Minute": the table fills row by row ----------
+   Once seen, the two program headers roll down into place (white label first) and their icons pop; then the table
+   is filled in one row after another, top down: the row's question slides in, then the white label answer and the
+   affiliate answer are written across their columns from left to right, ground and all. "What You Earn" lands its
+   figures with a small pop and the two "Free" ticks are set last. */
+@keyframes pt2-roll {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes pt2-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.pt-cr:nth-child(2) {
+  --r: 0;
+}
+.pt-cr:nth-child(3) {
+  --r: 1;
+}
+.pt-cr:nth-child(4) {
+  --r: 2;
+}
+.pt-cr:nth-child(5) {
+  --r: 3;
+}
+.pt-cr:nth-child(6) {
+  --r: 4;
+}
+.pt-cr:nth-child(7) {
+  --r: 5;
+}
+.pt-cr:nth-child(8) {
+  --r: 6;
+}
+.pt-cr:nth-child(n + 9) {
+  --r: 7;
+}
+.pt-cr:not(.hd) {
+  --t: calc(0.75s + var(--r, 0) * 0.16s);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-cmp:not(.in) .pt-cr > * {
+    opacity: 0;
+  }
+  .js .pt-cmp.in .pt-cr.hd .c1 {
+    animation: pt2-roll 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.15s backwards;
+  }
+  .js .pt-cmp.in .pt-cr.hd .c2 {
+    animation: pt2-roll 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.3s backwards;
+  }
+  .js .pt-cmp.in .pt-cr.hd .n-ic {
+    animation: pt2-pop 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) 0.55s backwards;
+  }
+  .js .pt-cmp.in .pt-cr:not(.hd) > b {
+    animation: pt2-left 0.55s var(--ease) var(--t) backwards;
+  }
+  .js .pt-cmp.in .pt-cr:not(.hd) .c1 {
+    animation: pt2-wipe 0.6s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--t) + 0.1s) backwards;
+  }
+  .js .pt-cmp.in .pt-cr:not(.hd) .c2 {
+    animation: pt2-wipe 0.6s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--t) + 0.3s) backwards;
+  }
+  .js .pt-cmp.in .pt-cr.hl strong {
+    animation: pt2-pop 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--t) + 0.5s) backwards;
+  }
+  .js .pt-cmp.in .pt-fr0 svg {
+    animation: pt2-tick 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--t) + 0.55s) backwards;
+  }
+}
+
+/* ---------- "Your Brand On Everything. Our Team Behind It.": the review arrives under your brand ----------
+   Once seen, the client's view plays as the design review lands in their inbox: your agency's mark pops and its
+   name slides in, "Ready For Review" is stamped on, the homepage develops (it settles from a little large and soft
+   into focus), Sarah's note comes up under it, and the four things that carry your brand are ticked one by one.
+   Beside it, each of the six promises turns its icon in as it scrolls into view and its words follow. (Shown again
+   after "Behind The Scenes", the client's view plays its arrival again.) */
+@keyframes pt2-stamp {
+  0% {
+    opacity: 0;
+    scale: 1.9;
+    rotate: -14deg;
+  }
+  60% {
+    opacity: 1;
+    scale: 0.94;
+    rotate: 2deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes pt2-develop {
+  from {
+    opacity: 0.2;
+    scale: 1.08;
+    filter: blur(10px);
+  }
+}
+@keyframes pt2-flip {
+  from {
+    opacity: 0;
+    rotate: y 90deg;
+  }
+}
+.pt-tags li:nth-child(2) {
+  --i: 1;
+}
+.pt-tags li:nth-child(3) {
+  --i: 2;
+}
+.pt-tags li:nth-child(4) {
+  --i: 3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-sw:not(.in) :is(.pt-ylogo, .pt-st, .pt-doc-img img, .pt-doc-f, .pt-tags li),
+  .js .pt-f:not(.in) > * {
+    opacity: 0;
+  }
+  .js .pt-sw.in .pt-ylogo b {
+    animation: pt2-pop 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) 0.2s backwards;
+  }
+  .js .pt-sw.in .pt-ylogo {
+    animation: pt2-left 0.6s var(--ease) 0.25s backwards;
+  }
+  .js .pt-sw.in .pt-doc .pt-st {
+    animation: pt2-stamp 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) 0.55s backwards;
+  }
+  .js .pt-sw.in .pt-doc-img img {
+    animation: pt2-develop 1.2s var(--ease) 0.45s backwards;
+  }
+  .js .pt-sw.in .pt-doc-f {
+    animation: pt2-rise 0.7s var(--ease) 1s backwards;
+  }
+  .js .pt-sw.in .pt-tags li {
+    animation: pt2-rise 0.6s var(--ease) calc(1.2s + var(--i, 0) * 0.12s) backwards;
+  }
+  .js .pt-sw.in .pt-tags svg {
+    animation: pt2-tick 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) calc(1.3s + var(--i, 0) * 0.12s) backwards;
+  }
+  .js .pt-f.in .n-ic {
+    animation: pt2-flip 0.7s var(--ease) 0.1s backwards;
+  }
+  .js .pt-f.in > div {
+    animation: pt2-rise 0.7s var(--ease) 0.25s backwards;
+  }
+}
+
+/* ---------- "Refer A Client. Earn 20% Of The Project.": three steps and the sum ----------
+   The three steps are taken one after another as they scroll into view: each icon pops, its step number slides in
+   and its words rise. The calculator then works its sum out: the sliders come in, the "Estimate" label is stamped
+   on, and the two results are worked out in turn, the per-referral figure and then the yearly one clearing out of
+   a blur, the yearly card lifting a little more as the answer, its monthly line and the note last. */
+@keyframes pt2-answer {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.94;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-as > li:not(.in) > *,
+  .js .pt-calc:not(.in) :is(.pt-ex, .pt-rg, .pt-out > div, .pt-out b, .pt-out .mo, .pt-note) {
+    opacity: 0;
+  }
+  .js .pt-as > li.in .n-ic {
+    animation: pt2-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.1s backwards;
+  }
+  .js .pt-as > li.in em {
+    animation: pt2-left 0.6s var(--ease) 0.25s backwards;
+  }
+  .js .pt-as > li.in :is(h3, p) {
+    animation: pt2-rise 0.7s var(--ease) 0.35s backwards;
+  }
+  .js .pt-as > li.in p {
+    animation-delay: 0.45s;
+  }
+  .js .pt-calc.in .pt-ex {
+    animation: pt2-stamp 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) 0.4s backwards;
+  }
+  .js .pt-calc.in .pt-rg {
+    animation: pt2-left 0.7s var(--ease) 0.3s backwards;
+  }
+  .js .pt-calc.in .pt-rg + .pt-rg {
+    animation-delay: 0.45s;
+  }
+  .js .pt-calc.in .pt-out > div {
+    animation: pt2-rise 0.7s var(--ease) 0.75s backwards;
+  }
+  .js .pt-calc.in .pt-out > div b {
+    animation: pt2-clear 0.8s var(--ease) 0.95s backwards;
+  }
+  .js .pt-calc.in .pt-out > .big {
+    animation: pt2-answer 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1) 1.05s backwards;
+  }
+  .js .pt-calc.in .pt-out > .big b {
+    animation-delay: 1.3s;
+  }
+  .js .pt-calc.in .pt-out .mo {
+    animation: pt2-fade 0.6s ease 1.6s backwards;
+  }
+  .js .pt-calc.in .pt-note {
+    animation: pt2-fade 0.7s ease 1.75s backwards;
+  }
+}
+
+/* ---------- "Clear Rules, No Surprises.": the terms act themselves out ----------
+   While the 20 counts up, its example is worked out: the arrow runs on from "$6,000 project" and "$1,200 to you"
+   lands as the count does. Each of the four terms then acts out its rule as it comes into view: its icon pops, and
+   monthly services' arrows go round once, the credit window's timer ticks, the payout's wallet drops in and settles,
+   and "New Clients Only" welcomes its new client with a nod. The words rise after. All end where they are drawn. */
+@keyframes pt2-around {
+  from {
+    rotate: -360deg;
+  }
+}
+@keyframes pt2-ticktock {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  20% {
+    rotate: -16deg;
+  }
+  40% {
+    rotate: 14deg;
+  }
+  60% {
+    rotate: -10deg;
+  }
+  80% {
+    rotate: 6deg;
+  }
+}
+@keyframes pt2-land {
+  0% {
+    opacity: 0;
+    translate: 0 -16px;
+  }
+  55% {
+    opacity: 1;
+    translate: 0 3px;
+  }
+  75% {
+    translate: 0 -2px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes pt2-nod {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  35% {
+    translate: 0 -3px;
+    scale: 1.18;
+  }
+  65% {
+    translate: 0 1px;
+    scale: 0.96;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-t.hi:not(.in) .pt-eg > :not(span),
+  .js .pt-t:not(.hi):not(.in) > * {
+    opacity: 0;
+  }
+  .js .pt-t.hi.in .pt-eg > svg {
+    animation: pt2-left 0.6s var(--ease) 0.9s backwards;
+  }
+  .js .pt-t.hi.in .pt-eg > b {
+    animation: pt2-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 1.25s backwards;
+  }
+  .js .pt-t:not(.hi).in .n-ic {
+    animation: pt2-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.1s + var(--d, 0) * 0.06s) backwards;
+  }
+  .js .pt-t:not(.hi).in :is(h3, p) {
+    animation: pt2-rise 0.7s var(--ease) calc(0.35s + var(--d, 0) * 0.06s) backwards;
+  }
+  .js .pt-t:not(.hi).in p {
+    animation-delay: calc(0.45s + var(--d, 0) * 0.06s);
+  }
+  .js .pt-t.in .n-ic svg:has(use[href="#i-repeat"]) {
+    animation: pt2-around 1.1s cubic-bezier(0.5, 0, 0.2, 1) 0.5s backwards;
+  }
+  .js .pt-t.in .n-ic svg:has(use[href="#i-timer"]) {
+    animation: pt2-ticktock 1.2s ease-in-out 0.6s;
+  }
+  .js .pt-t.in .n-ic svg:has(use[href="#i-wallet"]) {
+    animation: pt2-land 0.8s var(--ease) 0.55s backwards;
+  }
+  .js .pt-t.in .n-ic svg:has(use[href="#i-user-plus"]) {
+    animation: pt2-nod 0.7s var(--ease) 0.7s;
+  }
+}
+
+/* ---------- "A Real Team Behind Your Clients.": the team gathers, the client vouches ----------
+   (The four figures already count up.) Once seen, the nine faces join the row one after another, each sliding in
+   from the left into its place in the overlapping stack, and "Meet The Team" follows them. The review lights its
+   five stars one by one, its words are written in from the first line down, and the reviewer signs it last. */
+@keyframes pt2-join {
+  from {
+    opacity: 0;
+    translate: -22px 0;
+    scale: 0.75;
+  }
+}
+@keyframes pt2-star {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -40deg;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.25;
+    rotate: 8deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes pt2-write {
+  from {
+    -webkit-mask-image: linear-gradient(172deg, #000 33%, transparent 60%);
+    mask-image: linear-gradient(172deg, #000 33%, transparent 60%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  to {
+    -webkit-mask-image: linear-gradient(172deg, #000 33%, transparent 60%);
+    mask-image: linear-gradient(172deg, #000 33%, transparent 60%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+.pt-faces img:nth-child(2),
+.pt-q .n-stars svg:nth-child(2) {
+  --i: 1;
+}
+.pt-faces img:nth-child(3),
+.pt-q .n-stars svg:nth-child(3) {
+  --i: 2;
+}
+.pt-faces img:nth-child(4),
+.pt-q .n-stars svg:nth-child(4) {
+  --i: 3;
+}
+.pt-faces img:nth-child(5),
+.pt-q .n-stars svg:nth-child(5) {
+  --i: 4;
+}
+.pt-faces img:nth-child(6) {
+  --i: 5;
+}
+.pt-faces img:nth-child(7) {
+  --i: 6;
+}
+.pt-faces img:nth-child(8) {
+  --i: 7;
+}
+.pt-faces img:nth-child(n + 9) {
+  --i: 8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-faces:not(.in) img,
+  .js .pt-faces:not(.in) + .n-link,
+  .js .pt-q:not(.in) :is(.n-stars svg, blockquote, figcaption) {
+    opacity: 0;
+  }
+  .js .pt-faces.in img {
+    animation: pt2-join 0.6s var(--ease) calc(0.1s + var(--i, 0) * 0.08s) backwards;
+  }
+  .js .pt-faces.in + .n-link {
+    animation: pt2-rise 0.7s var(--ease) 0.95s backwards;
+  }
+  .js .pt-q.in .n-stars svg {
+    animation: pt2-star 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.25s + var(--i, 0) * 0.1s) backwards;
+  }
+  .js .pt-q.in blockquote {
+    animation: pt2-write 1.8s cubic-bezier(0.45, 0, 0.3, 1) 0.7s backwards;
+  }
+  .js .pt-q.in figcaption {
+    animation: pt2-rise 0.7s var(--ease) 2.1s backwards;
+  }
+}
+
+/* ---------- "Questions About Partnering.": as on the service pages ----------
+   Once seen, the questions are written into the list top down, each row uncovered from left to right with its rule
+   while its button turns into place; the "Still have a question?" card pops Habib's photo in, pings a ring out from
+   it twice as if he were coming online, raises its words and nudges its arrow towards the call. The rings end
+   invisible, so at rest the block is as drawn. */
+@keyframes pt2-row {
+  from {
+    clip-path: inset(0 100% -2px 0);
+  }
+  to {
+    clip-path: inset(0 0 -2px 0);
+  }
+}
+@keyframes pt2-turn {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -180deg;
+  }
+}
+@keyframes pt2-ping {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+@keyframes pt2-nudge {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 4px -4px;
+  }
+}
+.n-faq .n-fq:nth-child(2) {
+  --i: 1;
+}
+.n-faq .n-fq:nth-child(3) {
+  --i: 2;
+}
+.n-faq .n-fq:nth-child(4) {
+  --i: 3;
+}
+.n-faq .n-fq:nth-child(5) {
+  --i: 4;
+}
+.n-faq .n-fq:nth-child(6) {
+  --i: 5;
+}
+.n-faq .n-fq:nth-child(7) {
+  --i: 6;
+}
+.n-faq .n-fq:nth-child(8) {
+  --i: 7;
+}
+.n-faq .n-fq:nth-child(9) {
+  --i: 8;
+}
+.n-faq .n-fq:nth-child(n + 10) {
+  --i: 9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .n-faq:not(.in) :is(.n-fq, .lf .n-c > *) {
+    opacity: 0;
+  }
+  .js .n-faq.in .n-fq {
+    animation: pt2-row 0.9s cubic-bezier(0.6, 0, 0.2, 1) calc(0.15s + var(--i, 0) * 0.08s) backwards;
+  }
+  .js .n-faq.in .n-fq .pm {
+    animation: pt2-turn 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) calc(0.55s + var(--i, 0) * 0.08s) backwards;
+  }
+  .js .n-faq.in .lf .n-avs {
+    animation: pt2-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.4s backwards;
+  }
+  .js .n-faq.in .lf .n-avs::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--glow);
+    pointer-events: none;
+    opacity: 0;
+    animation: pt2-ping 1.3s ease-out 0.9s 2;
+  }
+  .js .n-faq.in .lf .n-c > p {
+    animation: pt2-rise 0.7s var(--ease) 0.6s backwards;
+  }
+  .js .n-faq.in .lf .n-c > a {
+    animation: pt2-fade 0.3s ease 0.8s backwards;
+  }
+  .js .n-faq.in .lf .n-c > a .n-go {
+    animation:
+      pt2-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.8s backwards,
+      pt2-nudge 0.9s var(--ease) 1.6s 2;
+  }
+}
+
+/* ---------- "Become A Partner In Two Minutes.": the application gets ready ----------
+   Once seen, the three next steps are counted off, each number stamped on before its words come in, and the form
+   lays itself out from the top down, field after field (switching the program later changes the choices in place,
+   without playing again); the send button comes last, its paper plane flying in to land on it. */
+@keyframes pt2-fly {
+  from {
+    opacity: 0;
+    translate: -14px 12px;
+    rotate: -20deg;
+  }
+}
+.pt-form form > :nth-child(2) {
+  --i: 1;
+}
+.pt-form form > :nth-child(3) {
+  --i: 2;
+}
+.pt-form form > :nth-child(4) {
+  --i: 3;
+}
+.pt-form form > :nth-child(5) {
+  --i: 4;
+}
+.pt-form form > :nth-child(6) {
+  --i: 5;
+}
+.pt-form form > :nth-child(7) {
+  --i: 6;
+}
+.pt-form form > :nth-child(8) {
+  --i: 7;
+}
+.pt-form form > :nth-child(9) {
+  --i: 8;
+}
+.pt-form form > :nth-child(10) {
+  --i: 9;
+}
+.pt-form form > :nth-child(11) {
+  --i: 10;
+}
+.pt-form form > :nth-child(12) {
+  --i: 11;
+}
+.pt-form form > :nth-child(13) {
+  --i: 12;
+}
+.pt-form form > :nth-child(14) {
+  --i: 13;
+}
+.pt-form form > :nth-child(n + 15) {
+  --i: 14;
+}
+.pt-nx li:nth-child(2) {
+  --j: 1;
+}
+.pt-nx li:nth-child(3) {
+  --j: 2;
+}
+.pt-nx li:nth-child(4) {
+  --j: 3;
+}
+.pt-nx li:nth-child(5) {
+  --j: 4;
+}
+.pt-nx li:nth-child(6) {
+  --j: 5;
+}
+.pt-nx li:nth-child(7) {
+  --j: 6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-nx:not(.in) li > *,
+  .js .pt-form:not(.in) form > * {
+    opacity: 0;
+  }
+  .js .pt-nx.in i {
+    animation: pt2-stamp 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) calc(0.15s + var(--j, 0) * 0.3s) backwards;
+  }
+  .js .pt-nx.in li > div {
+    animation: pt2-left 0.6s var(--ease) calc(0.3s + var(--j, 0) * 0.3s) backwards;
+  }
+  .js .pt-form.in form > * {
+    animation: pt2-rise 0.6s var(--ease) calc(0.15s + var(--i, 0) * 0.07s) backwards;
+  }
+  .js .pt-form.in .pt-sb .btn .ic svg {
+    animation: pt2-fly 0.7s var(--ease) calc(0.5s + var(--i, 0) * 0.07s) backwards;
+  }
+}

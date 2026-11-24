@@ -1,0 +1,1143 @@
+/* ---------- AI Automation, "One Journey, Automated From End To End.": one lead's journey (asked by the client) ----------
+   In place of the artboard's six columns. As drawn here (below 1024px, without JavaScript and with reduced motion)
+   the lead sources sit on top and the six stages stand complete as a timeline down a rail, each with what it is for,
+   what starts it, the workflows that run it and what the example lead sees of it. On a laptop JourneyRun pins it and
+   the scroll carries the lead round a loop through the stages (further down). The colours are the page's (.sx7). */
+.aj {
+  padding: 32px 36px 6px;
+  border-radius: 34px;
+  background: #fff;
+}
+/* only the journey on a laptop draws these */
+.aj-svg,
+.aj-nav,
+.aj-feed,
+.aj-tok,
+.aj-st .of,
+.aj-st .ok {
+  display: none;
+}
+.aj :is(.aj-src small, .wh small, .wl) {
+  display: block;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+
+/* where leads come from */
+.aj-src {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--bd);
+}
+.aj-src small {
+  flex: none;
+}
+.aj-src ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.aj-src li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 99px;
+  background: var(--mist);
+  font: 500 14px/1 var(--sans);
+  color: var(--fo);
+}
+.aj .lo {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--gr);
+}
+.aj .lo img {
+  width: 15px;
+  height: 15px;
+}
+.aj .lo svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* the six stages down a rail: on a wide screen each a row, its parts side by side */
+.aj-st {
+  list-style: none;
+}
+.aj-st > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.05fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 26px;
+  padding: 26px 0;
+}
+.aj-st > li + li {
+  border-top: 1px solid var(--bd);
+}
+/* the rail, from node to node */
+.aj-st > li::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ln);
+}
+.aj-st > li:first-child::before {
+  top: 48px;
+}
+.aj-st > li:last-child::before {
+  bottom: auto;
+  height: 26px;
+}
+.aj-st .hh {
+  display: contents;
+}
+.aj-st .nd {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--ln),
+    0 0 0 8px #fff;
+}
+.aj-st .nd em {
+  font: 600 14px/1 var(--sans);
+  font-style: normal;
+  color: var(--fo);
+}
+.aj-st .ls .nd {
+  background: var(--nt);
+  box-shadow:
+    0 0 0 2px var(--nt),
+    0 0 0 8px #fff;
+}
+.aj-st .ls .nd em {
+  color: var(--mt);
+}
+.aj-st h3 {
+  grid-column: 2;
+  align-self: end;
+  padding-top: 2px;
+  font: 600 21px/1.15 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--fo);
+}
+.aj-st .gl {
+  grid-column: 2;
+  margin-top: 7px;
+  font: 500 15px/1.35 var(--sans);
+  color: var(--gr);
+}
+
+/* what starts it */
+.aj-st .wh {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: start;
+  display: flex;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--mist);
+  font: 500 14px/1.4 var(--sans);
+  color: var(--fo);
+}
+.aj-st .wh small {
+  margin-bottom: 7px;
+}
+.aj-st .bt {
+  position: relative;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--gr);
+}
+.aj-st .bt svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* the workflows that run it, an AI step dark (the key under the journey says so) */
+.aj-st .wk {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+}
+.aj-st .wo {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.aj-st .wo li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--bd);
+  font: 500 14px/1.3 var(--sans);
+  color: var(--fo);
+  overflow: hidden;
+}
+.aj-st .wo li > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gr);
+}
+.aj-st .wo em {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font: 500 12.5px/1.3 var(--sans);
+  font-style: normal;
+  color: var(--gr);
+}
+.aj-st .wo em svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.aj-st .wo li.ai {
+  background: var(--nt);
+  box-shadow: none;
+  color: #fff;
+}
+.aj-st .wo li.ai > svg,
+.aj-st .wo li.ai em {
+  color: var(--mt);
+}
+
+/* what the example lead sees of it */
+.aj-st .sn {
+  grid-column: 5;
+  grid-row: 1 / span 2;
+  align-self: start;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 4px;
+  padding: 12px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: linear-gradient(135deg, #eef8f3 0%, #dcf3e8 100%);
+  font: 400 14px/1.4 var(--sans);
+  color: var(--tx);
+}
+.aj :is(.sn, .aj-feed .fh, .aj-tok) i {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--nt);
+  font: 600 13px/1 var(--sans);
+  font-style: normal;
+  color: var(--mt);
+}
+.aj-st .sn i {
+  grid-row: 1 / span 2;
+}
+.aj-st .sn b {
+  font-weight: 600;
+  color: var(--fo);
+}
+.aj-st .sn time {
+  grid-column: 2;
+  font: 500 12px/1.2 var(--sans);
+  color: #7c8c86;
+}
+.aj .rs {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 6px;
+  vertical-align: -1px;
+  color: #f2b01e;
+}
+.aj .rs svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* and back to the start */
+.aj-lp {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 0 24px;
+  border-top: 1px dashed var(--ln);
+}
+.aj-lp .ar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mg);
+  color: var(--fo);
+}
+.aj-lp .ar svg {
+  width: 16px;
+  height: 16px;
+}
+.aj-lp b {
+  font: 600 15.5px/1.3 var(--sans);
+  color: var(--fo);
+}
+.aj-lp::after {
+  content: "";
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--ln);
+}
+
+/* a tablet or a phone: the stages' parts stack beside the rail */
+@media (max-width: 1100px) {
+  .aj-src {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .aj-st > li {
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-rows: none;
+    column-gap: 20px;
+    row-gap: 14px;
+  }
+  .aj-st .nd {
+    grid-row: 1 / span 2;
+  }
+  .aj-st h3 {
+    grid-row: 1;
+    align-self: center;
+  }
+  .aj-st .gl {
+    grid-row: 2;
+    margin-top: -8px;
+  }
+  .aj-st :is(.wh, .wk, .sn) {
+    grid-column: 2;
+    grid-row: auto;
+  }
+  .aj-st .wo {
+    flex-flow: row wrap;
+  }
+  .aj-st .sn {
+    justify-self: start;
+  }
+}
+@media (max-width: 640px) {
+  .aj {
+    padding: 24px 18px 4px;
+    border-radius: 28px;
+  }
+  .aj-src li {
+    font-size: 13.5px;
+  }
+  .aj-st > li {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 22px 0;
+  }
+  .aj-st > li::before {
+    left: 17px;
+  }
+  .aj-st .nd {
+    width: 36px;
+    height: 36px;
+  }
+  .aj-st .nd em {
+    font-size: 12.5px;
+  }
+  .aj-st h3 {
+    font-size: 19px;
+  }
+  .aj-st .wo li {
+    flex: 1 1 100%;
+  }
+  .aj-lp::after {
+    display: none;
+  }
+}
+
+/* ---------- Played with the scroll ----------
+   On a laptop or larger JourneyRun marks the run .live: the card pins while the page scrolls through the room after
+   it, and the example lead travels a loop drawn round the card. The sources stand on the left, their beams pulsing
+   into where the leads come in; the stations run along the top (buttons that jump to a stage), the open stage and the
+   lead's own feed sit inside the loop, and the way back runs along the bottom. The stage is a 1200 × 600 box that
+   scales as one (--u is one of its units), so the loop, the stations and the lead line up at any width. */
+section:has(> .n-w > .aj-run) {
+  /* clip, never hidden, or the card stops pinning */
+  overflow: clip;
+}
+@media (min-width: 1024px) {
+  /* the room the card is pinned through; a block after it, since padding on a pin's parent does not count */
+  .aj-run.live::after {
+    content: "";
+    display: block;
+    height: 340vh;
+  }
+  .aj-run.live .aj {
+    position: sticky;
+    top: max(92px, calc(50vh - 290px));
+    padding: 8px 28px 14px;
+    box-shadow: 0 40px 80px -60px rgba(11, 61, 46, 0.45);
+  }
+  .aj-run.live .aj-stage {
+    --u: calc(100cqw / 1200);
+    position: relative;
+    width: min(100%, calc((100vh - 250px) * 2));
+    aspect-ratio: 2;
+    margin: 0 auto;
+    container-type: inline-size;
+  }
+  .aj-run.live :is(.aj-svg, .aj-nav, .aj-feed, .aj-tok, .aj-st .of, .aj-st .ok) {
+    display: block;
+  }
+
+  /* the loop, the beams and the light that fills the loop behind the lead */
+  .aj-run.live .aj-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .aj-svg path {
+    fill: none;
+  }
+  .aj-svg .tr {
+    stroke: rgba(11, 61, 46, 0.12);
+    stroke-width: 2.5;
+  }
+  .aj-svg .fl {
+    stroke: url(#aj-fill);
+    stroke-width: 3.5;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - var(--fill, 0));
+  }
+  .aj-svg .hd {
+    stroke: #5fd99e;
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: 0.04 1;
+    stroke-dashoffset: calc(0.04 - var(--fill, 0));
+    opacity: 0;
+    filter: blur(5px);
+    transition: opacity 0.4s;
+  }
+  .aj-run.started:not(.home) .aj-svg .hd {
+    opacity: 0.55;
+  }
+  .aj-svg .bm path {
+    stroke: rgba(11, 61, 46, 0.12);
+    stroke-width: 1.5;
+  }
+  .aj-svg .bm .pl {
+    stroke: url(#aj-beam);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 0.28 1;
+    stroke-dashoffset: 0.28;
+    opacity: 0.55;
+  }
+  .aj-run.fresh .aj-svg .bm .ld .pl {
+    stroke-width: 3.5;
+    opacity: 1;
+  }
+
+  /* where leads come from: a column, each source a pill its beam leaves from */
+  .aj-run.live .aj-src {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(224 * var(--u));
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .aj-run.live .aj-src small {
+    position: absolute;
+    top: calc(96 * var(--u));
+    left: calc(4 * var(--u));
+    font-size: calc(10.5 * var(--u));
+  }
+  .aj-run.live .aj-src li {
+    position: absolute;
+    left: 0;
+    top: calc(var(--y) * var(--u));
+    width: calc(224 * var(--u));
+    height: calc(44 * var(--u));
+    gap: calc(9 * var(--u));
+    padding: calc(6 * var(--u)) calc(12 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u));
+    font-size: calc(14 * var(--u));
+    white-space: nowrap;
+    translate: 0 -50%;
+    transition:
+      background-color 0.4s,
+      box-shadow 0.4s;
+  }
+  .aj-run.live .aj-src li::after {
+    content: "";
+    position: absolute;
+    right: calc(-9 * var(--u));
+    top: 50%;
+    width: calc(7 * var(--u));
+    height: calc(7 * var(--u));
+    margin-top: calc(-3.5 * var(--u));
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 calc(1.5 * var(--u)) rgba(31, 122, 90, 0.4);
+  }
+  .aj-run.live .lo {
+    width: calc(32 * var(--u));
+    height: calc(32 * var(--u));
+  }
+  .aj-run.live .lo img {
+    width: calc(16 * var(--u));
+    height: calc(16 * var(--u));
+  }
+  .aj-run.live .lo svg {
+    width: calc(15 * var(--u));
+    height: calc(15 * var(--u));
+  }
+  /* her source, while her form is on its way in */
+  .aj-run.fresh .aj-src li.ld {
+    background: #e2f5eb;
+    box-shadow: 0 0 0 calc(1.5 * var(--u)) rgba(95, 217, 158, 0.7);
+  }
+
+  /* the stations along the top */
+  .aj-nav button {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    translate: -50% calc(-20 * var(--u));
+  }
+  .aj-nav .nd {
+    position: relative;
+    width: calc(40 * var(--u));
+    height: calc(40 * var(--u));
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      0 0 0 calc(2 * var(--u)) rgba(11, 61, 46, 0.14),
+      0 0 0 calc(7 * var(--u)) #fff;
+    color: var(--fo);
+    transition:
+      background 0.45s,
+      box-shadow 0.45s,
+      color 0.45s;
+  }
+  .aj-nav .nd > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.3s,
+      scale 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .aj-nav em {
+    font: 600 calc(13.5 * var(--u)) / 1 var(--sans);
+    font-style: normal;
+  }
+  .aj-nav .nd svg {
+    width: calc(17 * var(--u));
+    height: calc(17 * var(--u));
+    opacity: 0;
+    scale: 0.4;
+  }
+  .aj-nav .tt {
+    font: 500 calc(13.5 * var(--u)) / 1.2 var(--sans);
+    white-space: nowrap;
+    color: #7c8c86;
+    transition: color 0.3s;
+  }
+  .aj-nav button:hover .tt,
+  .aj-nav button[data-done] .tt {
+    color: var(--fo);
+  }
+  .aj-nav button[aria-current="step"] .tt {
+    font-weight: 600;
+    color: var(--fo);
+  }
+  .aj-nav button[aria-current="step"] .nd {
+    background: var(--nt);
+    box-shadow:
+      0 0 0 calc(2 * var(--u)) var(--nt),
+      0 0 0 calc(8 * var(--u)) rgba(95, 217, 158, 0.28),
+      0 calc(12 * var(--u)) calc(24 * var(--u)) calc(-8 * var(--u)) rgba(11, 61, 46, 0.5);
+    color: var(--mt);
+  }
+  .aj-nav button[data-done] .nd {
+    background: var(--mg);
+    box-shadow:
+      0 0 0 calc(2 * var(--u)) #90e1ba,
+      0 0 0 calc(7 * var(--u)) #fff;
+    color: var(--fo);
+  }
+  .aj-nav button[data-done] em {
+    opacity: 0;
+    scale: 0.4;
+  }
+  .aj-nav button[data-done] .nd svg {
+    opacity: 1;
+    scale: 1;
+  }
+  .aj-nav button:focus-visible {
+    outline: none;
+  }
+  .aj-nav button:focus-visible .nd {
+    outline: 2px solid var(--gr);
+    outline-offset: calc(10 * var(--u));
+  }
+
+  /* the open stage, inside the loop */
+  .aj-run.live .aj-st > li {
+    position: absolute;
+    left: calc(372 * var(--u));
+    top: calc(156 * var(--u));
+    width: calc(400 * var(--u));
+    display: block;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    translate: 0 calc(18 * var(--u));
+    pointer-events: none;
+    transition:
+      opacity 0.2s,
+      translate 0.55s var(--ease);
+  }
+  .aj-run.live .aj-st > li.done:not(.on) {
+    translate: 0 calc(-18 * var(--u));
+  }
+  .aj-run.live .aj-st > li.on {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+    transition:
+      opacity 0.45s 0.22s,
+      translate 0.6s var(--ease) 0.22s;
+  }
+  .aj-run.live .aj-st > li::before,
+  .aj-run.live .aj-st .nd,
+  .aj-run.live .aj-st .sn {
+    display: none;
+  }
+  .aj-run.live .aj-st .hh {
+    position: relative;
+    display: block;
+  }
+  .aj-run.live .aj-st .of {
+    font: 600 calc(10.5 * var(--u)) / 1 var(--sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gr);
+  }
+  .aj-run.live .aj-st h3 {
+    margin-top: calc(10 * var(--u));
+    padding: 0;
+    font-size: calc(32 * var(--u));
+    letter-spacing: -0.03em;
+  }
+  .aj-run.live .aj-st .ok {
+    position: absolute;
+    top: calc(-4 * var(--u));
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: calc(6 * var(--u));
+    padding: calc(6 * var(--u)) calc(12 * var(--u)) calc(6 * var(--u)) calc(7 * var(--u));
+    border-radius: 99px;
+    background: var(--mg);
+    font: 600 calc(12.5 * var(--u)) / 1 var(--sans);
+    color: var(--fo);
+    opacity: 0;
+    scale: 0.7;
+    transition:
+      opacity 0.3s,
+      scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .aj-run.live .aj-st .ok svg {
+    width: calc(16 * var(--u));
+    height: calc(16 * var(--u));
+    padding: calc(3 * var(--u));
+    border-radius: 50%;
+    background: var(--nt);
+    color: var(--mt);
+  }
+  .aj-run.live .aj-st .done .ok {
+    opacity: 1;
+    scale: 1;
+  }
+  .aj-run.live .aj-st .gl {
+    margin-top: calc(6 * var(--u));
+    font-size: calc(16.5 * var(--u));
+  }
+
+  /* what starts it: it fires as she arrives */
+  .aj-run.live .aj-st .wh {
+    align-items: center;
+    gap: calc(12 * var(--u));
+    margin-top: calc(18 * var(--u));
+    padding: calc(12 * var(--u)) calc(14 * var(--u));
+    border-radius: calc(14 * var(--u));
+    font-size: calc(14 * var(--u));
+    box-shadow: 0 0 0 0 rgba(95, 217, 158, 0);
+    transition:
+      background 0.4s,
+      box-shadow 0.4s;
+  }
+  .aj-run.live .aj-st .wh small {
+    margin-bottom: calc(6 * var(--u));
+    font-size: calc(10 * var(--u));
+  }
+  .aj-run.live .aj-st .bt {
+    width: calc(32 * var(--u));
+    height: calc(32 * var(--u));
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  .aj-run.live .aj-st .bt svg {
+    width: calc(15 * var(--u));
+    height: calc(15 * var(--u));
+  }
+  .aj-run.live .aj-st .fired .wh {
+    background: #e6f6ee;
+    box-shadow: 0 0 0 calc(1.5 * var(--u)) rgba(95, 217, 158, 0.55);
+  }
+  .aj-run.live .aj-st .fired .bt {
+    background: var(--nt);
+    color: var(--mt);
+  }
+  .aj-run.live .aj-st .bt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 calc(2 * var(--u)) #5fd99e;
+    opacity: 0;
+  }
+
+  /* the workflows: each runs in turn, a light sweeping across it, then says what it did */
+  .aj-run.live .aj-st .wk {
+    margin-top: calc(20 * var(--u));
+  }
+  .aj-run.live .aj-st .wl {
+    font-size: calc(10 * var(--u));
+  }
+  .aj-run.live .aj-st .wo {
+    gap: calc(8 * var(--u));
+    margin-top: calc(10 * var(--u));
+  }
+  .aj-run.live .aj-st .wo li {
+    grid-template-columns: calc(16 * var(--u)) minmax(0, 1fr) auto;
+    column-gap: calc(10 * var(--u));
+    padding: calc(12 * var(--u)) calc(14 * var(--u));
+    border-radius: calc(12 * var(--u));
+    font-size: calc(14 * var(--u));
+    box-shadow: inset 0 0 0 1px var(--bd);
+    opacity: 0.5;
+    transition: opacity 0.35s;
+  }
+  .aj-run.live .aj-st .wo li > svg {
+    width: calc(16 * var(--u));
+    height: calc(16 * var(--u));
+  }
+  .aj-run.live .aj-st .wo em {
+    grid-column: 3;
+    grid-row: 1;
+    gap: calc(5 * var(--u));
+    margin: 0;
+    font-size: calc(12.5 * var(--u));
+    opacity: 0;
+    translate: calc(-8 * var(--u)) 0;
+    transition:
+      opacity 0.3s,
+      translate 0.4s var(--ease);
+  }
+  .aj-run.live .aj-st .wo em svg {
+    width: calc(12 * var(--u));
+    height: calc(12 * var(--u));
+  }
+  .aj-run.live .aj-st .wo li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(2.5 * var(--u));
+    background: linear-gradient(90deg, #2fa872, #5fd99e);
+    transform-origin: 0 50%;
+    scale: 0 1;
+    opacity: 0;
+  }
+  .aj-run.live .aj-st .wo li.lit {
+    opacity: 1;
+  }
+  .aj-run.live .aj-st .wo li.lit em {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0.45s;
+  }
+  .aj-run.live .aj-st .wo li.ai {
+    box-shadow: none;
+  }
+
+  /* her side of it: the newest moment drops in on top, the older ones move down */
+  .aj-run.live .aj-feed {
+    position: absolute;
+    left: calc(808 * var(--u));
+    top: calc(156 * var(--u));
+    width: calc(332 * var(--u));
+    padding: calc(14 * var(--u));
+    border-radius: calc(22 * var(--u));
+    background: var(--mist);
+  }
+  .aj-feed .fh {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    padding: calc(2 * var(--u)) calc(4 * var(--u)) calc(12 * var(--u));
+  }
+  .aj-run.live .aj-feed .fh i,
+  .aj-run.live .aj-tok i {
+    width: calc(30 * var(--u));
+    height: calc(30 * var(--u));
+    font-size: calc(13 * var(--u));
+  }
+  .aj-feed .fh span {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--u));
+  }
+  .aj-feed .fh b {
+    font: 600 calc(14.5 * var(--u)) / 1 var(--sans);
+    color: var(--fo);
+  }
+  .aj-feed .fh small {
+    font: 400 calc(12 * var(--u)) / 1 var(--sans);
+    color: #7c8c86;
+  }
+  .aj-feed .fh em {
+    display: flex;
+    align-items: center;
+    gap: calc(6 * var(--u));
+    font: 600 calc(10.5 * var(--u)) / 1 var(--sans);
+    font-style: normal;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gr);
+  }
+  .aj-feed .fh em::before {
+    content: "";
+    width: calc(7 * var(--u));
+    height: calc(7 * var(--u));
+    border-radius: 50%;
+    background: #5fd99e;
+    box-shadow: 0 0 0 calc(3 * var(--u)) rgba(95, 217, 158, 0.25);
+  }
+  /* until her first moment lands, the feed says it is waiting for her */
+  .aj-feed .wt {
+    position: absolute;
+    left: calc(14 * var(--u));
+    right: calc(14 * var(--u));
+    top: calc(58 * var(--u));
+    height: calc(60 * var(--u));
+    display: grid;
+    place-items: center;
+    border: calc(1.5 * var(--u)) dashed rgba(11, 61, 46, 0.14);
+    border-radius: calc(14 * var(--u));
+    font: 500 calc(13 * var(--u)) / 1 var(--sans);
+    color: #7c8c86;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .aj-run.fresh .aj-feed .wt {
+    opacity: 1;
+  }
+  .aj-feed ul {
+    position: relative;
+    height: calc(4 * 68 * var(--u));
+    list-style: none;
+    overflow: clip;
+  }
+  .aj-feed li {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: calc(60 * var(--u));
+    display: grid;
+    grid-template-columns: calc(32 * var(--u)) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: calc(11 * var(--u));
+    row-gap: calc(3 * var(--u));
+    padding: 0 calc(12 * var(--u));
+    border-radius: calc(14 * var(--u));
+    background: #fff;
+    box-shadow: 0 calc(8 * var(--u)) calc(18 * var(--u)) calc(-12 * var(--u)) rgba(11, 61, 46, 0.25);
+    translate: 0 calc(var(--slot, 0) * 68 * var(--u));
+    opacity: 0;
+    scale: 0.92;
+    transition:
+      translate 0.6s var(--ease),
+      opacity 0.4s,
+      scale 0.5s var(--ease);
+  }
+  .aj-feed li.in {
+    opacity: 1;
+    scale: 1;
+  }
+  .aj-feed .ic {
+    grid-row: 1 / span 2;
+    width: calc(32 * var(--u));
+    height: calc(32 * var(--u));
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--mist);
+    color: var(--gr);
+  }
+  .aj-feed .ic svg {
+    width: calc(15 * var(--u));
+    height: calc(15 * var(--u));
+  }
+  .aj-feed .tx {
+    font: 500 calc(13.5 * var(--u)) / 1.25 var(--sans);
+    color: var(--fo);
+    white-space: nowrap;
+  }
+  .aj-feed time {
+    font: 400 calc(11.5 * var(--u)) / 1 var(--sans);
+    color: #7c8c86;
+  }
+  .aj-feed .rs svg {
+    width: calc(11 * var(--u));
+    height: calc(11 * var(--u));
+  }
+  /* her coming back: mint, as dark is kept for the AI steps (the key under the journey) */
+  .aj-feed li.rt {
+    background: var(--mg);
+  }
+  .aj-feed li.rt .ic {
+    background: #fff;
+  }
+  .aj-feed li.rt time {
+    color: var(--gr);
+  }
+
+  /* the lead, travelling the loop, her status beside her */
+  .aj-run.live .aj-tok {
+    position: absolute;
+    left: var(--tx, 27.5%);
+    top: var(--ty, 51.667%);
+    z-index: 2;
+    translate: -50% -50%;
+  }
+  .aj-tok i {
+    position: relative;
+    box-shadow:
+      0 0 0 calc(3 * var(--u)) #fff,
+      0 0 0 calc(5 * var(--u)) #5fd99e,
+      0 calc(8 * var(--u)) calc(20 * var(--u)) rgba(11, 61, 46, 0.45);
+  }
+  .aj-tok i::after {
+    content: "";
+    position: absolute;
+    inset: calc(-5 * var(--u));
+    border-radius: 50%;
+    box-shadow: 0 0 0 calc(2 * var(--u)) #5fd99e;
+    opacity: 0;
+  }
+  .aj-tok .lb {
+    position: absolute;
+    left: 50%;
+    bottom: calc(24 * var(--u));
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: calc(7 * var(--u));
+    padding: calc(6 * var(--u)) calc(11 * var(--u));
+    border-radius: 99px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px var(--bd),
+      0 calc(10 * var(--u)) calc(22 * var(--u)) calc(-12 * var(--u)) rgba(11, 61, 46, 0.45);
+    white-space: nowrap;
+  }
+  .aj-tok[data-side="down"] .lb {
+    bottom: auto;
+    top: calc(24 * var(--u));
+  }
+  .aj-tok[data-side="left"] .lb {
+    left: auto;
+    right: calc(24 * var(--u));
+    bottom: 50%;
+    translate: 0 50%;
+  }
+  .aj-tok b {
+    font: 600 calc(13 * var(--u)) / 1 var(--sans);
+    color: var(--fo);
+  }
+  /* only her status now takes room; the others wait over it */
+  .aj-tok .st {
+    position: relative;
+    display: flex;
+  }
+  .aj-tok .st em {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font: 500 calc(12.5 * var(--u)) / 1 var(--sans);
+    font-style: normal;
+    color: var(--gr);
+    opacity: 0;
+    translate: 0 calc(6 * var(--u));
+    transition:
+      opacity 0.3s,
+      translate 0.4s var(--ease);
+  }
+  .aj-tok .st em::before {
+    content: "· ";
+    color: #7c8c86;
+  }
+  .aj-tok .st em.on {
+    position: static;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* the way back, along the bottom: it lights as she comes round */
+  .aj-run.live .aj-lp {
+    position: absolute;
+    left: calc(753 * var(--u));
+    top: calc(548 * var(--u));
+    gap: calc(10 * var(--u));
+    padding: calc(5 * var(--u)) calc(16 * var(--u)) calc(5 * var(--u)) calc(5 * var(--u));
+    border: 0;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 0 0 calc(1.5 * var(--u)) rgba(11, 61, 46, 0.12);
+    translate: -50% -50%;
+    white-space: nowrap;
+    transition:
+      background 0.5s,
+      box-shadow 0.5s;
+  }
+  .aj-run.live .aj-lp::after {
+    display: none;
+  }
+  .aj-run.live .aj-lp .ar {
+    width: calc(28 * var(--u));
+    height: calc(28 * var(--u));
+  }
+  .aj-run.live .aj-lp .ar svg {
+    width: calc(14 * var(--u));
+    height: calc(14 * var(--u));
+  }
+  .aj-run.live .aj-lp b {
+    font-size: calc(14 * var(--u));
+  }
+  .aj-run.back .aj-lp {
+    background: #e6f6ee;
+    box-shadow:
+      0 0 0 calc(1.5 * var(--u)) #5fd99e,
+      0 0 calc(24 * var(--u)) rgba(95, 217, 158, 0.45);
+  }
+}
+
+/* the parts that move on their own (JourneyRun never runs with reduced motion, and they need it) */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  /* the beams pulse in towards the loop while it is on screen, one after another, hers faster */
+  .aj-run.vis .aj-svg .bm .pl {
+    animation: aj-beam 2.6s linear calc(var(--i) * 0.43s) infinite;
+  }
+  .aj-run.fresh.vis .aj-svg .bm .ld .pl {
+    animation-duration: 1.5s;
+  }
+  /* what starts a stage fires with a ring */
+  .aj-run.live .aj-st .fired .bt::after {
+    animation: aj-ping 0.9s ease-out;
+  }
+  /* a workflow runs: a light sweeps across it */
+  .aj-run.live .aj-st .wo li.lit::after {
+    animation: aj-sweep 0.9s var(--ease);
+  }
+  /* the lead breathes while she waits to set off, and again once she is home */
+  .aj-run.live:is(:not(.started), .home) .aj-tok i::after {
+    animation: aj-ping 1.8s ease-out infinite;
+  }
+}
+@keyframes aj-beam {
+  from {
+    stroke-dashoffset: 0.28;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes aj-ping {
+  0% {
+    opacity: 0.9;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.9;
+  }
+}
+@keyframes aj-sweep {
+  0% {
+    opacity: 1;
+    scale: 0 1;
+  }
+  70% {
+    opacity: 1;
+    scale: 1 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1 1;
+  }
+}

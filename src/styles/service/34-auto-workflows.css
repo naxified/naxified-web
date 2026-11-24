@@ -1,0 +1,1286 @@
+/* AI Automation, "Eight Workflows, That Do The Chasing For You." (.aw, AutoWorkflows): the artboard's eight cards as
+   a bento, redesigned at the client's request. Each card keeps its stage, name and When / Then; above them a small
+   screen shows the workflow running (WorkflowDemo). At rest, and without JavaScript or with reduced motion, every
+   screen shows its workflow done. */
+
+/* ---------- The bento ----------
+   Four columns: Speed To Lead wide on top, the AI Assistant the large dark card at the right, the rest one cell each. */
+.aw {
+  --aw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --aw-red: #d4483f;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    "lead lead ai ai"
+    "call nurture ai ai"
+    "remind invoice review winback";
+  gap: 16px;
+}
+.aw-lead {
+  grid-area: lead;
+}
+.aw-call {
+  grid-area: call;
+}
+.aw-ai {
+  grid-area: ai;
+}
+.aw-nurture {
+  grid-area: nurture;
+}
+.aw-remind {
+  grid-area: remind;
+}
+.aw-invoice {
+  grid-area: invoice;
+}
+.aw-review {
+  grid-area: review;
+}
+.aw-winback {
+  grid-area: winback;
+}
+
+/* ---------- A card ---------- */
+.aw-c {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px 22px 24px;
+  border-radius: 26px;
+  background: #fff;
+  isolation: isolate;
+}
+.aw-c .tp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.aw-c .ti {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--mist);
+  color: var(--gr);
+}
+.aw-c .ti svg {
+  width: 20px;
+  height: 20px;
+}
+.aw-c .tp small {
+  display: flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 99px;
+  background: var(--mist);
+  font: 600 10px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gr);
+}
+.aw-c .tp small b {
+  margin-right: 7px;
+  font-weight: 700;
+  color: var(--fo);
+}
+/* the live dot, shown on the card whose workflow is running */
+.aw-c .tp .lv {
+  width: 0;
+  height: 6px;
+  margin-right: 0;
+  border-radius: 50%;
+  background: #5fd99e;
+  box-shadow: 0 0 0 3px rgba(95, 217, 158, 0.25);
+  opacity: 0;
+  transition:
+    width 0.3s var(--aw-ease),
+    margin 0.3s var(--aw-ease),
+    opacity 0.3s;
+}
+.aw-c.now .tp .lv {
+  width: 6px;
+  margin-right: 8px;
+  opacity: 1;
+  animation: aw-live 1.4s ease-in-out infinite;
+}
+.aw-c h3 {
+  font: 600 20px/1.2 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--fo);
+}
+.aw-c .wd {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 20px;
+}
+.aw-c dl {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 14px;
+}
+.aw-c dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 10.5px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.aw-c dt svg {
+  width: 12px;
+  height: 12px;
+  color: var(--gr);
+}
+.aw-c dd {
+  margin: 7px 0 0;
+  font: 400 14.5px/1.45 var(--sans);
+  color: var(--tx);
+}
+.aw-c dd:first-of-type {
+  margin-bottom: 16px;
+}
+.aw-c dt + dd + dt {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed var(--ln);
+}
+.aw-c dd:last-child {
+  font-weight: 500;
+  color: var(--fo);
+}
+
+/* the light under the pointer, and the light that runs round the border of the card running (Magic UI's border beam) */
+@property --aw-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.aw-c::before,
+.aw-c::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.aw-c::before {
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(95, 217, 158, 0.16), transparent 70%);
+}
+.aw-c:hover::before {
+  opacity: 1;
+}
+.aw-c::after {
+  z-index: 2;
+  padding: 1.5px;
+  background: conic-gradient(from var(--aw-a), transparent 0 64%, rgba(95, 217, 158, 0.2) 74%, #5fd99e 90%, #bfebd7 96%, transparent 100%);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.aw-c.now::after {
+  opacity: 1;
+  animation: aw-beam 3.2s linear infinite;
+}
+
+/* ---------- The small screen ---------- */
+.aw-demo {
+  position: relative;
+  height: 190px;
+  margin-top: 16px;
+  padding: 14px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--mist);
+  font: 500 12px/1.35 var(--sans);
+  color: var(--fo);
+}
+.aw-demo svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+}
+.aw-demo img {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+/* a message: from the business (forest, right) or from the customer (white, left) */
+.aw-demo .bb {
+  max-width: 92%;
+  margin-left: auto;
+  padding: 9px 12px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--fo);
+  font: 500 12px/1.4 var(--sans);
+  color: #fff;
+  box-shadow: 0 10px 22px -14px rgba(11, 61, 46, 0.7);
+}
+.aw-demo .bb u {
+  color: var(--mt);
+  text-decoration-color: rgba(127, 224, 174, 0.5);
+  text-underline-offset: 2px;
+}
+.aw-demo .cp,
+.aw-demo .ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: #fff;
+  font: 600 11px/1 var(--sans);
+  white-space: nowrap;
+  color: var(--fo);
+  box-shadow: 0 1px 0 rgba(11, 61, 46, 0.06);
+}
+.aw-demo .cp svg {
+  color: var(--gr);
+}
+.aw-demo .ok {
+  background: var(--mg);
+}
+.aw-demo .ok svg {
+  color: var(--gr);
+}
+
+/* Speed To Lead: the lead, the timer, the reply and what follows, beside the card's words */
+.aw-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 22px;
+}
+.aw-lead .tp {
+  grid-column: 1;
+}
+.aw-lead .wd {
+  grid-column: 1;
+}
+.aw-lead .aw-demo {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  height: auto;
+  min-height: 250px;
+  margin-top: 0;
+}
+.awd-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "lf lf tm"
+    "bb bb bb"
+    ". c1 c2";
+  align-content: center;
+  gap: 12px 8px;
+}
+.awd-lead .lf {
+  grid-area: lf;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: #fff;
+  border-left: 3px solid #5fd99e;
+}
+.awd-lead .lf small {
+  font: 600 9.5px/1.2 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gr);
+}
+.awd-lead .lf b {
+  font: 600 14px/1.2 var(--sans);
+}
+.awd-lead .lf span {
+  color: var(--tx);
+}
+.awd-lead .tm {
+  grid-area: tm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px 9px;
+  border-radius: 14px;
+  background: #fff;
+}
+.awd-lead .rg {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--gr);
+}
+.awd-lead .rg svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+  fill: none;
+  stroke-width: 3;
+}
+.awd-lead .rg circle {
+  stroke: var(--mist);
+}
+.awd-lead .rg circle.fl {
+  stroke: #5fd99e;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+}
+.awd-lead .ct {
+  display: block;
+  height: 22px;
+  overflow: hidden;
+}
+.awd-lead .sp {
+  display: flex;
+  flex-direction: column;
+  translate: 0 calc(var(--n, 8) * -22px);
+}
+.awd-lead .sp i {
+  height: 22px;
+  font: 700 19px/22px var(--sans);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.awd-lead .tm small {
+  font: 600 9px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.awd-lead .bb {
+  grid-area: bb;
+  max-width: 84%;
+}
+.awd-lead .cp:nth-last-child(2) {
+  grid-area: c1;
+}
+.awd-lead .cp:last-child {
+  grid-area: c2;
+}
+
+/* the small screens that stack their parts keep them in the middle of the screen */
+:is(.awd-call, .awd-nurture, .awd-remind, .awd-review, .awd-winback) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Missed-Call Text Back */
+.awd-call {
+  gap: 10px;
+}
+.awd-call .cl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.62;
+}
+.awd-call .ph {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: #fde9e7;
+  color: var(--aw-red);
+}
+.awd-call .ph svg {
+  width: 15px;
+  height: 15px;
+}
+.awd-call .cl b {
+  display: block;
+  font: 600 13px/1.2 var(--sans);
+}
+.awd-call .cl small {
+  font: 500 11px/1.3 var(--sans);
+  color: var(--aw-red);
+}
+.awd-call .bb {
+  transform-origin: 0 0;
+}
+.awd-call .ok {
+  align-self: flex-end;
+}
+
+/* AI Assistant: the channels and the conversation, on the dark card */
+.aw-ai {
+  background: var(--nt);
+}
+.aw-ai .ti,
+.aw-ai .tp small {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--mt);
+}
+.aw-ai .tp small b {
+  color: #fff;
+}
+.aw-ai h3,
+.aw-ai dd:last-child {
+  color: #fff;
+}
+.aw-ai dd {
+  color: rgba(255, 255, 255, 0.68);
+}
+.aw-ai dt {
+  color: rgba(255, 255, 255, 0.5);
+}
+.aw-ai dt svg {
+  color: var(--mt);
+}
+.aw-ai dt + dd + dt {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+.aw-ai .wd {
+  flex: none;
+}
+.aw-ai::before {
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(127, 224, 174, 0.12), transparent 70%);
+}
+.aw-ai .aw-demo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  height: auto;
+  min-height: 380px;
+  padding: 16px;
+  background: radial-gradient(420px 220px at 85% 0%, rgba(127, 224, 174, 0.12), transparent 70%), rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.awd-ai .chn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+.awd-ai .chn li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  font: 600 11px/1 var(--sans);
+  color: rgba(255, 255, 255, 0.72);
+}
+.awd-ai .chn li svg {
+  color: var(--mt);
+}
+.awd-ai .chn li.on {
+  background: rgba(127, 224, 174, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(127, 224, 174, 0.5);
+  color: #fff;
+}
+.awd-ai .win {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+.awd-ai .hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--bd);
+}
+.awd-ai .av {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mg);
+  color: var(--fo);
+}
+.awd-ai .av svg {
+  width: 16px;
+  height: 16px;
+}
+.awd-ai .hd b {
+  display: block;
+  font: 600 13px/1.2 var(--sans);
+}
+.awd-ai .hd small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 500 11px/1.3 var(--sans);
+  color: var(--gr);
+}
+.awd-ai .hd small::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5fd99e;
+}
+.awd-ai .ms {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 14px;
+  list-style: none;
+  background: var(--mist);
+}
+.awd-ai .ms li {
+  max-width: 80%;
+  font: 500 12.5px/1.4 var(--sans);
+}
+.awd-ai .me {
+  align-self: flex-start;
+  padding: 9px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(11, 61, 46, 0.06);
+}
+.awd-ai .ms .dv {
+  align-self: center;
+  max-width: none;
+  font: 600 10px/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.awd-ai .ms .sc {
+  display: inline-flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: 5px;
+  margin-top: -4px;
+  font: 500 10.5px/1.2 var(--sans);
+  color: var(--gr);
+}
+.awd-ai .sc svg {
+  width: 11px;
+  height: 11px;
+}
+.awd-ai .bt {
+  display: grid;
+  align-self: flex-end;
+  justify-items: end;
+}
+.awd-ai .bt > span {
+  grid-area: 1 / 1;
+}
+.awd-ai .bt .tx {
+  padding: 9px 12px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--fo);
+  color: #fff;
+}
+.awd-ai .dots {
+  display: flex;
+  align-self: end;
+  gap: 4px;
+  padding: 12px 13px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--fo);
+  opacity: 0;
+}
+.awd-ai .dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mt);
+  animation: aw-dot 0.9s ease-in-out infinite;
+}
+.awd-ai .dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.awd-ai .dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.awd-ai .bk {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 99px;
+  background: var(--mg);
+  font-weight: 600;
+}
+.awd-ai .bk svg {
+  color: var(--gr);
+}
+.awd-ai .ft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+  border-top: 1px solid var(--bd);
+  font: 500 11.5px/1.2 var(--sans);
+  color: var(--tx);
+}
+.awd-ai .ft span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.awd-ai .ft span svg {
+  color: var(--gr);
+}
+.awd-ai .ft b {
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: var(--nt);
+  font: 600 11px/1 var(--sans);
+  color: #fff;
+}
+
+/* Lead Nurture: the drip, day by day, down a line */
+.awd-nurture ol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  list-style: none;
+}
+.awd-nurture ol::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 21px;
+  border-left: 1.5px dashed var(--ln);
+}
+.awd-nurture li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.awd-nurture em {
+  flex: none;
+  width: 44px;
+  padding: 4px 0;
+  border-radius: 99px;
+  background: #fff;
+  font: 600 10px/1 var(--sans);
+  font-style: normal;
+  text-align: center;
+  color: var(--gr);
+}
+.awd-nurture li > span {
+  min-width: 0;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: #fff;
+  font: 500 11.5px/1.3 var(--sans);
+}
+.awd-nurture small {
+  margin-right: 5px;
+  font: 700 9px/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gr);
+}
+.awd-nurture .rp {
+  align-self: flex-end;
+  max-width: 82%;
+  padding: 7px 10px;
+  border-radius: 12px 12px 4px 12px;
+  background: var(--mg);
+  font: 600 11.5px/1.3 var(--sans);
+}
+.awd-nurture .sk em,
+.awd-nurture .sk > span {
+  opacity: 0.55;
+}
+.awd-nurture s {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 100% 1.5px;
+}
+.awd-nurture .sk b {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 99px;
+  background: var(--nt);
+  font: 600 9.5px/1 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.awd-nurture .dr {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 18px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5fd99e;
+  box-shadow: 0 0 0 4px rgba(95, 217, 158, 0.25);
+  opacity: 0;
+}
+
+/* Reminders And Rebooking: the week, the bell and the rebooking link */
+.awd-remind {
+  gap: 7px;
+}
+.awd-remind .wk {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.awd-remind .wk span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 66px;
+  padding: 6px;
+  border-radius: 9px;
+  background: #fff;
+}
+.awd-remind .wk small {
+  font: 600 9.5px/1 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.awd-remind .wk .on {
+  background: #e3f5ec;
+}
+.awd-remind .wk .on small {
+  color: var(--gr);
+}
+.awd-remind .wk b {
+  margin-top: auto;
+  padding: 6px 0;
+  border-radius: 6px;
+  background: var(--fo);
+  font: 600 10.5px/1 var(--sans);
+  text-align: center;
+  color: #fff;
+}
+.awd-remind .nt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
+  border-radius: 99px;
+  background: #fff;
+  font: 600 11px/1.2 var(--sans);
+}
+.awd-remind .bl {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mg);
+  color: var(--gr);
+  transform-origin: 50% 20%;
+}
+.awd-remind .bl svg {
+  width: 12px;
+  height: 12px;
+}
+.awd-remind .rb {
+  padding-left: 12px;
+  background: var(--mg);
+}
+.awd-remind .rb svg {
+  color: var(--gr);
+}
+
+/* Quotes And Invoices: the invoice, its reminders and the stamp */
+.awd-invoice {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 10px;
+}
+.awd-invoice .pp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 11px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 26px -18px rgba(11, 61, 46, 0.55);
+}
+.awd-invoice .pp small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 9.5px/1.2 var(--sans);
+  color: var(--gr);
+}
+.awd-invoice .pp small svg {
+  width: 11px;
+  height: 11px;
+}
+.awd-invoice .pp i {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--mist);
+}
+.awd-invoice .pp i:nth-of-type(2) {
+  width: 70%;
+}
+.awd-invoice .pp i:nth-of-type(3) {
+  width: 84%;
+}
+.awd-invoice .pp b {
+  display: flex;
+  flex-direction: column;
+  padding-top: 7px;
+  border-top: 1px dashed var(--ln);
+  font: 600 9px/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c8c86;
+}
+.awd-invoice .pp b span {
+  font: 700 15px/1.3 var(--sans);
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--fo);
+}
+.awd-invoice .stp {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  padding: 4px 10px;
+  border: 2px solid var(--gr);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.86);
+  font: 800 15px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gr);
+  translate: -50% -50%;
+  rotate: -14deg;
+}
+.awd-invoice ul {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  list-style: none;
+}
+.awd-invoice li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: #fff;
+  font: 600 10.5px/1.15 var(--sans);
+}
+.awd-invoice li svg {
+  width: 11px;
+  height: 11px;
+  color: var(--gr);
+}
+.awd-invoice li.ok {
+  display: flex;
+  border-radius: 9px;
+  white-space: normal;
+}
+
+/* Review Requests: the thank-you, the link and the stars */
+.awd-review {
+  align-items: flex-start;
+  gap: 8px;
+}
+.awd-review .bb {
+  max-width: 100%;
+}
+.awd-review .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-end;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: #fff;
+  font: 600 11px/1 var(--sans);
+  text-decoration: underline;
+  text-decoration-color: var(--ln);
+  text-underline-offset: 2px;
+}
+.awd-review .sr {
+  display: flex;
+  gap: 3px;
+  color: #f5b83d;
+}
+.awd-review .sr i {
+  display: grid;
+}
+.awd-review .sr svg {
+  width: 18px;
+  height: 18px;
+}
+.awd-review .ok {
+  align-self: flex-end;
+}
+
+/* Win-Back: the quiet customer, the offer, and the customer back */
+.awd-winback {
+  gap: 10px;
+}
+.awd-winback .cu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.awd-winback .av {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--fo);
+  font: 600 12px/1 var(--sans);
+  color: var(--mt);
+}
+.awd-winback .cu b {
+  display: block;
+  font: 600 13px/1.2 var(--sans);
+}
+.awd-winback .cu small {
+  font: 500 11px/1.3 var(--sans);
+  color: #7c8c86;
+}
+.awd-winback .ok {
+  align-self: flex-end;
+}
+
+/* ---------- The note under the cards ---------- */
+.aw-note {
+  margin-top: 18px;
+  font: 400 13.5px/1.5 var(--sans);
+  color: #7c8c86;
+}
+
+/* ---------- Running (asked by the client) ----------
+   WorkflowBoard marks the board .js: every part of a small screen that moves is held on its first frame (paused,
+   `both`), and runs once its card is "run" (on view, and again whenever its turn comes or it is pointed at). Each
+   part starts --t ms into its workflow. Only opacity, position, scale, a turn and the strike's length move, so
+   every screen ends exactly as drawn above. */
+.aw.js .aw-demo :is(.p-in, .p-pop, .p-slide, .p-grow, .p-settle, .p-ring, .p-dots, .p-drip, .p-strike, .p-drop, .p-stamp, .p-star, .p-back, .p-ping),
+.aw.js .awd-lead :is(.sp, .fl) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--aw-ease);
+  animation-delay: calc(var(--t, 0) * 1ms);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+.aw.js .aw-c.run .aw-demo :is(.p-in, .p-pop, .p-slide, .p-grow, .p-settle, .p-ring, .p-dots, .p-drip, .p-strike, .p-drop, .p-stamp, .p-star, .p-back, .p-ping),
+.aw.js .aw-c.run .awd-lead :is(.sp, .fl) {
+  animation-play-state: running;
+}
+.aw.js .p-in {
+  animation-name: aw-in;
+}
+.aw.js .p-pop {
+  animation-name: aw-pop;
+}
+.aw.js .p-slide {
+  animation-name: aw-slide;
+}
+.aw.js .p-grow {
+  animation-name: aw-grow;
+}
+.aw.js .p-settle {
+  animation-name: aw-settle;
+}
+.aw.js .p-ring {
+  animation-name: aw-ring;
+  animation-duration: 0.95s;
+  animation-timing-function: ease-in-out;
+}
+.aw.js .p-dots {
+  animation-name: aw-dots;
+  animation-duration: 1.3s;
+  animation-timing-function: linear;
+}
+.aw.js .p-drip {
+  animation-name: aw-drip;
+  animation-duration: 2.3s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+.aw.js .p-strike {
+  animation-name: aw-strike;
+  animation-duration: 0.45s;
+}
+.aw.js .p-drop {
+  animation-name: aw-drop;
+}
+.aw.js .p-stamp {
+  animation-name: aw-stamp;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+}
+.aw.js .p-star {
+  animation-name: aw-star;
+  animation-duration: 0.45s;
+}
+.aw.js .p-back {
+  animation-name: aw-back;
+  animation-duration: 0.8s;
+}
+.aw.js .p-ping {
+  animation-name: aw-ping;
+  animation-duration: 0.9s;
+}
+/* the timer counts a second at a time while its ring fills, then stops */
+.aw.js .awd-lead .sp {
+  --t: 300;
+  animation-name: aw-count;
+  animation-duration: 1.3s;
+  animation-timing-function: steps(var(--n, 8), end);
+}
+.aw.js .awd-lead .fl {
+  --t: 300;
+  animation-name: aw-fill;
+  animation-duration: 1.3s;
+  animation-timing-function: linear;
+}
+
+@keyframes aw-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes aw-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+@keyframes aw-slide {
+  from {
+    opacity: 0;
+    translate: -28px 0;
+  }
+}
+@keyframes aw-grow {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@keyframes aw-settle {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes aw-ring {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  10%,
+  50% {
+    rotate: -16deg;
+  }
+  30%,
+  70% {
+    rotate: 16deg;
+  }
+  85% {
+    rotate: -6deg;
+  }
+}
+@keyframes aw-dots {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  12%,
+  88% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes aw-dot {
+  0%,
+  100% {
+    translate: 0 0;
+    opacity: 0.5;
+  }
+  40% {
+    translate: 0 -3px;
+    opacity: 1;
+  }
+}
+@keyframes aw-drip {
+  from {
+    opacity: 0;
+    translate: 0 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 128px;
+  }
+}
+@keyframes aw-strike {
+  from {
+    background-size: 0% 1.5px;
+  }
+}
+@keyframes aw-drop {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+  }
+}
+@keyframes aw-stamp {
+  from {
+    opacity: 0;
+    scale: 2.4;
+  }
+  70% {
+    opacity: 1;
+    scale: 0.92;
+  }
+}
+@keyframes aw-star {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.3;
+  }
+}
+@keyframes aw-back {
+  from {
+    opacity: 0.35;
+    translate: 26px 0;
+  }
+}
+@keyframes aw-ping {
+  0%,
+  100% {
+    scale: 1;
+  }
+  40% {
+    scale: 1.1;
+  }
+}
+@keyframes aw-count {
+  from {
+    translate: 0 0;
+  }
+}
+@keyframes aw-fill {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes aw-beam {
+  to {
+    --aw-a: 360deg;
+  }
+}
+@keyframes aw-live {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1360px) {
+  .aw-lead {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+/* two columns: Speed To Lead and the assistant wide, the rest two by two */
+@media (max-width: 1100px) {
+  .aw {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "lead lead"
+      "call nurture"
+      "ai ai"
+      "remind invoice"
+      "review winback";
+  }
+  .aw-ai .aw-demo {
+    min-height: 400px;
+  }
+}
+/* one column: every card the same, its screen above its words */
+@media (max-width: 760px) {
+  .aw {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+  }
+  .aw > .aw-c {
+    grid-area: auto;
+  }
+  .aw-lead {
+    display: flex;
+  }
+  .aw-lead .aw-demo {
+    min-height: 0;
+    margin-top: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .aw-c {
+    padding: 18px 16px 20px;
+    border-radius: 22px;
+  }
+  .aw-ai .aw-demo {
+    min-height: 0;
+    padding: 12px;
+  }
+  .awd-ai .ms {
+    padding: 12px;
+  }
+  .awd-ai .ft span {
+    min-width: 0;
+  }
+}

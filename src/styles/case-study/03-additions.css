@@ -326,3 +326,32 @@
 .p-band .qacts {
   flex-wrap: wrap;
 }
+
+/* ---------- Full page: the homepage scrolls exactly to its end in every window size ----------
+   The canvas scrolls the homepage up until its bottom meets the 820px window's inner height (804px). The smaller
+   layouts make the window 620px and 460px tall but kept the 804px, so the page ran past its end and an empty band
+   showed under it. The inner height is now a property each layout sets (the window's height less its 8px padding,
+   top and bottom), and the scroll reads it. */
+.p-tall img {
+  --win: 804px;
+}
+@keyframes pScroll {
+  0%,
+  5% {
+    transform: translateY(0);
+  }
+  95%,
+  100% {
+    transform: translateY(calc(-100% + var(--win, 804px)));
+  }
+}
+@media (max-width: 1180px) {
+  .p-tall img {
+    --win: 604px;
+  }
+}
+@media (max-width: 640px) {
+  .p-tall img {
+    --win: 444px;
+  }
+}

@@ -183,15 +183,14 @@ test.describe("Service pages", () => {
     expect(heights).toEqual([...heights].sort((a, b) => a - b));
   });
 
-  test("runs the SEO steps' monthly loop between Build and Report, counting the months", async ({ page }) => {
+  test("runs the SEO steps' monthly loop, counting the months", async ({ page }) => {
     await page.goto("/services/seo");
     const steps = page.locator(".s6-sc");
     await expect(steps).toHaveClass(/\blive\b/);
     await steps.locator(".c4").scrollIntoViewIfNeeded();
     // the year starts at month 1, with no report in yet
     await expect(steps).toHaveAttribute("data-step", "0");
-    // the work runs along the span from Build to Report, then the month's bar fills and the next month begins
-    await expect.poll(() => steps.locator(".bk .lt .go").evaluate((el) => Number(getComputedStyle(el).opacity)), { timeout: 8000 }).toBeGreaterThan(0.5);
+    // the month's bar fills and the next month begins
     await expect
       .poll(
         () =>
@@ -238,7 +237,7 @@ test.describe("Service pages", () => {
     ).toBe("0px -220px");
     const bars = await steps.locator(".mo .pp i").evaluateAll((els) => els.map((el) => getComputedStyle(el, "::after").scale));
     expect(new Set(bars)).toEqual(new Set(["1"]));
-    expect(await steps.locator(".bk .lt .go").evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
+    await expect(steps.locator(".bk .lt")).toHaveCount(0);
     await context.close();
   });
 
@@ -701,7 +700,8 @@ test.describe("Service pages", () => {
     await handover.locator(".af-rows").scrollIntoViewIfNeeded();
     await expect(handover).toHaveAttribute("data-step", "2", { timeout: 8000 });
     await expect(handover.locator(".af-rows > li.done")).toHaveCount(2);
-    await expect(care).toHaveAttribute("data-step", "1", { timeout: 8000 });
+    // the feed has moved on from its first request (it keeps playing, so on a slow machine it may be further on)
+    await expect.poll(async () => Number(await care.getAttribute("data-step")), { timeout: 8000 }).toBeGreaterThanOrEqual(1);
     await expect(page.locator(".af-cta")).toHaveAttribute("href", "/contact");
   });
 

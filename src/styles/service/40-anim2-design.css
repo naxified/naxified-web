@@ -1,0 +1,196 @@
+/* Website Design, animation pass 2 (asked by the client): the sections that still stood still get an animation
+   that tells what they are about. Every rule is scoped to the Website Design page; at rest, with reduced motion and
+   without JavaScript each section is exactly as the canvas draws it. */
+
+/* ---------- The banner: a design file being worked on ----------
+   As the title rises, a teammate's cursor ("Naxified") drags a selection marquee across "Made To Stand Out.", as
+   in Figma: the light marquee grows with the drag, and on release the line is selected, its frame and four
+   handles holding for a moment before the cursor leaves and the selection fades away. Around it the banner settles in: the lead and the buttons rise, the four faces slide into
+   their stack and the five stars light one after another. The frame and the cursor are generated (hidden from
+   screen readers through the content's alt text) and end invisible; everything else ends where the canvas draws
+   it. The marquee only where the accent line sits on one line (above 640px). Reduced motion: nothing moves. */
+@property --a2d-em {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .n-sh[data-a2="design"] .n-h1 {
+    position: relative;
+    /* the accent line's width and its line box, in the title's em: the marquee's size and the cursor's travel */
+    --a2d-w: 8.45;
+    --a2d-h: 0.96;
+  }
+  .n-sh[data-a2="design"] .n-h1 .n-mu {
+    position: relative;
+    /* the title's em in pixels, for the cursor tag, whose own font is smaller */
+    --a2d-em: 1em;
+  }
+  /* the marquee being dragged: a light fill growing from the line's top-left corner (the accent is the 2nd line) */
+  .n-sh[data-a2="design"] .n-h1::before {
+    content: "" / "";
+    position: absolute;
+    left: -0.06em;
+    top: calc(var(--a2d-h) * 1em);
+    width: calc((var(--a2d-w) + 0.12) * 1em);
+    height: calc(var(--a2d-h) * 1em);
+    background: rgba(31, 122, 90, 0.09);
+    box-shadow: inset 0 0 0 1px rgba(31, 122, 90, 0.45);
+    transform-origin: 0 0;
+    pointer-events: none;
+    opacity: 0;
+    animation: a2d-drag 3.2s cubic-bezier(0.6, 0, 0.25, 1) 0.95s both;
+  }
+  /* the selection: a 1.5px frame around the line box, with a square handle on each corner */
+  .n-sh[data-a2="design"] .n-h1 .n-mu::before {
+    content: "" / "";
+    position: absolute;
+    inset: calc(0.14em - 5px) calc(-0.06em - 5px) calc(0.124em - 5px);
+    pointer-events: none;
+    background:
+      linear-gradient(var(--white) 0 0) left 1.5px top 1.5px / 7px 7px no-repeat,
+      linear-gradient(var(--white) 0 0) right 1.5px top 1.5px / 7px 7px no-repeat,
+      linear-gradient(var(--white) 0 0) left 1.5px bottom 1.5px / 7px 7px no-repeat,
+      linear-gradient(var(--white) 0 0) right 1.5px bottom 1.5px / 7px 7px no-repeat,
+      linear-gradient(var(--emerald) 0 0) left top / 10px 10px no-repeat,
+      linear-gradient(var(--emerald) 0 0) right top / 10px 10px no-repeat,
+      linear-gradient(var(--emerald) 0 0) left bottom / 10px 10px no-repeat,
+      linear-gradient(var(--emerald) 0 0) right bottom / 10px 10px no-repeat,
+      linear-gradient(var(--emerald) 0 0) left 5px top 4.25px / calc(100% - 10px) 1.5px no-repeat,
+      linear-gradient(var(--emerald) 0 0) left 5px bottom 4.25px / calc(100% - 10px) 1.5px no-repeat,
+      linear-gradient(var(--emerald) 0 0) left 4.25px top 5px / 1.5px calc(100% - 10px) no-repeat,
+      linear-gradient(var(--emerald) 0 0) right 4.25px top 5px / 1.5px calc(100% - 10px) no-repeat;
+    opacity: 0;
+    animation: a2d-select 3.2s linear 0.95s both;
+  }
+  /* the cursor: a pointer in its name tag, resting on the frame's bottom-right handle */
+  .n-sh[data-a2="design"] .n-h1 .n-mu::after {
+    content: "Naxified" / "";
+    position: absolute;
+    left: calc(100% + 0.06 * var(--a2d-em) - 1px);
+    top: calc(1.1 * var(--a2d-em) - 1px);
+    padding: 6px 10px 6px 24px;
+    border-radius: 2px 10px 10px 10px;
+    font: 600 13px/1 var(--sans);
+    letter-spacing: 0;
+    white-space: nowrap;
+    color: var(--white);
+    -webkit-text-fill-color: var(--white);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Cpath d='M1 1v11.2l3.1-2.9 2.3 5.1 2.1-.9-2.3-5H11z' fill='%23fff'/%3E%3C/svg%3E")
+        8px 50% / 11px 14px no-repeat,
+      var(--emerald);
+    box-shadow: 0 8px 20px -8px rgba(11, 61, 46, 0.55);
+    pointer-events: none;
+    opacity: 0;
+    animation: a2d-cursor 3.2s cubic-bezier(0.6, 0, 0.25, 1) 0.95s both;
+  }
+  @media (max-width: 640px) {
+    .n-sh[data-a2="design"] .n-h1::before,
+    .n-sh[data-a2="design"] .n-h1 .n-mu::before,
+    .n-sh[data-a2="design"] .n-h1 .n-mu::after {
+      display: none;
+    }
+  }
+
+  /* the rest of the banner settles in behind the title */
+  .n-sh[data-a2="design"] .rw .n-lead {
+    animation: a2d-rise 0.9s var(--ease) 0.35s backwards;
+  }
+  .n-sh[data-a2="design"] .n-acts > * {
+    animation: a2d-rise 0.8s var(--ease) 0.5s backwards;
+  }
+  .n-sh[data-a2="design"] .n-acts > :nth-child(2) {
+    animation-delay: 0.6s;
+  }
+  .n-sh[data-a2="design"] .n-trust > span:last-child {
+    animation: a2d-rise 0.8s var(--ease) 0.7s backwards;
+  }
+  .n-sh[data-a2="design"] .n-trust .n-avs img {
+    animation: a2d-face 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.85s + var(--i, 0) * 0.09s) backwards;
+  }
+  .n-sh[data-a2="design"] .n-trust .n-stars svg {
+    animation: a2d-star 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) calc(1.25s + var(--i, 0) * 0.1s) backwards;
+  }
+  .n-sh[data-a2="design"] .n-trust :is(img, svg):nth-child(2) {
+    --i: 1;
+  }
+  .n-sh[data-a2="design"] .n-trust :is(img, svg):nth-child(3) {
+    --i: 2;
+  }
+  .n-sh[data-a2="design"] .n-trust :is(img, svg):nth-child(4) {
+    --i: 3;
+  }
+  .n-sh[data-a2="design"] .n-trust :is(img, svg):nth-child(5) {
+    --i: 4;
+  }
+}
+@keyframes a2d-drag {
+  0%,
+  14% {
+    opacity: 1;
+    scale: 0;
+  }
+  42% {
+    opacity: 1;
+    scale: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+@keyframes a2d-select {
+  0%,
+  41% {
+    opacity: 0;
+  }
+  44%,
+  84% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes a2d-cursor {
+  0% {
+    opacity: 0;
+    translate: calc((0.4 - var(--a2d-w)) * var(--a2d-em)) calc((0.3 - var(--a2d-h)) * var(--a2d-em));
+  }
+  8%,
+  14% {
+    opacity: 1;
+    translate: calc(-1 * var(--a2d-w) * var(--a2d-em)) calc(-1 * var(--a2d-h) * var(--a2d-em));
+  }
+  42%,
+  82% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: calc(0.35 * var(--a2d-em)) calc(0.25 * var(--a2d-em));
+  }
+}
+@keyframes a2d-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes a2d-face {
+  from {
+    opacity: 0;
+    translate: -12px 0;
+    scale: 0.7;
+  }
+}
+@keyframes a2d-star {
+  from {
+    opacity: 0.15;
+    scale: 0.4;
+    rotate: -40deg;
+  }
+}

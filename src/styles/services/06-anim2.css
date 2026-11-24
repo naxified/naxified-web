@@ -1,0 +1,147 @@
+/* The second animation pass (asked by the client): the services overview sections that still stood still get a
+   motion of their own. Only opacity, translate, scale, clip-path and a blur that clears move; every animation fills
+   backwards only, so once it has played each section is exactly as drawn. Scoped to the overview (.svo): the
+   banner and the FAQ are shared with other pages. With reduced motion nothing moves. Loaded last. */
+
+/* ---------- Banner: the studio switches on (asked by the client) ----------
+   The heading rises out of its blur as before. On load, the pointer's Glow light passes once across the fluted
+   ground, left to right, as if the studio were switching on (the flutes it carries stay hidden while it moves, so
+   only the light travels); meanwhile the banner assembles: the breadcrumb slides in, the lead clears, the two
+   ways in rise one after the other, and the proof gathers: the reviewers' faces slide into their stack, the five
+   stars light up in turn and the count follows. Plays once, in about two and a half seconds. The pointer light
+   works as before once it has passed. */
+@media (prefers-reduced-motion: no-preference) {
+  .svo .p-hero .p-light {
+    animation: so-sweep 2.4s cubic-bezier(0.45, 0, 0.3, 1) 0.2s backwards;
+  }
+  .svo .p-hero .p-light::after {
+    animation: so-off 2.6s linear backwards;
+  }
+  .svo .p-hero .p-crumb {
+    animation: so-left 0.7s var(--ease) 0.05s backwards;
+  }
+  .svo .p-hero .s-lead {
+    animation: so-clear 0.9s var(--ease) 0.4s backwards;
+  }
+  .svo .p-hero .p-acts > * {
+    animation: so-rise 0.8s var(--ease) 0.58s backwards;
+  }
+  .svo .p-hero .p-acts > * + * {
+    animation-delay: 0.68s;
+  }
+  .svo .p-hero .p-mini .qavs img {
+    animation: so-left 0.6s var(--ease) calc(0.85s + var(--k, 0) * 0.08s) backwards;
+  }
+  .svo .p-hero .p-mini :is(.qavs img, .qst svg):nth-child(2) {
+    --k: 1;
+  }
+  .svo .p-hero .p-mini :is(.qavs img, .qst svg):nth-child(3) {
+    --k: 2;
+  }
+  .svo .p-hero .p-mini .qst svg:nth-child(4) {
+    --k: 3;
+  }
+  .svo .p-hero .p-mini .qst svg:nth-child(5) {
+    --k: 4;
+  }
+  .svo .p-hero .p-mini .qst svg {
+    animation: so-star 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(1.1s + var(--k, 0) * 0.08s) backwards;
+  }
+  .svo .p-hero .p-mini > span:last-child {
+    animation: so-rise 0.7s var(--ease) 1.45s backwards;
+  }
+}
+/* the light is centred on the banner at rest: it travels from the left edge to the right one and fades */
+@keyframes so-sweep {
+  0% {
+    opacity: 0;
+    translate: -48% 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    translate: 48% 0;
+  }
+}
+@keyframes so-off {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+@keyframes so-rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes so-left {
+  from {
+    opacity: 0;
+    translate: -14px 0;
+  }
+}
+@keyframes so-clear {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    filter: blur(6px);
+  }
+}
+/* a star lands a little larger and settles, catching the light in its own colour */
+@keyframes so-star {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -40deg;
+  }
+  60% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+/* ---------- FAQ: the same questions, the same motion as on Home (asked by the client) ----------
+   The overview shows Home's questions, but only had the site-wide reveal (and the question cards jumped into
+   place: their own transition replaces the reveal's). Now it plays as Home's does (the keyframes are Home's, in
+   11-animation-pass.css, which this page loads first): once ScrollReveal lets a card in, it rises and its number
+   tile springs up a beat later, one card after another; on the "Prefer To Talk?" card Habib's photo springs up,
+   then his verified tick and the WhatsApp badge, the email row rises last, and the badge keeps a soft ping, like a
+   contact that is online. Opening a question replays nothing. */
+@media (prefers-reduced-motion: no-preference) {
+  .svo .g-faq .g-q.rv.in {
+    animation: faq-rise 0.8s var(--ease) var(--rv-d, 0ms) backwards;
+  }
+  .svo .g-faq .g-q.rv.in .qn {
+    animation: faq-spring 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--rv-d, 0ms) + 0.35s) backwards;
+  }
+  .svo .g-faq .ct.rv.in .ph {
+    animation: faq-spring 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--rv-d, 0ms) + 0.3s) backwards;
+  }
+  .svo .g-faq .ct.rv.in .vfb {
+    animation: faq-spring 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--rv-d, 0ms) + 0.55s) backwards;
+  }
+  .svo .g-faq .ct.rv.in .ph .wa {
+    animation: faq-spring 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--rv-d, 0ms) + 0.7s) backwards;
+  }
+  .svo .g-faq .ct.rv.in .rows li {
+    animation: faq-up 0.6s var(--ease) calc(var(--rv-d, 0ms) + 0.75s) backwards;
+  }
+  .svo .g-faq .ct .ph .wa::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: faq-ping 2.8s ease-out 1.6s infinite;
+  }
+}
