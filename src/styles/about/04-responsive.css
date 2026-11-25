@@ -307,4 +307,9 @@
   .ab .xp-h {
     font-size: 20px;
   }
+  /* each project's name link gets a 40px tall target, in the same place */
+  .ab .xp-ln a {
+    margin-block: -2px -8px;
+    padding-block: 8px;
+  }
 }
