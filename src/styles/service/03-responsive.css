@@ -79,9 +79,6 @@
   .svp .k3-gd {
     grid-template-columns: minmax(0, 1fr);
   }
-  .svp .k3-gd .tb button {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .k3-gd .no {
     font-size: 68px;
   }
@@ -238,9 +235,6 @@
     font-size: 29px;
   }
   .svp .k3-gd {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .k3-gd .tb button {
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .k3-gd .sp {
