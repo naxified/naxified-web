@@ -13,8 +13,21 @@
   .cs .p-phone {
     max-width: 300px;
   }
+  /* the canvas stacks the full page here, which left the phone alone at the left under the desktop with the
+     rest of the row empty; it stays beside the desktop, at about the desktop window's height, down to 1024 */
+  .cs .p-show:not(.solo) {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
 }
 @media (max-width: 1023px) {
+  .cs .p-show:not(.solo) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* stacked, the phone sits centred under the desktop */
+  .cs .p-phone {
+    width: 100%;
+    margin: 0 auto;
+  }
   .cs .gd-ls {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -48,9 +61,6 @@
   }
   .cs .p-tall {
     height: 460px;
-  }
-  .cs .p-phone {
-    margin: 0 auto;
   }
   .cs .p-band {
     padding: 36px 24px;

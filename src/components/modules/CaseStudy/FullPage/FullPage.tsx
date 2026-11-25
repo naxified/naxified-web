@@ -38,13 +38,17 @@ export function FullPage({ study }: { study: CaseStudy }) {
               <Image
                 src={fullPage.screen}
                 alt={fullPage.screenAlt}
-                sizes={fullPage.phone ? "(max-width: 1180px) calc(100vw - 64px), 940px" : "(max-width: 1360px) calc(100vw - 64px), 1264px"}
+                sizes={
+                  fullPage.phone
+                    ? "(max-width: 1023px) calc(100vw - 64px), (max-width: 1180px) calc(100vw - 384px), 940px"
+                    : "(max-width: 1360px) calc(100vw - 64px), 1264px"
+                }
               />
             </div>
           </div>
           {fullPage.phone && (
             <div className="p-phone">
-              <Image src={fullPage.phone} alt={fullPage.phoneAlt ?? ""} sizes="(max-width: 1180px) 300px, 280px" />
+              <Image src={fullPage.phone} alt={fullPage.phoneAlt ?? ""} sizes="(max-width: 1023px) 300px, 280px" />
             </div>
           )}
         </div>
