@@ -27,9 +27,6 @@
   .svp .n-plat {
     grid-template-columns: minmax(0, 1fr);
   }
-  .svp .n-plat .tabs button {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .n-plat .pn dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -109,9 +106,6 @@
   .svp .d4-live {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .svp .d4 .n-plat .tabs button {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .e5-rc {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -160,9 +154,6 @@
     font-size: 58px;
   }
   .svp .n-plat {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .n-plat .tabs button {
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .n-plat .pn h3 {
@@ -292,9 +283,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .d4-live {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4 .n-plat .tabs button {
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .e5-rc {
