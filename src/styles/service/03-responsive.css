@@ -249,9 +249,6 @@
   .svp .n-acc .on .ti b {
     font-size: 29px;
   }
-  .svp .n-way .ig li {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .svp .k3-gd {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -442,5 +439,41 @@
   .svp .n-stg .bh .fn,
   .svp .n-stg .bh .ok {
     white-space: nowrap;
+  }
+}
+
+/* Website Design, "New Site Or Redesign": the sitemap and the audit are drawn on a 600px stage (the hub on the left,
+   lines out to four pages on the right). On a phone the card is narrower than that, so the pages ran off its right
+   edge (at 360px they were gone) and each page's icon sat over its name. Below 640px the hub stands over its four
+   pages, which keep their icon beside the name and light up in turn; the lines, drawn for the wide stage, rest. */
+@media (max-width: 640px) {
+  .svp .n-way .vz.ig {
+    height: auto;
+    padding: 76px 18px 22px;
+  }
+  .svp .n-way .ig .ph {
+    left: 18px;
+    right: 18px;
+    gap: 10px;
+  }
+  .svp .n-way .ig .ph i {
+    flex: none;
+    white-space: nowrap;
+  }
+  .svp .n-way .ig .ln {
+    display: none;
+  }
+  .svp .n-way .ig .hub {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin-bottom: 26px;
+  }
+  .svp .n-way .ig ol {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
   }
 }
