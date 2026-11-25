@@ -154,3 +154,55 @@ section:has(> .n-w > .pv-run) {
     rotate: -12deg;
   }
 }
+
+/* The book's right-hand pages draw two things at their true size: 2.2's logo in its clear space (388px) and 2.3's
+   logos at 220, 140 and 80px. Where the page is narrower than that (below about 1280px, and on every tablet and
+   phone) they ran off the page and were cut. There they now scale down as a whole, in steps, to fit the page. */
+@media (max-width: 1365px) {
+  .k3-gd .rp {
+    container-type: inline-size;
+  }
+}
+@container (max-width: 400px) {
+  .k3-gd .rp :is(.zn, .sz) {
+    zoom: 0.9;
+  }
+}
+@container (max-width: 356px) {
+  .k3-gd .rp :is(.zn, .sz) {
+    zoom: 0.8;
+  }
+}
+@container (max-width: 316px) {
+  .k3-gd .rp :is(.zn, .sz) {
+    zoom: 0.7;
+  }
+}
+@container (max-width: 276px) {
+  .k3-gd .rp :is(.zn, .sz) {
+    zoom: 0.6;
+  }
+}
+@container (max-width: 236px) {
+  .k3-gd .rp :is(.zn, .sz) {
+    zoom: 0.52;
+  }
+}
+/* On a phone the two pages stack, but the book kept its 600px height, so each page got half of it and the drawings,
+   the sizes and the six misuses were cut off at the bottom; the spine ran down the middle of both. The book now
+   takes its pages' height, the right-hand page a steady minimum so the book does not jump between pages. */
+@media (max-width: 640px) {
+  .svp .k3-gd .sp {
+    height: auto;
+  }
+  .k3-gd .sp::after {
+    display: none;
+  }
+  .k3-gd .rp {
+    min-height: 400px;
+    padding: 26px 20px 50px;
+  }
+  .k3-gd .lp p {
+    margin-bottom: 44px;
+  }
+}
