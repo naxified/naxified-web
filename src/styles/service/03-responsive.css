@@ -498,3 +498,22 @@
     height: 230px;
   }
 }
+
+/* Website Design, "New Site Or Redesign", laptops: from 1101px the two cards stand side by side and the 600px stage
+   only fits from about 1324px; below that the four pages ran off the card's right edge (cut at 1280, 1180). The hub,
+   its lines and its pages scale down together, in steps, so the pages end inside the card. */
+@media (min-width: 1101px) and (max-width: 1323px) {
+  .svp .n-way .ig :is(.ln, .hub, ol) {
+    zoom: 0.93;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1241px) {
+  .svp .n-way .ig :is(.ln, .hub, ol) {
+    zoom: 0.84;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1137px) {
+  .svp .n-way .ig :is(.ln, .hub, ol) {
+    zoom: 0.79;
+  }
+}
