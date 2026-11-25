@@ -313,3 +313,21 @@
     padding-block: 8px;
   }
 }
+
+/* team cards on a laptop, beside the heading (1181-1330): the cards narrow while the name tab keeps the artboard's
+   96px gap, so the longer names ran off the white tab onto the photo ("Habibullah Mahmud" from 1320 down). The tab
+   reaches 40px from the edge, and below 1280 the name is 19px and the role may wrap ("Co-Founder, Full Stack
+   Developer" ran past the card). */
+@media (min-width: 1181px) and (max-width: 1330px) {
+  .ab .xt-tm .m .tb {
+    width: calc(100% - 40px);
+  }
+}
+@media (min-width: 1181px) and (max-width: 1279px) {
+  .ab .xt-tm .m h3 {
+    font-size: 19px;
+  }
+  .ab .xt-tm .m p {
+    white-space: normal;
+  }
+}
