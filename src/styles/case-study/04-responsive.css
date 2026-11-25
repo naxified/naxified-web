@@ -112,7 +112,9 @@
     padding: 36px 24px;
     border-radius: 28px;
   }
+  /* balanced, so the next project's line never ends on one word ("Two Doors, One / Site.") */
   .cs .p-band h3 {
     font-size: 32px;
+    text-wrap: balance;
   }
 }
