@@ -41,6 +41,14 @@
   .ct .xc-off h3 {
     font-size: 64px;
   }
+  /* the breadcrumb's Home and each office's Get Directions get a 40px tall target; nothing moves */
+  .ct .xc-hero .crumb a {
+    padding-block: 10px;
+  }
+  .g .xc-off .ad a {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
 }
 
 @media (max-width: 640px) {
