@@ -45,7 +45,7 @@ function playInline(box: HTMLElement, src: string, title: string) {
   stop.type = "button";
   stop.setAttribute("aria-label", "Stop the video");
   stop.className =
-    "absolute top-2.5 right-2.5 z-10 flex size-8 items-center justify-center rounded-full bg-white/90 text-forest shadow-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow";
+    "absolute top-2.5 right-2.5 z-10 flex size-8 pointer-coarse:size-10 items-center justify-center rounded-full bg-white/90 text-forest shadow-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow";
   stop.innerHTML =
     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   stop.addEventListener("click", (event) => {
