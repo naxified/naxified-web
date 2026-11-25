@@ -62,7 +62,7 @@
 .sv-story {
   position: relative;
 }
-.dk {
+.svo .dk {
   position: sticky;
   top: 94px;
   z-index: 6;
@@ -257,7 +257,7 @@
 
 /* ---------- Phones: the dock shows numbers only; the diagram stacks, without curves ---------- */
 @media (max-width: 760px) {
-  .dk {
+  .svo .dk {
     top: 84px;
     height: 48px;
     margin-bottom: -48px;
