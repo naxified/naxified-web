@@ -37,6 +37,11 @@
   .rv-pg .rx-ht .p-h1 {
     font-size: 60px;
   }
+  /* the meadow fills the banner's 640px light, so it fades out as on a laptop: at its own width it ended
+     (812px and below) in a hard line across the heading or the buttons */
+  .rv-pg .p-hero .p-dawn::before {
+    background-size: cover;
+  }
   .rv-pg .rx-logos > div {
     flex-wrap: wrap;
     justify-content: center;
@@ -57,8 +62,9 @@
   .rv-pg .rx-ht .p-h1 {
     font-size: 42px;
   }
+  /* "130+ Five-Star" stays whole: the balanced heading broke it at the hyphen ("130+ Five- / Star Reviews.") */
   .rv-pg .rx-nw {
-    white-space: normal;
+    white-space: nowrap;
   }
   .rv-pg .rx-wg,
   .rv-pg .rx-wg .rx-col:nth-child(3) {
@@ -84,5 +90,12 @@
   }
   .rv-pg .rx-big {
     font-size: 40px;
+  }
+}
+
+/* the smallest phones: "Every One Earned." keeps to one line under "130+ Five-Star / Reviews." */
+@media (max-width: 380px) {
+  .rv-pg .rx-ht .p-h1 {
+    font-size: 38px;
   }
 }
