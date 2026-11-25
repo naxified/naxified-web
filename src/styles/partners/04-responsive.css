@@ -8,14 +8,24 @@
     width: auto;
     margin-inline: 40px;
   }
-}
-
-@media (max-width: 1180px) {
   /* the accent line on a block of its own, so the canvas's balanced wrap reaches it (the <br> before it stops
      Chrome balancing the heading as one), and narrower columns never leave one word alone on its last line */
   .ptp .n-h2 .n-mu {
     display: block;
   }
+  /* the team and the application give their headings the room the canvas gives them at 1440, or the fluid
+     column squeezed them to "Behind Your / Clients." and "Become A / Partner" from 1280 down */
+  .pt-team {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 56px;
+  }
+  .pt-ap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+    gap: 56px;
+  }
+}
+
+@media (max-width: 1180px) {
   .ptp .n-hd {
     grid-template-columns: minmax(0, 1fr) 360px;
     gap: 48px;
@@ -27,14 +37,6 @@
   .pt-af {
     grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
     gap: 48px;
-  }
-  .pt-team {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-    gap: 56px;
-  }
-  .pt-ap {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
-    gap: 56px;
   }
   .pt-cr {
     grid-template-columns: 240px 1fr 1fr;
