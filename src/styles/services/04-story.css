@@ -96,6 +96,13 @@
 .sv-story .p-grp.qv23 .qside {
   top: 184px;
 }
+/* once the side note sits above its services (1100px and below) it no longer pins, and the offset would push
+   it 184px down over the services */
+@media (max-width: 1100px) {
+  .sv-story .p-grp.qv23 .qside {
+    top: auto;
+  }
+}
 /* a group shrinks towards its slot as it scrolls away */
 .sv-story.live .p-grp.qv23 {
   transform-origin: var(--ox, 50%) 100%;
