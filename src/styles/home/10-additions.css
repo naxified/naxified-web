@@ -654,3 +654,13 @@
     transform: translateX(calc(-100% / 3));
   }
 }
+
+/* ---------- Touch targets: the inner pages' breadcrumb links (PageHero) ----------
+   On a tablet or phone each breadcrumb link gets a 40px tall target; the negative margin keeps the line where
+   it was, so nothing moves. */
+@media (max-width: 1023px) {
+  .p-crumb a {
+    padding-block: 14px;
+    margin-block: -14px;
+  }
+}

@@ -783,6 +783,11 @@
     width: calc(100% - 80px);
     margin-top: 56px;
   }
+  /* Privacy Policy and Terms Of Use, alone on their line, get a 40px tall target; the line stays put */
+  .g-foot .legal a {
+    padding-block: 13px !important;
+    margin-block: -13px !important;
+  }
 }
 
 @media (max-width: 640px) {
