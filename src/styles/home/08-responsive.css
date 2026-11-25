@@ -488,6 +488,14 @@
 }
 
 /* ---------- Video feedback: one card per screen width below the laptop size ---------- */
+/* From 1100 to 1024 the heading kept its side column's full width and "People" fell to a line of its own; the
+   heading keeps its one line and the note beside it narrows instead. */
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .g-vfb .g-head > :first-child {
+    flex: none;
+  }
+}
+
 @media (max-width: 1360px) {
   .vf-view {
     padding-left: 40px;
@@ -621,7 +629,30 @@
   }
 }
 
+/* ---------- Selected Work: on a laptop the project names keep to one or two lines ----------
+   The list sits 24% in and is 56% of the half-width panel, so from 1360 down the names broke a word to a line
+   ("Accounting / Firm"). It moves to the page gutter and takes the panel's width, up to the artboard's 500px. */
+@media (min-width: 901px) and (max-width: 1360px) {
+  .nw-list {
+    left: 40px;
+    width: min(500px, calc(100% - 80px));
+  }
+}
+
 /* ---------- Client reviews ---------- */
+/* From 1100 down the one-line review summary beside the heading squeezed it to a word a line ("What / Clients
+   Say / After / Launch."); the summary drops under the heading, as it already does from 900. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .g-rvw .rv-hd:not(#nx) {
+    grid-template-columns: 1fr;
+  }
+  .g-rvw .rv-hd > .rv-sum:not(#nx) {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    margin: 22px 0 0 !important;
+  }
+}
 @media (max-width: 640px) {
   .g-rvw .rv-hd > .rv-sum.rv-sum:not(#nx) {
     width: 100%;
