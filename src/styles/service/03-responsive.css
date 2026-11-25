@@ -52,10 +52,6 @@
   .svp .n-stg {
     grid-template-columns: minmax(0, 1fr);
   }
-  .svp .n-stg .au li,
-  .svp .n-stg .gl li {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .n-stg .ms {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -191,9 +187,19 @@
   .svp .n-stg {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* each row keeps its icon beside the words, as on the canvas; what the row shows (or the tick) moves under the
+     words instead of a column of its own */
   .svp .n-stg .au li,
   .svp .n-stg .gl li {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .svp .n-stg .au li > :nth-child(3),
+  .svp .n-stg .gl li > :nth-child(3) {
+    grid-column: 2;
+    justify-self: start;
+    align-items: flex-start;
+    text-align: left;
   }
   .svp .n-stg .ms {
     grid-template-columns: minmax(0, 1fr);
@@ -421,5 +427,18 @@
   .svp .n-rv > .rate {
     grid-row: auto;
     min-height: 320px;
+  }
+}
+
+/* Website Design, "What We Decide": the brief's header (its name and "Agreed With You") wraps as two lines instead
+   of breaking each word onto its own line on a phone */
+@media (max-width: 640px) {
+  .svp .n-stg .bh {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .svp .n-stg .bh .fn,
+  .svp .n-stg .bh .ok {
+    white-space: nowrap;
   }
 }
