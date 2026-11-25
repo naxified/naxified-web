@@ -24,7 +24,7 @@
   .ct .xc-hero {
     padding-top: 136px;
   }
-  .ct .xc-hero h1 {
+  .ct .xc-hero h1:not(#nx) {
     font-size: 54px;
   }
   .ct .xc-h2:not(#nx) {
@@ -50,7 +50,7 @@
   .ct .xc-hero:not(#nx) {
     padding: 112px 0 56px;
   }
-  .ct .xc-hero h1 {
+  .ct .xc-hero h1:not(#nx) {
     font-size: 40px;
   }
   .ct .xc-h2:not(#nx) {
