@@ -16,7 +16,7 @@
   text-transform: uppercase;
   color: var(--slate);
 }
-.sc {
+.ab .sc {
   position: relative;
   overflow: hidden;
   display: flex;
@@ -26,12 +26,12 @@
   border-radius: 28px;
   color: var(--ink);
 }
-.sc .tl {
+.ab .sc .tl {
   display: flex;
   gap: 8px;
   margin-top: 24px;
 }
-.sc .tl span {
+.ab .sc .tl span {
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -42,24 +42,24 @@
     0 0 0 1px rgba(11, 61, 46, 0.07),
     0 6px 14px -8px rgba(11, 61, 46, 0.35);
 }
-.sc .tl img {
+.ab .sc .tl img {
   width: 19px;
   height: 19px;
   display: block;
 }
-.sc ul {
+.ab .sc ul {
   list-style: none;
   margin-top: auto;
   padding-top: 36px;
 }
-.sc li a {
+.ab .sc li a {
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 20px 0;
   border-top: 1px solid rgba(11, 61, 46, 0.12);
 }
-.sc li b {
+.ab .sc li b {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -68,7 +68,7 @@
   color: var(--forest);
   white-space: nowrap;
 }
-.sc li em {
+.ab .sc li em {
   display: block;
   margin-top: 6px;
   font: 400 14px/1.45 var(--sans);
