@@ -468,3 +468,19 @@
     position: relative;
   }
 }
+
+/* Touch screens: the banner's breadcrumb links (26px tall) and the underlined text links ("See All Projects",
+   "Website Development", 22px tall) were small to tap. An invisible margin round each makes them at least 44px tall,
+   without moving anything. */
+@media (max-width: 1023px) {
+  .svp .n-crumb a,
+  .svp .n-link {
+    position: relative;
+  }
+  .svp .n-crumb a::after,
+  .svp .n-link::after {
+    content: "";
+    position: absolute;
+    inset: -10px -6px;
+  }
+}
