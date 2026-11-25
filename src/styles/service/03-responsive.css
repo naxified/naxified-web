@@ -100,9 +100,6 @@
   .svp .e5-rc {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .svp .e5-pt .rw {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .e5-sy {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -445,5 +442,29 @@
     left: auto;
     top: auto;
     width: auto;
+  }
+}
+
+/* E-commerce, "Shopify, WooCommerce Or A Custom Build": the comparison is a table of four columns (what is compared,
+   then the three platforms, Shopify's lit), which the canvas itself lays out as a list only below 700px. Between 700
+   and 1024px it had been cut to two columns, so the headings, the lit column and the answers no longer lined up. The
+   table stays, its first column and cells a little narrower. */
+@media (min-width: 701px) and (max-width: 1023px) {
+  .svp .e5-pt {
+    --k: 150px;
+    --p: 20px;
+  }
+  .svp .e5-pt .rw > * {
+    padding-right: 12px;
+  }
+  .svp .e5-pt .rw > :not(:first-child) {
+    padding-left: 14px;
+  }
+}
+/* the lit Shopify column is drawn to stop above "Set Up On Every Platform" when its chips sit on one line; when they
+   wrap (below 1366px) the box grows upwards into the column, so the box now lies over the column's end */
+@media (max-width: 1365px) {
+  .svp .e5-pt .kt {
+    position: relative;
   }
 }
