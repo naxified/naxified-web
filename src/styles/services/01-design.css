@@ -13,7 +13,7 @@
 p {
   text-wrap: pretty;
 }
-[class*="crumb"] a {
+.svo [class*="crumb"] a {
   padding-top: 6px !important;
   padding-bottom: 6px !important;
   margin-top: -6px !important;
@@ -27,7 +27,7 @@ p {
 .site .zsec.zmi {
   background: var(--mist);
 }
-.site .ico {
+.svo .ico {
   width: 20px;
   height: 20px;
   --ico-tint: #5fd99e;
