@@ -157,8 +157,11 @@
     background: #fff;
     color: var(--color-ink);
   }
+  /* under the floating scrolled bar the sheet runs to the top of the screen, so no strip of the page shows
+     above, beside or under the bar while it is open; its links start where they did */
   .hp header.g-nav.stuck ~ .m-nav {
-    inset-block-start: 84px;
+    inset-block-start: 0;
+    padding-top: 108px;
   }
   .hp .m-nav ul {
     list-style: none;
@@ -241,7 +244,7 @@
     padding: 16px 20px 32px;
   }
   .hp header.g-nav.stuck ~ .m-nav {
-    inset-block-start: 76px;
+    padding-top: 92px;
   }
   .hp .m-nav .m-svc {
     grid-template-columns: 1fr;
