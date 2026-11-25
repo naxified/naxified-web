@@ -181,10 +181,10 @@
     animation: a2-star 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--t) + var(--i, 0) * 0.1s) backwards;
   }
   .n-rv[data-a2="on"] .n-q blockquote {
-    animation: a2-write 1.8s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--t) + 0.5s) backwards;
+    animation: a2-write 3s cubic-bezier(0.45, 0, 0.3, 1) calc(var(--t) + 0.5s) backwards;
   }
   .n-rv[data-a2="on"] .n-q figcaption {
-    animation: a2-rise 0.7s var(--ease) calc(var(--t) + 1.9s) backwards;
+    animation: a2-rise 0.8s var(--ease) calc(var(--t) + 3.1s) backwards;
   }
 }
 
