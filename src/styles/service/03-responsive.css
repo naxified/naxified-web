@@ -64,8 +64,10 @@
   .svp .n-pd2 .cs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* the three tool cards and the two arrows between them are one grid: in two columns the arrows took a cell each
+     and the cards fell into a zigzag. They stack, the arrows pointing down between them, as on a phone */
   .svp .n-tc2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
   .svp .n-acc .nm {
     font-size: 41px;
