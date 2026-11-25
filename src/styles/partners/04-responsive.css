@@ -160,6 +160,10 @@
   .ptp .n-acts {
     flex-wrap: wrap;
   }
+  /* the faces keep their size; the line beside them wraps instead of running under them */
+  .ptp .n-trust .n-avs {
+    flex: none;
+  }
   .pt-hv {
     margin-top: 40px;
   }
@@ -202,6 +206,17 @@
   .pt-ha {
     padding: 24px;
     border-radius: 24px;
+  }
+  /* the link shortens before the button wraps */
+  .pt-ref > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pt-ref b {
+    flex: none;
+    white-space: nowrap;
   }
   .pt-refs li {
     grid-template-columns: 38px minmax(0, 1fr) auto;
