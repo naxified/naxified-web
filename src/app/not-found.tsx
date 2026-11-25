@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-mist px-4 text-center">
       <p className="text-xs font-medium tracking-[0.16em] text-emerald uppercase">Error 404</p>
-      <h1 className="max-w-xl text-4xl font-semibold tracking-tight text-forest sm:text-5xl">
+      <h1 className="max-w-xl text-4xl font-semibold tracking-tight text-balance text-forest sm:text-5xl">
         This page is <span className="text-emerald">on its way.</span>
       </h1>
       <p className="max-w-md text-base text-slate">The page you are looking for is not here yet. Head back home, or tell us about your project.</p>
