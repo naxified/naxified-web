@@ -76,6 +76,18 @@
   }
 }
 
+/* From 1180 to 1280 the centred menu reaches the logo's tagline, so the tagline steps aside (as it does in the
+   scrolled bar), and the services menu, wider than the space, narrows and centres with a 20px margin. */
+@media (min-width: 1181px) and (max-width: 1279px) {
+  .hp header.g-nav:not(.stuck) .brand span {
+    display: none;
+  }
+  .hp .g-mm {
+    left: 50%;
+    width: min(1160px, calc(100% - 40px));
+  }
+}
+
 @media (max-width: 1180px) {
   /* The centred desktop nav no longer fits: links move into the sheet behind the menu button. */
   .hp header.g-nav .n-lk nav {
