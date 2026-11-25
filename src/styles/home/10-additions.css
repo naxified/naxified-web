@@ -655,12 +655,13 @@
   }
 }
 
-/* ---------- Touch targets: the inner pages' breadcrumb links (PageHero) ----------
+/* ---------- Touch targets: the banners' breadcrumb links (PageHero's .p-crumb, the service and partner
+   banners' .n-crumb) ----------
    On a tablet or phone each breadcrumb link gets a 40px tall target; the negative margin keeps the line where
-   it was, so nothing moves. */
+   it was, so nothing moves. It outranks the canvas's 6px `[class*="crumb"] a` rule, which is !important. */
 @media (max-width: 1023px) {
-  .p-crumb a {
-    padding-block: 14px;
-    margin-block: -14px;
+  :is(.p-crumb, .n-crumb) a:not(#nx) {
+    padding-block: 14px !important;
+    margin-block: -14px !important;
   }
 }
