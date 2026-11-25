@@ -346,21 +346,21 @@
   width: 34px;
   height: 34px;
 }
-.n-shx {
+.ptp .n-shx {
   padding: 196px 0 150px;
 }
-.n-shx::before,
-.n-shx::after {
+.ptp .n-shx::before,
+.ptp .n-shx::after {
   height: 900px;
 }
-.n-shx .n-h1,
-.hp .n-shx .n-h1 {
+.ptp .n-shx .n-h1,
+.hp.ptp .n-shx .n-h1 {
   margin-top: 30px;
   font-size: 116px !important;
   line-height: 0.96;
   letter-spacing: -0.045em;
 }
-.n-shx .rw {
+.ptp .n-shx .rw {
   display: grid;
   grid-template-columns: minmax(0, 600px) auto;
   justify-content: space-between;
@@ -370,33 +370,33 @@
   padding-top: 40px;
   border-top: 1px solid rgba(11, 61, 46, 0.12);
 }
-.n-shx .rw .n-lead {
+.ptp .n-shx .rw .n-lead {
   margin-top: 0;
   max-width: none;
   font-size: 21px;
 }
-.n-shx .rt .n-acts {
+.ptp .n-shx .rt .n-acts {
   margin-top: 0;
 }
-.n-shx .rt .n-trust {
+.ptp .n-shx .rt .n-trust {
   margin-top: 24px;
 }
 @media (max-width: 1100px) {
-  .n-shx {
+  .ptp .n-shx {
     padding: 150px 0 100px;
   }
-  .n-shx .n-h1,
-  .hp .n-shx .n-h1 {
+  .ptp .n-shx .n-h1,
+  .hp.ptp .n-shx .n-h1 {
     font-size: 60px !important;
   }
-  .n-shx .rw {
+  .ptp .n-shx .rw {
     grid-template-columns: 1fr;
     gap: 28px;
     margin-top: 36px;
   }
 }
 @media (min-width: 1024px) {
-  .hp :is(.p-h1, .n-h1, .xa-hero h1, .xc-hero h1) {
+  .hp:not(.svp) :is(.p-h1, .n-h1, .xa-hero h1, .xc-hero h1) {
     font-size: 72px !important;
     font-weight: 600 !important;
     line-height: 1.02 !important;
