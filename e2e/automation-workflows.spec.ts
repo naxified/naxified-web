@@ -162,7 +162,7 @@ test.describe("AI Automation tools", () => {
     const shown = await run.locator(".tc-cap li").evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== "0").length);
     expect(shown).toBeLessThanOrEqual(2);
     // the orbits turn
-    expect(await run.locator(".tc-o.out").evaluate((el) => getComputedStyle(el).animationName)).toBe("tc-turn");
+    expect(await run.locator(".tc-o.out").evaluate((el) => getComputedStyle(el).animationName)).toBe("tcn-turn");
   });
 
   test("lights a group's tools on the orbits from its filter, with the mouse or the keyboard", async ({ page }) => {

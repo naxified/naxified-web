@@ -435,21 +435,21 @@
 @media (prefers-reduced-motion: no-preference) {
   .tc-o.out,
   .tc-o.out .tc-n .up {
-    animation: tc-turn 140s linear infinite;
+    animation: tcn-turn 140s linear infinite;
   }
   .tc-o.out .tc-n .up {
     animation-direction: reverse;
   }
   .tc-o.in,
   .tc-o.in .tc-n .up {
-    animation: tc-turn 70s linear infinite reverse;
+    animation: tcn-turn 70s linear infinite reverse;
   }
   .tc-o.in .tc-n .up {
     animation-direction: normal;
   }
 }
 
-@keyframes tc-turn {
+@keyframes tcn-turn {
   to {
     rotate: 360deg;
   }
