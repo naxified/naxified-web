@@ -21,17 +21,21 @@
   }
 }
 
-@media (max-width: 1023px) {
-  .rv-pg .rx-ht .p-h1 {
-    font-size: 60px;
-  }
-  /* one card to a row, the still beside the words */
+/* one video card to a row, the still beside the words: from 1100 down two to a row left the quote a column
+   160-200px wide, a word or two a line */
+@media (max-width: 1100px) {
   .rv-pg .rx-vg {
     grid-template-columns: minmax(0, 1fr);
   }
   .rv-pg .rx-vcb {
     grid-template-columns: 236px minmax(0, 1fr);
     min-height: 388px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .rv-pg .rx-ht .p-h1 {
+    font-size: 60px;
   }
   .rv-pg .rx-logos > div {
     flex-wrap: wrap;
