@@ -210,3 +210,10 @@ section:has(> .n-w > .n-pd2.stk) {
     font-size: 11px;
   }
 }
+/* on a small phone the stamp no longer fits beside what was approved and covered its last words: it sits on the
+   top edge of the approval instead, still on the right */
+@media (max-width: 480px) {
+  .n-pd2.stk .ap::after {
+    top: 0;
+  }
+}
