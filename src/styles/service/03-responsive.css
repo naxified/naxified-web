@@ -398,3 +398,28 @@
     text-wrap: balance;
   }
 }
+
+/* Client reviews, on every service page: the canvas's three columns (the 130+ card at 340px beside two quotes, set
+   in the Home stylesheet) never gave way, so below 1024px the two quotes were squeezed to slivers and, on a phone,
+   ran off the screen. On a tablet the 130+ card stands beside the two quotes, one over the other; on a phone the
+   three stack. */
+@media (max-width: 1023px) {
+  .svp .n-rv {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .n-rv > .rate {
+    grid-row: span 2;
+  }
+  .svp .n-rv > .n-q {
+    min-height: 0;
+  }
+}
+@media (max-width: 640px) {
+  .svp .n-rv {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-rv > .rate {
+    grid-row: auto;
+    min-height: 320px;
+  }
+}
