@@ -94,6 +94,12 @@
   .cs .p-tall {
     height: 460px;
   }
+  /* the brief, approach and result headings are two lines broken by hand; at 36px the longer lines wrapped
+     again and left a word alone ("Lead With The / Person", "Where The Eye / Lands."), so they scale with the
+     phone instead and keep their two lines */
+  .cs .p-two h3 {
+    font-size: clamp(28px, 8.4vw, 36px);
+  }
   /* on a phone the framed site is short, so stuck at 60% it was a small picture over an empty screen: it starts
      at 80% instead (the same --g, mapped) over a shorter run, and still ends at full size */
   .cs-grow.live .p-wide {
