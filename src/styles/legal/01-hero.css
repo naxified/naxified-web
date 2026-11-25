@@ -141,7 +141,7 @@
 
 /* from the nx-accent block */
 @media (min-width: 1024px) {
-  .hp :is(.p-h1, .n-h1, .xa-hero h1, .xc-hero h1) {
+  .hp:not(.svp) :is(.p-h1, .n-h1, .xa-hero h1, .xc-hero h1) {
     font-size: 72px !important;
     font-weight: 600 !important;
     line-height: 1.02 !important;

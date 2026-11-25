@@ -138,7 +138,7 @@ export function ToolsArrival({ count }: { count: number }) {
       frame = 0;
       rise.disconnect();
       const height = window.innerHeight;
-      turns = stage.getAnimations({ subtree: true }).filter((animation) => (animation as CSSAnimation).animationName === "tc-turn");
+      turns = stage.getAnimations({ subtree: true }).filter((animation) => (animation as CSSAnimation).animationName === "tcn-turn");
       if (wide.matches) {
         block.dataset.fly = "scroll";
         // the cards nearest the stage first, row by row
