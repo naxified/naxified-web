@@ -639,6 +639,15 @@
   }
 }
 
+/* on touch screens each project's link gets a 40px tall target; it reads and sits exactly as before */
+@media (max-width: 1023px) {
+  .nw-go {
+    margin-top: 16px;
+    margin-bottom: -12px;
+    padding-block: 12px;
+  }
+}
+
 /* ---------- Client reviews ---------- */
 /* From 1100 down the one-line review summary beside the heading squeezed it to a word a line ("What / Clients
    Say / After / Launch."); the summary drops under the heading, as it already does from 900. */
