@@ -724,6 +724,10 @@
   .g-cta2 .pf {
     align-items: flex-start;
   }
+  /* the avatars keep their width; squeezed, the review line ran over the last two */
+  .g-cta2 .pf .av {
+    flex: none;
+  }
   .g-cta2 {
     padding-bottom: 64px;
   }
