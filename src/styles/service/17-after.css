@@ -439,6 +439,10 @@
   .af-feed .st > span {
     font-size: 11px;
   }
+  /* the count ("0 of 5 handed over") stays on one line: squeezed beside the name it broke after "handed" */
+  .af-own .ct {
+    white-space: nowrap;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .af-feed li {

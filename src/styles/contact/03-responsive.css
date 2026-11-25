@@ -24,7 +24,7 @@
   .ct .xc-hero {
     padding-top: 136px;
   }
-  .ct .xc-hero h1 {
+  .ct .xc-hero h1:not(#nx) {
     font-size: 54px;
   }
   .ct .xc-h2:not(#nx) {
@@ -41,6 +41,14 @@
   .ct .xc-off h3 {
     font-size: 64px;
   }
+  /* the breadcrumb's Home and each office's Get Directions get a 40px tall target; nothing moves */
+  .ct .xc-hero .crumb a {
+    padding-block: 10px;
+  }
+  .g .xc-off .ad a {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -50,7 +58,7 @@
   .ct .xc-hero:not(#nx) {
     padding: 112px 0 56px;
   }
-  .ct .xc-hero h1 {
+  .ct .xc-hero h1:not(#nx) {
     font-size: 40px;
   }
   .ct .xc-h2:not(#nx) {
@@ -66,6 +74,26 @@
   }
   .ct .xc-off h3 {
     font-size: 48px;
+  }
+  /* the offices on a phone: a slimmer card, the clock under the country when both do not fit, each kept on one
+     line, and Get Directions under the address (beside it the address ran a word to a line) */
+  .ct .xc-off article {
+    padding: 32px 22px 28px;
+  }
+  .ct .xc-off .tp {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .ct .xc-off :is(.tp span, .tm) {
+    white-space: nowrap;
+  }
+  .ct .xc-off h3 {
+    margin-top: 48px;
+  }
+  .ct .xc-off .ad {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
   /* the direct lines fill the narrow panel; the long ones wrap under their label */
   .ct .xc-dir .pn:not(#nx) {
@@ -83,6 +111,11 @@
   .ct .xc-dir li .tx b {
     font-size: 16px;
     overflow-wrap: anywhere;
+  }
+  /* the email address stays whole on a 360px phone: the icon box gives up 10px */
+  .ct .xc-dir li .bx {
+    width: 40px;
+    height: 40px;
   }
   .ct .xc-dir li .cp span {
     display: none;

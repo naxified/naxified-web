@@ -46,6 +46,8 @@ test.describe("Partnership", () => {
 
   test("estimates what referrals earn", async ({ page }) => {
     const calculator = page.locator(".pt-calc");
+    // its sliders glide into place on their own once it is seen
+    await calculator.scrollIntoViewIfNeeded();
     await expect(calculator.locator(".pt-out")).toContainText("$1,200");
     await expect(calculator.locator(".pt-out")).toContainText("$7,200");
     // (again until the page has hydrated and the slider answers; a value set before then sticks, so move it first)

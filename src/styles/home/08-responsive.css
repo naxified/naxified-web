@@ -76,6 +76,18 @@
   }
 }
 
+/* From 1180 to 1280 the centred menu reaches the logo's tagline, so the tagline steps aside (as it does in the
+   scrolled bar), and the services menu, wider than the space, narrows and centres with a 20px margin. */
+@media (min-width: 1181px) and (max-width: 1279px) {
+  .hp header.g-nav:not(.stuck) .brand span {
+    display: none;
+  }
+  .hp .g-mm {
+    left: 50%;
+    width: min(1160px, calc(100% - 40px));
+  }
+}
+
 @media (max-width: 1180px) {
   /* The centred desktop nav no longer fits: links move into the sheet behind the menu button. */
   .hp header.g-nav .n-lk nav {
@@ -145,8 +157,11 @@
     background: #fff;
     color: var(--color-ink);
   }
+  /* under the floating scrolled bar the sheet runs to the top of the screen, so no strip of the page shows
+     above, beside or under the bar while it is open; its links start where they did */
   .hp header.g-nav.stuck ~ .m-nav {
-    inset-block-start: 84px;
+    inset-block-start: 0;
+    padding-top: 108px;
   }
   .hp .m-nav ul {
     list-style: none;
@@ -229,7 +244,7 @@
     padding: 16px 20px 32px;
   }
   .hp header.g-nav.stuck ~ .m-nav {
-    inset-block-start: 76px;
+    padding-top: 92px;
   }
   .hp .m-nav .m-svc {
     grid-template-columns: 1fr;
@@ -473,6 +488,14 @@
 }
 
 /* ---------- Video feedback: one card per screen width below the laptop size ---------- */
+/* From 1100 to 1024 the heading kept its side column's full width and "People" fell to a line of its own; the
+   heading keeps its one line and the note beside it narrows instead. */
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .g-vfb .g-head > :first-child {
+    flex: none;
+  }
+}
+
 @media (max-width: 1360px) {
   .vf-view {
     padding-left: 40px;
@@ -606,7 +629,39 @@
   }
 }
 
+/* ---------- Selected Work: on a laptop the project names keep to one or two lines ----------
+   The list sits 24% in and is 56% of the half-width panel, so from 1360 down the names broke a word to a line
+   ("Accounting / Firm"). It moves to the page gutter and takes the panel's width, up to the artboard's 500px. */
+@media (min-width: 901px) and (max-width: 1360px) {
+  .nw-list {
+    left: 40px;
+    width: min(500px, calc(100% - 80px));
+  }
+}
+
+/* on touch screens each project's link gets a 40px tall target; it reads and sits exactly as before */
+@media (max-width: 1023px) {
+  .nw-go {
+    margin-top: 16px;
+    margin-bottom: -12px;
+    padding-block: 12px;
+  }
+}
+
 /* ---------- Client reviews ---------- */
+/* From 1100 down the one-line review summary beside the heading squeezed it to a word a line ("What / Clients
+   Say / After / Launch."); the summary drops under the heading, as it already does from 900. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .g-rvw .rv-hd:not(#nx) {
+    grid-template-columns: 1fr;
+  }
+  .g-rvw .rv-hd > .rv-sum:not(#nx) {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    margin: 22px 0 0 !important;
+  }
+}
 @media (max-width: 640px) {
   .g-rvw .rv-hd > .rv-sum.rv-sum:not(#nx) {
     width: 100%;
@@ -709,6 +764,10 @@
   .g-cta2 .pf {
     align-items: flex-start;
   }
+  /* the avatars keep their width; squeezed, the review line ran over the last two */
+  .g-cta2 .pf .av {
+    flex: none;
+  }
   .g-cta2 {
     padding-bottom: 64px;
   }
@@ -732,6 +791,11 @@
   .g-foot .wm {
     width: calc(100% - 80px);
     margin-top: 56px;
+  }
+  /* Privacy Policy and Terms Of Use, alone on their line, get a 40px tall target; the line stays put */
+  .g-foot .legal a {
+    padding-block: 13px !important;
+    margin-block: -13px !important;
   }
 }
 

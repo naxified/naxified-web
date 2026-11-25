@@ -589,4 +589,8 @@ section:has(> .n-w > .sk-stack) {
   .sk-stack .stamp {
     font-size: 11px;
   }
+  /* the shop's "Cart (0)" stays one pill: on a phone it broke onto two lines in a lopsided oval */
+  .sj-shop .nav i {
+    white-space: nowrap;
+  }
 }

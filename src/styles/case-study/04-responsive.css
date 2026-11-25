@@ -13,8 +13,39 @@
   .cs .p-phone {
     max-width: 300px;
   }
+  /* the canvas stacks the full page here, which left the phone alone at the left under the desktop with the
+     rest of the row empty; it stays beside the desktop, at about the desktop window's height, down to 1024 */
+  .cs .p-show:not(.solo) {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1180px) {
+  /* the brief and the approach stay side by side; stacked across the full column their lines ran too long */
+  .cs .p-two:not(:has(.p-wide)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1100px) {
+  /* the next-project band's two buttons stand one above the other, so its heading keeps the room it needs
+     (side by side they squeezed it to four lines, broken at the hyphens) */
+  .cs .p-band .qacts {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cs .p-band .qacts .btn {
+    justify-content: space-between;
+  }
 }
 @media (max-width: 1023px) {
+  .cs .p-show:not(.solo) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* stacked, the phone sits centred under the desktop */
+  .cs .p-phone {
+    width: 100%;
+    margin: 0 auto;
+  }
   .cs .gd-ls {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -41,6 +72,20 @@
     padding: 14px;
     border-radius: 26px;
   }
+  /* a long client name wrapped inside its part of the path and left the next slash alone on a line; each part
+     now keeps to one line and the path wraps between parts */
+  .cs .gd-bar {
+    height: auto;
+    min-height: 40px;
+  }
+  .cs .gd-fn {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    line-height: 1.3;
+  }
+  .cs .gd-fn > span {
+    white-space: nowrap;
+  }
   /* on a phone the boxes are too small for their labels and sizes */
   .cs .gd-pn,
   .cs .gd-sz {
@@ -49,14 +94,27 @@
   .cs .p-tall {
     height: 460px;
   }
-  .cs .p-phone {
-    margin: 0 auto;
+  /* the brief, approach and result headings are two lines broken by hand; at 36px the longer lines wrapped
+     again and left a word alone ("Lead With The / Person", "Where The Eye / Lands."), so they scale with the
+     phone instead and keep their two lines */
+  .cs .p-two h3 {
+    font-size: clamp(28px, 8.4vw, 36px);
+  }
+  /* on a phone the framed site is short, so stuck at 60% it was a small picture over an empty screen: it starts
+     at 80% instead (the same --g, mapped) over a shorter run, and still ends at full size */
+  .cs-grow.live .p-wide {
+    scale: calc(0.8 + (var(--g, 1) - 0.6) * 0.5);
+  }
+  .cs-grow.live .cs-run {
+    height: 30vh;
   }
   .cs .p-band {
     padding: 36px 24px;
     border-radius: 28px;
   }
+  /* balanced, so the next project's line never ends on one word ("Two Doors, One / Site.") */
   .cs .p-band h3 {
     font-size: 32px;
+    text-wrap: balance;
   }
 }

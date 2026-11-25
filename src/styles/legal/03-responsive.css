@@ -110,6 +110,10 @@
   .lg-art {
     max-width: none;
   }
+  /* the email and the other policy under the banner: a 40px tall target, the line unchanged */
+  .lg-meta dd a {
+    padding-block: 10px;
+  }
   .lg-sec h2 {
     font-size: 30px;
   }

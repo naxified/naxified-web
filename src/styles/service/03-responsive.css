@@ -27,9 +27,6 @@
   .svp .n-plat {
     grid-template-columns: minmax(0, 1fr);
   }
-  .svp .n-plat .tabs button {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .n-plat .pn dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -40,9 +37,6 @@
   .svp .n-faq .lf {
     position: static;
   }
-  .svp .n-rel {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .n-shx .n-h1 {
     font-size: 86px;
   }
@@ -51,10 +45,6 @@
   }
   .svp .n-stg {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .n-stg .au li,
-  .svp .n-stg .gl li {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .svp .n-stg .ms {
     grid-template-columns: minmax(0, 1fr);
@@ -68,8 +58,10 @@
   .svp .n-pd2 .cs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* the three tool cards and the two arrows between them are one grid: in two columns the arrows took a cell each
+     and the cards fell into a zigzag. They stack, the arrows pointing down between them, as on a phone */
   .svp .n-tc2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
   .svp .n-acc .nm {
     font-size: 41px;
@@ -84,14 +76,8 @@
   .svp .k3-gd {
     grid-template-columns: minmax(0, 1fr);
   }
-  .svp .k3-gd .tb button {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .k3-gd .no {
     font-size: 68px;
-  }
-  .svp .k3-gd .sz li {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .svp .k3-us {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -108,16 +94,7 @@
   .svp .k3-kt .fl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .svp .d4-live {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .svp .d4 .n-plat .tabs button {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svp .e5-rc {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .svp .e5-pt .rw {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .svp .e5-sy {
@@ -164,9 +141,6 @@
   .svp .n-plat {
     grid-template-columns: minmax(0, 1fr);
   }
-  .svp .n-plat .tabs button {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .svp .n-plat .pn h3 {
     font-size: 32px;
   }
@@ -191,9 +165,19 @@
   .svp .n-stg {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* each row keeps its icon beside the words, as on the canvas; what the row shows (or the tick) moves under the
+     words instead of a column of its own */
   .svp .n-stg .au li,
   .svp .n-stg .gl li {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .svp .n-stg .au li > :nth-child(3),
+  .svp .n-stg .gl li > :nth-child(3) {
+    grid-column: 2;
+    justify-self: start;
+    align-items: flex-start;
+    text-align: left;
   }
   .svp .n-stg .ms {
     grid-template-columns: minmax(0, 1fr);
@@ -241,13 +225,7 @@
   .svp .n-acc .on .ti b {
     font-size: 29px;
   }
-  .svp .n-way .ig li {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .svp .k3-gd {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .k3-gd .tb button {
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .k3-gd .sp {
@@ -258,12 +236,6 @@
   }
   .svp .k3-gd .lp b {
     font-size: 29px;
-  }
-  .svp .k3-gd .sz li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .k3-gd .mu {
-    grid-template-columns: minmax(0, 1fr);
   }
   .svp .k3-us {
     grid-template-columns: minmax(0, 1fr);
@@ -287,9 +259,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .d4-live {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .svp .d4 .n-plat .tabs button {
     grid-template-columns: minmax(0, 1fr);
   }
   .svp .e5-rc {
@@ -396,5 +365,155 @@
     line-height: 1.45;
     white-space: normal;
     text-wrap: balance;
+  }
+}
+
+/* Client reviews, on every service page: the canvas's three columns (the 130+ card at 340px beside two quotes, set
+   in the Home stylesheet) never gave way, so below 1024px the two quotes were squeezed to slivers and, on a phone,
+   ran off the screen. On a tablet the 130+ card stands beside the two quotes, one over the other; on a phone the
+   three stack. */
+@media (max-width: 1023px) {
+  .svp .n-rv {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .svp .n-rv > .rate {
+    grid-row: span 2;
+  }
+  .svp .n-rv > .n-q {
+    min-height: 0;
+  }
+}
+@media (max-width: 640px) {
+  .svp .n-rv {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-rv > .rate {
+    grid-row: auto;
+    min-height: 320px;
+  }
+}
+
+/* Website Design, "What We Decide": the brief's header (its name and "Agreed With You") wraps as two lines instead
+   of breaking each word onto its own line on a phone */
+@media (max-width: 640px) {
+  .svp .n-stg .bh {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .svp .n-stg .bh .fn,
+  .svp .n-stg .bh .ok {
+    white-space: nowrap;
+  }
+}
+
+/* Website Design, "New Site Or Redesign": the sitemap and the audit are drawn on a 600px stage (the hub on the left,
+   lines out to four pages on the right). On a phone the card is narrower than that, so the pages ran off its right
+   edge (at 360px they were gone) and each page's icon sat over its name. Below 640px the hub stands over its four
+   pages, which keep their icon beside the name and light up in turn; the lines, drawn for the wide stage, rest. */
+@media (max-width: 640px) {
+  .svp .n-way .vz.ig {
+    height: auto;
+    padding: 76px 18px 22px;
+  }
+  .svp .n-way .ig .ph {
+    left: 18px;
+    right: 18px;
+    gap: 10px;
+  }
+  .svp .n-way .ig .ph i {
+    flex: none;
+    white-space: nowrap;
+  }
+  .svp .n-way .ig .ln {
+    display: none;
+  }
+  .svp .n-way .ig .hub {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    margin-bottom: 26px;
+  }
+  .svp .n-way .ig ol {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+  }
+}
+
+/* E-commerce, "Shopify, WooCommerce Or A Custom Build": the comparison is a table of four columns (what is compared,
+   then the three platforms, Shopify's lit), which the canvas itself lays out as a list only below 700px. Between 700
+   and 1024px it had been cut to two columns, so the headings, the lit column and the answers no longer lined up. The
+   table stays, its first column and cells a little narrower. */
+@media (min-width: 701px) and (max-width: 1023px) {
+  .svp .e5-pt {
+    --k: 150px;
+    --p: 20px;
+  }
+  .svp .e5-pt .rw > * {
+    padding-right: 12px;
+  }
+  .svp .e5-pt .rw > :not(:first-child) {
+    padding-left: 14px;
+  }
+}
+/* the lit Shopify column is drawn to stop above "Set Up On Every Platform" when its chips sit on one line; when they
+   wrap (below 1366px) the box grows upwards into the column, so the box now lies over the column's end */
+@media (max-width: 1365px) {
+  .svp .e5-pt .kt {
+    position: relative;
+  }
+}
+
+/* Touch screens: the banner's breadcrumb links (26px tall) and the underlined text links ("See All Projects",
+   "Website Development", 22px tall) were small to tap. An invisible margin round each makes them at least 44px tall,
+   without moving anything. */
+@media (max-width: 1023px) {
+  .svp .n-crumb a,
+  .svp .n-link {
+    position: relative;
+  }
+  .svp .n-crumb a::after,
+  .svp .n-link::after {
+    content: "";
+    position: absolute;
+    inset: -10px -6px;
+  }
+}
+
+/* "Works Even Better Together", on every service page: its three cards had gone two by two on a tablet, the third
+   left alone under the first. They keep their row of three down to 761px, the picture a little shorter, and stack
+   below that (where the pile they spread out of rests too). */
+@media (max-width: 1023px) {
+  .svp .n-rel .n-rl .n-fr {
+    height: 180px;
+  }
+}
+@media (max-width: 760px) {
+  .svp .n-rel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-rel .n-rl .n-fr {
+    height: 230px;
+  }
+}
+
+/* Website Design, "New Site Or Redesign", laptops: from 1101px the two cards stand side by side and the 600px stage
+   only fits from about 1324px; below that the four pages ran off the card's right edge (cut at 1280, 1180). The hub,
+   its lines and its pages scale down together, in steps, so the pages end inside the card. */
+@media (min-width: 1101px) and (max-width: 1323px) {
+  .svp .n-way .ig :is(.ln, .hub, ol) {
+    zoom: 0.93;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1241px) {
+  .svp .n-way .ig :is(.ln, .hub, ol) {
+    zoom: 0.84;
+  }
+}
+@media (min-width: 1101px) and (max-width: 1137px) {
+  .svp .n-way .ig :is(.ln, .hub, ol) {
+    zoom: 0.79;
   }
 }

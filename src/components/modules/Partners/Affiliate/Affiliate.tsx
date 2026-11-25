@@ -5,7 +5,8 @@ import { Icon } from "../Icon";
 import { EarningsCalculator } from "./EarningsCalculator";
 
 // Refer A Client, Earn 20% Of The Project: the three affiliate steps beside the earnings calculator. Once seen
-// (RevealOnView), the steps are taken one by one and the calculator works its sum out.
+// (RevealOnView), a referral travels down the steps from joining to the wallet, where its commission drops in, and
+// the calculator's sliders glide into place on their own (EarningsCalculator).
 export function Affiliate() {
   return (
     <section className="n-sec wh" aria-label="Affiliate partner" id="affiliate">
@@ -31,7 +32,7 @@ export function Affiliate() {
             </p>
           </div>
         </div>
-        <RevealOnView items=".pt-as > li, .pt-calc" margin="-15%" />
+        <RevealOnView items=".pt-as, .pt-calc" margin="-25%" />
         <div className="pt-af">
           <ol className="pt-as">
             {AFFILIATE_STEPS.map((step, i) => (

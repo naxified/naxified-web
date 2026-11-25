@@ -47,3 +47,11 @@
     display: none;
   }
 }
+
+/* ---------- Touch: the combinations' "Ask About This" links get a 40px tall target, with no change in look ---------- */
+@media (max-width: 1023px) {
+  .p-fc .qft a {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+}

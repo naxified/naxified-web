@@ -14,6 +14,14 @@ type Fields = { name: string; email: string; site: string; message: string };
 const EMPTY: Fields = { name: "", email: "", site: "", message: "" };
 type Done = { name: string; email: string; program: string; role: string };
 
+function Send() {
+  return (
+    <svg aria-hidden="true">
+      <use href="#i-send" />
+    </svg>
+  );
+}
+
 function Check() {
   return (
     <svg aria-hidden="true">
@@ -27,7 +35,13 @@ function Check() {
 // and turns into the thank-you. If the email cannot go out, it says so and offers the same message on WhatsApp.
 // The program cards' buttons (a[data-program]) choose the program before scrolling here.
 export function ApplyForm() {
-  const [program, setProgram] = useState<ProgramKey>("white-label");
+  const [program, setProgramState] = useState<ProgramKey>("white-label");
+  // once the program has been switched, its new choices simply show (the form only assembles itself once)
+  const [switched, setSwitched] = useState(false);
+  const setProgram = (key: ProgramKey) => {
+    setProgramState(key);
+    setSwitched(true);
+  };
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [role, setRole] = useState("");
   const [services, setServices] = useState<string[]>([]);
@@ -43,7 +57,10 @@ export function ApplyForm() {
     const pick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.("a[data-program]");
       const key = link?.getAttribute("data-program");
-      if (key === "white-label" || key === "affiliate") setProgram(key);
+      if (key !== "white-label" && key !== "affiliate") return;
+      setProgramState(key);
+      // a form that has already assembled itself simply changes its choices
+      if (document.querySelector(".pt-form.in")) setSwitched(true);
     };
     document.addEventListener("click", pick);
     return () => document.removeEventListener("click", pick);
@@ -130,6 +147,10 @@ export function ApplyForm() {
   if (done) {
     return (
       <div className="pt-done" role="status">
+        {/* the application flying into the tick as it arrives (decoration, gone once it has played) */}
+        <span className="pt-sent" aria-hidden="true">
+          <Send />
+        </span>
         <span className="ok">
           <Check />
         </span>
@@ -170,7 +191,7 @@ export function ApplyForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate aria-busy={sending} aria-label="Partner application">
+    <form onSubmit={submit} noValidate aria-busy={sending} aria-label="Partner application" className={switched ? "sw" : undefined}>
       <span className="pt-fl" id="p-prog-l">
         Which Program?
       </span>

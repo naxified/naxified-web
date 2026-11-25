@@ -1,0 +1,1061 @@
+/* The Partnership page's third animation pass (asked by the client, who found the second pass too plain on six
+   sections): each of those sections now plays one orchestrated scene that tells what it is about. As before,
+   every keyframe only keeps its starting point (fill backwards) or ends on the drawn state, and every part added
+   for a scene is decoration (aria-hidden) that ends invisible, so at rest the page is exactly the artboard. Nothing
+   runs with reduced motion, and parts only hide once their section is marked "js", so without JavaScript
+   everything simply shows. Each section's block can be dropped on its own. */
+
+/* ---------- "Refer A Client. Earn 20% Of The Project.": a referral travels, its commission lands ----------
+   Once seen, a referral takes the three steps in turn: each step's icon lights with a ring and its words come in,
+   then a light runs down the rail to the next step (each step's moment is 0.95s after the last, from its --d); at
+   "Get Paid 20%" a coin drops into the wallet, which takes it with a bounce, and the rail fades away. Beside it, the
+   calculator works the sum out live (EarningsCalculator): the "Estimate" label is stamped on, the two sliders glide
+   on their own from the start of their tracks to where the calculator starts (the project value, then the
+   clients), and every figure ticks up as they go; when they settle, a coin drops into the yearly answer, which
+   takes it with a bounce and a sheen. The rail, the rings and the coins are drawn only while they play. */
+@keyframes pt3-af-pop {
+  0% {
+    opacity: 0;
+    scale: 0.55;
+  }
+  65% {
+    opacity: 1;
+    scale: 1.1;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes pt3-af-ring {
+  from {
+    opacity: 0.85;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+@keyframes pt3-af-left {
+  from {
+    opacity: 0;
+    translate: -14px 0;
+  }
+}
+@keyframes pt3-af-clear {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    filter: blur(6px);
+  }
+}
+@keyframes pt3-af-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@keyframes pt3-af-draw {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes pt3-af-gone {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pt3-af-drop {
+  0% {
+    opacity: 0;
+    translate: 0 -34px;
+    scale: 0.8;
+  }
+  25% {
+    opacity: 1;
+    translate: 0 -30px;
+    scale: 1;
+  }
+  70% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 0.85;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 8px;
+    scale: 0.4;
+  }
+}
+@keyframes pt3-af-take {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  35% {
+    translate: 0 4px;
+  }
+  65% {
+    translate: 0 -2px;
+  }
+}
+@keyframes pt3-af-stamp {
+  0% {
+    opacity: 0;
+    scale: 1.8;
+    rotate: -12deg;
+  }
+  55% {
+    opacity: 1;
+    scale: 0.94;
+    rotate: 2deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes pt3-af-sheen {
+  0% {
+    opacity: 1;
+    background-position: -120% 0;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: 220% 0;
+  }
+}
+@keyframes pt3-af-land {
+  0%,
+  100% {
+    scale: 1;
+  }
+  40% {
+    scale: 1.07;
+  }
+}
+
+/* the scene's own parts: at rest, and without JavaScript, they are not there */
+.pt-as {
+  --pd: 28px;
+}
+.pt-as > li::before,
+.pt-as > li::after,
+.pt-out .big::after,
+.pt-coin {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.pt-as > li:not(:last-child)::before {
+  content: "";
+  left: 24px;
+  width: 2px;
+  top: calc(var(--pd) + 56px);
+  bottom: calc(6px - var(--pd));
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(95, 217, 158, 0.2), var(--glow) 80%, #fff);
+  box-shadow: 0 0 10px rgba(95, 217, 158, 0.6);
+  transform-origin: top;
+}
+.pt-as > li:last-child::before {
+  content: "$";
+  left: 13px;
+  top: calc(var(--pd) + 13px);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 13px/1 var(--sans);
+  color: var(--glow);
+  background: linear-gradient(160deg, #145c45, #0b3d2e);
+  box-shadow: 0 6px 12px -4px rgba(11, 61, 46, 0.6);
+}
+.pt-as > li::after {
+  content: "";
+  left: 0;
+  top: var(--pd);
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  box-shadow: 0 0 0 3px rgba(95, 217, 158, 0.55);
+}
+.pt-out .big {
+  position: relative;
+}
+.pt-out .big::after {
+  content: "";
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.65) 50%, transparent 70%) no-repeat;
+  background-size: 50% 100%;
+}
+.pt-coin {
+  right: 24px;
+  top: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 15px/1 var(--sans);
+  color: var(--glow);
+  background: linear-gradient(160deg, #145c45, #0b3d2e);
+  box-shadow: 0 8px 16px -6px rgba(11, 61, 46, 0.7);
+}
+@media (max-width: 640px) {
+  .pt-as {
+    --pd: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-as:not(.in) > li > * {
+    opacity: 0;
+  }
+  .js .pt-as.in > li {
+    --s: calc(0.15s + var(--d, 0) * 0.95s);
+  }
+  .js .pt-as.in > li .n-ic {
+    animation: pt3-af-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) var(--s) backwards;
+  }
+  .js .pt-as.in > li::after {
+    animation: pt3-af-ring 0.9s ease-out calc(var(--s) + 0.2s);
+  }
+  .js .pt-as.in > li em {
+    animation: pt3-af-left 0.55s var(--ease) calc(var(--s) + 0.15s) backwards;
+  }
+  .js .pt-as.in > li h3 {
+    animation: pt3-af-clear 0.65s var(--ease) calc(var(--s) + 0.22s) backwards;
+  }
+  .js .pt-as.in > li p {
+    animation: pt3-af-rise 0.65s var(--ease) calc(var(--s) + 0.32s) backwards;
+  }
+  .js .pt-as.in > li:not(:last-child)::before {
+    animation:
+      pt3-af-draw 0.55s cubic-bezier(0.55, 0, 0.35, 1) calc(var(--s) + 0.45s) both,
+      pt3-af-gone 0.6s ease 3.4s backwards;
+  }
+  .js .pt-as.in > li:last-child::before {
+    animation: pt3-af-drop 0.9s cubic-bezier(0.45, 0, 0.4, 1) calc(var(--s) + 0.5s);
+  }
+  .js .pt-as.in > li:last-child .n-ic svg {
+    animation: pt3-af-take 0.5s var(--ease) calc(var(--s) + 1.05s);
+  }
+
+  .pt-calc[data-glide="run"] .pt-ex {
+    animation: pt3-af-stamp 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) 0.05s backwards;
+  }
+  .pt-calc[data-glide="done"] .pt-coin {
+    animation: pt3-af-drop 0.9s cubic-bezier(0.45, 0, 0.4, 1);
+  }
+  .pt-calc[data-glide="done"] .pt-out .big {
+    animation: pt3-af-take 0.55s var(--ease) 0.55s;
+  }
+  .pt-calc[data-glide="done"] .pt-out .big b {
+    transform-origin: left bottom;
+    animation: pt3-af-land 0.55s var(--ease) 0.55s;
+  }
+  .pt-calc[data-glide="done"] .pt-out .big::after {
+    animation: pt3-af-sheen 1.1s ease-in-out 0.6s;
+  }
+}
+
+/* ---------- "A Real Team Behind Your Clients.": the team gathers from a constellation ----------
+   Once seen, the nine faces light up one by one as a constellation spread across the column (where each sits comes
+   from constellation in src/lib/partnerMotion.ts, in steps from one face to the next, as --fx / --fy), and lines
+   are drawn between them; then the lines fade and the faces gather into their overlapping row, the first ones
+   first, and "Meet The Team" follows them. (The four figures count up as they come into view.) The review lights
+   its five stars one after another, each with a glint, its words are written in one by one out of a soft blur,
+   and the reviewer's photo pops in to sign it. */
+@keyframes pt3-tm-gather {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+    translate: calc(var(--fx, 0) * var(--u)) calc(var(--fy, 0) * var(--u));
+  }
+  18% {
+    opacity: 1;
+    scale: 1.08;
+    translate: calc(var(--fx, 0) * var(--u)) calc(var(--fy, 0) * var(--u));
+  }
+  26%,
+  58% {
+    opacity: 1;
+    scale: 1;
+    translate: calc(var(--fx, 0) * var(--u)) calc(var(--fy, 0) * var(--u));
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+@keyframes pt3-tm-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pt3-tm-sky {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pt3-tm-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes pt3-tm-star {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -60deg;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.3;
+    rotate: 10deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes pt3-tm-glint {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(95, 217, 158, 0));
+  }
+  40% {
+    filter: drop-shadow(0 0 6px rgba(95, 217, 158, 0.9));
+  }
+}
+@keyframes pt3-tm-word {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@keyframes pt3-tm-pop {
+  0% {
+    opacity: 0;
+    scale: 0.5;
+  }
+  65% {
+    opacity: 1;
+    scale: 1.12;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* the scene's own parts: at rest, and without JavaScript, they are not there */
+.pt-faces {
+  --u: 46px;
+  position: relative;
+  isolation: isolate;
+}
+.pt-sky {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+}
+.pt-sky line {
+  fill: none;
+  stroke: var(--emerald);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  vector-effect: non-scaling-stroke;
+}
+/* the review's words are spans inside the figures' grid, which the canvas's rule for the labels (.pt-stats span)
+   must leave as they are */
+.pt-q blockquote span {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+@media (max-width: 640px) {
+  .pt-faces {
+    --u: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-faces:not(.in) img,
+  .js .pt-faces:not(.in) + .n-link,
+  .js .pt-q:not(.in) :is(.n-stars svg, blockquote span, figcaption img, figcaption > span) {
+    opacity: 0;
+  }
+  .js .pt-faces.in img {
+    animation: pt3-tm-gather 3s cubic-bezier(0.5, 0, 0.25, 1) calc(0.1s + var(--k, 0) * 0.09s) backwards;
+  }
+  .js .pt-faces.in .pt-sky {
+    animation: pt3-tm-sky 2.4s ease 0.3s;
+  }
+  .js .pt-faces.in .pt-sky line {
+    animation: pt3-tm-line 0.5s ease-out calc(0.45s + var(--k, 0) * 0.07s) backwards;
+  }
+  .js .pt-faces.in + .n-link {
+    animation: pt3-tm-rise 0.7s var(--ease) 3.1s backwards;
+  }
+  .js .pt-q.in .n-stars svg:nth-child(2) {
+    --k: 1;
+  }
+  .js .pt-q.in .n-stars svg:nth-child(3) {
+    --k: 2;
+  }
+  .js .pt-q.in .n-stars svg:nth-child(4) {
+    --k: 3;
+  }
+  .js .pt-q.in .n-stars svg:nth-child(5) {
+    --k: 4;
+  }
+  .js .pt-q.in .n-stars svg {
+    animation:
+      pt3-tm-star 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.2s + var(--k, 0) * 0.12s) backwards,
+      pt3-tm-glint 0.8s ease calc(0.4s + var(--k, 0) * 0.12s);
+  }
+  .js .pt-q.in blockquote span {
+    animation: pt3-tm-word 0.5s var(--ease) calc(0.8s + var(--k, 0) * 0.035s) backwards;
+  }
+  .js .pt-q.in figcaption img {
+    animation: pt3-tm-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 2s backwards;
+  }
+  .js .pt-q.in figcaption > span {
+    animation: pt3-tm-rise 0.6s var(--ease) 2.15s backwards;
+  }
+}
+
+/* ---------- "Questions About Partnering.": the answers come back like a conversation ----------
+   Once seen, the questions come in one after another like messages, each sliding in with its button turning into
+   place. Every answer then arrives as a reply: three typing dots show where it will be, and the answer unfolds
+   from its first line down out of them. The first answer does so as the list comes in, and every answer the
+   visitor opens does the same. Beside them, the "Still have a question?" card pops Habib's photo in and pings a
+   ring out from it as if he were coming online, types its question in, raises its note and nudges its arrow
+   towards the call. The dots and rings end invisible, so at rest the block is as drawn. */
+@keyframes pt3-fq-in {
+  from {
+    opacity: 0;
+    translate: -18px 6px;
+  }
+}
+@keyframes pt3-fq-turn {
+  from {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -180deg;
+  }
+}
+@keyframes pt3-fq-typing {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.85;
+  }
+  18%,
+  78% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes pt3-fq-dot {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+@keyframes pt3-fq-unfold {
+  from {
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  to {
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+/* the same reply, under another name, so the first answer plays it again as the list comes in */
+@keyframes pt3-fq-unfold-in {
+  from {
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  to {
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    mask-image: linear-gradient(176deg, #000 33%, transparent 60%);
+    -webkit-mask-size: 100% 300%;
+    mask-size: 100% 300%;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+@keyframes pt3-fq-typing-in {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.85;
+  }
+  18%,
+  78% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes pt3-fq-pop {
+  0% {
+    opacity: 0;
+    scale: 0.5;
+  }
+  65% {
+    opacity: 1;
+    scale: 1.12;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes pt3-fq-ping {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+@keyframes pt3-fq-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes pt3-fq-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes pt3-fq-nudge {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 4px -4px;
+  }
+}
+
+/* the scene's own parts: at rest, and without JavaScript, they are not there */
+.ptp .n-fq .qa,
+.ptp .n-faq .lf .n-avs {
+  position: relative;
+}
+.ptp .n-fq .qa::before,
+.ptp .n-faq .lf .n-avs::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.ptp .n-fq .qa::before {
+  left: 0;
+  top: 0;
+  width: 50px;
+  height: 26px;
+  border-radius: 13px 13px 13px 4px;
+  background:
+    radial-gradient(circle, var(--slate) 2.6px, transparent 3.2px) 9px 50% / 10px 10px no-repeat,
+    radial-gradient(circle, var(--slate) 2.6px, transparent 3.2px) 20px 50% / 10px 10px no-repeat,
+    radial-gradient(circle, var(--slate) 2.6px, transparent 3.2px) 31px 50% / 10px 10px no-repeat,
+    #fff;
+  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.1);
+  transform-origin: left bottom;
+}
+.ptp .n-faq .lf .n-avs::after {
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--glow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* every answer the visitor opens comes back as a reply */
+  .ptp .n-fq .qa {
+    animation: pt3-fq-unfold 0.9s cubic-bezier(0.45, 0, 0.3, 1) 0.5s backwards;
+  }
+  .ptp .n-fq .qa::before {
+    animation: pt3-fq-typing 0.65s ease;
+  }
+
+  /* the list comes in like messages, the first answer as a reply */
+  .ptp .js .n-faq:not(.in) :is(.n-fq, .lf .n-c > *) {
+    opacity: 0;
+  }
+  .ptp .js .n-faq.in .n-fq {
+    --k: 9;
+    animation: pt3-fq-in 0.6s var(--ease) calc(0.1s + var(--k) * 0.08s) backwards;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(1) {
+    --k: 0;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(2) {
+    --k: 1;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(3) {
+    --k: 2;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(4) {
+    --k: 3;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(5) {
+    --k: 4;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(6) {
+    --k: 5;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(7) {
+    --k: 6;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(8) {
+    --k: 7;
+  }
+  .ptp .js .n-faq.in .n-fq:nth-child(9) {
+    --k: 8;
+  }
+  .ptp .js .n-faq.in .n-fq .pm {
+    animation: pt3-fq-turn 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) calc(0.4s + var(--k) * 0.08s) backwards;
+  }
+  .ptp .js .n-faq.in .n-fq:first-child .qa {
+    animation: pt3-fq-unfold-in 0.9s cubic-bezier(0.45, 0, 0.3, 1) 0.6s backwards;
+  }
+  .ptp .js .n-faq.in .n-fq:first-child .qa::before {
+    animation: pt3-fq-typing-in 0.65s ease 0.1s;
+  }
+
+  /* Habib comes online */
+  .ptp .js .n-faq.in .lf .n-avs {
+    animation: pt3-fq-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.35s backwards;
+  }
+  .ptp .js .n-faq.in .lf .n-avs::after {
+    animation: pt3-fq-ping 1.2s ease-out 0.85s 2;
+  }
+  .ptp .js .n-faq.in .lf .n-c > p {
+    animation: pt3-fq-type 0.9s steps(22, end) 0.7s backwards;
+  }
+  .ptp .js .n-faq.in .lf .n-c > p small {
+    animation: pt3-fq-rise 0.6s var(--ease) 1.55s backwards;
+  }
+  .ptp .js .n-faq.in .lf .n-c > a {
+    animation: pt3-fq-rise 0.3s ease 1.5s backwards;
+  }
+  .ptp .js .n-faq.in .lf .n-c > a .n-go {
+    animation:
+      pt3-fq-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 1.5s backwards,
+      pt3-fq-nudge 0.9s var(--ease) 2.3s 2;
+  }
+}
+
+/* ---------- "Become A Partner In Two Minutes.": the steps light up, the application assembles and flies ----------
+   Once seen, the three next steps light up along a path: each number is stamped on with a ring, its words come in,
+   and a light runs down to the next one; the path fades once the last ("You Are In") has lit. Beside them, the
+   form assembles itself from the top down: each label drops in, the program switch slides its choice into place,
+   every field is drawn across from the left, the chips are laid down one after another, and the send button comes
+   last, its paper plane gliding in to land on it. (Switching the program later changes the choices in place,
+   without playing again.) When an application goes out, the paper plane flies off the form up into the tick, which
+   lands with a ring as "Your Application Is In." writes itself in, its details and buttons following. */
+@keyframes pt3-ap-stamp {
+  0% {
+    opacity: 0;
+    scale: 1.8;
+    rotate: -14deg;
+  }
+  55% {
+    opacity: 1;
+    scale: 0.92;
+    rotate: 2deg;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes pt3-ap-ring {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.9;
+  }
+}
+@keyframes pt3-ap-left {
+  from {
+    opacity: 0;
+    translate: -14px 0;
+  }
+}
+@keyframes pt3-ap-draw {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes pt3-ap-gone {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pt3-ap-drop {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes pt3-ap-field {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0 round 16px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 16px);
+  }
+}
+@keyframes pt3-ap-slide {
+  from {
+    opacity: 0;
+    translate: 30% 0;
+  }
+}
+@keyframes pt3-ap-chip {
+  0% {
+    opacity: 0;
+    scale: 0.6;
+    translate: 0 8px;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.06;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+@keyframes pt3-ap-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes pt3-ap-glide {
+  from {
+    opacity: 0;
+    translate: -26px 18px;
+    rotate: -24deg;
+  }
+}
+@keyframes pt3-ap-fly {
+  0% {
+    opacity: 1;
+    scale: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.04;
+  }
+}
+@keyframes pt3-ap-arc {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  40% {
+    translate: -20px -60px;
+    rotate: -12deg;
+  }
+  100% {
+    translate: 0 0;
+    rotate: -30deg;
+  }
+}
+@keyframes pt3-ap-clear {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    filter: blur(8px);
+  }
+}
+@keyframes pt3-ap-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* the scene's own parts: at rest, and without JavaScript, they are not there */
+.pt-nx li,
+.pt-nx i,
+.pt-done,
+.pt-done .ok {
+  position: relative;
+}
+.pt-nx li:not(:last-child)::after,
+.pt-nx i::after,
+.pt-done .ok::after,
+.pt-sent {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.pt-nx li:not(:last-child)::after {
+  content: "";
+  left: 16px;
+  width: 2px;
+  top: 40px;
+  bottom: -16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(31, 122, 90, 0.25), var(--emerald) 80%, var(--glow));
+  transform-origin: top;
+}
+.pt-nx i::after,
+.pt-done .ok::after {
+  content: "";
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--glow);
+}
+.pt-sent {
+  inset: 0;
+  transform-origin: 32px 32px;
+}
+.pt-sent svg {
+  position: absolute;
+  right: 40px;
+  bottom: 30px;
+  width: 26px;
+  height: 26px;
+  color: var(--emerald);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .pt-nx:not(.in) li > *,
+  .js .pt-form:not(.in) form > * {
+    opacity: 0;
+  }
+
+  /* the steps light up along their path */
+  .pt-nx li:nth-child(2) {
+    --j: 1;
+  }
+  .pt-nx li:nth-child(3) {
+    --j: 2;
+  }
+  .js .pt-nx.in li {
+    --s: calc(0.15s + var(--j, 0) * 0.75s);
+  }
+  .js .pt-nx.in i {
+    animation: pt3-ap-stamp 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) var(--s) backwards;
+  }
+  .js .pt-nx.in i::after {
+    animation: pt3-ap-ring 0.9s ease-out calc(var(--s) + 0.3s);
+  }
+  .js .pt-nx.in li > div {
+    animation: pt3-ap-left 0.6s var(--ease) calc(var(--s) + 0.15s) backwards;
+  }
+  .js .pt-nx.in li:not(:last-child)::after {
+    animation:
+      pt3-ap-draw 0.5s cubic-bezier(0.55, 0, 0.35, 1) calc(var(--s) + 0.3s) both,
+      pt3-ap-gone 0.6s ease 2.6s backwards;
+  }
+
+  /* the form assembles */
+  .pt-form form > :nth-child(2) {
+    --k: 1;
+  }
+  .pt-form form > :nth-child(3) {
+    --k: 2;
+  }
+  .pt-form form > :nth-child(4) {
+    --k: 3;
+  }
+  .pt-form form > :nth-child(5) {
+    --k: 4;
+  }
+  .pt-form form > :nth-child(6) {
+    --k: 5;
+  }
+  .pt-form form > :nth-child(7) {
+    --k: 6;
+  }
+  .pt-form form > :nth-child(8) {
+    --k: 7;
+  }
+  .pt-form form > :nth-child(9) {
+    --k: 8;
+  }
+  .pt-form form > :nth-child(10) {
+    --k: 9;
+  }
+  .pt-form form > :nth-child(n + 11) {
+    --k: 10;
+  }
+  .pt-chs button:nth-child(2) {
+    --c: 1;
+  }
+  .pt-chs button:nth-child(3) {
+    --c: 2;
+  }
+  .pt-chs button:nth-child(4) {
+    --c: 3;
+  }
+  .pt-chs button:nth-child(5) {
+    --c: 4;
+  }
+  .pt-chs button:nth-child(n + 6) {
+    --c: 5;
+  }
+  .js .pt-form.in form:not(.sw) > * {
+    --f: calc(0.15s + var(--k, 0) * 0.14s);
+    animation: pt3-ap-drop 0.5s var(--ease) var(--f) backwards;
+  }
+  .js .pt-form.in form:not(.sw) > .pt-g2,
+  .js .pt-form.in form:not(.sw) > .pt-chs,
+  .js .pt-form.in form:not(.sw) > .pt-in {
+    animation: none;
+  }
+  .js .pt-form.in form:not(.sw) .pt-prog button.on {
+    animation: pt3-ap-slide 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.1) calc(var(--f) + 0.1s) backwards;
+  }
+  .js .pt-form.in form:not(.sw) .pt-prog {
+    animation: pt3-ap-drop 0.5s var(--ease) var(--f) backwards;
+  }
+  .js .pt-form.in form:not(.sw) :is(.pt-g2, form > .pt-in) label {
+    animation: pt3-ap-drop 0.45s var(--ease) var(--f) backwards;
+  }
+  .js .pt-form.in form:not(.sw) :is(.pt-g2, form > .pt-in) :is(input, textarea) {
+    animation: pt3-ap-field 0.7s cubic-bezier(0.6, 0, 0.25, 1) calc(var(--f) + 0.1s) backwards;
+  }
+  .js .pt-form.in form:not(.sw) .pt-g2 .pt-in:nth-child(2) :is(label, input) {
+    animation-delay: calc(var(--f) + 0.12s);
+  }
+  .js .pt-form.in form:not(.sw) .pt-g2 .pt-in:nth-child(3) :is(label, input) {
+    animation-delay: calc(var(--f) + 0.24s);
+  }
+  .js .pt-form.in form:not(.sw) .pt-chs button {
+    animation: pt3-ap-chip 0.45s cubic-bezier(0.3, 1.3, 0.5, 1) calc(var(--f) + var(--c, 0) * 0.06s) backwards;
+  }
+  .js .pt-form.in form:not(.sw) .pt-sb {
+    animation: pt3-ap-rise 0.6s var(--ease) var(--f) backwards;
+  }
+  .js .pt-form.in form:not(.sw) .pt-sb .btn .ic svg {
+    animation: pt3-ap-glide 0.8s cubic-bezier(0.2, 0.8, 0.3, 1.1) calc(var(--f) + 0.35s) backwards;
+  }
+
+  /* the application flies into the tick */
+  .pt-done .pt-sent {
+    animation: pt3-ap-fly 0.9s cubic-bezier(0.5, 0, 0.6, 1);
+  }
+  .pt-done .pt-sent svg {
+    animation: pt3-ap-arc 0.9s cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  .pt-done .ok {
+    animation: pt3-ap-stamp 0.6s cubic-bezier(0.3, 1.2, 0.5, 1) 0.75s backwards;
+  }
+  .pt-done .ok::after {
+    animation: pt3-ap-ring 0.9s ease-out 1.05s;
+  }
+  .pt-done h3 {
+    animation: pt3-ap-clear 0.7s var(--ease) 1s backwards;
+  }
+  .pt-done p {
+    animation: pt3-ap-rise 0.6s var(--ease) 1.2s backwards;
+  }
+  .pt-done dl div {
+    animation: pt3-ap-wipe 0.6s cubic-bezier(0.6, 0, 0.3, 1) 1.35s backwards;
+  }
+  .pt-done dl div + div {
+    animation-delay: 1.5s;
+  }
+  .pt-done .bt {
+    animation: pt3-ap-rise 0.6s var(--ease) 1.65s backwards;
+  }
+}
