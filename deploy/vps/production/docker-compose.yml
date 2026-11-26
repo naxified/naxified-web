@@ -1,0 +1,37 @@
+# Naxified production (naxified.com). Own compose project and container, next to staging in
+# /opt/naxified-web; joins the hatim gateway network so the nginx container that holds :80/:443 reaches it
+# by name. No published ports. Same limits as staging, so it can never take memory or CPU from the
+# other products. To roll back, set IMAGE in .env to a sha-xxxxxxx tag and run `docker compose up -d`.
+name: naxified-prod
+services:
+  web:
+    image: ${IMAGE}
+    container_name: naxified-web-prod
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+    expose:
+      - "3000"
+    networks:
+      - proxy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+networks:
+  proxy:
+    name: hatim_backend_default
+    external: true

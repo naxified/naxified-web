@@ -1,0 +1,8 @@
+[Unit]
+Description=Get and renew naxified's own certificates
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/naxified-web/bin/naxified-certs.sh

@@ -89,3 +89,19 @@ Without it, content still refreshes within an hour.
 | `src/assets/`                      | Images, imported by components and optimised by `next/image`                               |
 
 Project rules for people and agents are in [`AGENTS.md`](AGENTS.md).
+
+## Production (naxified.com)
+
+`main` deploys production the same way: the `deploy-production` job asks the VPS for `redeploy production`,
+which restarts `naxified-web-prod` from `/opt/naxified-web/production` (its own compose project `naxified-prod`,
+the `main` image, the same memory and CPU limits as staging) and waits until it is healthy. Its gateway blocks
+are `deploy/vps/nginx/naxified-prod-http.conf` (port 80: certificate checks and the redirect to HTTPS) and
+`naxified-prod-https.conf` (loaded by the guard only once the `naxified.com` certificate exists; `www` redirects
+to the bare domain, no `noindex`). `deploy/vps/naxified-certs.sh`, run hourly and after each production deploy,
+requests the `naxified.com` certificate once `naxified.com` and `www.naxified.com` both point at the VPS, and
+renews naxified's own certificates only (each certbot call names its certificate). To roll back, set `IMAGE`
+in `/opt/naxified-web/production/.env` to a `sha-xxxxxxx` tag and run `docker compose up -d` there.
+
+One-time setup, as root on the VPS: `deploy/vps/install-production.sh` (generated from the files next to it).
+It keeps the deploy key and staging as they are and changes nothing outside `/opt/naxified-web` and its two
+systemd timers.
