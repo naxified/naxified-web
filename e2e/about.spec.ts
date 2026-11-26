@@ -113,46 +113,35 @@ test.describe("About", () => {
     await expect(stats.locator("dd > span[aria-hidden]")).toHaveText(["2020", "6", "130", "250"], { timeout: 5000 });
   });
 
-  test("calls every country on the globe at once, naming them all as they answer", async ({ page }) => {
-    const globe = page.locator(".xa-gb");
+  test("flies to the six countries on the live map, each with its local time", async ({ page }) => {
+    const map = page.locator(".ab-lm");
     await page.mouse.move(2, 2);
-    await settle(globe);
-    await expect(globe).toHaveClass(/tour/);
-    await expect(globe.locator(".xa-gp")).toHaveCount(7);
-    // the six countries answer together, the studio label always shows
-    await expect(globe.locator(".xa-gp.on")).toHaveCount(6, { timeout: 8000 });
-    await expect(globe.locator('[data-pin="studio"]')).not.toHaveClass(/\bon\b/);
+    await settle(map);
+    const countries = page.getByRole("list", { name: /Countries where Naxified has clients/ }).getByRole("button");
+    await expect(countries).toHaveCount(6);
+    await expect(countries.locator("b")).toHaveText(["United States", "Canada", "United Kingdom", "Ireland", "United Arab Emirates", "Australia"]);
+    await expect(map.locator(".fl")).toHaveCount(6);
+    await expect(map.locator(".pin")).toHaveCount(6);
+    // the clocks go live: every card and button shows a time, every button a status
+    await expect(map).toHaveClass(/live/);
+    for (const time of await map.locator("[data-time] > span").allTextContents()) expect(time).toMatch(/^\d{1,2}:\d{2}$/);
+    await expect(countries.locator(".st")).toHaveText(Array(6).fill(/Business hours|After hours|Weekend/));
+    // once the flights have landed the map shows the countries one after another by itself
+    await expect(map).toHaveAttribute("data-focus", /^(us|ca|uk|ie|ae|au)$/, { timeout: 10_000 });
   });
 
-  test("holds the globe still under the pointer and turns it only by dragging", async ({ page }) => {
-    const globe = page.locator(".xa-gb");
-    // the sections above settle their height once scrolled past, so bring the globe into view until it stops moving
-    await expect(async () => {
-      await globe.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-      const before = (await globe.boundingBox())!.y;
-      await page.waitForTimeout(300);
-      expect((await globe.boundingBox())!.y).toBe(before);
-    }).toPass();
-    const box = (await globe.boundingBox())!;
-    const pinX = () => globe.locator('[data-pin="studio"]').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.waitForTimeout(300);
-    const before = await pinX();
-    await page.waitForTimeout(1500);
-    expect(Math.abs((await pinX()) - before)).toBeLessThan(2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width / 2 + 150, box.y + box.height / 2, { steps: 8 });
-    await page.mouse.up();
-    // the globe redraws on the next frame
-    await expect.poll(async () => Math.abs((await pinX()) - before)).toBeGreaterThan(20);
-    // and up and down too (a drag of about a third of a turn, so it cannot come round to where it started)
-    const pinY = () => globe.locator('[data-pin="studio"]').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42);
-    const high = await pinY();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 - 120);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 120, { steps: 12 });
-    await page.mouse.up();
-    await expect.poll(async () => Math.abs((await pinY()) - high)).toBeGreaterThan(20);
+  test("lights a country's flight and card under the pointer or keyboard focus", async ({ page }) => {
+    const map = page.locator(".ab-lm");
+    await settle(map);
+    const uae = page.getByRole("button", { name: /United Arab Emirates/ });
+    await uae.hover();
+    await expect(map).toHaveAttribute("data-focus", "ae");
+    await expect(uae).toHaveAttribute("aria-pressed", "true");
+    await expect(map.locator('.fl[data-c="ae"]')).toHaveClass(/hot/);
+    await expect(map.locator('.pin[data-c="ae"]')).toHaveClass(/hot/);
+    await page.getByRole("button", { name: /Australia/ }).focus();
+    await expect(map).toHaveAttribute("data-focus", "au");
+    await expect(map.locator(".pin.hot")).toHaveCount(1);
   });
 
   test("brings the photo together inside the mark, then puts the vision in the mission's place", async ({ page }) => {

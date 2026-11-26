@@ -30,8 +30,7 @@
     gap: 24px;
   }
   /* why, map and reviews: the head over the content */
-  .ab .xa-why .gr,
-  .ab .xa-mp .bd {
+  .ab .xa-why .gr {
     grid-template-columns: minmax(0, 1fr);
     gap: 48px;
   }
@@ -123,16 +122,6 @@
   }
   .ab .xa-rv .sm {
     flex-wrap: wrap;
-  }
-  .ab .xa-mp .cl b {
-    font-size: 18px;
-  }
-  .ab .xa-gb {
-    height: 380px;
-  }
-  .ab .xa-gp b {
-    height: 26px;
-    font-size: 12px;
   }
   /* the team cards' names and roles may wrap on a narrow card */
   .ab .xt-tm .m h3,

@@ -1,0 +1,655 @@
+/* ---------- Trusted By Clients In Six Countries: the live map (asked by the client, in place of the globe) ----------
+   LiveMap draws a dotted world in one panel: the studio in Dhaka as the hub, the office in Decatur, a flight (.fl)
+   from the studio to each country and its pin with a card (flag, country, local time), each placed by --x and --y
+   (shares of the map) and standing on the side its class names (.t, .b, .l, .r). Below, the six countries. As the
+   map comes into view (.in) the flights leave one after another, nearest first (--i), each pin lighting and its
+   card rising as its flight lands; a light then keeps running along every flight. The lit country (.hot, from
+   MapLive: under the pointer or focus, or in turn by itself) brightens its flight, card and button while the
+   others step back. Without JavaScript or with reduced motion everything stands still and complete. */
+
+.ab .ab-lm {
+  --line: rgba(191, 235, 215, 0.12);
+  position: relative;
+  margin-top: 72px;
+  border-radius: 28px;
+  overflow: clip;
+  background: radial-gradient(ellipse 60% 70% at 64% 42%, rgba(95, 217, 158, 0.08), transparent 70%), linear-gradient(180deg, #0c1b16 0%, #08140f 100%);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 40px 80px -40px rgba(0, 0, 0, 0.7);
+}
+
+/* the panel's top line: live, what it shows, and the studio's clock */
+.ab .ab-lm-bar {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 58px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--line);
+  font: 400 14px/1 var(--sans);
+  color: rgba(255, 255, 255, 0.55);
+}
+.ab .ab-lm-bar .lv {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--glow);
+}
+.ab .ab-lm-bar .lv i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--glow);
+}
+.ab .ab-lm-bar .st {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-left: auto;
+}
+.ab .ab-lm-bar .st b {
+  font: 500 17px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.ab .ab-lm [data-time] i {
+  margin-left: 3px;
+  font: inherit;
+  font-size: 0.72em;
+  font-style: normal;
+  opacity: 0.7;
+}
+
+/* the map */
+.ab .ab-lm-map {
+  position: relative;
+  margin: 34px 34px 18px;
+}
+.ab .ab-lm-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ab .ab-lm .land path {
+  fill: none;
+  stroke: rgba(222, 245, 233, 0.22);
+  stroke-width: 0.44;
+  stroke-linecap: round;
+}
+.ab .ab-lm .fl path {
+  fill: none;
+  stroke-linecap: round;
+  transition:
+    opacity 0.4s ease,
+    stroke-width 0.4s ease;
+}
+.ab .ab-lm .fl .ln {
+  stroke: var(--glow);
+  stroke-width: 0.42;
+  opacity: 0.6;
+}
+.ab .ab-lm .fl .gl {
+  stroke: var(--glow);
+  stroke-width: 1.5;
+  opacity: 0.18;
+}
+.ab .ab-lm .fl .rn {
+  display: none;
+  stroke: #fff;
+  stroke-width: 0.75;
+  stroke-dasharray: 0.06 1.2;
+}
+.ab .ab-lm .fl.hot .ln {
+  stroke-width: 0.65;
+  opacity: 1;
+}
+.ab .ab-lm .fl.hot .gl {
+  opacity: 0.45;
+}
+.ab .ab-lm[data-focus] .fl:not(.hot) path {
+  opacity: 0.18;
+}
+
+/* the studio, the office and the countries' pins */
+.ab .ab-lm :is(.hub, .ofc, .pin) {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+}
+.ab .ab-lm :is(.hub, .ofc, .pin) > i {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.ab .ab-lm .hub > i {
+  left: -8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  box-shadow:
+    0 0 0 4px var(--forest),
+    0 0 0 5px rgba(95, 217, 158, 0.6),
+    0 0 26px 6px rgba(95, 217, 158, 0.55);
+}
+.ab .ab-lm .hub > i::before,
+.ab .ab-lm .hub > i::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(95, 217, 158, 0.7);
+  opacity: 0;
+}
+.ab .ab-lm .hub > b {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  white-space: nowrap;
+  background: #fff;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.8);
+  font: 600 13px/1 var(--sans);
+  color: var(--forest);
+}
+.ab .ab-lm .hub small {
+  font: 400 11px/1 var(--sans);
+  color: var(--slate);
+}
+.ab .ab-lm .ofc > i {
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+.ab .ab-lm .ofc > b {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  translate: 0 -50%;
+  white-space: nowrap;
+  font: 500 12px/1 var(--sans);
+  color: rgba(255, 255, 255, 0.7);
+}
+.ab .ab-lm .pin {
+  z-index: 1;
+}
+.ab .ab-lm .pin.hot {
+  z-index: 2;
+}
+.ab .ab-lm .pin > i {
+  background: #0e1a16;
+  box-shadow:
+    0 0 0 2px var(--glow),
+    0 0 14px rgba(95, 217, 158, 0.8);
+}
+.ab .ab-lm .pin > i::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--glow);
+  opacity: 0;
+}
+.ab .ab-lm .pin > b {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 13px 0 8px;
+  border-radius: 11px;
+  width: max-content;
+  white-space: nowrap;
+  background: rgba(10, 24, 19, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    inset 0 0 0 1px rgba(95, 217, 158, 0.28),
+    0 12px 26px -12px rgba(0, 0, 0, 0.9);
+  font: 600 13px/1 var(--sans);
+  color: #fff;
+  pointer-events: auto;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+.ab .ab-lm .pin.t > b {
+  left: 0;
+  bottom: 16px;
+  translate: -50% 0;
+}
+.ab .ab-lm .pin.b > b {
+  left: 0;
+  top: 16px;
+  translate: -50% 0;
+}
+.ab .ab-lm .pin.l > b {
+  right: 16px;
+  top: 0;
+  translate: 0 -50%;
+}
+.ab .ab-lm .pin.r > b {
+  left: 16px;
+  top: 0;
+  translate: 0 -50%;
+}
+.ab .ab-lm .pin img {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.ab .ab-lm .pin em {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  font: 500 12.5px/1 var(--sans);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--mint);
+}
+.ab .ab-lm .pin.hot > b {
+  background: var(--glow);
+  color: var(--forest);
+  box-shadow: 0 14px 30px -10px rgba(95, 217, 158, 0.7);
+}
+.ab .ab-lm .pin.hot em {
+  color: var(--forest);
+  border-color: rgba(11, 61, 46, 0.25);
+}
+.ab .ab-lm[data-focus] .pin:not(.hot) > b {
+  opacity: 0.72;
+}
+
+/* the six countries */
+.ab .ab-lm-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.ab .ab-lm-list li + li {
+  border-left: 1px solid var(--line);
+}
+.ab .ab-lm-list button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 22px 22px 24px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.ab .ab-lm-list button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--glow);
+  box-shadow: 0 0 14px rgba(95, 217, 158, 0.8);
+  scale: 0 1;
+  transition: scale 0.45s var(--ease);
+}
+.ab .ab-lm-list button.hot {
+  background: linear-gradient(180deg, rgba(95, 217, 158, 0.1), rgba(95, 217, 158, 0.02));
+}
+.ab .ab-lm-list button.hot::before {
+  scale: 1 1;
+}
+.ab .ab-lm-list button:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: -2px;
+}
+.ab .ab-lm-list img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.ab .ab-lm-list b {
+  margin-top: 16px;
+  font: 500 17px/1.2 var(--sans);
+  letter-spacing: -0.01em;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+.ab .ab-lm-list button.hot b {
+  color: var(--glow);
+}
+.ab .ab-lm-list .rg {
+  margin-top: 6px;
+  font: 400 13px/1.2 var(--sans);
+  color: rgba(255, 255, 255, 0.45);
+}
+.ab .ab-lm-list .tm {
+  margin-top: 18px;
+  font: 400 13px/1.2 var(--sans);
+  color: rgba(255, 255, 255, 0.45);
+}
+.ab .ab-lm-list .tm em {
+  font: 500 20px/1 var(--sans);
+  font-style: normal;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.ab .ab-lm-list .st {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  font: 400 12px/1.3 var(--sans);
+  color: rgba(255, 255, 255, 0.5);
+}
+.ab .ab-lm-list .st:not(:empty)::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+.ab .ab-lm-list [data-state="open"] .st {
+  color: rgba(255, 255, 255, 0.85);
+}
+.ab .ab-lm-list [data-state="open"] .st::before {
+  background: var(--glow);
+  box-shadow: 0 0 8px rgba(95, 217, 158, 0.9);
+}
+
+/* motion: the flights leave in turn and land; the hub breathes; a light runs along every flight */
+@keyframes ab-lm-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes ab-lm-run {
+  from {
+    stroke-dashoffset: 0.06;
+  }
+  to {
+    stroke-dashoffset: -1.2;
+  }
+}
+@keyframes ab-lm-pop {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+@keyframes ab-lm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+}
+@keyframes ab-lm-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ab-lm-ring {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 3.4;
+  }
+}
+@keyframes ab-lm-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ab .ab-lm-bar .lv i {
+    animation: ab-lm-blink 1.8s ease-in-out infinite;
+  }
+  .ab .ab-lm .hub > i::before {
+    animation: ab-lm-ring 2.6s ease-out infinite;
+  }
+  .ab .ab-lm .hub > i::after {
+    animation: ab-lm-ring 2.6s ease-out 1.3s infinite;
+  }
+  .ab .ab-lm .pin.hot > i::after {
+    animation: ab-lm-ring 1.4s ease-out infinite;
+  }
+  .ab .ab-lm .fl {
+    --t: calc(0.6s + var(--i) * 0.42s);
+  }
+  .ab .ab-lm .pin {
+    --t: calc(0.6s + var(--i) * 0.42s);
+  }
+  .ab .xa-mp.js .ab-lm-map:not(.in) :is(.land, .fl, .hub, .ofc, .pin) {
+    opacity: 0;
+  }
+  .ab .xa-mp.js .ab-lm-map.in .land {
+    animation: ab-lm-fade 1.2s ease backwards;
+  }
+  .ab .xa-mp.js .ab-lm-map.in :is(.hub, .ofc) {
+    animation: ab-lm-fade 0.6s ease 0.25s backwards;
+  }
+  .ab .xa-mp.js .ab-lm-map.in .hub > i {
+    animation: ab-lm-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.25s backwards;
+  }
+  .ab .xa-mp.js .ab-lm-map.in .fl :is(.ln, .gl) {
+    stroke-dasharray: 1;
+    animation: ab-lm-draw 1s cubic-bezier(0.5, 0, 0.3, 1) var(--t) backwards;
+  }
+  .ab .xa-mp.js .ab-lm-map.in .fl .rn {
+    display: block;
+    animation: ab-lm-run 3.2s linear calc(var(--t) + 1.1s) infinite backwards;
+  }
+  .ab .xa-mp.js .ab-lm-map.in .pin > i {
+    animation: ab-lm-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--t) + 0.85s) backwards;
+  }
+  .ab .xa-mp.js .ab-lm-map.in .pin > b {
+    animation: ab-lm-rise 0.6s var(--ease) calc(var(--t) + 0.95s) backwards;
+  }
+  .ab .xa-mp.js .ab-lm-list li:not(.in) {
+    opacity: 0;
+  }
+  .ab .xa-mp.js .ab-lm-list li.in {
+    animation: ab-lm-rise 0.7s var(--ease) calc(var(--n, 0) * 0.07s + 0.3s) backwards;
+  }
+  .ab .ab-lm-list li:nth-child(2) {
+    --n: 1;
+  }
+  .ab .ab-lm-list li:nth-child(3) {
+    --n: 2;
+  }
+  .ab .ab-lm-list li:nth-child(4) {
+    --n: 3;
+  }
+  .ab .ab-lm-list li:nth-child(5) {
+    --n: 4;
+  }
+  .ab .ab-lm-list li:nth-child(6) {
+    --n: 5;
+  }
+}
+
+/* smaller screens (ours; the artboard is desktop only) */
+@media (max-width: 1180px) {
+  .ab .ab-lm {
+    margin-top: 56px;
+  }
+  .ab .ab-lm-map {
+    margin: 26px 22px 14px;
+  }
+  .ab .ab-lm .pin > b {
+    height: 30px;
+    font-size: 12px;
+  }
+  .ab .ab-lm .pin > b > span {
+    display: none;
+  }
+  .ab .ab-lm .ofc > b {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .ab .ab-lm-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ab .ab-lm-list li + li {
+    border-left: 0;
+  }
+  .ab .ab-lm-list li:not(:nth-child(3n + 1)) {
+    border-left: 1px solid var(--line);
+  }
+  .ab .ab-lm-list li:nth-child(n + 4) {
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 640px) {
+  .ab .ab-lm {
+    margin-top: 40px;
+    border-radius: 20px;
+  }
+  .ab .ab-lm-bar {
+    height: 50px;
+    padding: 0 18px;
+  }
+  .ab .ab-lm-bar .sm {
+    display: none;
+  }
+  .ab .ab-lm-bar .st {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .ab .ab-lm-map {
+    margin: 22px 10px 12px;
+  }
+  .ab .ab-lm .land path {
+    stroke-width: 0.6;
+  }
+  /* the map is drawn about a third the size: thicker flights */
+  .ab .ab-lm .fl .ln {
+    stroke-width: 1.1;
+  }
+  .ab .ab-lm .fl.hot .ln {
+    stroke-width: 1.6;
+  }
+  .ab .ab-lm .fl .gl {
+    stroke-width: 3.5;
+  }
+  .ab .ab-lm .fl .rn {
+    stroke-width: 2;
+  }
+  .ab .ab-lm .hub > i {
+    left: -6px;
+    top: -6px;
+    width: 12px;
+    height: 12px;
+  }
+  .ab .ab-lm .hub > b {
+    top: 14px;
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+  .ab .ab-lm .hub small {
+    display: none;
+  }
+  .ab .ab-lm :is(.pin, .ofc) > i {
+    left: -4px;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+  }
+  /* on a phone only the lit country shows its card, under its pin (Australia's above it) */
+  .ab .ab-lm .pin > b {
+    left: 0;
+    right: auto;
+    top: 12px;
+    bottom: auto;
+    translate: -50% 0;
+    height: 26px;
+    padding: 0 9px 0 6px;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .ab .ab-lm[class] .pin:not(.hot) > b {
+    opacity: 0;
+  }
+  .ab .ab-lm .pin[data-c="au"] > b {
+    top: auto;
+    bottom: 12px;
+  }
+  .ab .ab-lm .pin img {
+    width: 15px;
+    height: 15px;
+  }
+  .ab .ab-lm .pin em {
+    font-size: 11.5px;
+    padding-left: 6px;
+  }
+  .ab .ab-lm-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ab .ab-lm-list li:not(:nth-child(3n + 1)) {
+    border-left: 0;
+  }
+  .ab .ab-lm-list li:nth-child(2n) {
+    border-left: 1px solid var(--line);
+  }
+  .ab .ab-lm-list li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .ab .ab-lm-list button {
+    padding: 18px 16px 20px;
+  }
+  .ab .ab-lm-list b {
+    font-size: 15px;
+  }
+  .ab .ab-lm-list .tm em {
+    font-size: 18px;
+  }
+  .ab .ab-lm-list .st {
+    font-size: 11px;
+  }
+}
+
+/* without a live clock the map is a still: no "live" mark */
+.ab .ab-lm:not(.live) .ab-lm-bar .lv {
+  display: none;
+}
