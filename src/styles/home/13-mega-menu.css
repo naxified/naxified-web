@@ -10,12 +10,14 @@
   --mm-icon: color-mix(in srgb, var(--slate) 72%, var(--white));
   position: absolute;
   z-index: 11;
-  /* the header bar's row: its 80px side padding, 40px below 1360 */
-  top: 80px;
-  left: 80px;
-  right: 80px;
+  /* a box of its own 16px under the bar, the content column's width, every corner round (asked by the client:
+     the same box as under the scrolled bar) */
+  top: 96px;
+  left: 50%;
+  width: min(1280px, calc(100% - 80px));
+  translate: -50% 0;
   padding: 40px 48px 0;
-  border-radius: 0 0 18px 18px;
+  border-radius: 20px;
   background: var(--white);
   color: var(--ink);
   font-family: var(--sans);
@@ -25,22 +27,14 @@
     0 10px 20px -14px color-mix(in srgb, var(--forest) 14%, transparent);
   animation: gmm-drop 0.22s var(--ease-brand) both;
 }
-/* under the scrolled bar (a pill the width of the content column) the panel takes the same width, 16px below
-   (the client asked for more room between the two) */
+/* under the scrolled bar (a pill the width of the content column) the same box, 16px below it */
 .hp .g-mm.fx {
   position: fixed;
   z-index: 51;
   top: 102px;
-  left: 50%;
-  right: auto;
-  width: min(1280px, calc(100% - 80px));
-  translate: -50% 0;
-  border-radius: 20px;
 }
 @media (max-width: 1360px) {
   .hp .g-mm {
-    left: 40px;
-    right: 40px;
     padding-inline: 40px;
   }
 }
@@ -52,7 +46,7 @@
   bottom: 100%;
   left: 0;
   right: 0;
-  height: 18px;
+  height: 34px;
 }
 .hp .g-mm.fx::before {
   height: 28px;

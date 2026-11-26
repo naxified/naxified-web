@@ -40,8 +40,8 @@ test.describe("Home", () => {
     const menu = page.locator("#g-mm");
     await expect(menu).toBeVisible();
     await expect(menu.locator(".mm-it")).toHaveCount(6);
-    // a wide panel straight under the bar, as wide as the header's row
-    await expect.poll(async () => (await menu.boundingBox())!.y).toBe(80);
+    // a box of its own 16px under the bar, as wide as the content column
+    await expect.poll(async () => Math.round((await menu.boundingBox())!.y)).toBe(96);
     expect((await menu.boundingBox())!.width).toBe(1280);
     const seo = menu.getByRole("link", { name: /SEO & AEO/ });
     await expect(seo).toContainText("Found on Google and in AI answers.");
