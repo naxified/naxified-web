@@ -176,24 +176,6 @@
     text-transform: uppercase;
     color: var(--color-emerald);
   }
-  .hp .m-nav .m-svc {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px 24px;
-    margin-top: 16px;
-  }
-  .hp .m-nav .m-gt {
-    display: block;
-    margin-bottom: 6px;
-    font: 500 13px/1.4 var(--sans);
-    color: var(--color-slate);
-  }
-  .hp .m-nav .m-svc a {
-    display: block;
-    padding: 7px 0;
-    font: 500 16px/1.35 var(--sans);
-    color: var(--color-ink);
-  }
   .hp .m-nav .m-cta {
     display: flex;
     flex-wrap: wrap;
@@ -237,10 +219,6 @@
   }
   .hp header.g-nav.stuck ~ .m-nav {
     padding-top: 92px;
-  }
-  .hp .m-nav .m-svc {
-    grid-template-columns: 1fr;
-    gap: 16px;
   }
   .hp .m-nav .m-main a {
     font-size: 22px;

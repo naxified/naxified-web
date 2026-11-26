@@ -2,8 +2,8 @@
    like that"): a wide white panel dropped from the header bar and as wide as its row, a small "Services" label,
    the three groups as columns split by hairlines, each service a quiet row (a grey line icon, its name and an
    arrow, one muted line under it) and one text row at the bottom. No pictures, cards or colour blocks; the
-   accent only shows on hover and focus. Desktop only: below 1180px the menu sheet takes over.
-   Markup: src/components/shared/SiteHeader/ServicesMenu.tsx. */
+   accent only shows on hover and focus. Desktop only: below 1180px the menu sheet takes over (end of file).
+   Markup: src/components/shared/SiteHeader/ServicesMenu.tsx and MobileMenu.tsx. */
 
 .hp .g-mm {
   --mm-hair: color-mix(in srgb, var(--forest) 9%, transparent);
@@ -259,3 +259,97 @@
   }
 }
 
+/* ---------- Phone and tablet sheet: the same services as a plain list ---------- */
+@media (max-width: 1180px) {
+  .hp .m-nav .m-h {
+    font: 500 12px/1 var(--sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+  }
+  /* the three groups as columns, as on the desktop menu; one list on a phone */
+  .hp .m-nav .m-svc {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 32px;
+    margin-top: 4px;
+  }
+  .hp .m-nav .m-svc li + li {
+    border-top: 1px solid color-mix(in srgb, var(--color-forest) 9%, transparent);
+  }
+  .hp .m-nav .m-svc a {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    min-height: 76px;
+    padding: 16px 0;
+  }
+  .hp .m-nav .m-ic {
+    width: 26px;
+    height: 26px;
+    color: color-mix(in srgb, var(--color-slate) 72%, var(--color-white));
+    --ico-tint: currentColor;
+    --ico-o: 0.12;
+  }
+  .hp .m-nav .m-svc b {
+    display: block;
+    font: 500 17px/1.3 var(--sans);
+    letter-spacing: -0.012em;
+    color: var(--color-ink);
+  }
+  .hp .m-nav .m-svc em {
+    display: block;
+    margin-top: 4px;
+    font: 400 14px/1.45 var(--sans);
+    font-style: normal;
+    color: var(--color-slate);
+  }
+  .hp .m-nav .m-svc a[aria-current] b {
+    color: var(--color-forest);
+  }
+  .hp .m-nav .m-svc a[aria-current] .m-ic {
+    color: var(--color-emerald);
+  }
+  .hp .m-nav .m-sf {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 24px;
+    margin-top: 8px;
+    border-top: 1px solid color-mix(in srgb, var(--color-forest) 9%, transparent);
+  }
+  .hp .m-nav .m-sf a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    font: 500 15px/1 var(--sans);
+    color: var(--color-ink);
+  }
+  .hp .m-nav .m-sf span {
+    font-weight: 400;
+    color: var(--color-slate);
+  }
+  .hp .m-nav .m-sf svg {
+    width: 14px;
+    height: 14px;
+    color: color-mix(in srgb, var(--color-slate) 72%, var(--color-white));
+  }
+}
+
+@media (max-width: 860px) {
+  .hp .m-nav .m-svc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hp .m-nav .m-svc > div + div {
+    border-top: 1px solid color-mix(in srgb, var(--color-forest) 9%, transparent);
+  }
+  .hp .m-nav .m-sf {
+    flex-direction: column;
+    gap: 0;
+  }
+  .hp .m-nav .m-sf a + a {
+    border-top: 1px solid color-mix(in srgb, var(--color-forest) 9%, transparent);
+  }
+}

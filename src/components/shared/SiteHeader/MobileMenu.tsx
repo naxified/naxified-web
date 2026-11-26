@@ -13,7 +13,7 @@ type MobileMenuProps = {
 };
 
 // The phone and tablet menu (below 1180px, where the centred desktop nav no longer fits).
-// A sheet under the header: main links, the services by group, and the two ways to get in touch.
+// A sheet under the header: main links, the services as the desktop menu lists them, and the ways to get in touch.
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
   const panel = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -43,22 +43,46 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             </li>
           ))}
         </ul>
-        <p className="m-h">Services</p>
-        <div className="m-svc">
-          {SERVICE_NAV.map((group) => (
+        <p className="m-h" id="m-svc-h">
+          Services
+        </p>
+        <div className="m-svc" role="group" aria-labelledby="m-svc-h">
+          {SERVICE_NAV.map((group, index) => (
             <div key={group.title}>
-              <span className="m-gt">{group.title}</span>
-              <ul>
+              <span className="sr-only" id={`m-g${index}`}>
+                {group.title}
+              </span>
+              <ul aria-labelledby={`m-g${index}`}>
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} onClick={onClose}>
-                      {link.label}
+                    <Link href={link.href} onClick={onClose} aria-current={link.href === pathname ? "page" : undefined}>
+                      <svg className="m-ic" aria-hidden="true">
+                        <use href={`#i-${link.icon}`} />
+                      </svg>
+                      <span>
+                        <b>{link.label}</b>
+                        <em>{link.line}</em>
+                      </span>
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
+        </div>
+        <div className="m-sf">
+          <Link href={ROUTES.services} onClick={onClose}>
+            View All Services
+            <svg aria-hidden="true">
+              <use href="#i-arrow-right" />
+            </svg>
+          </Link>
+          <a href={SITE.links.bookCall} target="_blank" rel="noopener" onClick={onClose}>
+            <span>Not sure which fits?</span> Book A Free Call
+            <svg aria-hidden="true">
+              <use href="#i-arrow-right" />
+            </svg>
+          </a>
         </div>
       </nav>
       <div className="m-cta">
