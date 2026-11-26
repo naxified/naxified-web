@@ -139,37 +139,6 @@ export function SiteFooter() {
               </li>
             </ul>
           </div>
-          <div>
-            <h6 role="heading" aria-level={2}>
-              Get In Touch
-            </h6>
-            <ul>
-              <li>
-                <a href={SITE.links.email}>
-                  <svg className="ico" aria-hidden="true">
-                    <use href="#i-mail" />
-                  </svg>
-                  Email
-                </a>
-              </li>
-              <li>
-                <a href={SITE.links.whatsapp} target="_blank" rel="noopener">
-                  <svg className="ico" aria-hidden="true">
-                    <use href="#i-message-circle" />
-                  </svg>
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                <a href={SITE.social.linkedin} target="_blank" rel="noopener">
-                  <svg className="ico" aria-hidden="true">
-                    <use href="#si-linkedin" />
-                  </svg>
-                  LinkedIn
-                </a>
-              </li>
-            </ul>
-          </div>
         </nav>
         <div className="legal">
           <span>© 2026 Naxified LLC. All Rights Reserved.</span>

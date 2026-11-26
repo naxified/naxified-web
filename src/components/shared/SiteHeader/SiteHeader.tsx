@@ -1,25 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ROUTES } from "@/lib/routes";
 import { MobileMenu } from "./MobileMenu";
+import { ServicesMenu } from "./ServicesMenu";
+import { useServicesMenu } from "./useServicesMenu";
 import { useStickyHeader } from "./useStickyHeader";
 import brandNaxifiedHorizontalFullcolor from "@/assets/brand/naxified-horizontal-fullcolor.svg";
-import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import { SITE } from "@/content/site";
 
-// How long the Services menu waits before closing once the mouse has left it, so the pointer can cross the
-// gap between the link and the menu.
-const HOVER_CLOSE_MS = 160;
-
-// The glass header and the Services mega menu. Client side only for the open/closed menu and the
+// The glass header and the Services mega menu. Client side only for the open/closed menus and the
 // scrolled state; everything inside is plain links. "Services" is a link to the services page; the menu
 // opens when a mouse rests on it (asked by the client) or from the arrow button beside it (keyboard, touch).
 export function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { open: menuOpen, mounted: menuMounted, close: closeMenu, hoverOpen, hoverClose, onToggle, ddRef, toggleRef, menuRef } = useServicesMenu();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { stuck, onDark } = useStickyHeader();
   // The link to the page being shown is marked current (and highlighted by the design's CSS).
@@ -27,35 +24,19 @@ export function SiteHeader() {
   // the page itself is "page"; a section's own pages (a service, a case study) mark their section "true"
   const current = (href: string) =>
     pathname === href ? ("page" as const) : href !== ROUTES.home && pathname.startsWith(`${href}/`) ? ("true" as const) : undefined;
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
-  const hoverTimer = useRef(0);
-  const hoverOpen = useCallback((event: ReactPointerEvent) => {
-    if (event.pointerType !== "mouse") return;
-    window.clearTimeout(hoverTimer.current);
-    setMenuOpen(true);
-  }, []);
-  const hoverClose = useCallback((event: ReactPointerEvent) => {
-    if (event.pointerType !== "mouse") return;
-    window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = window.setTimeout(() => setMenuOpen(false), HOVER_CLOSE_MS);
-  }, []);
-  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
   const closeMobile = useCallback(() => setMobileOpen(false), []);
 
-  // Escape closes either menu, like any other disclosure.
+  // Escape closes the phone menu and returns focus to its button (the Services menu handles its own keys).
   useEffect(() => {
-    if (!menuOpen && !mobileOpen) return;
+    if (!mobileOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      closeMenu();
-      if (mobileOpen) {
-        closeMobile();
-        document.getElementById("m-tg")?.focus();
-      }
+      closeMobile();
+      document.getElementById("m-tg")?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen, mobileOpen, closeMenu, closeMobile]);
+  }, [mobileOpen, closeMobile]);
 
   const headerClass = [stuck ? (onDark ? "g-nav stuck dk" : "g-nav stuck") : "g-nav", mobileOpen && "m-open"].filter(Boolean).join(" ");
 
@@ -75,15 +56,15 @@ export function SiteHeader() {
             <Link href={ROUTES.home} aria-current={current(ROUTES.home)}>
               Home
             </Link>{" "}
-            <span className={menuOpen ? "dd on" : "dd"} onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
+            <span ref={ddRef} className={menuOpen ? "dd on" : "dd"} onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
               <Link href={ROUTES.services} aria-current={current(ROUTES.services)} onClick={closeMenu}>
                 Services
               </Link>
               <button
+                ref={toggleRef}
                 type="button"
                 className="ci"
-                // a mouse has already opened the menu by hovering, so its click keeps it open; keyboard and touch toggle
-                onClick={(event) => setMenuOpen((open) => (event.nativeEvent as PointerEvent).pointerType === "mouse" || !open)}
+                onClick={onToggle}
                 aria-expanded={menuOpen}
                 aria-controls="g-mm"
                 aria-label="Show the services menu"
@@ -136,129 +117,17 @@ export function SiteHeader() {
         </div>
       </header>
       <MobileMenu open={mobileOpen} onClose={closeMobile} />
-      {menuOpen && (
+      {menuMounted && (
         <>
-          <button type="button" className={stuck ? "g-scrim fx" : "g-scrim"} onClick={closeMenu} aria-label="Close the services menu" />
-          <div className={stuck ? "g-mm fx" : "g-mm"} id="g-mm" onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
-            <div className="ls">
-              <div className="grp">
-                <span className="gh">
-                  <i className="g-dia" />
-                  Design
-                </span>{" "}
-                <Link className="it" href={ROUTES.service.brand} onClick={closeMenu}>
-                  <span className="ti">
-                    <svg className="ico" aria-hidden="true">
-                      <use href="#i-palette" />
-                    </svg>
-                  </span>
-                  <span>
-                    <b>Brand Identity Design</b>
-                    <em>Logos and brand systems people remember.</em>
-                  </span>
-                </Link>{" "}
-                <Link className="it" href={ROUTES.service.uiUx} onClick={closeMenu}>
-                  <span className="ti">
-                    <svg className="ico" aria-hidden="true">
-                      <use href="#i-pen-tool" />
-                    </svg>
-                  </span>
-                  <span>
-                    <b>Website UI/UX Design</b>
-                    <em>Websites people understand at a glance.</em>
-                  </span>
-                </Link>
-              </div>
-              <div className="grp">
-                <span className="gh">
-                  <i className="g-dia" />
-                  Development
-                </span>{" "}
-                <Link className="it" href={ROUTES.service.development} onClick={closeMenu}>
-                  <span className="ti">
-                    <svg className="ico" aria-hidden="true">
-                      <use href="#i-code-xml" />
-                    </svg>
-                  </span>
-                  <span>
-                    <b>Website Development</b>
-                    <em>Fast sites your team can edit.</em>
-                  </span>
-                </Link>{" "}
-                <Link className="it" href={ROUTES.service.ecommerce} onClick={closeMenu}>
-                  <span className="ti">
-                    <svg className="ico" aria-hidden="true">
-                      <use href="#i-cart" />
-                    </svg>
-                  </span>
-                  <span>
-                    <b>E-commerce Development</b>
-                    <em>Online stores built to sell.</em>
-                  </span>
-                </Link>
-              </div>
-              <div className="grp">
-                <span className="gh">
-                  <i className="g-dia" />
-                  Growth &amp; Optimization
-                </span>{" "}
-                <Link className="it" href={ROUTES.service.seo} onClick={closeMenu}>
-                  <span className="ti">
-                    <svg className="ico" aria-hidden="true">
-                      <use href="#i-search" />
-                    </svg>
-                  </span>
-                  <span>
-                    <b>SEO &amp; AEO</b>
-                    <em>Found on Google and in AI answers.</em>
-                  </span>
-                </Link>{" "}
-                <Link className="it" href={ROUTES.service.automation} onClick={closeMenu}>
-                  <span className="ti">
-                    <svg className="ico" aria-hidden="true">
-                      <use href="#i-bot" />
-                    </svg>
-                  </span>
-                  <span>
-                    <b>AI Automation</b>
-                    <em>Every lead answered, day and night.</em>
-                  </span>
-                </Link>
-              </div>
-              <div className="ft">
-                <span>Six services to design, build and grow your business online.</span>
-                <Link href={ROUTES.services} onClick={closeMenu}>
-                  View All Services
-                  <svg className="ico" aria-hidden="true">
-                    <use href="#i-arrow-right" />
-                  </svg>
-                </Link>
-              </div>
-            </div>
-            <div className="cta hz au">
-              <span className="hz-fx" aria-hidden="true">
-                <span className="beam">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span className="gr" />
-                <span className="ln" />
-              </span>{" "}
-              <span className="k">Not Sure Yet?</span>{" "}
-              <b>
-                Start With A<br />
-                <i>30 Minute Call.</i>
-              </b>
-              <p>Tell Habib what you are building. You leave with a clear scope and a fixed quote.</p>
-              <a className="btn btn-forest btn-sm" href={SITE.links.bookCall} onClick={closeMenu} target="_blank" rel="noopener">
-                Book A Free Call
-                <span className="ic ph">
-                  <Image sizes="64px" src={founderHabibFace} alt="" />
-                </span>
-              </a>
-            </div>
-          </div>
+          <button
+            type="button"
+            className={stuck ? "g-scrim fx" : "g-scrim"}
+            data-state={menuOpen ? "open" : "closed"}
+            onClick={closeMenu}
+            aria-label="Close the services menu"
+            tabIndex={-1}
+          />
+          <ServicesMenu ref={menuRef} open={menuOpen} fixed={stuck} onClose={closeMenu} onPointerEnter={hoverOpen} onPointerLeave={hoverClose} />
         </>
       )}
     </>
