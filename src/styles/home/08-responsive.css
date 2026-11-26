@@ -61,10 +61,6 @@
   .hp header.g-nav.stuck .r .tl {
     width: 48px;
   }
-  /* the services menu opens the same 12px under the taller bar */
-  .hp .g-mm.fx {
-    top: 98px;
-  }
   .hp header.g-nav.stuck > div.r {
     margin-left: auto;
   }
@@ -77,14 +73,10 @@
 }
 
 /* From 1180 to 1280 the centred menu reaches the logo's tagline, so the tagline steps aside (as it does in the
-   scrolled bar), and the services menu, wider than the space, narrows and centres with a 20px margin. */
+   scrolled bar). */
 @media (min-width: 1181px) and (max-width: 1279px) {
   .hp header.g-nav:not(.stuck) .brand span {
     display: none;
-  }
-  .hp .g-mm {
-    left: 50%;
-    width: min(1160px, calc(100% - 40px));
   }
 }
 

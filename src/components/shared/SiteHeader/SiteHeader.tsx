@@ -127,7 +127,7 @@ export function SiteHeader() {
             aria-label="Close the services menu"
             tabIndex={-1}
           />
-          <ServicesMenu ref={menuRef} anchor={ddRef} open={menuOpen} fixed={stuck} onClose={closeMenu} onPointerEnter={hoverOpen} onPointerLeave={hoverClose} />
+          <ServicesMenu ref={menuRef} open={menuOpen} fixed={stuck} onClose={closeMenu} onPointerEnter={hoverOpen} onPointerLeave={hoverClose} />
         </>
       )}
     </>
