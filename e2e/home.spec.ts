@@ -35,6 +35,61 @@ test.describe("Home", () => {
     await expect(page).toHaveURL(/\/services$/);
   });
 
+  test("lists the six services under the header and lights the one under the pointer", async ({ page }) => {
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Services", exact: true }).hover();
+    const menu = page.locator("#g-mm");
+    await expect(menu).toBeVisible();
+    await expect(menu.locator(".mm-it")).toHaveCount(6);
+    // a wide panel straight under the bar, as wide as the header's row
+    await expect.poll(async () => (await menu.boundingBox())!.y).toBe(80);
+    expect((await menu.boundingBox())!.width).toBe(1280);
+    const seo = menu.getByRole("link", { name: /SEO & AEO/ });
+    await expect(seo).toContainText("Found on Google and in AI answers.");
+    const name = seo.locator("b");
+    const before = await name.evaluate((el) => getComputedStyle(el).color);
+    await seo.hover();
+    await expect.poll(() => name.evaluate((el) => getComputedStyle(el).color)).not.toBe(before);
+    await expect(menu).toBeVisible();
+  });
+
+  test("moves through the Services menu and hands focus back on Escape", async ({ page }) => {
+    const toggle = page.getByRole("button", { name: "Show the services menu" });
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    const menu = page.locator("#g-mm");
+    await expect(menu).toBeVisible();
+    // Tab goes from the arrow button into the menu, with a visible focus ring
+    await page.keyboard.press("Tab");
+    const brand = menu.getByRole("link", { name: /Brand Identity Design/ });
+    await expect(brand).toBeFocused();
+    await expect(brand).toHaveCSS("outline-style", "solid");
+    await page.keyboard.press("Tab");
+    await expect(menu.getByRole("link", { name: /Website UI\/UX Design/ })).toBeFocused();
+    await expect(menu.getByRole("link", { name: "View All Services" })).toHaveAttribute("href", "/services");
+    await expect(menu.getByRole("link", { name: /Book A Free Call/ })).toHaveAttribute("href", /cal\.com/);
+    // Escape closes it and hands focus back to the arrow button
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveCount(0);
+    await expect(toggle).toBeFocused();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("keeps the Services menu in the Tab order", async ({ page }) => {
+    const toggle = page.getByRole("button", { name: "Show the services menu" });
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    const menu = page.locator("#g-mm");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+    await expect(toggle).toBeFocused();
+    await expect(menu).toBeVisible();
+    // Tab past the menu's last link closes it and moves on to Projects
+    await menu.getByRole("link", { name: /Book A Free Call/ }).focus();
+    await page.keyboard.press("Tab");
+    await expect(menu).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Projects" })).toBeFocused();
+  });
+
   test("switches service tabs by click and arrow key", async ({ page }) => {
     const tabs = page.getByRole("tablist", { name: "Services" }).getByRole("tab");
     await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
