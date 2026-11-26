@@ -665,3 +665,12 @@
     margin-block: -14px !important;
   }
 }
+
+/* ---------- Footer: no Get In Touch column (asked by the client: the social row above already holds the
+   contacts) ----------
+   The five groups left share the row as the six did. */
+@media (min-width: 1181px) {
+  .g-foot .lk {
+    grid-template-columns: repeat(5, auto);
+  }
+}
