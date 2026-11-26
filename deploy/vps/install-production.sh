@@ -1,0 +1,371 @@
+#!/usr/bin/env bash
+# One-time production setup on the VPS, as root. Generated from the files next to it (deploy/vps); paste it whole.
+# Adds naxified.com next to staging, inside /opt/naxified-web only:
+# 1. a second container, naxified-web-prod (the main image), in /opt/naxified-web/production, same limits as staging,
+# 2. its gateway blocks: port 80 now (only naxified.com, which still points at Hostinger), HTTPS once its certificate exists,
+# 3. the hourly certificate timer, which only ever touches naxified's own certificates,
+# 4. the redeploy command for "redeploy production". The deploy key and staging stay as they are.
+# It does not touch DNS, the other products, their files or the gateway's own config. Safe to run again.
+set -euo pipefail
+[ -f /opt/naxified-web/.env ] || { echo "staging is not set up in /opt/naxified-web; stopping"; exit 1; }
+install -d -m 755 /opt/naxified-web/production /opt/naxified-web/nginx /opt/naxified-web/bin
+cat > /opt/naxified-web/production/docker-compose.yml <<'NAXIFIED_EOF'
+# Naxified production (naxified.com). Own compose project and container, next to staging in
+# /opt/naxified-web; joins the hatim gateway network so the nginx container that holds :80/:443 reaches it
+# by name. No published ports. Same limits as staging, so it can never take memory or CPU from the
+# other products. To roll back, set IMAGE in .env to a sha-xxxxxxx tag and run `docker compose up -d`.
+name: naxified-prod
+services:
+  web:
+    image: ${IMAGE}
+    container_name: naxified-web-prod
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+    expose:
+      - "3000"
+    networks:
+      - proxy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+networks:
+  proxy:
+    name: hatim_backend_default
+    external: true
+NAXIFIED_EOF
+chmod 644 /opt/naxified-web/production/docker-compose.yml
+cat > /opt/naxified-web/nginx/naxified-prod-http.conf <<'NAXIFIED_EOF'
+# Naxified production, port 80: certificate checks, then everything to https://naxified.com.
+server {
+    listen 80;
+    server_name naxified.com www.naxified.com;
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+    location / {
+        return 301 https://naxified.com$request_uri;
+    }
+}
+NAXIFIED_EOF
+chmod 644 /opt/naxified-web/nginx/naxified-prod-http.conf
+cat > /opt/naxified-web/nginx/naxified-prod-https.conf <<'NAXIFIED_EOF'
+# Naxified production, naxified.com. Loaded by naxified-gateway.sh only once the naxified.com
+# certificate exists. Unlike staging there is no X-Robots-Tag: this is the site search engines index.
+limit_req_zone $binary_remote_addr zone=naxified_prod_img:10m rate=10r/s;
+
+# www.naxified.com -> naxified.com, the one canonical host.
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name www.naxified.com;
+    ssl_certificate /etc/letsencrypt/live/naxified.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/naxified.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_timeout 1d;
+    ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
+    ssl_prefer_server_ciphers off;
+    ssl_session_tickets off;
+    return 301 https://naxified.com$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name naxified.com;
+    ssl_certificate /etc/letsencrypt/live/naxified.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/naxified.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_timeout 1d;
+    ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
+    ssl_prefer_server_ciphers off;
+    ssl_session_tickets off;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    client_max_body_size 10m;
+    # Variable upstream: if naxified-web-prod is down this host returns 502 and nginx still starts.
+    resolver 127.0.0.11 valid=10s ipv6=off;
+
+    location /_next/image {
+        limit_req zone=naxified_prod_img burst=80 nodelay;
+        limit_req_status 429;
+        set $naxified_prod naxified-web-prod;
+        proxy_pass http://$naxified_prod:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 60s;
+    }
+    location / {
+        set $naxified_prod naxified-web-prod;
+        proxy_pass http://$naxified_prod:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 60s;
+    }
+}
+NAXIFIED_EOF
+chmod 644 /opt/naxified-web/nginx/naxified-prod-https.conf
+cat > /opt/naxified-web/bin/naxified-gateway.sh <<'NAXIFIED_EOF'
+#!/usr/bin/env bash
+# Keeps the VPS's shared gateway nginx (the hatim_backend project's container) serving naxified-web.
+#
+# The gateway belongs to another project. Every hatim deploy puts its own docker-compose.yml back and
+# recreates the container, which drops anything other projects added. Instead of editing hatim's files,
+# this copies naxified's server blocks into the running gateway and reloads it, only when one is missing or
+# out of date, and only after `nginx -t` passes; if the test fails it takes that block out again, so the
+# other sites are never left with a broken config. A systemd timer runs it every minute, and the deploy
+# runs it after each redeploy. Safe to run any number of times.
+#
+# Each block below is "file in /opt/naxified-web/nginx | certificate it needs (- for none)". A block whose
+# certificate is not in the gateway yet is left out (and taken out if it was there), so the production
+# HTTPS block loads by itself once the naxified.com certificate exists.
+set -euo pipefail
+
+GATEWAY="${GATEWAY:-hatim_backend-nginx-1}"
+NETWORK="${NETWORK:-hatim_backend_default}"
+APPS="naxified-web naxified-web-prod"
+SRC_DIR=/opt/naxified-web/nginx
+BLOCKS="
+naxified.com.conf|naxified.softech.agency
+naxified-prod-http.conf|-
+naxified-prod-https.conf|naxified.com
+"
+
+log() { logger -t naxified-gateway -- "$*" 2>/dev/null || true; echo "naxified-gateway: $*"; }
+running() { [ "$(docker inspect -f '{{.State.Running}}' "$1" 2>/dev/null)" = "true" ]; }
+
+running "$GATEWAY" || { log "gateway $GATEWAY is not running; nothing to do"; exit 0; }
+
+# The gateway reaches the apps by name on the hatim network; a hatim deploy can recreate that network.
+for app in $APPS; do
+  if running "$app" && ! docker inspect -f '{{range $n, $_ := .NetworkSettings.Networks}}{{$n}} {{end}}' "$app" | grep -qw "$NETWORK"; then
+    docker network connect "$NETWORK" "$app"
+    log "reconnected $app to $NETWORK"
+  fi
+done
+
+changed=0
+failed=0
+for entry in $BLOCKS; do
+  file="${entry%%|*}"
+  cert="${entry#*|}"
+  src="$SRC_DIR/$file"
+  dst="/etc/nginx/conf.d/$file"
+  [ -f "$src" ] || continue
+
+  if [ "$cert" != "-" ] && ! docker exec "$GATEWAY" test -f "/etc/letsencrypt/live/$cert/fullchain.pem"; then
+    if docker exec "$GATEWAY" test -f "$dst"; then
+      docker exec "$GATEWAY" rm -f "$dst"
+      changed=1
+      log "no certificate for $cert; took $file out"
+    fi
+    continue
+  fi
+
+  # Already serving the current block: nothing to do (the usual case, every minute).
+  if docker exec "$GATEWAY" cat "$dst" 2>/dev/null | cmp -s - "$src"; then
+    continue
+  fi
+
+  # Keep the version the gateway has now, to put back if the new one does not pass nginx -t.
+  prev="$(mktemp)"
+  had_prev=0
+  if docker exec "$GATEWAY" cat "$dst" > "$prev" 2>/dev/null; then had_prev=1; fi
+
+  docker cp "$src" "$GATEWAY:$dst"
+  if docker exec "$GATEWAY" nginx -t >/dev/null 2>&1; then
+    changed=1
+    log "loaded $file into $GATEWAY"
+  else
+    if [ "$had_prev" = 1 ]; then
+      docker cp "$prev" "$GATEWAY:$dst"
+      log "nginx -t failed with the new $file; put the previous one back, the other sites are untouched"
+    else
+      docker exec "$GATEWAY" rm -f "$dst"
+      log "nginx -t failed with $file; removed it again, the other sites are untouched"
+    fi
+    failed=1
+  fi
+  rm -f "$prev"
+done
+
+if [ "$changed" = 1 ]; then
+  if docker exec "$GATEWAY" nginx -t >/dev/null 2>&1; then
+    docker exec "$GATEWAY" nginx -s reload >/dev/null 2>&1
+  else
+    log "nginx -t fails after the changes; not reloading"
+    failed=1
+  fi
+fi
+
+exit "$failed"
+NAXIFIED_EOF
+chmod 755 /opt/naxified-web/bin/naxified-gateway.sh
+cat > /opt/naxified-web/bin/redeploy.sh <<'NAXIFIED_EOF'
+#!/usr/bin/env bash
+# The only command the GitHub deploy key may run (forced in authorized_keys). What the workflow asks for
+# arrives in SSH_ORIGINAL_COMMAND and is matched against a fixed list, never run:
+#   "redeploy" or "redeploy staging"  -> /opt/naxified-web            (naxified-web, the feat/home-page image)
+#   "redeploy production"             -> /opt/naxified-web/production  (naxified-web-prod, the main image)
+# It pulls that one image, restarts that one container, waits until it is healthy and makes sure the
+# gateway serves it. Production also gets or renews its certificate here.
+set -euo pipefail
+
+case "${SSH_ORIGINAL_COMMAND:-redeploy}" in
+  "redeploy" | "redeploy staging") dir=/opt/naxified-web; app=naxified-web ;;
+  "redeploy production") dir=/opt/naxified-web/production; app=naxified-web-prod ;;
+  *) echo "unknown command" >&2; exit 2 ;;
+esac
+
+cd "$dir"
+docker compose pull -q
+docker compose up -d
+
+# The image has a HEALTHCHECK on /api/health; give it up to two minutes.
+for _ in $(seq 1 40); do
+  status="$(docker inspect -f '{{.State.Health.Status}}' "$app" 2>/dev/null || echo missing)"
+  [ "$status" = healthy ] && break
+  sleep 3
+done
+if [ "$status" != healthy ]; then
+  echo "$app is $status after the redeploy" >&2
+  exit 1
+fi
+
+/opt/naxified-web/bin/naxified-gateway.sh
+if [ "$app" = naxified-web-prod ]; then
+  /opt/naxified-web/bin/naxified-certs.sh || echo "certificate step failed; the site itself is up" >&2
+fi
+echo "$app is healthy"
+NAXIFIED_EOF
+chmod 755 /opt/naxified-web/bin/redeploy.sh
+cat > /opt/naxified-web/bin/naxified-certs.sh <<'NAXIFIED_EOF'
+#!/usr/bin/env bash
+# Gets and renews naxified's own certificates, and only those (every certbot call names its certificate).
+# They live in the gateway's certbot volume, next to the other projects' certificates, which this never
+# reads, renews or changes. Validation is HTTP-01 through the gateway: the naxified port 80 blocks serve
+# /.well-known/acme-challenge/ from the shared webroot volume.
+#
+# naxified.com is only requested once both naxified.com and www.naxified.com point at this server, so a
+# request never fails on DNS (Let's Encrypt limits failed attempts). Run by a timer every hour and after
+# each production redeploy. When a certificate changes it reloads the gateway, after nginx -t passes.
+set -euo pipefail
+
+SERVER_IP="${SERVER_IP:-187.127.124.251}"
+GATEWAY="${GATEWAY:-hatim_backend-nginx-1}"
+CERTBOT_IMAGE="certbot/certbot:v5.10.0"
+LIVE=/var/lib/docker/volumes/hatim_backend_certbot_certs/_data/live
+
+log() { logger -t naxified-certs -- "$*" 2>/dev/null || true; echo "naxified-certs: $*"; }
+certbot() {
+  docker run --rm \
+    -v hatim_backend_certbot_certs:/etc/letsencrypt \
+    -v hatim_backend_certbot_www:/var/www/certbot \
+    "$CERTBOT_IMAGE" "$@"
+}
+points_here() { getent ahostsv4 "$1" | awk '{print $1}' | sort -u | grep -qx "$SERVER_IP" && \
+  [ "$(getent ahostsv4 "$1" | awk '{print $1}' | sort -u | wc -l)" = 1 ]; }
+fingerprint() { sha256sum "$LIVE/$1/fullchain.pem" 2>/dev/null | cut -d' ' -f1; }
+
+before="$(fingerprint naxified.com)$(fingerprint naxified.softech.agency)"
+
+if [ ! -f "$LIVE/naxified.com/fullchain.pem" ]; then
+  if points_here naxified.com && points_here www.naxified.com; then
+    log "naxified.com points here; requesting its certificate"
+    certbot certonly --webroot -w /var/www/certbot --cert-name naxified.com \
+      -d naxified.com -d www.naxified.com \
+      --non-interactive --agree-tos --register-unsafely-without-email --keep-until-expiring
+  else
+    log "naxified.com or www.naxified.com does not point at $SERVER_IP yet; no certificate requested"
+  fi
+fi
+
+# Renews only when a certificate is within 30 days of expiry; otherwise certbot does nothing.
+for name in naxified.com naxified.softech.agency; do
+  [ -f "$LIVE/$name/fullchain.pem" ] || continue
+  certbot renew --cert-name "$name" --non-interactive --quiet || log "renewal of $name failed; will retry next hour"
+done
+
+after="$(fingerprint naxified.com)$(fingerprint naxified.softech.agency)"
+if [ "$before" != "$after" ]; then
+  # A new certificate loads the production HTTPS block (the guard) and needs a reload to be served.
+  /opt/naxified-web/bin/naxified-gateway.sh || true
+  if docker exec "$GATEWAY" nginx -t >/dev/null 2>&1; then
+    docker exec "$GATEWAY" nginx -s reload >/dev/null 2>&1
+    log "certificate changed; gateway reloaded"
+  fi
+fi
+NAXIFIED_EOF
+chmod 755 /opt/naxified-web/bin/naxified-certs.sh
+cat > /etc/systemd/system/naxified-certs.service <<'NAXIFIED_EOF'
+[Unit]
+Description=Get and renew naxified's own certificates
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/naxified-web/bin/naxified-certs.sh
+NAXIFIED_EOF
+chmod 644 /etc/systemd/system/naxified-certs.service
+cat > /etc/systemd/system/naxified-certs.timer <<'NAXIFIED_EOF'
+[Unit]
+Description=Check naxified's certificates every hour
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target
+NAXIFIED_EOF
+chmod 644 /etc/systemd/system/naxified-certs.timer
+
+# Production settings: staging's, with its own image and address. Values are never printed.
+if [ ! -f /opt/naxified-web/production/.env ]; then
+  umask 077
+  { grep -v -E '^(IMAGE|SITE_URL)=' /opt/naxified-web/.env || true
+    echo "IMAGE=ghcr.io/naxified/naxified-web:main"
+    echo "SITE_URL=https://naxified.com"; } > /opt/naxified-web/production/.env
+  chmod 600 /opt/naxified-web/production/.env
+fi
+
+systemctl daemon-reload
+systemctl enable --now naxified-certs.timer
+docker pull -q certbot/certbot:v5.10.0 >/dev/null
+
+echo "== starting production (naxified-web-prod)"
+SSH_ORIGINAL_COMMAND="redeploy production" /opt/naxified-web/bin/redeploy.sh
+
+echo; echo "== check"
+docker ps --filter name=naxified --format '{{.Names}}  {{.Image}}  {{.Status}}'
+systemctl is-active naxified-gateway.timer naxified-certs.timer
+docker exec hatim_backend-nginx-1 ls /etc/nginx/conf.d
+printf 'naxified.com port 80 (301 expected): '; curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: naxified.com' http://127.0.0.1/
+printf 'staging health: '; curl -fsS --resolve naxified.softech.agency:443:127.0.0.1 https://naxified.softech.agency/api/health; echo
+printf 'production health (inside the network): '; docker exec hatim_backend-nginx-1 wget -qO- http://naxified-web-prod:3000/api/health; echo
+echo "Done. naxified.com still shows the Hostinger site until its DNS is changed."
