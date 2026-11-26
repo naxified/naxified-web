@@ -14,7 +14,7 @@
   top: 80px;
   left: 80px;
   right: 80px;
-  padding: 34px 40px 0;
+  padding: 40px 48px 0;
   border-radius: 0 0 18px 18px;
   background: var(--white);
   color: var(--ink);
@@ -25,11 +25,12 @@
     0 10px 20px -14px color-mix(in srgb, var(--forest) 14%, transparent);
   animation: gmm-drop 0.22s var(--ease-brand) both;
 }
-/* under the scrolled bar (a pill the width of the content column) the panel takes the same width, 8px below */
+/* under the scrolled bar (a pill the width of the content column) the panel takes the same width, 16px below
+   (the client asked for more room between the two) */
 .hp .g-mm.fx {
   position: fixed;
   z-index: 51;
-  top: 94px;
+  top: 102px;
   left: 50%;
   right: auto;
   width: min(1280px, calc(100% - 80px));
@@ -40,7 +41,7 @@
   .hp .g-mm {
     left: 40px;
     right: 40px;
-    padding-inline: 32px;
+    padding-inline: 40px;
   }
 }
 /* an invisible bridge up to the Services pill over the strip of bar under it, so a pointer on its way down
@@ -54,7 +55,7 @@
   height: 18px;
 }
 .hp .g-mm.fx::before {
-  height: 20px;
+  height: 28px;
 }
 .hp .g-mm[data-state="closed"] {
   pointer-events: none;
@@ -97,7 +98,7 @@
 
 /* ---------- Label and columns ---------- */
 .hp .g-mm .mm-k {
-  margin-bottom: 14px;
+  margin-bottom: 18px;
   font: 500 12px/1 var(--sans);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -140,7 +141,7 @@
   grid-template-columns: 28px minmax(0, 1fr);
   align-items: start;
   gap: 18px;
-  padding: 20px 0 21px;
+  padding: 24px 0 25px;
   border-radius: 10px;
 }
 .hp .g-mm .mm-ic {
@@ -210,8 +211,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin-top: 10px;
-  height: 66px;
+  margin-top: 14px;
+  height: 76px;
   border-top: 1px solid var(--mm-hair);
 }
 .hp .g-mm .mm-ft a {
