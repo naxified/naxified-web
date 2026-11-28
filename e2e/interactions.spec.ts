@@ -129,10 +129,12 @@ test.describe("Services", () => {
   test("moves to the next service when the progress line fills", async ({ page }) => {
     await page.goto("/");
     const section = page.locator("#services");
+    // arrive at the section's top, as a visitor does: deeper in, the page scroll picks a later service itself
     await expect(async () => {
-      await section.scrollIntoViewIfNeeded();
+      await section.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
       await expect(section).toHaveClass(/n-play/, { timeout: 1000 });
     }).toPass({ timeout: 15000 });
+    await expect(page.getByRole("tab", { name: /Website UI/ })).toHaveAttribute("aria-selected", "true");
     await page.mouse.move(5, 890);
     // finish the first tab's progress animation instead of waiting 10.5 seconds
     await page.locator(".sl-row.on .n-pr").evaluate((el) => el.getAnimations().forEach((a) => a.finish()));

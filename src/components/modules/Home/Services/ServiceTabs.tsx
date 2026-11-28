@@ -50,7 +50,9 @@ export function ServiceTabs({ panels }: ServiceTabsProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.35 },
+      // once its top is a third of the way up the screen: the pinned section is taller than the screen, so a
+      // share of its height could never all be in view
+      { rootMargin: "0px 0px -35% 0px" },
     );
     observer.observe(section);
     return () => observer.disconnect();
