@@ -679,3 +679,10 @@
     grid-template-columns: repeat(5, auto);
   }
 }
+
+/* ---------- Hero: the drifting clouds hold still while the page scrolls (asked by the client) ----------
+   The banner photo was fixed but the drifting sky over it scrolled up with the page (03-n.css set it back to
+   absolute), so some clouds rose while the rest stood. It is fixed as well now, so the whole sky stays put. */
+.g-hero.n-hero.n-h5s .bg .n-sky {
+  position: fixed;
+}
