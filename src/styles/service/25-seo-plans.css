@@ -315,7 +315,7 @@
 }
 
 /* ---------- the search example (SEO) ---------- */
-.sm {
+.sp .sm {
   --rh: 58px;
   width: min(100%, 640px);
   padding: 16px;
@@ -326,10 +326,10 @@
     0 34px 60px -34px rgba(11, 61, 46, 0.6);
 }
 /* while the query types, the results wait as a loading outline (shown only then, in the play) */
-.sm {
+.sp .sm {
   position: relative;
 }
-.sm::after {
+.sp .sm::after {
   content: "";
   position: absolute;
   inset: 82px 16px 16px;
@@ -649,7 +649,7 @@
 }
 
 /* ---------- the AI answer example (AEO) ---------- */
-.am {
+.sp .am {
   width: min(100%, 640px);
   overflow: hidden;
   border-radius: 20px;
@@ -1147,7 +1147,7 @@
     font-size: 15.5px;
   }
 
-  .sm {
+  .sp .sm {
     --rh: 50px;
     padding: 10px;
   }
@@ -1176,7 +1176,7 @@
   .sm-c .sm-map {
     min-height: 120px;
   }
-  .sm::after,
+  .sp .sm::after,
   .sm-c::after {
     inset: 64px 10px 10px;
     background:
