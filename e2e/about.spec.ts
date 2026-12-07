@@ -117,29 +117,27 @@ test.describe("About", () => {
     const map = page.locator(".ab-lm");
     await page.mouse.move(2, 2);
     await settle(map);
-    const countries = page.getByRole("list", { name: /Countries where Naxified has clients/ }).getByRole("button");
-    await expect(countries).toHaveCount(6);
-    await expect(countries.locator("b")).toHaveText(["United States", "Canada", "United Kingdom", "Ireland", "United Arab Emirates", "Australia"]);
+    // only the map stands on the section (asked by the client): no panel bar, no country cards under it
+    await expect(map.locator(".ab-lm-bar, .ab-lm-list")).toHaveCount(0);
+    // the countries in words for screen readers
+    await expect(map.locator("ul.sr-only li")).toHaveText([/United States/, /Canada/, /United Kingdom/, /Ireland/, /United Arab Emirates/, /Australia/]);
     await expect(map.locator(".fl")).toHaveCount(6);
     await expect(map.locator(".pin")).toHaveCount(6);
-    // the clocks go live: every card and button shows a time, every button a status
+    // the clocks go live: every card shows a time
     await expect(map).toHaveClass(/live/);
     for (const time of await map.locator("[data-time] > span").allTextContents()) expect(time).toMatch(/^\d{1,2}:\d{2}$/);
-    await expect(countries.locator(".st")).toHaveText(Array(6).fill(/Business hours|After hours|Weekend/));
     // once the flights have landed the map shows the countries one after another by itself
     await expect(map).toHaveAttribute("data-focus", /^(us|ca|uk|ie|ae|au)$/, { timeout: 10_000 });
   });
 
-  test("lights a country's flight and card under the pointer or keyboard focus", async ({ page }) => {
+  test("lights a country's flight and card under the pointer", async ({ page }) => {
     const map = page.locator(".ab-lm");
     await settle(map);
-    const uae = page.getByRole("button", { name: /United Arab Emirates/ });
-    await uae.hover();
+    await map.locator('.pin[data-c="ae"] > i').hover();
     await expect(map).toHaveAttribute("data-focus", "ae");
-    await expect(uae).toHaveAttribute("aria-pressed", "true");
     await expect(map.locator('.fl[data-c="ae"]')).toHaveClass(/hot/);
     await expect(map.locator('.pin[data-c="ae"]')).toHaveClass(/hot/);
-    await page.getByRole("button", { name: /Australia/ }).focus();
+    await map.locator('.pin[data-c="au"] > i').hover();
     await expect(map).toHaveAttribute("data-focus", "au");
     await expect(map.locator(".pin.hot")).toHaveCount(1);
   });
