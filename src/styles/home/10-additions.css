@@ -738,3 +738,40 @@
     background-color: rgba(255, 255, 255, 0.88);
   }
 }
+
+/* ---------- Footer: each profile takes its own brand colour on hover (asked by the client) ----------
+   In place of the Glow fill every round link fills with its network's colour and the mark turns white:
+   LinkedIn blue, Instagram's gradient, Facebook blue, Dribbble pink, Behance blue. */
+.g-foot .soc a:is(:hover, :focus-visible):not(#nx) {
+  color: #fff;
+}
+.g-foot .soc a:has(use[href="#si-linkedin"]):is(:hover, :focus-visible) {
+  background: #0a66c2;
+  box-shadow:
+    inset 0 0 0 1px #0a66c2,
+    0 0 22px -4px rgba(10, 102, 194, 0.65);
+}
+.g-foot .soc a:has(use[href="#si-instagram"]):is(:hover, :focus-visible) {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 36, 159, 0.6),
+    0 0 22px -4px rgba(214, 36, 159, 0.6);
+}
+.g-foot .soc a:has(use[href="#si-facebook"]):is(:hover, :focus-visible) {
+  background: #1877f2;
+  box-shadow:
+    inset 0 0 0 1px #1877f2,
+    0 0 22px -4px rgba(24, 119, 242, 0.65);
+}
+.g-foot .soc a:has(use[href="#si-dribbble"]):is(:hover, :focus-visible) {
+  background: #ea4c89;
+  box-shadow:
+    inset 0 0 0 1px #ea4c89,
+    0 0 22px -4px rgba(234, 76, 137, 0.65);
+}
+.g-foot .soc a:has(use[href="#si-behance"]):is(:hover, :focus-visible) {
+  background: #1769ff;
+  box-shadow:
+    inset 0 0 0 1px #1769ff,
+    0 0 22px -4px rgba(23, 105, 255, 0.65);
+}
