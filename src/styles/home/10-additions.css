@@ -335,8 +335,12 @@
 /* ---------- FAQ: answers slide open and shut (asked by the client) ----------
    Each answer sits in a one-row grid that grows from 0fr to 1fr; the number tile, pinned to the card's top and
    bottom, stretches with it. The plus is two bars: the upright one turns flat to leave a minus. */
+/* the one column is always the card's full width: a browser that sized it to its content while the row grew
+   wrapped the answer a word to a line (seen by the client on the services page) */
 .g-faq .g-q .aw {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
   grid-template-rows: 0fr;
   transition:
     grid-template-rows 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
@@ -347,6 +351,7 @@
   margin-top: -10px;
 }
 .g-faq .g-q .aw > div {
+  min-width: 0;
   min-height: 0;
   overflow: hidden;
 }
@@ -672,5 +677,64 @@
 @media (min-width: 1181px) {
   .g-foot .lk {
     grid-template-columns: repeat(5, auto);
+  }
+}
+
+/* ---------- Hero: the drifting clouds hold still while the page scrolls (asked by the client) ----------
+   The banner photo was fixed but the drifting sky over it scrolled up with the page (03-n.css set it back to
+   absolute), so some clouds rose while the rest stood. It is fixed as well now, so the whole sky stays put. */
+.g-hero.n-hero.n-h5s .bg .n-sky {
+  position: fixed;
+}
+
+/* ---------- Hero: a gentler blur for the first part of the scroll (asked by the client) ----------
+   The banner and its text went soft at an even pace from the first pixel; now a small scroll only clouds them a
+   little and the blur builds over the rest of the way, to the same full mist at 980px. */
+@supports (animation-timeline: scroll()) {
+  .g-hero .bg .wash {
+    animation-name: n-hero-blur-soft;
+  }
+  .g-hero .in.n-hi {
+    animation-name: n-hero-txt-soft;
+  }
+}
+@keyframes n-hero-txt-soft {
+  from {
+    filter: blur(0px);
+    opacity: 1;
+  }
+  30% {
+    filter: blur(2px);
+    opacity: 0.9;
+  }
+  60% {
+    filter: blur(10px);
+    opacity: 0.55;
+  }
+  to {
+    filter: blur(28px);
+    opacity: 0.15;
+  }
+}
+@keyframes n-hero-blur-soft {
+  from {
+    -webkit-backdrop-filter: blur(0px) saturate(1) brightness(1);
+    backdrop-filter: blur(0px) saturate(1) brightness(1);
+    background-color: rgba(255, 255, 255, 0);
+  }
+  30% {
+    -webkit-backdrop-filter: blur(3px) saturate(0.95) brightness(1.02);
+    backdrop-filter: blur(3px) saturate(0.95) brightness(1.02);
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  60% {
+    -webkit-backdrop-filter: blur(14px) saturate(0.75) brightness(1.1);
+    backdrop-filter: blur(14px) saturate(0.75) brightness(1.1);
+    background-color: rgba(255, 255, 255, 0.45);
+  }
+  to {
+    -webkit-backdrop-filter: blur(36px) saturate(0.5) brightness(1.2);
+    backdrop-filter: blur(36px) saturate(0.5) brightness(1.2);
+    background-color: rgba(255, 255, 255, 0.88);
   }
 }

@@ -1,9 +1,4 @@
-/* Sections below the fold are not rendered until they approach the viewport. The page runs 19
-   infinite animations (marquees, pulses, flowing lines); off-screen they would still cost style
-   and paint work every frame, which phones feel most. contain-intrinsic-size keeps the scrollbar
-   steady: "auto" remembers each section's real height once it has been rendered. */
-.hp.g > main > :is(section, div):not(#about),
-.hp.g > footer.g-foot {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 1200px;
-}
+/* Sections below the fold used to skip rendering (content-visibility: auto) until they neared the viewport. The
+   client saw text laid out a word to a line when such a section came into view (the services FAQ, other pages too),
+   gone on reload: Chrome now and then kept the layout it made while the section was skipped. Every section renders
+   normally again; the infinite animations already run only on transform and opacity. */

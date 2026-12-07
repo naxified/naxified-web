@@ -48,13 +48,6 @@
   padding: 40px 0 104px;
   background: #fff;
 }
-/* The Home stylesheet skips rendering sections below the fold (09-performance.css) and guesses them 1200px tall
-   until they render. Here that made the page shrink by the Ask Us panel's difference while a contents link was
-   scrolling, so it landed short of its section. The document and the panel hold no endless animations: always
-   render them, so every section is where the contents measure it. */
-.hp.g.lg > main > :is(.lg-doc, .lg-ask):not(#nx) {
-  content-visibility: visible;
-}
 .lg-grid {
   display: grid;
   grid-template-columns: 288px minmax(0, 1fr);
