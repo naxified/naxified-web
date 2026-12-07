@@ -1,11 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { businessStatus, formatClock, zoneClock, type Hours } from "@/lib/worldClock";
-
-type MapLiveProps = {
-  hours: Hours;
-};
+import { formatClock, zoneClock } from "@/lib/worldClock";
 
 // How long the flights take to reach every country once the map is in view (ms), and how long the map then
 // stays on each country while it shows them one after another by itself.
@@ -14,11 +10,11 @@ const TOUR_MS = 3000;
 // After the visitor leaves the map, how long before the tour carries on (ms).
 const RESUME_MS = 1500;
 
-// Keeps the live map live: every clock's time and each country's status, once a minute on the minute; and which
-// country is lit (data-focus on the map, "hot" on its flight, pin and button). The pointer or keyboard focus on a
-// country lights it; until the visitor does, once the flights have arrived, the map lights each country in turn
-// while it is on screen. With reduced motion nothing is lit by itself.
-export function MapLive({ hours }: MapLiveProps) {
+// Keeps the live map live: every card's local time, once a minute on the minute; and which country is lit
+// (data-focus on the map, "hot" on its flight and pin). The pointer on a country's pin lights it; until the visitor
+// does, once the flights have arrived, the map lights each country in turn while it is on screen. With reduced
+// motion nothing is lit by itself.
+export function MapLive() {
   const anchor = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -27,8 +23,7 @@ export function MapLive({ hours }: MapLiveProps) {
     if (!root || !map) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const clocks = [...root.querySelectorAll<HTMLElement>("[data-time]")];
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>("button[data-c]")];
-    const codes = buttons.map((b) => b.dataset.c!);
+    const codes = [...root.querySelectorAll<HTMLElement>(".pin[data-c]")].map((p) => p.dataset.c!);
     const lit = [...root.querySelectorAll<HTMLElement>("[data-c]")];
 
     const tick = () => {
@@ -39,12 +34,6 @@ export function MapLive({ hours }: MapLiveProps) {
         const suffix = el.querySelector("i");
         if (digits) digits.textContent = time;
         if (suffix) suffix.textContent = period;
-      }
-      for (const b of buttons) {
-        const status = businessStatus(zoneClock(b.dataset.zone!, at), hours);
-        b.dataset.state = status.state;
-        const text = b.querySelector("[data-status]");
-        if (text) text.textContent = status.label;
       }
     };
     tick();
@@ -62,7 +51,6 @@ export function MapLive({ hours }: MapLiveProps) {
       if (code) root.dataset.focus = code;
       else delete root.dataset.focus;
       for (const el of lit) el.classList.toggle("hot", el.dataset.c === code);
-      for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.c === code));
     };
 
     // the tour: one country after another while the map is on screen and the visitor has not picked one
@@ -106,7 +94,7 @@ export function MapLive({ hours }: MapLiveProps) {
     });
     seen.observe(map);
 
-    // the visitor's own pick: the pointer on a country or its pin, or the keyboard on its button
+    // the visitor's own pick: the pointer on a country's pin
     const pick = (event: Event) => {
       const el = (event.target as Element | null)?.closest<HTMLElement>("[data-c]");
       if (!el || !root.contains(el)) return;
@@ -117,19 +105,13 @@ export function MapLive({ hours }: MapLiveProps) {
     };
     // leaving the map hands it back to the tour after a moment
     const leave = () => {
-      if (root.contains(document.activeElement)) return;
       picked = false;
       light(null);
       play(RESUME_MS);
     };
-    const blur = (event: FocusEvent) => {
-      if (!root.contains(event.relatedTarget as Node | null)) leave();
-    };
     root.addEventListener("pointerover", pick);
-    root.addEventListener("focusin", pick);
     root.addEventListener("click", pick);
     root.addEventListener("pointerleave", leave);
-    root.addEventListener("focusout", blur);
     play();
 
     return () => {
@@ -139,13 +121,11 @@ export function MapLive({ hours }: MapLiveProps) {
       watch.disconnect();
       seen.disconnect();
       root.removeEventListener("pointerover", pick);
-      root.removeEventListener("focusin", pick);
       root.removeEventListener("click", pick);
       root.removeEventListener("pointerleave", leave);
-      root.removeEventListener("focusout", blur);
       root.classList.remove("live");
     };
-  }, [hours]);
+  }, []);
 
   return <span ref={anchor} hidden />;
 }

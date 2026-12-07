@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { BUSINESS_HOURS, CLIENT_COUNTRIES, OFFICE, STUDIO } from "@/content/about/clientCountries";
+import { CLIENT_COUNTRIES, OFFICE, STUDIO } from "@/content/about/clientCountries";
 import { GLOBE_DOTS } from "@/content/about/globeDots";
 import { angleBetween, arcPath, dotsPath, landGrid, mapSize, parseDots, toPercent, type Bounds } from "@/lib/flatMap";
 import { formatOffset, zoneOffset } from "@/lib/worldClock";
@@ -27,8 +27,9 @@ const at = (p: { lat: number; lon: number }, extra: Record<string, string | numb
 // The client countries on a live map (asked by the client, in place of the globe): a dotted world with the studio
 // in Dhaka as its hub. As the map comes into view a flight leaves the studio for each country in turn, nearest
 // first, and each country's pin lights with a card that carries its local time; then a light keeps running along
-// every flight. The countries below light their flight and card under the pointer or keyboard focus, and the map
-// shows them one after another by itself until the visitor picks one (MapLive). The map is drawn on the server;
+// every flight. A country lights its flight and card under the pointer, and the map shows them one after another
+// by itself until the visitor points at one (MapLive). Only the map stands on the section, with no panel, bar or
+// country cards (asked by the client); a list for screen readers names the countries. It is drawn on the server;
 // without JavaScript, or with reduced motion, every flight and card stands still and complete, each card with its
 // zone's offset in place of a time.
 export function LiveMap() {
@@ -36,20 +37,6 @@ export function LiveMap() {
 
   return (
     <div className="ab-lm">
-      <div className="ab-lm-bar">
-        <span className="lv">
-          <i aria-hidden="true" />
-          Live
-        </span>
-        <span className="sm">Six countries, four continents, one studio</span>
-        <span className="st">
-          Studio time, Dhaka
-          <b data-time={STUDIO.zone}>
-            <span>{formatOffset(zoneOffset(STUDIO.zone, built))}</span>
-            <i />
-          </b>
-        </span>
-      </div>
       <div className="ab-lm-map" style={{ aspectRatio: `${width} / ${height}` }}>
         <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
           <defs>
@@ -96,26 +83,15 @@ export function LiveMap() {
           </span>
         ))}
       </div>
-      <ul className="ab-lm-list" aria-label="Countries where Naxified has clients, with their local time">
+      {/* the map is a picture to the eye; the same countries in words for screen readers */}
+      <ul className="sr-only">
         {CLIENT_COUNTRIES.map((c) => (
           <li key={c.code}>
-            <button type="button" data-c={c.code} data-zone={c.zone} aria-pressed="false">
-              <Image src={c.flag} alt="" />
-              <b>{c.name}</b>
-              <span className="rg">{c.region}</span>
-              <span className="tm">
-                <em data-time={c.zone}>
-                  <span>{formatOffset(zoneOffset(c.zone, built))}</span>
-                  <i />
-                </em>{" "}
-                <span className="ct">in {c.city}</span>
-              </span>
-              <span className="st" data-status />
-            </button>
+            {c.name}, {c.region}
           </li>
         ))}
       </ul>
-      <MapLive hours={BUSINESS_HOURS} />
+      <MapLive />
     </div>
   );
 }
