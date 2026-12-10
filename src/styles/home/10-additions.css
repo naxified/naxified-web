@@ -807,3 +807,80 @@
 :root .g-svc.n-sv7 .sl-row.on .nm {
   color: var(--ink);
 }
+
+/* ---------- Titles and names in black too (asked by the client, after the headings) ----------
+   Card and step titles, group names and the two big statements were Forest, read from their section rather than
+   from a rule of their own, so the heading swap above does not reach them. Each is listed here (found by walking
+   every page): the ink, like the headings. Accent words, white text on dark bands, body copy, quotes, links and the
+   small labels inside the example mock-ups keep their colours. */
+.hp
+  :is(
+    h3,
+    h4,
+    .rw-kw .k,
+    .gc-tx b,
+    .k3-hw .tx b,
+    .k3-wu b,
+    .ms-bar .nm,
+    .ck-grid b,
+    .lv .cp b,
+    .s6-rp .qs b,
+    .rw.hd .pf b,
+    .xr-tx b,
+    .xp-cp strong,
+    .pt-path:not(.ink) .pt-earn b,
+    .pt-cr.hd .c2,
+    .pt-cr.hl .c1 strong,
+    .lg-next .tx b,
+    .g-state .big,
+    .xa-who .st
+  ):not(#nx) {
+  --forest: var(--color-ink);
+}
+.hp
+  :is(
+    .gc-tx b,
+    .k3-hw .tx b,
+    .k3-wu b,
+    .ms-bar .nm,
+    .ck-grid b,
+    .lv .cp b,
+    .s6-rp .qs b,
+    .rw.hd .pf b,
+    .xr-tx b,
+    .xp-cp strong,
+    .pt-path:not(.ink) .pt-earn b,
+    .pt-cr.hd .c2,
+    .pt-cr.hl .c1 strong,
+    .lg-next .tx b,
+    .g-state .big,
+    .xa-who .st
+  ),
+.hp
+  :is(
+    .hw-card:not(.c4) .ttl,
+    .p-fc:not(.dkx) .qb,
+    .ms-p .tx,
+    .af-ho,
+    .af-cr,
+    .s6-wf > :not(.ai),
+    .sp-info,
+    .ly-l:not(.l1) .sl,
+    .s6-sc li:not(.c4) .tx,
+    .qs .qh,
+    .ys .hh,
+    .no .hh,
+    .e5-rc .rc,
+    .e5-sy .cd,
+    .cd:not(.p3) .tx,
+    .aj-st .hh,
+    .a7-pc .hh,
+    .aw-c:not(.aw-ai) .wd,
+    .ai-parts,
+    .ah-tx,
+    .xt-tm .cp,
+    .pt-path:not(.ink)
+  )
+  h3:not(#nx) {
+  color: var(--forest);
+}
