@@ -2,13 +2,13 @@
    On muselinka's "See all case studies" a dark fill slides up from under the pill on hover, quick to come and
    quicker to go, the label turns light and the arrow nudges on. Here every pill does the same in Naxified's
    colours: forest fills with Glow, white and Glow fill with Forest, the glass button on dark fills with white,
-   and the round icon fills with the opposite colour a beat later. At rest every button is exactly as drawn.
+   and the round icon fills white a beat later, its arrow forest (asked by the client). At rest every button is exactly as drawn.
    The old sheen, lift, halo and turning arrow are gone (05-page.css). Keyboard focus plays the same, only
    devices that can hover get it (a tap leaves nothing stuck), and with reduced motion the fill fades in. */
 .g .btn {
   --bf-fill: var(--forest);
   --bf-ink: #fff;
-  --bf-ic: var(--glow);
+  --bf-ic: #fff;
   --bf-ic-ink: var(--forest);
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -49,28 +49,20 @@
 .g .btn-forest {
   --bf-fill: linear-gradient(180deg, #8bf0c0 0%, #5fd99e 100%);
   --bf-ink: var(--forest);
-  --bf-ic: var(--forest);
-  --bf-ic-ink: var(--glow);
 }
 .g .btn-white,
 .g .ondark .btn.btn-forest,
 .g .hz .btn.btn-forest {
   --bf-fill: linear-gradient(180deg, #11503c 0%, #0b3d2e 100%);
   --bf-ink: #fff;
-  --bf-ic: var(--glow);
-  --bf-ic-ink: var(--forest);
 }
 .g .btn-glow {
   --bf-fill: linear-gradient(180deg, #11503c 0%, #0b3d2e 100%);
   --bf-ink: #fff;
-  --bf-ic: var(--glow);
-  --bf-ic-ink: var(--forest);
 }
 .g .btn-ghost {
   --bf-fill: #fff;
   --bf-ink: var(--forest);
-  --bf-ic: var(--forest);
-  --bf-ic-ink: #fff;
 }
 
 @media (hover: hover) {
