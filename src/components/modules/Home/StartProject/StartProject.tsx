@@ -7,6 +7,7 @@ import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { SITE } from "@/content/site";
+import { VerifiedBadge } from "@/components/shared/VerifiedBadge/VerifiedBadge";
 
 // 11 Closing CTA: contained Forest panel; heading, buttons and proof left, What Happens Next card right, contact strip below.
 // Once in view, the proof and the three next steps come in one after another, and a light keeps running along the
@@ -111,9 +112,7 @@ export function StartProject() {
                 </li>
               </ol>
               <p className="ft">
-                <svg className="ico" aria-hidden="true">
-                  <use href="#i-shield-check" />
-                </svg>
+                <VerifiedBadge className="ico" />
                 No commitment. The first call is free.
               </p>
             </div>
