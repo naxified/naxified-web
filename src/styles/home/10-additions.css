@@ -778,10 +778,11 @@
 }
 
 /* ---------- Headings: the main line is black (asked by the client) ----------
-   Every page's h1 and section h2 drew its main line in Forest; it is the near-black ink now, across the site. The
+   Every page's h1, section h2 and card and group titles (h3, h4) drew their main line in Forest; it is the near-black
+   ink now, across the site. The
    headings take Forest from their own rules (each page's stylesheet), so the colour is swapped where they read it:
    inside a heading, Forest is ink. Accent lines (Emerald, Glow) and the white headings on dark bands keep theirs. */
-.hp :is(h1, h2) {
+.hp :is(h1, h2, h3, h4) {
   --forest: var(--color-ink);
 }
 
