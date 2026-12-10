@@ -261,7 +261,8 @@
 .g-faq .g-q.on .qn {
   background: linear-gradient(180deg, #86edbc 0%, var(--glow) 100%);
   box-shadow: 0 10px 24px -14px rgba(31, 122, 90, 0.8);
-  color: var(--forest);
+  /* white on the Glow tile (asked by the client) */
+  color: #fff;
   font-weight: 600;
 }
 .g-faq .g-q button i,
