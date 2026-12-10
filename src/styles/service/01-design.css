@@ -2524,7 +2524,8 @@ a.n-c:hover .n-go,
 }
 .k3-gd .tb .on .nn {
   background: var(--glow);
-  color: var(--forest);
+  /* white on the Glow badge (asked by the client) */
+  color: #fff;
 }
 .k3-gd .tb .on b {
   color: #fff;

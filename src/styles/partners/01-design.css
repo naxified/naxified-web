@@ -812,7 +812,8 @@
   gap: 2px;
   transform: rotate(8deg);
   background: radial-gradient(80px 60px at 70% 20%, rgba(255, 255, 255, 0.55), transparent 70%), linear-gradient(165deg, #93f0c4, #5fd99e 55%, #47c686);
-  color: var(--forest);
+  /* white on the Glow disc (asked by the client) */
+  color: #fff;
   font: 600 11px/1 var(--sans);
   letter-spacing: 0.1em;
   text-transform: uppercase;

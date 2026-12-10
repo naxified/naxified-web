@@ -8,8 +8,8 @@ const REACH = 220;
 const SWEEP_MS = 2200;
 
 // A dark grid whose lines and cells catch a light (asked by the client, after Aceternity's glowing grid and card
-// spotlight): when the grid comes into view a light passes across it once, and with a mouse it then follows the
-// pointer. The grid lines glow near the light, the cell under it brightens and its icon lights up. Each cell gets
+// spotlight): when the grid comes into view a light passes across it once. It no longer follows the mouse (the
+// client asked for that to go). The grid lines glow near the light, the cell under it brightens and its icon lights up. Each cell gets
 // the light's position in its own coordinates (--x / --y) and how close it is (--n, 0..1); the CSS draws the rest.
 // The list itself stays server-rendered; nothing moves with reduced motion.
 export function CellLight({ className, children }: { className: string; children: ReactNode }) {
@@ -33,7 +33,7 @@ export function CellLight({ className, children }: { className: string; children
       }
     };
 
-    // the first pass, which the pointer interrupts
+    // the one pass
     let sweepFrame = 0;
     const sweep = () => {
       grid.classList.add("lit");
@@ -66,36 +66,9 @@ export function CellLight({ className, children }: { className: string; children
       cancelAnimationFrame(sweepFrame);
       sweepFrame = 0;
     };
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      return () => {
-        seen.disconnect();
-        stopSweep();
-      };
-    }
-
-    // then the pointer, at most once a frame
-    let moveFrame = 0;
-    let at = { x: 0, y: 0 };
-    const onMove = (event: PointerEvent) => {
-      stopSweep();
-      const box = grid.getBoundingClientRect();
-      at = { x: event.clientX - box.left, y: event.clientY - box.top };
-      grid.classList.add("lit");
-      moveFrame ||= requestAnimationFrame(() => {
-        moveFrame = 0;
-        shine(at.x, at.y);
-      });
-    };
-    const onLeave = () => grid.classList.remove("lit");
-
-    grid.addEventListener("pointermove", onMove);
-    grid.addEventListener("pointerleave", onLeave);
     return () => {
       seen.disconnect();
-      grid.removeEventListener("pointermove", onMove);
-      grid.removeEventListener("pointerleave", onLeave);
       stopSweep();
-      cancelAnimationFrame(moveFrame);
     };
   }, []);
 

@@ -573,7 +573,8 @@
   display: grid;
   place-items: center;
   background: #5fd99e;
-  color: var(--forest);
+  /* white on the Glow badge (asked by the client) */
+  color: #fff;
   font: 700 11.5px/1 var(--sans);
   font-style: normal;
   font-variant-numeric: tabular-nums;

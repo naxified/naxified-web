@@ -26,7 +26,6 @@ export function ServiceCatalog() {
                 <span className="qnb">{group.number}</span>
                 <h3>{group.name}</h3>
                 <p>{group.line}</p>
-                <span className="qcn2">{group.services.length} Services</span>
               </div>
               <div className="qlist">
                 {group.services.map((service) => (
