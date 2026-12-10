@@ -86,7 +86,6 @@ export function StartProject() {
               </div>
             </div>
             <div className="nx">
-              <i className="cta-run" aria-hidden="true" />
               <span className="k">What Happens Next</span>
               <ol>
                 <li>
