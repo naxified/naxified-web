@@ -489,15 +489,16 @@ test.describe("Service pages", () => {
     await expect(page.locator('[data-to="sq:3"]')).toHaveAttribute("data-off");
   });
 
-  test("lights the brand signs grid under the pointer", async ({ page }) => {
+  test("passes a light across the brand signs grid once, and leaves the pointer alone", async ({ page }) => {
     await page.goto("/services/brand-identity-design");
     const grid = page.locator(".k3-sg");
     await grid.scrollIntoViewIfNeeded();
-    const cell = grid.locator("li").nth(4);
-    await cell.hover();
+    // the one pass as it comes into view
     await expect(grid).toHaveClass(/\blit\b/);
-    await expect.poll(() => cell.evaluate((li) => li.style.getPropertyValue("--n"))).toBe("1.000");
-    await page.mouse.move(5, 5);
+    await expect(grid).not.toHaveClass(/\blit\b/, { timeout: 5000 });
+    // the pointer no longer lights it (asked by the client)
+    await grid.locator("li").nth(4).hover();
+    await page.waitForTimeout(300);
     await expect(grid).not.toHaveClass(/\blit\b/);
   });
 
