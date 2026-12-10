@@ -783,3 +783,11 @@
 .hp :is(h1, h2) {
   --forest: var(--color-ink);
 }
+
+/* ---------- Review stars are gold everywhere (asked by the client) ----------
+   Every row of rating stars (two or more star icons side by side: the review cards' 5.0 chips, the score lines,
+   the Reviews page, the service pages' proof) takes the hero's gold. A lone star used as an icon keeps its colour. */
+.hp :has(> svg + svg > use[href^="#i-star"]) > svg:has(> use[href^="#i-star"]):not(#nx) {
+  color: #f5b83d;
+  fill: #f5b83d;
+}
