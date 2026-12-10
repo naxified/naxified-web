@@ -775,3 +775,11 @@
     inset 0 0 0 1px #1769ff,
     0 0 22px -4px rgba(23, 105, 255, 0.65);
 }
+
+/* ---------- Headings: the main line is black (asked by the client) ----------
+   Every page's h1 and section h2 drew its main line in Forest; it is the near-black ink now, across the site. The
+   headings take Forest from their own rules (each page's stylesheet), so the colour is swapped where they read it:
+   inside a heading, Forest is ink. Accent lines (Emerald, Glow) and the white headings on dark bands keep theirs. */
+.hp :is(h1, h2) {
+  --forest: var(--color-ink);
+}
