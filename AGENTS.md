@@ -11,6 +11,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- `next dev` writes its own "This is NOT the Next.js you know" block at the top of this file.
      Leave it there and commit it. Read node_modules/next/dist/docs/ before using an API you are unsure of. -->
 
+## Start here: the client and the project
+
+Read `docs/PROJECT-CONTEXT.md` before anything else. It holds who the client is and how they work, the commit and merge rules, the security rules, the deploy, what is open now and the links to every review page and session. "Ami last ki niye kotha bolsi" is answered from its section 0. Reply to the client in Banglish (Bengali in Latin letters), short and plain. At the end of each piece of work, update its section 0 (the latest work) and section 7 (the current state) in the same commit as the work.
+
 ## Commands
 
 ```bash
