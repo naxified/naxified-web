@@ -10,6 +10,12 @@ const MARGIN = 400;
 // CSS in 10-additions does the pausing), so the marquees, rings and lights that loop forever cost nothing while no one
 // can see them. A section that comes back resumes where it stopped. Phones feel the difference most: an iPhone reloads
 // a page whose animated layers outgrow its memory (asked by the client after the site would not load there).
+//
+// It also loads a section's images as the section nears the screen. Safari (every browser on an iPhone) decides when a
+// lazy image is due from layout, so an image that only reaches the screen by moving with a CSS animation or transform
+// (the logo and project marquees, the dragged rows, the piles and stacks that slide in) was never fetched there and
+// stayed blank (client report: images not loading, mostly on phones). Watching the section, which does not move, and
+// asking for its lazy images once it is near keeps them lazy for the page as a whole and works in every browser.
 export function OffscreenMotion() {
   const pathname = usePathname();
 
@@ -30,8 +36,10 @@ export function OffscreenMotion() {
       (entries) => {
         for (const entry of entries) {
           const el = entry.target as HTMLElement;
-          if (entry.isIntersecting) delete el.dataset.still;
-          else el.dataset.still = "";
+          if (entry.isIntersecting) {
+            delete el.dataset.still;
+            for (const img of el.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) img.loading = "eager";
+          } else el.dataset.still = "";
         }
       },
       { rootMargin: `${MARGIN}px 0px` },
