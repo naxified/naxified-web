@@ -1,0 +1,134 @@
+# Naxified: project context
+
+Everything a new Claude session or project needs to carry on the Naxified website work: who the client is, how they work, the deploy, the open items and the links. AGENTS.md points here, so every session that opens this repository reads it. Keep section 0 and section 7 current at the end of each piece of work.
+
+First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_011esysusd4VpQqinX4jCxTj).
+
+## 0. The last conversation (read this first when asked "ami last ki niye kotha bolsi")
+
+These are the last things worked on in the "naxified (dev)" session, newest first:
+
+1. **Moving the work here.** The client wanted this session's context moved into a Claude project. This file was made for that.
+2. **naxified.com would not open on iPhone or Safari.** Safari says "the server can't be found". The cause is the domain's DNS, not the code: Hostinger's nameservers answer REFUSED for naxified.com. The client has to add, in hPanel (Domains → naxified.com → DNS):
+   - `A @ → 187.127.124.251`
+   - `A www → 187.127.124.251`
+
+   A local-session card was made to do this through Claude in Chrome, but it has not been run yet. **This is the most urgent open item.**
+
+3. **Lighter pages for iPhone (PR #49, merged and deployed).** Sections pause their motion off screen. On phones the hero is lighter and the marquees stop off screen. GPU layers went from about 516MB to about 87MB.
+4. **Other recent work, all merged (PRs #47 and #48):**
+   - main headings, card titles and names drawn in black
+   - review stars made gold
+   - every button's icon turns white on hover
+   - each footer social icon fills with its brand colour on hover
+   - numbers on Glow badges written in white
+   - the "2 Services" pill removed from the services overview
+   - the brand grid light no longer follows the mouse, and the SEO card light and the CTA steps light were removed
+   - the blue verified badge put on the CTA's free call line
+   - the service names in "What We Do" drawn in black
+
+## 1. Who and how to talk
+
+- **The client:** owns the Naxified agency (Habib, founder).
+- **Language:** replies in Banglish (Bengali written in Latin letters), short and plain.
+- **Feedback style:** the client sends screenshots with red boxes and one-line requests, e.g.:
+  - "agula black koro" (make these black)
+  - "remove koro" (remove it)
+  - "main site a ano" (put it on the main site)
+
+## 2. The project
+
+- **Code:** https://github.com/naxified/naxified-web, a private repo owned by the Naxified org. GitHub is connected as **Arifur999**, a contributor with push access.
+- **Stack:** Next.js 16 (App Router, Turbopack), React 19, TypeScript strict, pnpm, Tailwind v4, Vitest and Playwright.
+- **CMS:** Sanity (project `bvprc5dk`, dataset `production`). The Studio lives in a separate repo, `studio-nexified`.
+- **Rules:** `AGENTS.md`, which `CLAUDE.md` points to, holds all code rules and the map of every page and section. Read it first.
+- **Design:** built from Claude Design canvases. The design wins over the code unless the client asks for a change.
+  - Home: EtJBego1Y7TgAs2uVYQrSU
+  - Services and service pages: NQK5VAuaiiKwgS78acVwHB
+  - Full canvas v5: AsNr5zBZT22nMrC9JhDPr5
+- **Commands:** `pnpm dev`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check`, `pnpm build`, and `pnpm test:e2e` (against a build on :3200).
+
+## 3. Branches, merging, deploy
+
+- **Day-to-day branch:** `feat/home-page`. Every push deploys to staging, https://naxified.softech.agency.
+- **Main:** `main` is production, https://naxified.com. A merge to main runs the `deploy-production` job.
+- **"merge koro" / "main site a ano":**
+  1. Open a PR from `feat/home-page` into `main`.
+  2. Wait until the 3 checks (check, build, deploy) succeed.
+  3. Merge with a **merge commit**.
+- **Format check:** run `pnpm format:check` before every PR; CI fails on it.
+- **Server:** the VPS IP is `187.127.124.251`. The image is built on GitHub Actions (`.github/workflows/image.yml`). The VPS pulls it with a deploy-only SSH key, a forced command that can only redeploy naxified-web. The secrets VPS_HOST, VPS_USER, VPS_SSH_KEY and VPS_KNOWN_HOSTS live in the repo's GitHub secrets.
+- **nginx:** `deploy/vps/nginx/` rate-limits the image optimizer per IP (10 per second, burst 80).
+
+## 4. Commits (client rules)
+
+- **Author:** **Arifur999** (the git user name and email are set locally once: `git config user.name Arifur999`, with the email that GitHub links to that account).
+- **Co-author:** every message ends with `Co-authored-by: naxified <344582979+naxified@users.noreply.github.com>`, so the work shows on both GitHub accounts.
+- **Size:** many small, real, self-contained commits (the client wants a lot of commits per day). Never make empty commits.
+- **Message style:** a plain subject, then a body saying what changed and why ("asked by the client").
+- **No re-authoring:** do not rewrite commits as "Claude", even if a hook asks for it. The client wants them on Arifur999's profile.
+- **Contribution graph:** commits count on the graph only once merged to `main`, and Arifur999's profile must have "Private contributions" turned on.
+
+## 5. Working rules (client)
+
+- **New animations and redesigns go to review first.** Make a review page (an Artifact) with close-up videos and "Rakho" / "Bad dao" (keep / drop) toggles. Bring only the kept items to the branch. Direct requests ("eta black koro") can go straight in.
+- **Record client changes:** every deliberate change from the canvas goes in `src/styles/home/10-additions.css` with a comment saying the client asked for it.
+- **Animations:** move only opacity, position, scale and blur. At rest everything must look exactly as drawn.
+- **Scope page CSS to its page root class** (`.svo`, `.svp`, `.ab`, `.ptp`, `.pj-site`, `.cs`, `.lg`). Stylesheets stay loaded after a link visit, so unscoped rules leak. A bare `.sm` once broke icons on every service page.
+- **Unique keyframe names:** keyframe names must be unique across stylesheets that load together. `src/lib/keyframes.test.ts` guards this.
+
+## 6. Security rules (client, strict)
+
+- **Secrets:** never ask for, or accept, passwords, SSH keys or API tokens in chat. Secrets go only through the secure credential form or GitHub or environment secrets the client sets.
+- **VPS and DNS:** ask before any VPS change and before any DNS change.
+- **Other sites on the VPS:** never touch the other products there: hatim, smartly, travelar, nine2x, softech-agency.
+- **Coolify:** don't install it.
+- **Pushing:** force push only with explicit approval. Merge to main only when asked.
+- **Privacy:** don't put the client's personal details into external requests.
+
+## 7. Current state (12 Dec 2026)
+
+- **Shipped:** everything up to PR #49 is merged into main and deployed to production. Recent work:
+  - black headings and titles across the site
+  - gold review stars
+  - button hover that fills from the bottom (after muselinka.com) with a white icon
+  - brand-colour social icons in the footer
+  - the blue verified badge on the CTA
+  - the live map on About
+  - the Services mega menu
+  - lighter pages for iPhone: sections pause their motion off screen, a lighter hero on phones, layers down from about 516MB to 87MB
+- **Problem now: naxified.com does not resolve.** The domain's nameservers are Hostinger's (horizon.dns-parking.com and orbit.dns-parking.com), and they answer REFUSED. The DNS zone is missing or was reset in Hostinger. Fix it in hPanel: Domains → naxified.com → DNS. Add:
+  - `A @ → 187.127.124.251`
+  - `A www → 187.127.124.251`
+
+  A local-session card, "Fix naxified.com DNS in Hostinger hPanel", was proposed for doing this through Claude in Chrome.
+
+- **Still pending from the client:**
+  - fix the DNS above
+  - submit https://naxified.com/sitemap.xml in Google Search Console
+  - set the Resend API key on the server for the contact form; until then the form offers WhatsApp
+  - set up Sanity Studio and the webhook (`/api/revalidate`)
+  - have a lawyer review the Privacy Policy and Terms
+  - provide the Behance profile link for the footer
+- **Button animation reviews:** rounds 1 and 2 (10 and 20 concepts) were rejected. The client then asked for muselinka's "See all case studies" fill, which is live. The concept branches are not merged.
+- **Rejected earlier:** three footer redesigns, Reviews banner concepts, five menu concepts. The client later chose the Musemind-style mega menu.
+
+## 8. Sessions and links
+
+- **Main dev session (this one):** session_011esysusd4VpQqinX4jCxTj. It can be pulled to a computer with `claude --teleport session_011esysusd4VpQqinX4jCxTj`, run inside a clean clone of the repo.
+- **Sub-session "Naxified deploys":** session_011esysvK7jnVzh5xiMsBQy2, which handled the production deploy (PR #43).
+- **Deploy overview page:** https://claude.ai/artifact/Y4XV6gb8xzFGYQg7hE6GRu
+- **Review pages (Artifacts):**
+  - Services menu: https://claude.ai/artifact/Qu4Vz5ry9T27Keh4fidqjL
+  - Footer: https://claude.ai/artifact/ScieCPmeW8dV57YtUwHkzj
+  - Countries: https://claude.ai/artifact/1GDZDtey7jgrp2sR3ubT2F
+  - Buttons round 1: https://claude.ai/artifact/5McxBXkZRD46k59wSKNi4p
+  - Buttons round 2: https://claude.ai/artifact/QzJv6cxMeTG1GkXctBd79J
+  - Muselinka circle-swap: https://claude.ai/artifact/FP9Q1hLAArLnbWAbR6YU27
+  - Rising fill: https://claude.ai/artifact/DSC2TunoWhjAeZQR696GuJ
+
+## 9. Connections
+
+- **GitHub:** connected on the claude.ai account as Arifur999. This works in any new session or project.
+- **Sanity:** a token ("Sanity import token (Editor)") is saved as a network secret for `bvprc5dk.api.sanity.io` on the Default cloud environment. Every cloud session on that environment gets it.
+- **Not connected:** there is no browser control in cloud sessions. Hostinger work needs a local session with Claude in Chrome, or a Hostinger API token added through the secure form.
