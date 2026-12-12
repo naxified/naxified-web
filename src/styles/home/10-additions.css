@@ -898,3 +898,17 @@
 .hp [data-still] *::after {
   animation-play-state: paused !important;
 }
+@media (max-width: 1023px), (hover: none) {
+  .hp [data-still] .trk {
+    animation: none !important;
+  }
+  .g-hero .bg .n-sky {
+    display: none;
+  }
+  .hp :is(.trk, .nw-list, .nw-card, .n-sky > div) {
+    will-change: auto !important;
+  }
+  .hw-rings .rp {
+    animation: none !important;
+  }
+}
