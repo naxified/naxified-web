@@ -468,3 +468,15 @@
     filter: none;
   }
 }
+
+/* ---------- Phones: no story (asked by the client: the animated sections broke the design on a phone) ----------
+   ServiceStory leaves the groups open below 640px, so the diagram needs no room for the cards to land in, and the
+   dock, which has nothing to show, takes none either. */
+@media (max-width: 640px) {
+  .svo .dk {
+    display: none;
+  }
+  .eco {
+    padding-top: 40px;
+  }
+}
