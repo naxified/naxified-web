@@ -884,3 +884,17 @@
   h3:not(#nx) {
   color: var(--forest);
 }
+
+/* ---------- Lighter on phones (asked by the client: the site would not load on an iPhone) ----------
+   An iPhone reloads a page whose animated layers outgrow its memory, and the home page asked for some 500MB of them
+   at a phone's 3x pixels. Off screen, every section's animations pause (OffscreenMotion marks it data-still), and the
+   endless marquees drop their animation altogether there on phones, so their very wide layers go. On phones and
+   tablets the drifting sky (a second, fixed copy of the banner photo) gives way to the photo alone, the long rows,
+   the projects stack and the process rings no longer hold a layer of their own between frames, and the rings' big
+   ripples stand still. At rest every section looks as drawn. */
+.hp [data-still],
+.hp [data-still] *,
+.hp [data-still] *::before,
+.hp [data-still] *::after {
+  animation-play-state: paused !important;
+}
