@@ -6,8 +6,9 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 ## 0. The last conversation (read this first when asked "ami last ki niye kotha bolsi")
 
-These are the last things worked on in the "naxified (dev)" session, newest first:
+These are the last things worked on, newest first:
 
+0. **Images not loading on phones (12 Dec).** The server answers every image (all 200, cache HIT). The cause was Safari on iPhone: it only fetches a lazy image once layout puts it near the screen, so images that reach the screen by animation (logo and project marquees, dragged rows, slide-in stacks) stayed blank. `OffscreenMotion` now asks for all of a section's images once the section is within 400px of the screen. PR from `claude/project-thread-xz3waj`.
 1. **Moving the work here.** The client wanted this session's context moved into a Claude project. This file was made for that.
 2. **naxified.com would not open on iPhone or Safari.** Safari says "the server can't be found". The cause is the domain's DNS, not the code: Hostinger's nameservers answer REFUSED for naxified.com. The client has to add, in hPanel (Domains → naxified.com → DNS):
    - `A @ → 187.127.124.251`
@@ -103,6 +104,7 @@ These are the last things worked on in the "naxified (dev)" session, newest firs
 
   A local-session card, "Fix naxified.com DNS in Hostinger hPanel", was proposed for doing this through Claude in Chrome.
 
+- **Images on phones:** fixed in code (see section 0); live once its PR is merged to main.
 - **Still pending from the client:**
   - fix the DNS above
   - submit https://naxified.com/sitemap.xml in Google Search Console
