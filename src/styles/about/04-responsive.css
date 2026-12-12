@@ -320,3 +320,62 @@
     white-space: normal;
   }
 }
+
+/* team on a phone: a row to swipe (asked by the client: the animated sections were far too tall on a phone). One
+   540px card under another made nine screens of portraits. The two columns open into one row (in the members'
+   order, 01 to 09, which the columns split odd and even), shorter cards snapping one by one, the next peeking in. */
+@media (max-width: 640px) {
+  .ab .xt-tm .xt-r {
+    display: flex;
+    gap: 12px;
+    margin-inline: -20px;
+    padding: 4px 20px 24px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .ab .xt-tm .xt-r::-webkit-scrollbar {
+    display: none;
+  }
+  .ab .xt-tm .xt-c {
+    display: contents;
+  }
+  .ab .xt-tm .m {
+    flex: 0 0 78%;
+    height: 440px;
+    scroll-snap-align: start;
+  }
+  /* the name tab reaches nearer the edge on the narrower card, so the longest name stays on it */
+  .ab .xt-tm .m .tb {
+    width: calc(100% - 36px);
+  }
+  .ab .xt-tm .m h3 {
+    font-size: 19px;
+  }
+  .ab .xt-tm .xt-c:first-child .m:nth-child(2) {
+    order: 3;
+  }
+  .ab .xt-tm .xt-c:first-child .m:nth-child(3) {
+    order: 5;
+  }
+  .ab .xt-tm .xt-c:first-child .m:nth-child(4) {
+    order: 7;
+  }
+  .ab .xt-tm .xt-c:first-child .m:nth-child(5) {
+    order: 9;
+  }
+  .ab .xt-tm .xt-c:last-child .m:nth-child(1) {
+    order: 2;
+  }
+  .ab .xt-tm .xt-c:last-child .m:nth-child(2) {
+    order: 4;
+  }
+  .ab .xt-tm .xt-c:last-child .m:nth-child(3) {
+    order: 6;
+  }
+  .ab .xt-tm .xt-c:last-child .m:nth-child(4) {
+    order: 8;
+  }
+}
