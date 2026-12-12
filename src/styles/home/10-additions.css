@@ -912,3 +912,20 @@
     animation: none !important;
   }
 }
+
+/* ---------- Selected Work on a phone: the whole screen in view (asked by the client: "mobile a khubi boro") ----------
+   Below 900px the device was drawn 112% of the panel wide, so on a phone its right side and its bottom ran off
+   the screen. On a phone it fits the panel with a margin each side (set a little high: the wheel turns round a point far to its right, which lowers it)
+   and the whole site shows. */
+@media (max-width: 640px) {
+  .hm .nw-card {
+    left: 9%;
+    top: -4%;
+    width: 82%;
+    padding: 8px;
+    border-radius: 20px;
+  }
+  .hm .nw-scr {
+    border-radius: 13px;
+  }
+}
