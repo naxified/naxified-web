@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { OffscreenMotion } from "@/components/shared/OffscreenMotion/OffscreenMotion";
 import { ScrollReveal } from "@/components/shared/ScrollReveal/ScrollReveal";
 import { SmoothScroll } from "@/components/shared/SmoothScroll/SmoothScroll";
 import { VideoLightbox } from "@/components/shared/VideoLightbox/VideoLightbox";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <SmoothScroll />
         <ScrollReveal />
+        <OffscreenMotion />
         <VideoLightbox />
       </body>
     </html>
