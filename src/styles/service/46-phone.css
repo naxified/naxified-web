@@ -1,0 +1,154 @@
+/* ---------- Service pages on a phone (asked by the client: "animated section gula mobile a khubi boro dekhay") ----------
+   The animated sections were laid out for a laptop and only shrunk for a phone: tall gaps around every head, demo
+   windows scaled down until nothing in them could be read, and long stacks of cards a visitor had to scroll past one
+   by one. Below 640px only, so 1440 and the tablet layout stay exactly as drawn: the heads close up, the Figma board
+   shows its canvas, the code editor stacks its panes, and the long card lists become rows to swipe. Loaded last. */
+@media (max-width: 640px) {
+  /* ---------- Section heads: the same words, less air ---------- */
+  .svp .n-sec {
+    padding: 72px 0;
+  }
+  .svp .n-hd {
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .svp .n-hd .n-lead {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .svp :is(.fg-run, .cb-run, .wh-run, .k3-desk) {
+    margin-top: 0;
+  }
+
+  /* ---------- Website Design, the Figma board: the canvas only ----------
+     The whole window at phone width drew its 12px text at 3px. The side panels and toolbar are cropped away: the
+     window is drawn wider than the screen (the canvas, 800 of its 1280 units, fills the width) and clipped to it. */
+  .svp .fg-run {
+    overflow-x: clip;
+  }
+  .svp .fg-win {
+    width: 160%;
+    margin-left: -30%;
+    border-radius: 0;
+    clip-path: inset(0 18.75% 0 18.75% round 14px);
+  }
+
+  /* ---------- Website Development, the code editor: the panes stacked ----------
+     Side by side, the code and the browser were each a sliver. On a phone the window is 580 units wide (the
+     browser's own width): the file tree goes, the editor sits on top with a shorter terminal, the browser under it. */
+  .svp .cb-win {
+    --px: calc(100cqw / 580);
+    aspect-ratio: 580 / 940;
+  }
+  .svp .cb-tree {
+    display: none;
+  }
+  .svp .cb-ed {
+    left: 0;
+    width: auto;
+    right: 0;
+    bottom: auto;
+    height: calc(var(--px) * 360);
+  }
+  .svp .cb-term {
+    height: calc(var(--px) * 120);
+  }
+  .svp .cb-br {
+    left: 0;
+    top: calc(var(--px) * 396);
+    border-left: 0;
+    border-top: 1px solid #181a1f;
+  }
+
+  /* ---------- Long card lists: rows to swipe ----------
+     Lists of like cards one under another ran thousands of pixels (the eight workflows alone past 5000px). Each
+     becomes one row that snaps card by card, the next card peeking in so the row reads as one to swipe: the
+     workflows, the four parts of a workflow, the tool groups (AI Automation), the three store projects and the
+     apps an order updates (E-commerce). Every card keeps its own design and its own animation. */
+  .svp :is(.aw, .ai-parts, .tc-gs, .e5-sy, .e5-rc) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    grid-template-columns: none;
+    grid-template-areas: none;
+    align-items: start;
+    gap: 12px;
+    margin-inline: -20px;
+    padding: 4px 20px 24px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .svp :is(.aw, .ai-parts, .tc-gs, .e5-sy, .e5-rc)::-webkit-scrollbar {
+    display: none;
+  }
+  .svp :is(.aw, .ai-parts, .tc-gs, .e5-sy, .e5-rc) > * {
+    grid-area: auto;
+    scroll-snap-align: start;
+  }
+  /* short cards stand as tall as their row, so the row has one bottom edge */
+  .svp :is(.ai-parts, .tc-gs, .e5-sy, .e5-rc) {
+    align-items: stretch;
+  }
+
+  /* the assistant's chat was the one card twice the others' height, and the row took its height: on a phone its
+     thread keeps a fixed window, the newest messages at the bottom as in any chat */
+  .svp .awd-ai .ms {
+    flex: none;
+    height: 190px;
+    overflow: hidden;
+  }
+  /* the assistant's chat window stretched to 890px on a phone: it keeps a chat's height, and still scrolls to the
+     newest message as it plays */
+  .svp .aa-chat.live .aa-view {
+    flex: none;
+    height: 420px;
+    min-height: 0;
+  }
+
+  /* ---------- Website Development, the launch checks: two by two, compact ----------
+     One check per row made eight tall cards (1570px). Two to a row, with smaller type and chips, the eight read as
+     one checklist again while the control above still ticks them off one by one. */
+  .svp .ck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .svp .ck-grid > li {
+    gap: 9px;
+    padding: 14px 12px 16px;
+    border-radius: 16px;
+  }
+  .svp .ck-grid .ic {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+  .svp .ck-grid .ic .ico {
+    width: 17px;
+    height: 17px;
+  }
+  .svp .ck-grid .nn {
+    font-size: 18px;
+  }
+  .svp .ck-grid .ps {
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+  .svp .ck-grid b {
+    font-size: 16px;
+  }
+  .svp .ck-grid ul {
+    gap: 4px;
+  }
+  .svp .ck-grid ul li {
+    gap: 4px;
+    padding: 3px 8px 3px 4px;
+    font-size: 11.5px;
+  }
+  .svp .ck-grid ul li i {
+    width: 13px;
+    height: 13px;
+  }
+}

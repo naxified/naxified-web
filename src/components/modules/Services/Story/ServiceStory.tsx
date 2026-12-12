@@ -17,7 +17,7 @@ const LANDING = 420;
 // shrinks and fades towards its slot (--c, --ox on the group) while its card appears there; once all three are
 // cards, they travel down into the diagram's left column and hand over to the cards drawn there (--land).
 // Everything is measured once per frame and written as CSS variables, so a scroll never re-renders React.
-// Without JavaScript, or with reduced motion, the groups stay open and the diagram shows its own cards.
+// Without JavaScript, with reduced motion or on a phone, the groups stay open and the diagram shows its own cards.
 export function ServiceStory({ cards, children }: ServiceStoryProps) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -33,7 +33,10 @@ export function ServiceStory({ cards, children }: ServiceStoryProps) {
     const dock = story.querySelector<HTMLElement>(".dk");
     const eco = story.querySelector<HTMLElement>(".eco");
     if (!dock || !fit || !canvas || !eco) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // On a phone the story played to a mostly empty screen: blurred cards fading over a tall gap (asked by the
+    // client to fix: "mobile a design break kore"). There the groups stay open and the diagram shows its own cards,
+    // as with reduced motion.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(max-width: 640px)").matches;
     let frame = 0;
     // Once the cards have landed they stay landed while the visitor scrolls back up a little (asked by the
     // client: the diagram vanished as soon as it rose past the middle); the story only rewinds once the

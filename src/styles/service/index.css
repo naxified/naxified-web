@@ -56,3 +56,5 @@
 @import "./45-anim2-shared.css";
 /* AI Automation: the workflow cards and the tool-group cards brought in with the scroll (asked by the client). */
 @import "./37-auto-cards-scroll.css";
+/* Every service page on a phone (asked by the client): tighter heads, readable demo windows, swipe rows. Last. */
+@import "./46-phone.css";
