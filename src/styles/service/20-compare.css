@@ -1,10 +1,24 @@
 /* ---------- E-commerce, "Shopify, WooCommerce Or A Custom Build": the comparison, animated (asked by the client) ----------
    Once the table scrolls into view (RevealOnView marks the section .js and the table .in): the platforms drop in one
    after another with their logos popping, the row labels slide in, and the cells fill row by row, left to right. On a
-   laptop the green highlight weighs the choice: it starts on Custom Build, glides to WooCommerce, then settles on
-   Shopify with a soft spring, and "Most stores" pops in. The set-up chips pop in one by one, then a slow light keeps
-   passing along them and a soft shine down the Shopify column. Everything keeps only its starting point, so the table
-   ends exactly as drawn. Reduced motion: it stands. */
+   laptop the highlight weighs the choice: it starts on Custom Build, glides to WooCommerce, then settles on Shopify
+   with a soft spring, and "Most stores" pops in. The set-up chips fade in one by one. Everything keeps only its
+   starting point, so the table ends exactly as drawn. Reduced motion: it stands.
+   Client request (Dec 2026): the highlight is plain black instead of the canvas green, its column's text white, and the
+   set-up chips no longer grow in or carry a light along them. No shine passes down the black column either. */
+@media (min-width: 701px) {
+  .e5-pt .hl {
+    background: #000;
+  }
+  /* :not(#nx) to outweigh the site-wide heading colour in home/10-additions.css */
+  .e5-pt .pf.a b:not(#nx),
+  .e5-pt .rw p.a {
+    color: #fff;
+  }
+  .e5-pt .pf.a em {
+    color: #8fe3bd;
+  }
+}
 .e5-pt .rw:not(.hd) > :nth-child(2) {
   --c: 0;
 }
@@ -85,23 +99,12 @@
   .js .e5-pt.in .rw {
     animation: cp-line 0.6s var(--ease) calc(0.45s + var(--r, 0) * 0.12s) backwards;
   }
-  /* the set-up chips: in one by one, then a slow light along them */
+  /* the set-up chips: fade in one by one, no growing and no light along them (client request) */
   .js .e5-pt.in .kt small {
     animation: cp-left 0.5s var(--ease) 1.4s backwards;
   }
   .js .e5-pt.in .kt li {
-    position: relative;
-    overflow: hidden;
-    animation: cp-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(1.5s + var(--i) * 0.08s) backwards;
-  }
-  .js .e5-pt.in .kt li::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(100deg, transparent 30%, rgba(95, 217, 158, 0.45) 50%, transparent 70%);
-    translate: -110% 0;
-    animation: cp-sweep 7s ease-in-out calc(3s + var(--i) * 0.18s) infinite;
-    pointer-events: none;
+    animation: cp-fade 0.5s ease calc(1.5s + var(--i) * 0.08s) backwards;
   }
 }
 /* the highlight weighs the choice, on a laptop where it spans one column */
@@ -111,18 +114,6 @@
   }
   .js .e5-pt.in .rw.hd .pf.a em {
     animation: cp-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 2.7s backwards;
-  }
-  .js .e5-pt.in .hl::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.55) 50%, transparent);
-    background-size: 100% 40%;
-    background-repeat: no-repeat;
-    background-position: 0 -60%;
-    animation: cp-shine 6s ease-in-out 4s infinite;
-    pointer-events: none;
   }
 }
 @keyframes cp-drop {
@@ -164,39 +155,22 @@
     opacity: 0;
     translate: 200% 0;
   }
+  /* a faint black while it weighs, so the dark text it passes stays readable, and solid once it lands on Shopify */
   12%,
   30% {
-    opacity: 1;
+    opacity: 0.1;
     translate: 200% 0;
   }
   50%,
   62% {
+    opacity: 0.1;
     translate: 100% 0;
   }
   88% {
+    opacity: 1;
     translate: -3% 0;
   }
   100% {
     translate: 0 0;
-  }
-}
-@keyframes cp-sweep {
-  0%,
-  70%,
-  100% {
-    translate: -110% 0;
-  }
-  85% {
-    translate: 110% 0;
-  }
-}
-@keyframes cp-shine {
-  0%,
-  70%,
-  100% {
-    background-position: 0 -60%;
-  }
-  90% {
-    background-position: 0 160%;
   }
 }
