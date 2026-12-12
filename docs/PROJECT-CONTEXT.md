@@ -8,7 +8,7 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
-0. **Brand Identity, "Is Your Brand Costing You Clients?" (12 Dec).** The light that passed across the six dark cards once in view (lighting the lines and icons) is removed; the grid is the artboard's, standing still. `CellLight` and `src/lib/glow.ts` went with it. On staging; main after the client approves.
+0. **Brand Identity, "Is Your Brand Costing You Clients?" (12 Dec).** The light that passed across the six dark cards once in view (lighting the lines and icons) is removed; the grid is the artboard's, standing still. `CellLight` and `src/lib/glow.ts` went with it. Also on every FAQ "Still have a question?" card (service pages and Partnership), Habib's photo only fades in: the ring that grew out of it and the pop are gone. On staging; main after the client approves.
 1. **E-commerce platform comparison restyled (12 Dec, PR #52, merged and deployed).** The lit Shopify column is plain black with white text (was green), with no shine passing down it; while it weighs Custom Build and WooCommerce it passes as a faint shadow and turns solid on Shopify. The "Set Up On Every Platform" chips (Card Payments, Digital Wallets, …) now only fade in: no grow and no light passing along them. `src/styles/service/20-compare.css`. PR from `claude/project-thread-lvrbvf`.
 2. **Images not loading on phones (12 Dec).** The server answers every image (all 200, cache HIT). The cause was Safari on iPhone: it only fetches a lazy image once layout puts it near the screen, so images that reach the screen by animation (logo and project marquees, dragged rows, slide-in stacks) stayed blank. `OffscreenMotion` now asks for all of a section's images once the section is within 400px of the screen. PR from `claude/project-thread-xz3waj`.
 3. **Moving the work here.** The client wanted this session's context moved into a Claude project. This file was made for that.
@@ -108,7 +108,7 @@ These are the last things worked on, newest first:
 
 - **Images on phones:** fixed in code (see section 0); live once its PR is merged to main.
 - **E-commerce comparison:** plain black Shopify highlight and still set-up chips are live (PR #52).
-- **Brand Identity signs grid:** the passing light is off on staging; goes to main after the client approves.
+- **Brand Identity signs grid and the FAQ card's avatar ring:** both off on staging; go to main after the client approves.
 - **Still pending from the client:**
   - fix the DNS above
   - submit https://naxified.com/sitemap.xml in Google Search Console
