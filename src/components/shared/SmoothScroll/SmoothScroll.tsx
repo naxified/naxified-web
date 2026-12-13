@@ -28,7 +28,7 @@ export function SmoothScroll() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const instance = new Lenis({ autoRaf: false, lerp: 0.08, wheelMultiplier: 0.9, allowNestedScroll: true, stopInertiaOnNavigate: true });
+    const instance = new Lenis({ autoRaf: false, lerp: 0.1, wheelMultiplier: 0.9, allowNestedScroll: true, stopInertiaOnNavigate: true });
     lenis.current = instance;
     // GSAP's ticker counts in seconds, Lenis in milliseconds; prioritised, so the page moves before anything reads it
     const raf = (time: number) => instance.raf(time * 1000);
