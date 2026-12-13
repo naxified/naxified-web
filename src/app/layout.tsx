@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { CursorBubble } from "@/components/shared/CursorBubble/CursorBubble";
+import { MediaZoom } from "@/components/shared/MediaZoom/MediaZoom";
 import { OffscreenMotion } from "@/components/shared/OffscreenMotion/OffscreenMotion";
 import { ScrollReveal } from "@/components/shared/ScrollReveal/ScrollReveal";
 import { SmoothScroll } from "@/components/shared/SmoothScroll/SmoothScroll";
@@ -35,6 +37,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <ScrollReveal />
         <OffscreenMotion />
+        <MediaZoom />
+        <CursorBubble />
         <VideoLightbox />
       </body>
     </html>
