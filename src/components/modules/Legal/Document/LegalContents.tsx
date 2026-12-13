@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import Link from "next/link";
 import { sectionNumber } from "@/lib/legal";
 import { activeSection, documentProgress, readingLine } from "@/lib/scrollProgress";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 type LegalContentsProps = {
   sections: readonly { id: string; title: string }[];
@@ -48,10 +49,10 @@ export function LegalContents({ sections, related }: LegalContentsProps) {
       if (!frame) frame = requestAnimationFrame(measure);
     };
     measure();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", schedule);
+      offScroll();
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
     };

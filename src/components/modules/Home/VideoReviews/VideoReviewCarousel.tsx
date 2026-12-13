@@ -6,6 +6,7 @@ import type { VideoReview } from "@/content/home/videoReviews";
 import { cycle } from "@/lib/cycle";
 import { isDrag, swipeStep } from "@/lib/drag";
 import { oneWayStack, pileOffset, stackAmount } from "@/lib/scrollProgress";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 type VideoReviewCarouselProps = {
   // Label, heading and intro, rendered on the server.
@@ -105,10 +106,10 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
       if (!frame) frame = requestAnimationFrame(measure);
     };
     measure();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", schedule);
+      offScroll();
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
     };
