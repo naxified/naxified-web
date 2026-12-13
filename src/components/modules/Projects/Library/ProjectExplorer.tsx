@@ -14,7 +14,7 @@ const ALL = "all";
 type Folder = { id: string; name: string; line: string; count: number; peeks: ReactNode[] };
 
 type ProjectExplorerProps = {
-  // "All Projects" first, then one folder per industry: six, three to a row
+  // "All Projects" first, then one folder per industry: seven, three to a row
   folders: Folder[];
   // the folder of each card, in card order
   cardFolders: string[];
@@ -22,7 +22,7 @@ type ProjectExplorerProps = {
   cards: ReactNode[];
 };
 
-// The portfolio as a file system (asked by the client): six glass folders, three to a row, with the first
+// The portfolio as a file system (asked by the client): seven glass folders, three to a row, with the first
 // screens of their projects peeking out. A click bursts the folder open (the flap drops, the screens fly up,
 // a ring of light) and its projects spring out from the middle into a grid, six to a page. "All Folders"
 // goes back. Every card is in the HTML; the ones not on the open page are hidden.

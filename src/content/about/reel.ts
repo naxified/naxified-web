@@ -10,6 +10,7 @@ export const REEL_PROJECTS: Project[] = REEL_IDS.map((id) => PROJECTS.find((proj
 
 // The kind of business each folder holds, as the reel names it in large type beside the project in front.
 export const REEL_CATEGORY: Record<ProjectFolderId, string> = {
+  ecommerce: "E-commerce",
   professional: "Accounting",
   staffing: "Staffing",
   healthcare: "Dental",
