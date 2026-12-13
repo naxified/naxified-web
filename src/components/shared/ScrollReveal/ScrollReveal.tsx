@@ -71,21 +71,27 @@ export function ScrollReveal() {
     });
     root.querySelectorAll<HTMLElement>(HEADINGS).forEach((el) => take(el, 120, "txr"));
 
-    // the hidden start, set at once so nothing below the fold shows before its turn: cards rise from further down
-    // than the section heads, and headings wait to be split into words
+    // The motion follows musemind.com (client request): headings rise line by line out of their masks, cards and
+    // section heads are pushed up 56px and fade in, one after another, and the small parts of a head (its label pill,
+    // its buttons) pop into place with a little overshoot once it is in.
     const cards = new Set(blocks.filter((el) => el.parentElement?.matches(GROUPS)));
-    gsap.set(blocks, { opacity: 0, translate: (_: number, el: HTMLElement) => (cards.has(el) ? "0 72px" : "0 40px") });
+    const POP = ".g-label, .s-tag, .btn";
+    const pops = new Map<HTMLElement, HTMLElement[]>(
+      blocks.filter((el) => !cards.has(el)).map((el) => [el, [...el.querySelectorAll<HTMLElement>(POP)].filter((pop) => !pop.closest(SKIP))]),
+    );
+    // the hidden start, set at once so nothing below the fold shows before its turn
+    gsap.set(blocks, { opacity: 0, translate: "0 56px" });
     gsap.set(headings, { opacity: 0 });
+    for (const list of pops.values()) list.forEach((pop) => (pop.style.scale = "0"));
 
-    // Headings rise word by word out of their own masks (client request: GSAP text animation), split once the
-    // fonts are in so the words are measured in the real face. Each heading is put back as it was once risen.
+    // headings are split once the fonts are in, so the lines break where they will at rest
     const splits = new Map<HTMLElement, SplitHeading>();
     const ready = document.fonts.ready.then(() => {
       for (const heading of headings) {
         if (heading.classList.contains("in")) continue;
-        const split = splitHeading(heading);
+        const split = splitHeading(heading, "lines");
         splits.set(heading, split);
-        gsap.set(split.words, { yPercent: 110 });
+        gsap.set(split.units, { yPercent: 110 });
         gsap.set(heading, { opacity: 1 });
       }
     });
@@ -93,12 +99,12 @@ export function ScrollReveal() {
       ready.then(() => {
         const split = splits.get(heading);
         if (!split) return gsap.set(heading, { clearProps: "opacity" });
-        gsap.to(split.words, {
+        gsap.to(split.units, {
           yPercent: 0,
-          duration: 1.15,
+          duration: 0.9,
           delay,
           ease: "expo.out",
-          stagger: Math.min(0.06, 0.5 / Math.max(1, split.words.length)),
+          stagger: 0.08,
           onComplete: () => {
             split.revert();
             splits.delete(heading);
@@ -106,48 +112,51 @@ export function ScrollReveal() {
           },
         });
       });
+    // the individual scale property, written by hand, so GSAP never touches a part's own transform
+    const pop = (el: HTMLElement, delay: number) => {
+      const size = { s: 0 };
+      gsap.to(size, {
+        s: 1,
+        duration: 0.55,
+        delay,
+        ease: "back.out(1.8)",
+        onUpdate: () => void (el.style.scale = size.s.toFixed(4)),
+        onComplete: () => el.style.removeProperty("scale"),
+      });
+    };
 
     const enter = (batch: Element[]) => {
       batch.forEach((target, i) => {
         const el = target as HTMLElement;
         el.classList.add("in");
-        const delay = (delays.get(el) ?? 0) + i * 0.06;
-        if (el.classList.contains("txr")) void rise(el, delay);
-        else if (cards.has(el)) {
-          // cards also grow into place from a little smaller (the individual scale property, written by hand so
-          // GSAP never touches the card's own transform), one after another
-          const grow = { s: 0.9 };
-          el.style.scale = "0.9";
-          gsap.to(el, { opacity: 1, translate: "0 0px", duration: 1.3, delay, ease: "expo.out", clearProps: "opacity,translate" });
-          gsap.to(grow, {
-            s: 1,
-            duration: 1.3,
-            delay,
-            ease: "expo.out",
-            onUpdate: () => void (el.style.scale = grow.s.toFixed(4)),
-            onComplete: () => el.style.removeProperty("scale"),
-          });
-        } else gsap.to(el, { opacity: 1, translate: "0 0px", duration: 1.1, delay, ease: "expo.out", clearProps: "opacity,translate" });
+        const delay = (delays.get(el) ?? 0) * 0.875 + i * 0.07;
+        if (el.classList.contains("txr")) {
+          void rise(el, delay);
+          return;
+        }
+        gsap.to(el, { opacity: 1, translate: "0 0px", duration: 0.7, delay, ease: "power3.out", clearProps: "opacity,translate" });
+        pops.get(el)?.forEach((part, k) => pop(part, delay + 0.3 + k * 0.07));
       });
     };
-    const triggers = ScrollTrigger.batch([...blocks, ...headings], { start: "top 92%", once: true, interval: 0.08, onEnter: enter });
+    const triggers = ScrollTrigger.batch([...blocks, ...headings], { start: "top 88%", once: true, interval: 0.08, onEnter: enter });
 
-    // The page's h1 rises word by word as the page opens; the CSS holds it back a moment in case this never runs.
+    // The page's title rises letter by letter as the page opens; the CSS holds it back a moment in case this never
+    // runs.
     const title = document.querySelector<HTMLElement>("main h1");
     let titleSplit: SplitHeading | null = null;
     if (title && !title.closest(SKIP)) {
       void document.fonts.ready.then(() => {
         if (!title.isConnected) return;
         for (const el of [title, ...title.querySelectorAll<HTMLElement>(".it, .n-ac")]) el.style.animation = "none";
-        titleSplit = splitHeading(title);
+        titleSplit = splitHeading(title, "chars");
         gsap.fromTo(
-          titleSplit.words,
-          { yPercent: 110 },
+          titleSplit.units,
+          { yPercent: 115 },
           {
             yPercent: 0,
-            duration: 1.2,
+            duration: 0.9,
             ease: "expo.out",
-            stagger: 0.07,
+            stagger: { amount: 0.6 },
             onComplete: () => {
               titleSplit?.revert();
               titleSplit = null;
@@ -162,15 +171,15 @@ export function ScrollReveal() {
       const all = [...blocks, ...headings];
       gsap.killTweensOf(all);
       for (const split of splits.values()) {
-        gsap.killTweensOf(split.words);
+        gsap.killTweensOf(split.units);
         split.revert();
       }
       if (titleSplit) {
-        gsap.killTweensOf(titleSplit.words);
+        gsap.killTweensOf(titleSplit.units);
         titleSplit.revert();
       }
       gsap.set(all, { clearProps: "opacity,translate" });
-      all.forEach((el) => el.style.removeProperty("scale"));
+      for (const list of pops.values()) list.forEach((part) => part.style.removeProperty("scale"));
       all.forEach((el) => el.classList.remove("rv", "txr", "in"));
     };
   }, [pathname]);
