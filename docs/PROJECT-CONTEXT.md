@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Three e-commerce projects on Projects (13 Dec).** Morrow Coffee Roasters, Alto Coffee and Tempo Cold Brew (the client's latest work, live at morrow-seven-theta, alto-eta and tempo-xi-ruddy on Vercel) are on /projects in a new **E-commerce** folder, listed first, each with its own case study page (`/projects/morrow-coffee-roasters`, `/projects/alto-coffee`, `/projects/tempo-cold-brew`) in the GPA shape. The screenshots were taken from the live sites at 1440px and scaled to 1200; the hero backdrop is the hero with every word, button and card hidden; the framed and perspective scenes were drawn in HTML. Copy says only what the sites show. Seven folders now: the last one sits in the middle column. The client asked for it straight on main, with Claude doing the push and merge (no staging step this time).
+
 0. **E-commerce platform comparison restyled (12 Dec).** The lit Shopify column is plain black with white text (was green), with no shine passing down it; while it weighs Custom Build and WooCommerce it passes as a faint shadow and turns solid on Shopify. The "Set Up On Every Platform" chips (Card Payments, Digital Wallets, …) now only fade in: no grow and no light passing along them. `src/styles/service/20-compare.css`. PR from `claude/project-thread-lvrbvf`.
 1. **Images not loading on phones (12 Dec).** The server answers every image (all 200, cache HIT). The cause was Safari on iPhone: it only fetches a lazy image once layout puts it near the screen, so images that reach the screen by animation (logo and project marquees, dragged rows, slide-in stacks) stayed blank. `OffscreenMotion` now asks for all of a section's images once the section is within 400px of the screen. PR from `claude/project-thread-xz3waj`.
 2. **Moving the work here.** The client wanted this session's context moved into a Claude project. This file was made for that.
@@ -88,8 +90,9 @@ These are the last things worked on, newest first:
 - **Pushing:** force push only with explicit approval. Merge to main only when asked.
 - **Privacy:** don't put the client's personal details into external requests.
 
-## 7. Current state (12 Dec 2026)
+## 7. Current state (13 Dec 2026)
 
+- **Projects:** 21 projects in seven folders (E-commerce first, with Morrow, Alto and Tempo), each with a case study.
 - **Shipped:** everything up to PR #49 is merged into main and deployed to production. Recent work:
   - black headings and titles across the site
   - gold review stars

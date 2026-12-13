@@ -7,7 +7,7 @@ export function ProjectsHero() {
       crumb="Projects"
       title="Websites That Make Businesses"
       accent="Look Established."
-      lead="Designed and built for accounting firms, recruiters, dentists, travel and pet care brands, so first-time visitors see a business they can trust. Hover any project to scroll its full homepage."
+      lead="Designed and built for online stores, accounting firms, recruiters, dentists, travel and pet care brands, so first-time visitors see a business they can trust. Hover any project to scroll its full homepage."
     />
   );
 }

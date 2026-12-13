@@ -17,6 +17,15 @@
   .pj-folders {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* two to a row, the seventh folder alone: centred, at a column's width */
+  .pj-folders > .pj-fw:last-child:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+  .pj-folders > .pj-fw:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 22px) / 2);
+  }
   .pj .p-band {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -28,6 +37,10 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 52px;
     padding-top: 40px;
+  }
+  .pj-folders > .pj-fw:last-child:nth-child(odd) {
+    grid-column: auto;
+    width: auto;
   }
   .pj-bar {
     flex-wrap: wrap;

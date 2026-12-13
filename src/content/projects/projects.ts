@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import projectAgg from "@/assets/projects/agg.webp";
+import projectAlto from "@/assets/projects/alto.webp";
 import projectArpin from "@/assets/projects/arpin.webp";
 import projectCanines from "@/assets/projects/canines.webp";
 import projectCayman from "@/assets/projects/cayman.webp";
@@ -9,20 +10,23 @@ import projectEmpowered from "@/assets/projects/empowered.webp";
 import projectFluffy from "@/assets/projects/fluffy.webp";
 import projectGpa from "@/assets/projects/gpa.webp";
 import projectGrace from "@/assets/projects/grace.webp";
+import projectMorrow from "@/assets/projects/morrow.webp";
 import projectNoble from "@/assets/projects/noble.webp";
 import projectPetbeauty from "@/assets/projects/petbeauty.webp";
 import projectPetslounge from "@/assets/projects/petslounge.webp";
 import projectPrestige from "@/assets/projects/prestige.webp";
 import projectScrubby from "@/assets/projects/scrubby.webp";
 import projectSsusa from "@/assets/projects/ssusa.webp";
+import projectTempo from "@/assets/projects/tempo.webp";
 import projectWarren from "@/assets/projects/warren.webp";
 import projectZeifmans from "@/assets/projects/zeifmans.webp";
 import { ROUTES } from "@/lib/routes";
 
 // The projects page: every website in the portfolio, filed by industry, in the order of the
 // "Projects · Filterable Portfolio" artboard. The screen is the site's full homepage (1200px wide), which the
-// card scrolls through on hover. Every project opens its own case study.
-export type ProjectFolderId = "professional" | "staffing" | "healthcare" | "travel" | "pet";
+// card scrolls through on hover. Every project opens its own case study. The latest work, the E-commerce folder
+// (Morrow, Alto, Tempo), comes first (asked by the client).
+export type ProjectFolderId = "ecommerce" | "professional" | "staffing" | "healthcare" | "travel" | "pet";
 
 export type ProjectFolder = {
   id: ProjectFolderId;
@@ -43,6 +47,7 @@ export type Project = {
 };
 
 export const PROJECT_FOLDERS: ProjectFolder[] = [
+  { id: "ecommerce", name: "E-commerce", line: "Online stores for coffee brands" },
   { id: "professional", name: "Professional Services", line: "Accounting and advisory firms" },
   { id: "staffing", name: "Staffing", line: "Recruiting and staffing agencies" },
   { id: "healthcare", name: "Healthcare", line: "Dental practices" },
@@ -51,6 +56,33 @@ export const PROJECT_FOLDERS: ProjectFolder[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    id: "morrow",
+    folder: "ecommerce",
+    name: "Morrow Coffee Roasters",
+    kicker: "Coffee E-commerce · Portland, Oregon",
+    text: "Freshness is the reason to buy. The roast date leads the story, and the house blend is on sale before the first scroll.",
+    href: `${ROUTES.projects}/morrow-coffee-roasters`,
+    screen: projectMorrow,
+  },
+  {
+    id: "alto",
+    folder: "ecommerce",
+    name: "Alto Coffee",
+    kicker: "Coffee E-commerce · Denver, Colorado",
+    text: "The altitude is the story. Every bag names its farm and height, and the hero puts the rarest lot right beside the headline.",
+    href: `${ROUTES.projects}/alto-coffee`,
+    screen: projectAlto,
+  },
+  {
+    id: "tempo",
+    folder: "ecommerce",
+    name: "Tempo Cold Brew",
+    kicker: "Cold Brew E-commerce · Austin, Texas",
+    text: "A bold, can-first store where every flavour carries a tempo for its caffeine, and the bestseller box adds in one tap.",
+    href: `${ROUTES.projects}/tempo-cold-brew`,
+    screen: projectTempo,
+  },
   {
     id: "gpa",
     folder: "professional",
