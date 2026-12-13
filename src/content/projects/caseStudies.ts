@@ -7,6 +7,9 @@ import gpaSceneIso from "@/assets/case-studies/gpa/scene-iso.webp";
 import projectGpa from "@/assets/projects/gpa.webp";
 import type { PxRect } from "@/lib/crop";
 import { aggCaseStudy } from "./case-studies/agg";
+import { altoCaseStudy } from "./case-studies/alto";
+import { morrowCaseStudy } from "./case-studies/morrow";
+import { tempoCaseStudy } from "./case-studies/tempo";
 import { culturefitCaseStudy } from "./case-studies/culturefit";
 import { caymanCaseStudy } from "./case-studies/cayman";
 import { graceCaseStudy } from "./case-studies/grace";
@@ -90,6 +93,9 @@ export type CaseStudy = {
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
+  morrowCaseStudy,
+  altoCaseStudy,
+  tempoCaseStudy,
   {
     slug: "gpa-llp",
     name: "GPA LLP",

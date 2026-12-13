@@ -115,9 +115,9 @@ export const petbeautyCaseStudy: CaseStudy = {
     sceneAlt: "Pet Beauty Mobile pages shown in a perspective layout",
   },
   next: {
-    slug: "gpa-llp",
-    name: "GPA LLP",
-    line: "Easy To Choose.",
-    text: "Serif italics soften a numbers business, and a real client review sits right beside “Book a consultation”, where doubt shows up.",
+    slug: "morrow-coffee-roasters",
+    name: "Morrow Coffee Roasters",
+    line: "From The First Screen.",
+    text: "Freshness is the reason to buy. The roast date leads the story, and the house blend is on sale before the first scroll.",
   },
 };
