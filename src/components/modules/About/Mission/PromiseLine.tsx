@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { lineProgress, lineScroll } from "@/lib/scrollProgress";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 // The four promises on a line that fills as it is read (asked by the client): a light runs along the line as
 // the page scrolls, and each promise lights up when it reaches its point. Without JavaScript, or with reduced
@@ -30,10 +31,10 @@ export function PromiseLine({ children }: { children: ReactNode }) {
       if (!frame) frame = requestAnimationFrame(measure);
     };
     measure();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", schedule);
+      offScroll();
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
       line.classList.remove("live");

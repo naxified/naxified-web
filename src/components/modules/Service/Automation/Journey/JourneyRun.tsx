@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { stickyProgress } from "@/lib/scrollProgress";
 import { JOURNEY_STAGE, feedSlot, journeyAt, journeyProgressFor, labelSide, loopPoint, seenCount, stageMarks, type JourneyState } from "@/lib/journey";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 // The AI Automation journey played with the scroll (asked by the client): on a laptop or larger the card pins while
 // the page scrolls through the room after it, and the example lead travels the loop. It only marks the
@@ -91,11 +92,11 @@ export function JourneyRun({ children }: { children: ReactNode }) {
 
     measure();
     run.addEventListener("click", onStation);
-    window.addEventListener("scroll", schedule, { passive: true });
+    const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
       run.removeEventListener("click", onStation);
-      window.removeEventListener("scroll", schedule);
+      offScroll();
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
       run.classList.remove("live", "vis", "started", "fresh", "back", "home");

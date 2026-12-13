@@ -37,9 +37,10 @@ export function RevealOnView({ items, margin = "-8%" }: RevealOnViewProps) {
     // Only what a jump carried past (wholly above the screen), or what is on screen once the page has reached its
     // end (where a part may never get far enough up), is caught up here; everything else waits for the observer,
     // so a section starts playing when it is really in view, not as its first pixel peeks in at the bottom.
-    let frame = 0;
+    // a few times a second is plenty for a catch-up, and it measures nothing on the frames between
+    let timer = 0;
     const catchUp = () => {
-      frame = 0;
+      timer = 0;
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       for (const part of parts) {
         if (part.classList.contains("in")) continue;
@@ -48,13 +49,13 @@ export function RevealOnView({ items, margin = "-8%" }: RevealOnViewProps) {
       }
     };
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(catchUp);
+      if (!timer) timer = window.setTimeout(catchUp, 150);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
+      clearTimeout(timer);
     };
   }, [items, margin]);
 

@@ -49,6 +49,14 @@ export function AssistantPlayer({ ids, tabs, brain, panels }: AssistantPlayerPro
     const tabBars = [...box.querySelectorAll<HTMLElement>(".aa-tab .bar")];
     const wide = window.matchMedia(SIDE_BY_SIDE);
     let beamKey = "";
+    // each conversation's own parts, found once: draw runs every frame while the chat plays
+    const parts = windows.map((pane) => ({
+      view: pane.querySelector<HTMLElement>(".aa-view")!,
+      rows: [...pane.querySelectorAll<HTMLElement>(".aa-msgs > li")].map((row) => ({ row, chips: [...row.querySelectorAll<HTMLElement>(".src > em")] })),
+      saved: pane.querySelector<HTMLElement>(".sv")!,
+      typed: pane.querySelector<HTMLElement>("[data-composer]")!,
+      field: pane.querySelector<HTMLElement>(".aa-box")!,
+    }));
 
     const draw = (index: number, t: number) => {
       const chat = ASSISTANT_CHATS[index]!;
@@ -56,8 +64,9 @@ export function AssistantPlayer({ ids, tabs, brain, panels }: AssistantPlayerPro
       const pane = windows[index]!;
       const frame = chatFrame(chat.turns, plan, Math.min(t, plan.end));
       pane.dataset.phase = frame.phase;
-      const view = pane.querySelector<HTMLElement>(".aa-view")!;
-      const rows = [...pane.querySelectorAll<HTMLElement>(".aa-msgs > li")];
+      const own = parts[index]!;
+      const view = own.view;
+      const rows = own.rows.map((entry) => entry.row);
       const looked = new Set<string>();
       const done = new Set<string>();
       rows.forEach((row, turn) => {
@@ -67,8 +76,9 @@ export function AssistantPlayer({ ids, tabs, brain, panels }: AssistantPlayerPro
         if (said.from !== "assistant") return;
         toggle(row, "think", state.thinking);
         toggle(row, "tags", state.tags);
-        row.style.setProperty("--n", String(state.words));
-        row.querySelectorAll(".src > em").forEach((chip, at) => toggle(chip, "on", at < state.lit));
+        const words = String(state.words);
+        if (row.style.getPropertyValue("--n") !== words) row.style.setProperty("--n", words);
+        own.rows[turn]!.chips.forEach((chip, at) => toggle(chip, "on", at < state.lit));
         said.looks.slice(0, state.lit).forEach((look) => looked.add(look));
         if (state.tags) said.does.forEach((act) => done.add(act));
       });
@@ -78,7 +88,7 @@ export function AssistantPlayer({ ids, tabs, brain, panels }: AssistantPlayerPro
       if (view.dataset.at !== scrollKey) {
         view.dataset.at = scrollKey;
         const row = rows[latest];
-        const saved = pane.querySelector<HTMLElement>(".sv")!;
+        const saved = own.saved;
         const bottom =
           frame.outcome > 0
             ? saved.offsetTop + saved.offsetHeight
@@ -95,8 +105,7 @@ export function AssistantPlayer({ ids, tabs, brain, panels }: AssistantPlayerPro
       for (const item of acts) toggle(item, "lit", done.has(item.dataset.act!));
       for (const item of channels) toggle(item, "on", item.dataset.ch === chat.channel);
 
-      const typed = pane.querySelector<HTMLElement>("[data-composer]")!;
-      const field = pane.querySelector<HTMLElement>(".aa-box")!;
+      const { typed, field } = own;
       const text = frame.composer ? chat.turns[frame.composer.turn]!.text.slice(0, frame.composer.chars) : "";
       if (typed.textContent !== text) {
         typed.textContent = text;

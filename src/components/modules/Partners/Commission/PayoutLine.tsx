@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { lineProgress, lineScroll } from "@/lib/scrollProgress";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 // The journey from introduction to payout, played along its line (asked by the client: every page moves a
 // little). As the page scrolls, the line fills from the introduction to the payout (--fill on the list) and each
@@ -29,10 +30,10 @@ export function PayoutLine() {
       if (!frame) frame = requestAnimationFrame(measure);
     };
     measure();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", schedule);
+      offScroll();
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
       list.classList.remove("live");

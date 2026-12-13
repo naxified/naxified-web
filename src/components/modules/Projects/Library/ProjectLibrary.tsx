@@ -8,18 +8,20 @@ import { ProjectExplorer } from "./ProjectExplorer";
 // How many screens peek out of a folder.
 const PEEKS = 3;
 
-// 2 The portfolio: six folders (all projects, then one per industry), each opening onto its projects, then
+// 2 The portfolio: seven folders (all projects, then one per industry), each opening onto its projects, then
 // the band that points to the full case studies.
 export function ProjectLibrary() {
   const folders = [{ id: "all", name: "All Projects", line: "Every website in the portfolio" }, ...PROJECT_FOLDERS].map((folder) => {
     const inside = PROJECTS.filter((p) => folder.id === "all" || p.folder === folder.id);
+    // "All Projects" peeks the first project of each folder, so it never shows the same screens as the folder beside it
+    const peeking = folder.id === "all" ? PROJECT_FOLDERS.map((f) => PROJECTS.find((p) => p.folder === f.id)).filter((p) => p !== undefined) : inside;
     return {
       id: folder.id,
       name: folder.name,
       line: folder.line,
       count: inside.length,
       // small (about 200px wide) and on screen with the folders, so they load at once rather than pop in
-      peeks: inside.slice(0, PEEKS).map((p) => <Image key={p.id} src={p.screen} alt="" sizes="(max-width: 640px) 50vw, 200px" loading="eager" />),
+      peeks: peeking.slice(0, PEEKS).map((p) => <Image key={p.id} src={p.screen} alt="" sizes="(max-width: 640px) 50vw, 200px" loading="eager" />),
     };
   });
 

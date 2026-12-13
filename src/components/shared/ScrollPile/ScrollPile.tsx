@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { oneWayStack, pileOffset, stackAmount } from "@/lib/scrollProgress";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 type ScrollPileProps = {
   // The lists inside this component's section whose items pile up, and the items themselves.
@@ -29,24 +30,24 @@ export function ScrollPile({ list, item, anchor = "first", peek }: ScrollPilePro
     const lists = [...section.querySelectorAll<HTMLElement>(list)].map((el) => ({ el, opened: false }));
     let frame = 0;
 
-    const measure = () => {
-      frame = 0;
+    // Where each card sits in its pile depends only on the layout, so it is worked out on load and on resize, never
+    // while scrolling: writing five properties to every card on every scrolled frame (and reading each card's
+    // offsets between the writes) restyled the whole list each frame.
+    const layout = () => {
       for (const entry of lists) {
-        const top = entry.el.getBoundingClientRect().top;
-        const stack = oneWayStack(reduce ? 0 : stackAmount(top, window.innerHeight), entry.opened, top, window.innerHeight);
-        entry.opened = stack.opened;
-        entry.el.style.setProperty("--s", stack.amount.toFixed(4));
         const items = [...entry.el.querySelectorAll<HTMLElement>(item)];
         const front = anchor === "last" ? items[items.length - 1] : items[0];
         const homeLeft = front?.offsetLeft ?? 0;
         const homeTop = front?.offsetTop ?? 0;
+        const places = items.map((el) => ({ left: el.offsetLeft, top: el.offsetTop }));
         items.forEach((el, i) => {
           const depth = anchor === "last" ? items.length - 1 - i : i;
           const pile = pileOffset(depth);
           const steps = Math.min(depth, 4);
+          const place = places[i]!;
           // onto the front card, then a little further along for each card behind it, so their edges show
-          el.style.setProperty("--dx", `${homeLeft - el.offsetLeft + peekX * steps}px`);
-          el.style.setProperty("--dy", `${homeTop - el.offsetTop + peekY * steps}px`);
+          el.style.setProperty("--dx", `${homeLeft - place.left + peekX * steps}px`);
+          el.style.setProperty("--dy", `${homeTop - place.top + peekY * steps}px`);
           el.style.setProperty("--sc", String(pile.scale));
           el.style.setProperty("--dim", String(pile.dim));
           el.style.setProperty("--hide", pile.hidden ? "1" : "0");
@@ -54,15 +55,38 @@ export function ScrollPile({ list, item, anchor = "first", peek }: ScrollPilePro
         });
       }
     };
+    // reads where each list is, then hands back the writes (onScrollFrame makes them once every section has read)
+    const read = () => {
+      const amounts = lists.map((entry) => {
+        const top = entry.el.getBoundingClientRect().top;
+        const stack = oneWayStack(reduce ? 0 : stackAmount(top, window.innerHeight), entry.opened, top, window.innerHeight);
+        entry.opened = stack.opened;
+        return stack.amount;
+      });
+      return () => lists.forEach((entry, i) => entry.el.style.setProperty("--s", amounts[i]!.toFixed(4)));
+    };
+    const measure = () => {
+      frame = 0;
+      read()();
+    };
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(measure);
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          layout();
+          measure();
+        });
     };
 
+    layout();
     measure();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const offScroll = onScrollFrame(read);
     window.addEventListener("resize", schedule);
+    // a list that changes size (fonts, images arriving) lays its pile out again
+    const sized = new ResizeObserver(schedule);
+    for (const entry of lists) sized.observe(entry.el);
     return () => {
-      window.removeEventListener("scroll", schedule);
+      sized.disconnect();
+      offScroll();
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
     };

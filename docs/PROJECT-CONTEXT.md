@@ -8,6 +8,10 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Smoother animations with GSAP and Three.js (13 Dec, on staging for review).** The client felt the site's motion was not smooth and asked for GSAP and Three.js (their own skills, on their PC in `D:\claude-skills-archive\local-skills`). Lenis now runs on GSAP's ticker; the scroll sections (pins, piles, rolling lists, the trace line) draw in the same frame as the scroll, reading first and writing after; the sticky header no longer hit-tests the page every frame (it was the costliest thing while scrolling); the scroll reveals and heading blur play on GSAP ScrollTrigger; the banner pointer light is a Three.js shader. Measured at 4x CPU while scrolling: long tasks on Home about 4.3s to 1.3s, About 2.5s to 0.6s, Services 0.75s to 0.3s, AI Automation 37s to 20s. PR into `feat/home-page` from `claude/project-thread-g42f8o`; main only after the client checks staging.
+
+- **Three e-commerce projects on Projects (13 Dec).** Morrow Coffee Roasters, Alto Coffee and Tempo Cold Brew (the client's latest work, live at morrow-seven-theta, alto-eta and tempo-xi-ruddy on Vercel) are on /projects in a new **E-commerce** folder, listed first, each with its own case study page (`/projects/morrow-coffee-roasters`, `/projects/alto-coffee`, `/projects/tempo-cold-brew`) in the GPA shape. The screenshots were taken from the live sites at 1440px and scaled to 1200; the hero backdrop is the hero with every word, button and card hidden; the framed and perspective scenes were drawn in HTML. Copy says only what the sites show. Seven folders now: the last one sits in the middle column. The client asked for it straight on main, with Claude doing the push and merge (no staging step this time).
+
 0. **Brand Identity, "Is Your Brand Costing You Clients?" (12 Dec).** The light that passed across the six dark cards once in view (lighting the lines and icons) is removed; the grid is the artboard's, standing still. `CellLight` and `src/lib/glow.ts` went with it. Also on every FAQ "Still have a question?" card (service pages and Partnership), Habib's photo only fades in: the ring that grew out of it and the pop are gone. On staging; main after the client approves.
 1. **E-commerce platform comparison restyled (12 Dec, PR #52, merged and deployed).** The lit Shopify column is plain black with white text (was green), with no shine passing down it; while it weighs Custom Build and WooCommerce it passes as a faint shadow and turns solid on Shopify. The "Set Up On Every Platform" chips (Card Payments, Digital Wallets, …) now only fade in: no grow and no light passing along them. `src/styles/service/20-compare.css`. PR from `claude/project-thread-lvrbvf`.
 2. **Images not loading on phones (12 Dec).** The server answers every image (all 200, cache HIT). The cause was Safari on iPhone: it only fetches a lazy image once layout puts it near the screen, so images that reach the screen by animation (logo and project marquees, dragged rows, slide-in stacks) stayed blank. `OffscreenMotion` now asks for all of a section's images once the section is within 400px of the screen. PR from `claude/project-thread-xz3waj`.
@@ -89,8 +93,10 @@ These are the last things worked on, newest first:
 - **Pushing:** force push only with explicit approval. Merge to main only when asked.
 - **Privacy:** don't put the client's personal details into external requests.
 
-## 7. Current state (12 Dec 2026)
+## 7. Current state (13 Dec 2026)
 
+- **Animations:** now run on GSAP (and Three.js for the banner light); on staging for the client to check, not yet on main.
+- **Projects:** 21 projects in seven folders (E-commerce first, with Morrow, Alto and Tempo), each with a case study.
 - **Shipped:** everything up to PR #49 is merged into main and deployed to production. Recent work:
   - black headings and titles across the site
   - gold review stars
