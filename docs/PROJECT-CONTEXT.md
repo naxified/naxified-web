@@ -12,17 +12,18 @@ These are the last things worked on, newest first:
 
 - **Three e-commerce projects on Projects (13 Dec).** Morrow Coffee Roasters, Alto Coffee and Tempo Cold Brew (the client's latest work, live at morrow-seven-theta, alto-eta and tempo-xi-ruddy on Vercel) are on /projects in a new **E-commerce** folder, listed first, each with its own case study page (`/projects/morrow-coffee-roasters`, `/projects/alto-coffee`, `/projects/tempo-cold-brew`) in the GPA shape. The screenshots were taken from the live sites at 1440px and scaled to 1200; the hero backdrop is the hero with every word, button and card hidden; the framed and perspective scenes were drawn in HTML. Copy says only what the sites show. Seven folders now: the last one sits in the middle column. The client asked for it straight on main, with Claude doing the push and merge (no staging step this time).
 
-0. **E-commerce platform comparison restyled (12 Dec).** The lit Shopify column is plain black with white text (was green), with no shine passing down it; while it weighs Custom Build and WooCommerce it passes as a faint shadow and turns solid on Shopify. The "Set Up On Every Platform" chips (Card Payments, Digital Wallets, …) now only fade in: no grow and no light passing along them. `src/styles/service/20-compare.css`. PR from `claude/project-thread-lvrbvf`.
-1. **Images not loading on phones (12 Dec).** The server answers every image (all 200, cache HIT). The cause was Safari on iPhone: it only fetches a lazy image once layout puts it near the screen, so images that reach the screen by animation (logo and project marquees, dragged rows, slide-in stacks) stayed blank. `OffscreenMotion` now asks for all of a section's images once the section is within 400px of the screen. PR from `claude/project-thread-xz3waj`.
-2. **Moving the work here.** The client wanted this session's context moved into a Claude project. This file was made for that.
-3. **naxified.com would not open on iPhone or Safari.** Safari says "the server can't be found". The cause is the domain's DNS, not the code: Hostinger's nameservers answer REFUSED for naxified.com. The client has to add, in hPanel (Domains → naxified.com → DNS):
+0. **Brand Identity, "Is Your Brand Costing You Clients?" (12 Dec).** The light that passed across the six dark cards once in view (lighting the lines and icons) is removed; the grid is the artboard's, standing still. `CellLight` and `src/lib/glow.ts` went with it. Also on every FAQ "Still have a question?" card (service pages and Partnership), Habib's photo only fades in: the ring that grew out of it and the pop are gone. On staging; main after the client approves.
+1. **E-commerce platform comparison restyled (12 Dec, PR #52, merged and deployed).** The lit Shopify column is plain black with white text (was green), with no shine passing down it; while it weighs Custom Build and WooCommerce it passes as a faint shadow and turns solid on Shopify. The "Set Up On Every Platform" chips (Card Payments, Digital Wallets, …) now only fade in: no grow and no light passing along them. `src/styles/service/20-compare.css`. PR from `claude/project-thread-lvrbvf`.
+2. **Images not loading on phones (12 Dec).** The server answers every image (all 200, cache HIT). The cause was Safari on iPhone: it only fetches a lazy image once layout puts it near the screen, so images that reach the screen by animation (logo and project marquees, dragged rows, slide-in stacks) stayed blank. `OffscreenMotion` now asks for all of a section's images once the section is within 400px of the screen. PR from `claude/project-thread-xz3waj`.
+3. **Moving the work here.** The client wanted this session's context moved into a Claude project. This file was made for that.
+4. **naxified.com would not open on iPhone or Safari.** Safari says "the server can't be found". The cause is the domain's DNS, not the code: Hostinger's nameservers answer REFUSED for naxified.com. The client has to add, in hPanel (Domains → naxified.com → DNS):
    - `A @ → 187.127.124.251`
    - `A www → 187.127.124.251`
 
    A local-session card was made to do this through Claude in Chrome, but it has not been run yet. **This is the most urgent open item.**
 
-4. **Lighter pages for iPhone (PR #49, merged and deployed).** Sections pause their motion off screen. On phones the hero is lighter and the marquees stop off screen. GPU layers went from about 516MB to about 87MB.
-5. **Other recent work, all merged (PRs #47 and #48):**
+5. **Lighter pages for iPhone (PR #49, merged and deployed).** Sections pause their motion off screen. On phones the hero is lighter and the marquees stop off screen. GPU layers went from about 516MB to about 87MB.
+6. **Other recent work, all merged (PRs #47 and #48):**
    - main headings, card titles and names drawn in black
    - review stars made gold
    - every button's icon turns white on hover
@@ -112,7 +113,8 @@ These are the last things worked on, newest first:
   A local-session card, "Fix naxified.com DNS in Hostinger hPanel", was proposed for doing this through Claude in Chrome.
 
 - **Images on phones:** fixed in code (see section 0); live once its PR is merged to main.
-- **E-commerce comparison:** black Shopify highlight and still set-up chips are in code (see section 0); live once its PR is merged to main.
+- **E-commerce comparison:** plain black Shopify highlight and still set-up chips are live (PR #52).
+- **Brand Identity signs grid and the FAQ card's avatar ring:** both off on staging; go to main after the client approves.
 - **Still pending from the client:**
   - fix the DNS above
   - submit https://naxified.com/sitemap.xml in Google Search Console
