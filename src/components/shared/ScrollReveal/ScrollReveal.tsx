@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { splitHeading, type SplitHeading } from "@/lib/splitHeading";
 
 // What rises into view on every page, with no per-page work (asked by the client): section heads, and the
 // cards of the usual lists, one after another. A new section gets it by using these classes, or by marking an
@@ -70,32 +71,106 @@ export function ScrollReveal() {
     });
     root.querySelectorAll<HTMLElement>(HEADINGS).forEach((el) => take(el, 120, "txr"));
 
-    const accents = (el: HTMLElement) => [...el.querySelectorAll<HTMLElement>(".it, .n-ac")];
-    // the hidden start, set at once so nothing below the fold shows before its turn
-    gsap.set(blocks, { opacity: 0, translate: "0 32px" });
-    gsap.set(headings, { opacity: 0, translate: "0 0.45em", filter: "blur(10px)" });
-    gsap.set(headings.flatMap(accents), { translate: "0 0.35em", filter: "blur(8px)" });
+    // the hidden start, set at once so nothing below the fold shows before its turn: cards rise from further down
+    // than the section heads, and headings wait to be split into words
+    const cards = new Set(blocks.filter((el) => el.parentElement?.matches(GROUPS)));
+    gsap.set(blocks, { opacity: 0, translate: (_: number, el: HTMLElement) => (cards.has(el) ? "0 72px" : "0 40px") });
+    gsap.set(headings, { opacity: 0 });
+
+    // Headings rise word by word out of their own masks (client request: GSAP text animation), split once the
+    // fonts are in so the words are measured in the real face. Each heading is put back as it was once risen.
+    const splits = new Map<HTMLElement, SplitHeading>();
+    const ready = document.fonts.ready.then(() => {
+      for (const heading of headings) {
+        if (heading.classList.contains("in")) continue;
+        const split = splitHeading(heading);
+        splits.set(heading, split);
+        gsap.set(split.words, { yPercent: 110 });
+        gsap.set(heading, { opacity: 1 });
+      }
+    });
+    const rise = (heading: HTMLElement, delay: number) =>
+      ready.then(() => {
+        const split = splits.get(heading);
+        if (!split) return gsap.set(heading, { clearProps: "opacity" });
+        gsap.to(split.words, {
+          yPercent: 0,
+          duration: 1.15,
+          delay,
+          ease: "expo.out",
+          stagger: Math.min(0.06, 0.5 / Math.max(1, split.words.length)),
+          onComplete: () => {
+            split.revert();
+            splits.delete(heading);
+            gsap.set(heading, { clearProps: "opacity" });
+          },
+        });
+      });
 
     const enter = (batch: Element[]) => {
       batch.forEach((target, i) => {
         const el = target as HTMLElement;
         el.classList.add("in");
         const delay = (delays.get(el) ?? 0) + i * 0.06;
-        if (el.classList.contains("txr")) {
-          gsap.to(el, { opacity: 1, translate: "0 0em", filter: "blur(0px)", duration: 1.1, delay, clearProps: "opacity,translate,filter" });
-          gsap.to(accents(el), { translate: "0 0em", filter: "blur(0px)", duration: 1.1, delay: delay + 0.22, clearProps: "translate,filter" });
-        } else {
-          gsap.to(el, { opacity: 1, translate: "0 0px", duration: 1.1, delay, clearProps: "opacity,translate" });
-        }
+        if (el.classList.contains("txr")) void rise(el, delay);
+        else if (cards.has(el)) {
+          // cards also grow into place from a little smaller (the individual scale property, written by hand so
+          // GSAP never touches the card's own transform), one after another
+          const grow = { s: 0.9 };
+          el.style.scale = "0.9";
+          gsap.to(el, { opacity: 1, translate: "0 0px", duration: 1.3, delay, ease: "expo.out", clearProps: "opacity,translate" });
+          gsap.to(grow, {
+            s: 1,
+            duration: 1.3,
+            delay,
+            ease: "expo.out",
+            onUpdate: () => void (el.style.scale = grow.s.toFixed(4)),
+            onComplete: () => el.style.removeProperty("scale"),
+          });
+        } else gsap.to(el, { opacity: 1, translate: "0 0px", duration: 1.1, delay, ease: "expo.out", clearProps: "opacity,translate" });
       });
     };
     const triggers = ScrollTrigger.batch([...blocks, ...headings], { start: "top 92%", once: true, interval: 0.08, onEnter: enter });
 
+    // The page's h1 rises word by word as the page opens; the CSS holds it back a moment in case this never runs.
+    const title = document.querySelector<HTMLElement>("main h1");
+    let titleSplit: SplitHeading | null = null;
+    if (title && !title.closest(SKIP)) {
+      void document.fonts.ready.then(() => {
+        if (!title.isConnected) return;
+        for (const el of [title, ...title.querySelectorAll<HTMLElement>(".it, .n-ac")]) el.style.animation = "none";
+        titleSplit = splitHeading(title);
+        gsap.fromTo(
+          titleSplit.words,
+          { yPercent: 110 },
+          {
+            yPercent: 0,
+            duration: 1.2,
+            ease: "expo.out",
+            stagger: 0.07,
+            onComplete: () => {
+              titleSplit?.revert();
+              titleSplit = null;
+            },
+          },
+        );
+      });
+    }
+
     return () => {
       triggers.forEach((trigger) => trigger.kill());
       const all = [...blocks, ...headings];
-      gsap.killTweensOf([...all, ...headings.flatMap(accents)]);
-      gsap.set([...all, ...headings.flatMap(accents)], { clearProps: "opacity,translate,filter" });
+      gsap.killTweensOf(all);
+      for (const split of splits.values()) {
+        gsap.killTweensOf(split.words);
+        split.revert();
+      }
+      if (titleSplit) {
+        gsap.killTweensOf(titleSplit.words);
+        titleSplit.revert();
+      }
+      gsap.set(all, { clearProps: "opacity,translate" });
+      all.forEach((el) => el.style.removeProperty("scale"));
       all.forEach((el) => el.classList.remove("rv", "txr", "in"));
     };
   }, [pathname]);

@@ -3,9 +3,10 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CustomEase } from "gsap/CustomEase";
+import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, CustomEase);
+gsap.registerPlugin(useGSAP, ScrollTrigger, CustomEase, SplitText);
 
 // House eases, named by intent: a fast start and a long settle for things arriving, a symmetric one for moves.
 CustomEase.create("nx.reveal", "M0,0 C0.16,1 0.3,1 1,1");
@@ -18,4 +19,4 @@ if (typeof window !== "undefined") {
   ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
-export { gsap, ScrollTrigger, CustomEase, useGSAP };
+export { gsap, ScrollTrigger, CustomEase, SplitText, useGSAP };
