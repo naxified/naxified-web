@@ -965,7 +965,7 @@
 .hp header.g-nav:not(.dk) nav a[aria-current]:not(#nx),
 .hp header.g-nav:not(.dk) nav .dd:has(> a[aria-current]):not(#nx) {
   color: #fff;
-  background: #000;
+  background: var(--nx-soft-black);
 }
 
 /* ---------- Heading accents keep their descenders (client report, 14 Dec: the g of "Together" was cut) ----------
@@ -979,8 +979,60 @@
 
 /* ---------- Home "What We Do": the open service's arrow is solid black (asked by the client, 14 Dec; was forest) ---------- */
 :root .g-svc.n-sv7 .sl-row.on .pl:not(#nx) {
-  background: #000;
+  background: var(--nx-soft-black);
   box-shadow:
     0 0 0 4px rgba(0, 0, 0, 0.08),
     0 10px 22px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Running rows keep running under the pointer (client report, 14 Dec) ----------
+   They paused on hover, so with the pointer over the device screens they did not follow the scroll (ScrollMarquee)
+   while the text rows did. They now always run; a drag still holds them. */
+:is(.g-marq, .rw-dv, .rv-row):hover .trk:not(#nx) {
+  animation-play-state: running;
+}
+:is(.g-marq, .rw-dv, .rv-row)[data-still] .trk,
+[data-still] :is(.g-marq, .rw-dv, .rv-row) .trk {
+  animation-play-state: paused;
+}
+
+/* ---------- Video feedback: the row drifts with the scroll (asked by the client, 14 Dec) ----------
+   VideoReviewCarousel writes the drift (--sx) and a drag's offset (--dx); both ride on translate, over the transform
+   the arrows' position classes set. */
+.vf-trk:not(#nx) {
+  translate: calc(var(--dx, 0px) + var(--sx, 0px)) 0;
+}
+
+/* ---------- Round arrows and pills are a soft black (asked by the client, 14 Dec: "halka black"; were forest) ----------
+   One soft black for every small round control and the "View" bubble; the buttons' hover fill stays solid black. */
+:root {
+  --nx-soft-black: #1c1c1c;
+}
+.g .sv-card .go:not(#nx),
+.hp header.g-nav .dd.on .ci:not(#nx),
+.g-nav .dd.on .ci:not(#nx),
+.hp header.g-nav:not(.dk) .r .tl:hover:not(#nx),
+.g-q.on button i:not(#nx),
+.btn-glow .ic:not(#nx) {
+  background: var(--nx-soft-black);
+}
+.cur-b.big:not(#nx) {
+  background: rgb(28 28 28 / 0.9);
+}
+
+/* ---------- Buttons on dark panels fill white on hover (asked by the client, 14 Dec) ----------
+   On the dark panels (.ondark, .hz: "Have A Project In Mind?" and the like) a black or green fill hardly shows, so
+   every pill there fills white from the bottom, its label turning near black and its round icon soft black. */
+.g :is(.ondark, .hz) .btn:not(#nx):not(#nx2) {
+  --bf-fill: #fff;
+  --bf-ink: var(--nx-soft-black);
+  --bf-ic: var(--nx-soft-black);
+  --bf-ic-ink: #fff;
+}
+
+/* ---------- Header over dark sections: the current page's pill wears the headings' gradient (asked by the client, 14 Dec; was Glow) ---------- */
+.hp header.g-nav.dk nav a[aria-current]:not(#nx):not(#nx2),
+.hp header.g-nav.dk nav .dd:has(> a[aria-current]):not(#nx):not(#nx2) {
+  color: #fff;
+  background: linear-gradient(92deg, #1f7a5a 0%, #2fa872 52%, #55cf95 100%);
 }

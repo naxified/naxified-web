@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   layerStack,
   marqueeRate,
+  scrollDrift,
   layerProgressFor,
   activeSection,
   readingLine,
@@ -545,5 +546,17 @@ describe("marqueeRate", () => {
   it("keeps the last way when the page does not move", () => {
     expect(marqueeRate(0, -1)).toEqual({ direction: -1, rate: -1 });
     expect(marqueeRate(0, 1)).toEqual({ direction: 1, rate: 1 });
+  });
+});
+
+describe("scrollDrift", () => {
+  it("starts to the right, sits still in the middle and ends to the left", () => {
+    expect(scrollDrift(900, 500, 900, 140)).toBe(140);
+    expect(scrollDrift(200, 500, 900, 140)).toBe(0);
+    expect(scrollDrift(-500, 500, 900, 140)).toBe(-140);
+  });
+  it("holds at the ends", () => {
+    expect(scrollDrift(2000, 500, 900, 140)).toBe(140);
+    expect(scrollDrift(-3000, 500, 900, 140)).toBe(-140);
   });
 });

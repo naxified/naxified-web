@@ -5,7 +5,7 @@ import Image from "next/image";
 import type { VideoReview } from "@/content/home/videoReviews";
 import { cycle } from "@/lib/cycle";
 import { isDrag, swipeStep } from "@/lib/drag";
-import { oneWayStack, pileOffset, stackAmount } from "@/lib/scrollProgress";
+import { oneWayStack, pileOffset, scrollDrift, stackAmount } from "@/lib/scrollProgress";
 import { onScrollFrame } from "@/lib/scrollFrame";
 
 type VideoReviewCarouselProps = {
@@ -26,6 +26,8 @@ const AUTOPLAY_MS = 6000;
 // with reduced motion), and the cards can be dragged with a mouse or swiped on a touch screen.
 // The scroll pile is off (client request, 14 Dec: "aie section er scroll animation bad daw").
 const NO_PILE = true;
+// How far the row drifts either way of its place as the section crosses the screen (px).
+const DRIFT = 140;
 
 export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCarouselProps) {
   const [position, setPosition] = useState(0);
@@ -109,8 +111,16 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure);
     };
+    // The row drifts with the scroll instead (client request, 14 Dec, like the running rows): a scroll down carries it
+    // left, a scroll up right, and it sits as drawn when the section is in the middle of the screen.
+    const drift = () => {
+      const box = el.getBoundingClientRect();
+      const sx = reduce ? 0 : scrollDrift(box.top, box.height, window.innerHeight, DRIFT);
+      return () => trk.style.setProperty("--sx", `${sx.toFixed(1)}px`);
+    };
     measure();
-    const offScroll = NO_PILE ? () => {} : onScrollFrame(measure);
+    drift()();
+    const offScroll = NO_PILE ? onScrollFrame(drift) : onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
       offScroll();
@@ -119,8 +129,8 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
     };
   }, [position]);
 
-  // Drag and swipe. The finger offset goes on the CSS translate property, which stacks on the
-  // transform the position classes set, so the track follows the pointer from wherever it is.
+  // Drag and swipe. The finger offset (--dx) goes on the CSS translate property with the scroll drift (--sx),
+  // which stacks on the transform the position classes set, so the track follows the pointer from wherever it is.
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
     drag.current = { id: event.pointerId, x: event.clientX, dx: 0 };
@@ -133,13 +143,13 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
       setDragging(true);
       view.current?.setPointerCapture(event.pointerId);
     }
-    if (track.current) track.current.style.translate = `${d.dx}px 0`;
+    track.current?.style.setProperty("--dx", `${d.dx}px`);
   };
   const endDrag = (event: PointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     if (!d || d.id !== event.pointerId) return;
     drag.current = null;
-    if (track.current) track.current.style.translate = "";
+    track.current?.style.removeProperty("--dx");
     if (!isDrag(d.dx)) return;
     // A drag is not a click: keep the video link under the pointer from opening.
     view.current?.addEventListener("click", (click) => click.preventDefault(), { capture: true, once: true });

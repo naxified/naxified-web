@@ -314,3 +314,13 @@ export function marqueeRate(dy: number, lastDirection: 1 | -1 | number): { direc
   const direction: 1 | -1 = dy > 0 ? 1 : dy < 0 ? -1 : lastDirection < 0 ? -1 : 1;
   return { direction, rate: direction * (1 + Math.min(Math.abs(dy) * 0.12, 6)) };
 }
+
+// How far a row drifts sideways as its block crosses the screen (VideoReviewCarousel): `range` px to the right as the
+// block comes up from the bottom, none when its middle is at the middle of the screen, `range` px to the left as it
+// leaves at the top. So a scroll down carries it left and a scroll up right.
+export function scrollDrift(top: number, height: number, viewportHeight: number, range: number): number {
+  const travel = viewportHeight + height;
+  if (travel <= 0) return 0;
+  const progress = Math.min(1, Math.max(0, (viewportHeight - top) / travel));
+  return (0.5 - progress) * 2 * range;
+}
