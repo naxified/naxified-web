@@ -84,8 +84,8 @@ body {
   margin-bottom: -0.14em;
 }
 
-/* The cursor bubble (CursorBubble, client request after musemind.com): a soft dot that trails the pointer and
-   swells into a "View" bubble over the project pictures. The real cursor stays. */
+/* The cursor bubble (CursorBubble, client request after musemind.com): hidden until the pointer is over a project
+   picture, where it swells into a "View" bubble (no trailing dot: the client did not want it). The real cursor stays. */
 .cur-b {
   position: fixed;
   left: 0;
