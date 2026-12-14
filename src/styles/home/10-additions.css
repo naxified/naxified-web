@@ -926,7 +926,7 @@
 /* ---------- Buttons in the heading gradient (asked by the client, 14 Dec) ----------
    The main (forest) pills take the green gradient of the headings' accent line ("Automate Your Growth."), label
    white, round icon white with a forest arrow; on hover they fill with solid black from the bottom (client: "solid black", 14 Dec). Every other
-   pill (white, glow, glass) fills with that same gradient on hover, its label turning white. */
+   pill (white, glow, glass) fills solid black on hover too, its label turning white. */
 .g .btn.btn-forest:not(#nx),
 .g :is(.ondark, .hz) .btn.btn-forest:not(#nx) {
   --bf-fill: #000;
@@ -949,7 +949,8 @@
     0 3px 8px -3px rgba(6, 18, 14, 0.35);
 }
 .g .btn:is(.btn-white, .btn-glow, .btn-ghost, .btn-line):not(#nx) {
-  --bf-fill: linear-gradient(92deg, #1f7a5a 0%, #2fa872 52%, #55cf95 100%);
+  /* solid black on hover like the main pills (client, 14 Dec; was the gradient) */
+  --bf-fill: #000;
   --bf-ink: #fff;
   --bf-ic: #fff;
   --bf-ic-ink: var(--forest);
