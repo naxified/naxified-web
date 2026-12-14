@@ -1013,7 +1013,6 @@
 .hp header.g-nav .dd.on .ci:not(#nx),
 .g-nav .dd.on .ci:not(#nx),
 .hp header.g-nav:not(.dk) .r .tl:hover:not(#nx),
-.g-q.on button i:not(#nx),
 .btn-glow .ic:not(#nx) {
   background: var(--nx-soft-black);
 }
@@ -1036,4 +1035,11 @@
 .hp header.g-nav.dk nav .dd:has(> a[aria-current]):not(#nx):not(#nx2) {
   color: #fff;
   background: linear-gradient(92deg, #1f7a5a 0%, #2fa872 52%, #55cf95 100%);
+}
+/* the open question's round icon is soft black too, except in the FAQ blocks whose icon is a bare minus (no circle) */
+.g-q.on button i:not(#nx) {
+  background: var(--nx-soft-black);
+}
+.g-faq .g-q.on button i:not(#nx) {
+  background: none;
 }
