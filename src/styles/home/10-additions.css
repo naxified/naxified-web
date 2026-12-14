@@ -954,3 +954,8 @@
   --bf-ic: #fff;
   --bf-ic-ink: var(--forest);
 }
+
+/* ---------- Home "Real Websites": the screen in view opens its case study on click (asked by the client) ---------- */
+.nw-r .nw-card {
+  cursor: pointer;
+}
