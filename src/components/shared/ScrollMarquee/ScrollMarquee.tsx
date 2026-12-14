@@ -8,6 +8,9 @@ import { marqueeRate } from "@/lib/scrollProgress";
 
 // How quickly the rows settle back to their own pace once the scroll stops (share of the gap closed per frame).
 const EASE = 0.08;
+// Rows that run to the right on their own but that the client wants pulled left by a scroll down (and right by a
+// scroll up): the Home "Recent Work" device screens (client request, 14 Dec).
+const FLIP = ".rw-dv";
 
 // The running rows follow the scroll (client request, after musemind.com's reviews): scrolling down speeds every
 // marquee (the logos, the review rows, the keyword rows) up the way it runs, scrolling up turns it round and speeds it
@@ -18,7 +21,7 @@ export function ScrollMarquee() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const tracks = [...document.querySelectorAll<HTMLElement>(".hp main .trk")];
+    const tracks = [...document.querySelectorAll<HTMLElement>(".hp main .trk")].map((el) => ({ el, sign: el.closest(FLIP) ? -1 : 1 }));
     if (!tracks.length) return;
     let last = window.scrollY;
     let direction = 1;
@@ -39,16 +42,22 @@ export function ScrollMarquee() {
       rate += (target - rate) * 0.25;
       if (Math.abs(rate - shown) < 0.01) return;
       shown = rate;
-      for (const track of tracks) {
-        if (track.closest(".dragging")) continue;
-        for (const animation of track.getAnimations()) animation.playbackRate = rate;
+      for (const { el, sign } of tracks) {
+        if (el.closest(".dragging")) continue;
+        for (const animation of el.getAnimations()) {
+          // a loop played backwards stops for good at its start, so it is moved many laps on first (same picture)
+          const lap = Number(animation.effect?.getComputedTiming().duration) || 0;
+          const time = Number(animation.currentTime ?? 0);
+          if (rate * sign < 0 && lap && time < lap * 4) animation.currentTime = time + lap * 1000;
+          animation.playbackRate = rate * sign;
+        }
       }
     };
     gsap.ticker.add(tick);
     return () => {
       offScroll();
       gsap.ticker.remove(tick);
-      for (const track of tracks) for (const animation of track.getAnimations()) animation.playbackRate = 1;
+      for (const { el } of tracks) for (const animation of el.getAnimations()) animation.playbackRate = 1;
     };
   }, [pathname]);
 
