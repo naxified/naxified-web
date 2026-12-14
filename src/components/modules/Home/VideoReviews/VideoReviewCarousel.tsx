@@ -20,9 +20,13 @@ const AUTOPLAY_MS = 6000;
 
 // The arrows sit in the section head and the track below it, so both live in this one client part.
 // The track slides by one card per click (CSS class p0..pN) and wraps at the ends.
-// The cards arrive as one pile on the current card and spread into the row as the page scrolls them up.
+// The cards stay laid out as a row: the pile that spread out with the scroll is off (client request, 14 Dec); the
+// pile code is kept so it can come back by passing the scroll amount again.
 // It also plays on its own while it is on screen (paused on hover, keyboard focus or a drag, and never
 // with reduced motion), and the cards can be dragged with a mouse or swiped on a touch screen.
+// The scroll pile is off (client request, 14 Dec: "aie section er scroll animation bad daw").
+const NO_PILE = true;
+
 export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCarouselProps) {
   const [position, setPosition] = useState(0);
   const [hovered, setHovered] = useState(false);
@@ -85,7 +89,7 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
     const measure = () => {
       frame = 0;
       const top = el.getBoundingClientRect().top;
-      const stack = oneWayStack(reduce ? 0 : stackAmount(top, window.innerHeight), opened.current, top, window.innerHeight);
+      const stack = oneWayStack(reduce || NO_PILE ? 0 : stackAmount(top, window.innerHeight), opened.current, top, window.innerHeight);
       opened.current = stack.opened;
       const s = stack.amount;
       el.style.setProperty("--s", s.toFixed(4));
@@ -106,7 +110,7 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
       if (!frame) frame = requestAnimationFrame(measure);
     };
     measure();
-    const offScroll = onScrollFrame(measure);
+    const offScroll = NO_PILE ? () => {} : onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
       offScroll();

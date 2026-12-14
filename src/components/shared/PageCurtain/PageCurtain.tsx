@@ -56,7 +56,8 @@ export function PageCurtain() {
     };
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (Math.hypot(event.clientX - downX, event.clientY - downY) > DRAG) return;
+      // a click handed on by the page itself (a project screen opening its link) has no press of its own to measure
+      if (event.isTrusted && Math.hypot(event.clientX - downX, event.clientY - downY) > DRAG) return;
       const link = (event.target as Element | null)?.closest?.("a[href]");
       if (!(link instanceof HTMLAnchorElement) || link.hasAttribute("download") || link.closest("[data-no-curtain]")) return;
       if (link.target && link.target !== "_self") return;

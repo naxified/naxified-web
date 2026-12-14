@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { CursorBubble } from "@/components/shared/CursorBubble/CursorBubble";
 import { PageCurtain } from "@/components/shared/PageCurtain/PageCurtain";
+import { ScrollMarquee } from "@/components/shared/ScrollMarquee/ScrollMarquee";
 import { MediaZoom } from "@/components/shared/MediaZoom/MediaZoom";
 import { OffscreenMotion } from "@/components/shared/OffscreenMotion/OffscreenMotion";
 import { ScrollTriggerRefresh } from "@/components/shared/ScrollTriggerRefresh/ScrollTriggerRefresh";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MediaZoom />
         <CursorBubble />
         <PageCurtain />
+        <ScrollMarquee />
         <VideoLightbox />
       </body>
     </html>

@@ -78,14 +78,17 @@ body {
   display: none !important;
 }
 
-/* The word masks of the GSAP heading rise (splitHeading): room below each word for its descenders. */
-.nxw-mask {
+/* The masks of the GSAP heading rise (splitHeading): room below each word or letter for its descenders (the g of
+   "Together" was cut off on the page titles, client report 14 Dec). */
+.nxw-mask,
+.nxc-mask,
+.nxl-mask {
   padding-bottom: 0.14em;
   margin-bottom: -0.14em;
 }
 
-/* The cursor bubble (CursorBubble, client request after musemind.com): a soft dot that trails the pointer and
-   swells into a "View" bubble over the project pictures. The real cursor stays. */
+/* The cursor bubble (CursorBubble, client request after musemind.com): hidden until the pointer is over a project
+   picture, where it swells into a "View" bubble (no trailing dot: the client did not want it). The real cursor stays. */
 .cur-b {
   position: fixed;
   left: 0;

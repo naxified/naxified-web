@@ -925,11 +925,11 @@
 
 /* ---------- Buttons in the heading gradient (asked by the client, 14 Dec) ----------
    The main (forest) pills take the green gradient of the headings' accent line ("Automate Your Growth."), label
-   white, round icon white with a forest arrow; on hover they fill with forest from the bottom as before. Every other
+   white, round icon white with a forest arrow; on hover they fill with solid black from the bottom (client: "solid black", 14 Dec). Every other
    pill (white, glow, glass) fills with that same gradient on hover, its label turning white. */
 .g .btn.btn-forest:not(#nx),
 .g :is(.ondark, .hz) .btn.btn-forest:not(#nx) {
-  --bf-fill: linear-gradient(180deg, #11503c 0%, #0b3d2e 100%);
+  --bf-fill: #000;
   --bf-ink: #fff;
   --bf-ic: var(--glow);
   --bf-ic-ink: var(--forest);
@@ -953,4 +953,26 @@
   --bf-ink: #fff;
   --bf-ic: #fff;
   --bf-ic-ink: var(--forest);
+}
+
+/* ---------- Home "Real Websites": the screen in view opens its case study on click (asked by the client) ---------- */
+.nw-r .nw-card {
+  cursor: pointer;
+}
+
+/* ---------- Header: the current page's pill is solid black (asked by the client, 14 Dec; was forest) ----------
+   Over dark sections (.stuck.dk) it stays Glow, where black would not show. */
+.hp header.g-nav:not(.dk) nav a[aria-current]:not(#nx),
+.hp header.g-nav:not(.dk) nav .dd:has(> a[aria-current]):not(#nx) {
+  color: #fff;
+  background: #000;
+}
+
+/* ---------- Heading accents keep their descenders (client report, 14 Dec: the g of "Together" was cut) ----------
+   The accent's gradient is painted through the text (background-clip: text), so only what lies inside its box gets
+   colour. On a block accent the box is one line-height tall and the descenders hung out of it, uncoloured. The box
+   now reaches below them; the negative margin keeps every line exactly where it was. */
+:is(h1, h2) :is(span.it, em.it, i.it, .xa-it, .xc-it, .n-mu):not(#nx) {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
 }
