@@ -78,8 +78,11 @@ body {
   display: none !important;
 }
 
-/* The word masks of the GSAP heading rise (splitHeading): room below each word for its descenders. */
-.nxw-mask {
+/* The masks of the GSAP heading rise (splitHeading): room below each word or letter for its descenders (the g of
+   "Together" was cut off on the page titles, client report 14 Dec). */
+.nxw-mask,
+.nxc-mask,
+.nxl-mask {
   padding-bottom: 0.14em;
   margin-bottom: -0.14em;
 }

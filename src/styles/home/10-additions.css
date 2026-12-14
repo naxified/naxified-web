@@ -959,3 +959,20 @@
 .nw-r .nw-card {
   cursor: pointer;
 }
+
+/* ---------- Header: the current page's pill is solid black (asked by the client, 14 Dec; was forest) ----------
+   Over dark sections (.stuck.dk) it stays Glow, where black would not show. */
+.hp header.g-nav:not(.dk) nav a[aria-current]:not(#nx),
+.hp header.g-nav:not(.dk) nav .dd:has(> a[aria-current]):not(#nx) {
+  color: #fff;
+  background: #000;
+}
+
+/* ---------- Heading accents keep their descenders (client report, 14 Dec: the g of "Together" was cut) ----------
+   The accent's gradient is painted through the text (background-clip: text), so only what lies inside its box gets
+   colour. On a block accent the box is one line-height tall and the descenders hung out of it, uncoloured. The box
+   now reaches below them; the negative margin keeps every line exactly where it was. */
+:is(h1, h2) :is(span.it, em.it, i.it, .xa-it, .xc-it, .n-mu):not(#nx) {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
