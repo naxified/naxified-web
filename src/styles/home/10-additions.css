@@ -922,3 +922,35 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* ---------- Buttons in the heading gradient (asked by the client, 14 Dec) ----------
+   The main (forest) pills take the green gradient of the headings' accent line ("Automate Your Growth."), label
+   white, round icon white with a forest arrow; on hover they fill with forest from the bottom as before. Every other
+   pill (white, glow, glass) fills with that same gradient on hover, its label turning white. */
+.g .btn.btn-forest:not(#nx),
+.g :is(.ondark, .hz) .btn.btn-forest:not(#nx) {
+  --bf-fill: linear-gradient(180deg, #11503c 0%, #0b3d2e 100%);
+  --bf-ink: #fff;
+  --bf-ic: var(--glow);
+  --bf-ic-ink: var(--forest);
+  color: #fff;
+  background: linear-gradient(92deg, #1f7a5a 0%, #2fa872 52%, #55cf95 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(6, 18, 14, 0.18),
+    0 0 0 6px rgba(47, 168, 114, 0.08),
+    0 12px 24px -12px rgba(31, 122, 90, 0.6);
+}
+.g .btn.btn-forest:not(#nx) .ic {
+  background: #fff;
+  color: var(--forest);
+  box-shadow:
+    inset 0 -1px 2px rgba(11, 61, 46, 0.12),
+    0 3px 8px -3px rgba(6, 18, 14, 0.35);
+}
+.g .btn:is(.btn-white, .btn-glow, .btn-ghost, .btn-line):not(#nx) {
+  --bf-fill: linear-gradient(92deg, #1f7a5a 0%, #2fa872 52%, #55cf95 100%);
+  --bf-ink: #fff;
+  --bf-ic: #fff;
+  --bf-ic-ink: var(--forest);
+}
