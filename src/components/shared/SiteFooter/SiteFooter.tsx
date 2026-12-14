@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Roll } from "@/components/shared/Roll/Roll";
 import { ROUTES } from "@/lib/routes";
 import brandNaxifiedHorizontalReversed from "@/assets/brand/naxified-horizontal-reversed.svg";
 import { SITE } from "@/content/site";
@@ -66,19 +67,29 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.home}>Home</Link>
+                <Link href={ROUTES.home}>
+                  <Roll>Home</Roll>
+                </Link>
               </li>
               <li>
-                <Link href={ROUTES.services}>Our Services</Link>
+                <Link href={ROUTES.services}>
+                  <Roll>Our Services</Roll>
+                </Link>
               </li>
               <li>
-                <Link href={ROUTES.projects}>Projects</Link>
+                <Link href={ROUTES.projects}>
+                  <Roll>Projects</Roll>
+                </Link>
               </li>
               <li>
-                <Link href={ROUTES.reviews}>Reviews</Link>
+                <Link href={ROUTES.reviews}>
+                  <Roll>Reviews</Roll>
+                </Link>
               </li>
               <li>
-                <Link href={ROUTES.about}>About Us</Link>
+                <Link href={ROUTES.about}>
+                  <Roll>About Us</Roll>
+                </Link>
               </li>
             </ul>
           </div>
@@ -88,10 +99,14 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.service.brand}>Brand Identity Design</Link>
+                <Link href={ROUTES.service.brand}>
+                  <Roll>Brand Identity Design</Roll>
+                </Link>
               </li>
               <li>
-                <Link href={ROUTES.service.uiUx}>Website UI/UX Design</Link>
+                <Link href={ROUTES.service.uiUx}>
+                  <Roll>Website UI/UX Design</Roll>
+                </Link>
               </li>
             </ul>
           </div>
@@ -101,10 +116,14 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.service.development}>Website Development</Link>
+                <Link href={ROUTES.service.development}>
+                  <Roll>Website Development</Roll>
+                </Link>
               </li>
               <li>
-                <Link href={ROUTES.service.ecommerce}>E-commerce Development</Link>
+                <Link href={ROUTES.service.ecommerce}>
+                  <Roll>E-commerce Development</Roll>
+                </Link>
               </li>
             </ul>
           </div>
@@ -114,10 +133,14 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.service.seo}>SEO &amp; AEO</Link>
+                <Link href={ROUTES.service.seo}>
+                  <Roll>SEO &amp; AEO</Roll>
+                </Link>
               </li>
               <li>
-                <Link href={ROUTES.service.automation}>AI Automation</Link>
+                <Link href={ROUTES.service.automation}>
+                  <Roll>AI Automation</Roll>
+                </Link>
               </li>
             </ul>
           </div>
@@ -127,15 +150,19 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.partners}>Partnership</Link>
+                <Link href={ROUTES.partners}>
+                  <Roll>Partnership</Roll>
+                </Link>
               </li>
               <li>
                 <a href={SITE.links.bookCall} target="_blank" rel="noopener">
-                  Book A Call
+                  <Roll>Book A Call</Roll>
                 </a>
               </li>
               <li>
-                <Link href={ROUTES.contact}>Contact</Link>
+                <Link href={ROUTES.contact}>
+                  <Roll>Contact</Roll>
+                </Link>
               </li>
             </ul>
           </div>
@@ -143,8 +170,12 @@ export function SiteFooter() {
         <div className="legal">
           <span>© 2026 Naxified LLC. All Rights Reserved.</span>
           <span>
-            <Link href={ROUTES.privacy}>Privacy Policy</Link>
-            <Link href={ROUTES.terms}>Terms Of Use</Link>
+            <Link href={ROUTES.privacy}>
+              <Roll>Privacy Policy</Roll>
+            </Link>
+            <Link href={ROUTES.terms}>
+              <Roll>Terms Of Use</Roll>
+            </Link>
           </span>
         </div>
       </div>
