@@ -53,13 +53,17 @@ export function ScrollReveal() {
     const headings: HTMLElement[] = [];
     const delays = new Map<HTMLElement, number>();
     const take = (el: HTMLElement, delay: number, kind: "rv" | "txr" = "rv") => {
-      if (el.closest(SKIP) || el.classList.contains(kind)) return;
+      // one reveal per element: a heading that is also a member of a group (the FAQ's side column) only rises by its
+      // lines, or it was pushed down 56px and never brought back
+      if (el.closest(SKIP) || el.classList.contains("rv") || el.classList.contains("txr")) return;
       // not what is already in view
       if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
       el.classList.add(kind);
       delays.set(el, Math.min(delay, MAX_DELAY) / 1000);
       (kind === "rv" ? blocks : headings).push(el);
     };
+    // headings first, so a heading that also sits in a group rises by its lines only
+    root.querySelectorAll<HTMLElement>(HEADINGS).forEach((el) => take(el, 120, "txr"));
     root.querySelectorAll<HTMLElement>(GROUPS).forEach((group) => {
       [...group.children].forEach((child, i) => {
         if (child instanceof HTMLElement) take(child, i * STEP);
@@ -69,7 +73,6 @@ export function ScrollReveal() {
       // a block inside a group that already reveals moves with it
       if (!el.closest(".rv")) take(el, 0);
     });
-    root.querySelectorAll<HTMLElement>(HEADINGS).forEach((el) => take(el, 120, "txr"));
 
     // The motion follows musemind.com (client request): headings rise line by line out of their masks, cards and
     // section heads are pushed up 56px and fade in, one after another, and the small parts of a head (its label pill,
