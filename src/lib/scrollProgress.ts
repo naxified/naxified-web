@@ -34,11 +34,11 @@ export function bandOpacity(y: number): number {
   return clamp(o, 0.12, 1);
 }
 
-// Video reviews: how stacked the cards are, 1 (one pile) until the track's top has risen to three quarters of
-// the viewport and 0 (the row) once it reaches a fifth. Smoothstep, so the pile lifts off gently and the
+// Piles: how stacked the cards are, 1 (one pile) until the track's top has risen to 80% of the viewport and 0
+// (the row) once it reaches 45% (was 75% to 20%: the client found it too slow, 14 Dec). Smoothstep, so the pile lifts off gently and the
 // cards settle softly into the row. `top` is the track's top relative to the viewport.
 export function stackAmount(top: number, viewportHeight: number): number {
-  const spread = clamp((viewportHeight * 0.75 - top) / (viewportHeight * 0.55));
+  const spread = clamp((viewportHeight * 0.8 - top) / (viewportHeight * 0.35));
   return 1 - spread * spread * (3 - 2 * spread);
 }
 
@@ -183,8 +183,8 @@ export function deskStroke(position: number, step: number, from: number, to: num
 // Cards that gather into place as they scroll in (ScrollAssemble): how far one has arrived, 0 while its top is below
 // 95% of the viewport and 1 once it has risen to 45% of it, easing in and out. `lag` (0 to 1) holds it back by that
 // share of the way, so cards further right arrive a little after the ones on their left.
-export function arrival(top: number, viewportHeight: number, lag: number): number {
-  const t = clamp((viewportHeight * 0.95 - top) / Math.max(1, viewportHeight * 0.5) - lag);
+export function arrival(top: number, viewportHeight: number, lag: number, span = 0.5): number {
+  const t = clamp((viewportHeight * 0.95 - top) / Math.max(1, viewportHeight * span) - lag);
   return t * t * (3 - 2 * t);
 }
 
