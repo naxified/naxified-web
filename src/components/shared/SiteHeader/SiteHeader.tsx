@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Roll } from "@/components/shared/Roll/Roll";
 import { usePathname } from "next/navigation";
 import { ROUTES } from "@/lib/routes";
 import { MobileMenu } from "./MobileMenu";
@@ -54,11 +55,11 @@ export function SiteHeader() {
           </Link>
           <nav aria-label="Main">
             <Link href={ROUTES.home} aria-current={current(ROUTES.home)}>
-              Home
+              <Roll>Home</Roll>
             </Link>{" "}
             <span ref={ddRef} className={menuOpen ? "dd on" : "dd"} onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
               <Link href={ROUTES.services} aria-current={current(ROUTES.services)} onClick={closeMenu}>
-                Services
+                <Roll>Services</Roll>
               </Link>
               <button
                 ref={toggleRef}
@@ -75,16 +76,16 @@ export function SiteHeader() {
               </button>
             </span>{" "}
             <Link href={ROUTES.projects} aria-current={current(ROUTES.projects)}>
-              Projects
+              <Roll>Projects</Roll>
             </Link>
             <Link href={ROUTES.reviews} aria-current={current(ROUTES.reviews)}>
-              Reviews
+              <Roll>Reviews</Roll>
             </Link>
             <Link href={ROUTES.about} aria-current={current(ROUTES.about)}>
-              About Us
+              <Roll>About Us</Roll>
             </Link>
             <Link href={ROUTES.contact} aria-current={current(ROUTES.contact)}>
-              Contact Us
+              <Roll>Contact Us</Roll>
             </Link>
           </nav>
         </div>

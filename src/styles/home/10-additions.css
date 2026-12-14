@@ -912,3 +912,11 @@
     animation: none !important;
   }
 }
+
+/* ---------- Scroll cost: no blur behind the dark showcase card (performance; looks the same) ----------
+   On the dark panels the card's white is 96–98% opaque, so the 24px blur behind it could not be seen, yet the
+   browser redrew it on every frame of the scroll. */
+.dk .sv-card:not(#nx) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

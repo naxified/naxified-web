@@ -116,7 +116,6 @@ body {
   width: 84px;
   height: 84px;
   background: rgb(11 61 46 / 0.92);
-  backdrop-filter: blur(6px);
 }
 .cur-b.big span {
   opacity: 1;
@@ -126,4 +125,53 @@ body {
   .cur-b {
     display: none;
   }
+}
+
+/* Rolling link labels (client request, after musemind.com; Roll in src/components/shared/Roll/): on hover the words
+   slide up out of their line and their shadow, drawn one step below, slides into it. The line clips them, so at rest
+   the label is exactly as drawn. */
+.n-roll {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for the descenders (the j of Projects) inside the clip, without moving the line */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+.n-roll > span {
+  display: block;
+  text-shadow: 0 1.6em currentColor;
+  transition: translate 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+}
+a:is(:hover, :focus-visible) > .n-roll > span,
+a:is(:hover, :focus-visible) .n-roll > span {
+  translate: 0 -1.6em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .n-roll > span {
+    transition: none;
+    text-shadow: none;
+    translate: none !important;
+  }
+}
+
+/* Page change curtain (client request, after musemind.com; PageCurtain in src/components/shared/PageCurtain/): a
+   forest sheet, its leading edge lit, that rises over the screen between two pages. Hidden until a link calls it. */
+.pg-cur {
+  position: fixed;
+  inset: -2px 0;
+  z-index: 10000;
+  visibility: hidden;
+  background: var(--color-forest);
+  pointer-events: none;
+  will-change: transform;
+}
+.pg-cur span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgb(95 217 158 / 0), var(--color-glow), rgb(95 217 158 / 0));
+  box-shadow: 0 0 24px 2px rgb(95 217 158 / 0.55);
 }
