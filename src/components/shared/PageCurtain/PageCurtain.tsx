@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import brandNaxifiedHorizontalReversed from "@/assets/brand/naxified-horizontal-reversed.svg";
+import brandNaxifiedSymbolGlow from "@/assets/brand/naxified-symbol-glow.svg";
 import { gsap } from "@/lib/gsap";
 
 // How far the pointer may travel between press and release for a click still to count as a click, not a drag (px).
@@ -12,7 +12,7 @@ const DRAG = 6;
 const PATIENCE = 4000;
 
 // The page change curtain (client request, after musemind.com): a click on a link to another page of the site draws a
-// near-black curtain up over the screen with the Naxified logo rising into its middle (client request, 14 Dec), the next page loads under it, and the curtain carries on up and away, the new
+// near-black curtain up over the screen with the Naxified mark (the favicon's symbol, client request) rising into its middle (client request, 14 Dec), the next page loads under it, and the curtain carries on up and away, the new
 // page's heading rising as it goes. The browser's back and forward, links that open elsewhere, links to the same page
 // (its anchors) and a click at the end of a drag are left alone, and nothing runs with reduced motion. The click's own
 // handlers still run (a menu closes); only the router's jump waits for the curtain.
@@ -106,7 +106,7 @@ export function PageCurtain() {
   return (
     <div ref={curtain} className="pg-cur" aria-hidden="true">
       <div ref={logo} className="pg-logo">
-        <Image src={brandNaxifiedHorizontalReversed} alt="" />
+        <Image src={brandNaxifiedSymbolGlow} alt="" />
       </div>
     </div>
   );
