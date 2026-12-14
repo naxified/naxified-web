@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import brandNaxifiedHorizontalReversed from "@/assets/brand/naxified-horizontal-reversed.svg";
 import { gsap } from "@/lib/gsap";
 
 // How far the pointer may travel between press and release for a click still to count as a click, not a drag (px).
@@ -10,7 +12,7 @@ const DRAG = 6;
 const PATIENCE = 4000;
 
 // The page change curtain (client request, after musemind.com): a click on a link to another page of the site draws a
-// forest curtain up over the screen, the next page loads under it, and the curtain carries on up and away, the new
+// near-black curtain up over the screen with the Naxified logo rising into its middle (client request, 14 Dec), the next page loads under it, and the curtain carries on up and away, the new
 // page's heading rising as it goes. The browser's back and forward, links that open elsewhere, links to the same page
 // (its anchors) and a click at the end of a drag are left alone, and nothing runs with reduced motion. The click's own
 // handlers still run (a menu closes); only the router's jump waits for the curtain.
@@ -18,6 +20,7 @@ export function PageCurtain() {
   const curtain = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const pathname = usePathname();
+  const logo = useRef<HTMLDivElement>(null);
   const going = useRef<string | null>(null);
   const timer = useRef<number>(0);
 
@@ -26,6 +29,7 @@ export function PageCurtain() {
     window.clearTimeout(timer.current);
     if (!el || !going.current) return;
     going.current = null;
+    if (logo.current) gsap.to(logo.current, { opacity: 0, y: -24, duration: 0.4, ease: "power2.in", overwrite: true });
     gsap.to(el, {
       yPercent: -100,
       duration: 0.8,
@@ -40,6 +44,7 @@ export function PageCurtain() {
 
   useEffect(() => {
     const el = curtain.current;
+    const mark = logo.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.set(el, { yPercent: 100, visibility: "hidden" });
 
@@ -65,6 +70,7 @@ export function PageCurtain() {
       going.current = href;
       router.prefetch(href);
       gsap.set(el, { visibility: "visible" });
+      if (logo.current) gsap.fromTo(logo.current, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.7, delay: 0.35, ease: "expo.out", overwrite: true });
       gsap.fromTo(
         el,
         { yPercent: 100 },
@@ -87,6 +93,7 @@ export function PageCurtain() {
       window.removeEventListener("click", onClick, true);
       window.clearTimeout(timer.current);
       gsap.killTweensOf(el);
+      if (mark) gsap.killTweensOf(mark);
     };
   }, [router]);
 
@@ -97,7 +104,9 @@ export function PageCurtain() {
 
   return (
     <div ref={curtain} className="pg-cur" aria-hidden="true">
-      <span />
+      <div ref={logo} className="pg-logo">
+        <Image src={brandNaxifiedHorizontalReversed} alt="" />
+      </div>
     </div>
   );
 }

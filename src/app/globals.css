@@ -156,22 +156,24 @@ a:is(:hover, :focus-visible) .n-roll > span {
 }
 
 /* Page change curtain (client request, after musemind.com; PageCurtain in src/components/shared/PageCurtain/): a
-   forest sheet, its leading edge lit, that rises over the screen between two pages. Hidden until a link calls it. */
+   near-black sheet that rises over the screen between two pages, the Naxified logo in its middle (client request,
+   14 Dec: darker than the first forest one, the logo centred as on musemind). Hidden until a link calls it. */
 .pg-cur {
   position: fixed;
   inset: -2px 0;
   z-index: 10000;
+  display: grid;
+  place-items: center;
   visibility: hidden;
-  background: var(--color-forest);
+  background: var(--color-night);
   pointer-events: none;
   will-change: transform;
 }
-.pg-cur span {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 2px;
-  background: linear-gradient(90deg, rgb(95 217 158 / 0), var(--color-glow), rgb(95 217 158 / 0));
-  box-shadow: 0 0 24px 2px rgb(95 217 158 / 0.55);
+.pg-logo {
+  opacity: 0;
+}
+.pg-logo img {
+  display: block;
+  width: clamp(160px, 16vw, 240px);
+  height: auto;
 }
