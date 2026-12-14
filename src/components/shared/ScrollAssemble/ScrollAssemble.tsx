@@ -12,6 +12,12 @@ type Tag = "div" | "ol" | "ul";
 // the design puts it. The cards follow the scroll softly rather than step for step, and once a card has arrived it
 // stays in place while the visitor scrolls back up, until its grid has gone below the screen again. The grid
 // itself stays server-rendered; nothing moves with reduced motion.
+// How much of the viewport a card takes to arrive, and how fast it catches up with the scroll: shorter and quicker
+// since the client found the gathering a little too slow (14 Dec; was half the viewport and 0.16).
+const SPAN = 0.3;
+const CATCH_UP = 0.24;
+const LAG = 0.6;
+
 export function ScrollAssemble({ as: Element = "div", className, children }: { as?: Tag; className: string; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
 
@@ -37,8 +43,8 @@ export function ScrollAssemble({ as: Element = "div", className, children }: { a
       for (const card of cards) {
         const own = card.el.getBoundingClientRect();
         if (below) card.arrived = false;
-        const target = card.arrived ? 1 : arrival(own.top, window.innerHeight, columnLag(own.left, box.left, box.width));
-        card.now = easeToward(card.now, target, 0.16);
+        const target = card.arrived ? 1 : arrival(own.top, window.innerHeight, columnLag(own.left, box.left, box.width) * LAG, SPAN);
+        card.now = easeToward(card.now, target, CATCH_UP);
         if (card.now >= 0.999) card.arrived = true;
         else moving = true;
         card.el.style.setProperty("--g", card.now.toFixed(4));
@@ -52,7 +58,7 @@ export function ScrollAssemble({ as: Element = "div", className, children }: { a
     // where the cards start: already in place if the page opened below them
     for (const card of cards) {
       const own = card.el.getBoundingClientRect();
-      card.now = arrival(own.top, window.innerHeight, 0);
+      card.now = arrival(own.top, window.innerHeight, 0, SPAN);
       card.el.style.setProperty("--g", card.now.toFixed(4));
     }
     schedule();

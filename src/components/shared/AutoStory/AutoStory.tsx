@@ -11,6 +11,10 @@ const parse = (el: HTMLElement | SVGElement, attr: string, prop: Drawn["prop"]):
   return { el, step, from, to, prop };
 };
 
+// How much faster than its written timings a story plays: the client found the service pages' motion a little
+// too slow (14 Dec).
+const PACE = 1.25;
+
 type AutoStoryProps = {
   className: string;
   // how many steps it plays, how long each takes, and how long the start and the finished state rest (ms)
@@ -89,7 +93,7 @@ export function AutoStory({ className, steps, stepMs, holdStart = 700, holdEnd =
     const tick = (now: number) => {
       elapsed += lastNow ? Math.min(100, now - lastNow) : 0;
       lastNow = now;
-      const clock = deskClock(elapsed, steps, stepMs, holdStart, holdEnd);
+      const clock = deskClock(elapsed * PACE, steps, stepMs, holdStart, holdEnd);
       if (clock.cycle !== cycle) wipeUntil = elapsed + 600;
       story.classList.toggle("wipe", elapsed < wipeUntil);
       cycle = clock.cycle;

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
 import { splitHeading, type SplitHeading } from "@/lib/splitHeading";
 
 // What rises into view on every page, with no per-page work (asked by the client): section heads, and the
@@ -36,7 +36,7 @@ const MAX_DELAY = 560;
 // in out of a blur, its accent line a beat later (the text reveal). Anything already on screen when the page
 // loads is left alone (no flash), and with reduced motion, or without JavaScript, nothing is hidden.
 //
-// GSAP plays it (client request: the site's motion runs on GSAP): ScrollTrigger.batch brings in together the
+// GSAP plays it (client request: the site's motion runs on GSAP): an IntersectionObserver brings in together the
 // targets that enter in the same moment, one after another, on GSAP's one clock with the smooth scroll. Targets
 // keep the .rv / .txr classes and get .in as they enter, because some sections start their own CSS from .rv.in.
 // Only opacity, the individual translate property (a target's own transforms, hover lifts and piles, stay its
@@ -141,7 +141,22 @@ export function ScrollReveal() {
         pops.get(el)?.forEach((part, k) => pop(part, delay + 0.3 + k * 0.07));
       });
     };
-    const triggers = ScrollTrigger.batch([...blocks, ...headings], { start: "top 88%", once: true, interval: 0.08, onEnter: enter });
+    // An IntersectionObserver, not ScrollTrigger.batch: the batch measured where each target sat when the page
+    // loaded, and once pictures and pinned sections above had grown the page, targets further down (the FAQ cards)
+    // stayed pushed down 56px over the next section (client report, 14 Dec). The observer always sees where a target
+    // is now; the targets that come in within one callback enter together, one after another.
+    const seen = new IntersectionObserver(
+      (entries) => {
+        const batch = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target);
+        if (!batch.length) return;
+        batch.forEach((target) => seen.unobserve(target));
+        batch.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+        enter(batch);
+      },
+      // the target's top has come 12% up from the bottom of the screen (was ScrollTrigger's "top 88%")
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    [...blocks, ...headings].forEach((el) => seen.observe(el));
 
     // The page's title rises letter by letter as the page opens; the CSS holds it back a moment in case this never
     // runs.
@@ -170,7 +185,7 @@ export function ScrollReveal() {
     }
 
     return () => {
-      triggers.forEach((trigger) => trigger.kill());
+      seen.disconnect();
       const all = [...blocks, ...headings];
       gsap.killTweensOf(all);
       for (const split of splits.values()) {

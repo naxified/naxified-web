@@ -148,28 +148,29 @@
    then the five folders one after another, each loading its files and formats (RevealOnView marks the section .js
    and the panel .in). The animations keep only their start (fill backwards), so once done the panel is the design's,
    its shadow unclipped. Without JavaScript, and with reduced motion, it simply stands. */
+/* Timings about halved: the client found the page's motion too slow (14 Dec). */
 @media (prefers-reduced-motion: no-preference) {
   .js .k3-kt:not(.in),
   .js .k3-kt:not(.in) :is(.kh, .fd, .fd li, .fx span) {
     opacity: 0;
   }
   .js .k3-kt.in {
-    animation: kt-panel 0.9s var(--ease) backwards;
+    animation: kt-panel 0.6s var(--ease) backwards;
   }
   .js .k3-kt.in .kh {
-    animation: kt-in 0.6s var(--ease) 0.45s backwards;
+    animation: kt-in 0.45s var(--ease) 0.2s backwards;
   }
   .js .k3-kt.in .fd {
-    animation: kt-in 0.6s var(--ease) calc(0.7s + var(--f) * 0.22s) backwards;
+    animation: kt-in 0.45s var(--ease) calc(0.3s + var(--f) * 0.12s) backwards;
   }
   .js .k3-kt.in .fd li {
-    animation: kt-line 0.4s ease calc(0.95s + var(--f) * 0.22s + var(--l) * 0.09s) backwards;
+    animation: kt-line 0.3s ease calc(0.45s + var(--f) * 0.12s + var(--l) * 0.05s) backwards;
   }
   .js .k3-kt.in .fx span {
-    animation: kt-pop 0.4s var(--ease) calc(1.3s + var(--f) * 0.22s + var(--l) * 0.06s) backwards;
+    animation: kt-pop 0.3s var(--ease) calc(0.65s + var(--f) * 0.12s + var(--l) * 0.04s) backwards;
   }
   .js .k3-kt.in .fd .ai {
-    animation: kt-glow 1.2s ease calc(0.8s + var(--f) * 0.22s) backwards;
+    animation: kt-glow 0.9s ease calc(0.4s + var(--f) * 0.12s) backwards;
   }
 }
 .k3-kt .fd:nth-child(1) {

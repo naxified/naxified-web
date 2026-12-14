@@ -115,16 +115,16 @@ describe("bandOpacity", () => {
 describe("stackAmount", () => {
   it("keeps the cards in one pile while the track is low in the viewport", () => {
     expect(stackAmount(900, 900)).toBe(1);
-    expect(stackAmount(675, 900)).toBe(1);
+    expect(stackAmount(720, 900)).toBe(1);
   });
 
-  it("spreads them into the row once the track has risen to a fifth", () => {
-    expect(stackAmount(180, 900)).toBe(0);
+  it("spreads them into the row once the track has risen to 45%", () => {
+    expect(stackAmount(405, 900)).toBe(0);
     expect(stackAmount(-200, 900)).toBe(0);
   });
 
   it("is half spread halfway", () => {
-    expect(stackAmount(427.5, 900)).toBeCloseTo(0.5);
+    expect(stackAmount(562.5, 900)).toBeCloseTo(0.5);
   });
 });
 
@@ -374,6 +374,10 @@ describe("arrival", () => {
   it("holds a card back by its lag", () => {
     expect(arrival(700, 1000, 0.5)).toBe(0);
     expect(arrival(450, 1000, 0.25)).toBeCloseTo(0.84375);
+  });
+  it("arrives over a shorter run when given one", () => {
+    expect(arrival(800, 1000, 0, 0.3)).toBeCloseTo(0.5);
+    expect(arrival(650, 1000, 0, 0.3)).toBe(1);
   });
 });
 

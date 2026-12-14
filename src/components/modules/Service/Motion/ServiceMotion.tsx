@@ -7,7 +7,7 @@ import { countValue } from "@/lib/countUp";
 // so the CSS can hold its parts back) and set playing (data-a2="on") as its top comes a little way up the screen.
 const PARTS = [".n-rv", ".n-faq"].join(",");
 // How far above the bottom of the screen a block must reach, and how long the review count runs (ms).
-const MARGIN = "-20%";
+const MARGIN = "-10%";
 const COUNT_MS = 1600;
 
 // Counts the reviews card's figure (the digits before its "+") up from 0 to the figure in the HTML, which is where it
