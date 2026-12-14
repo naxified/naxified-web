@@ -307,3 +307,10 @@ export function documentProgress(top: number, height: number, line: number, view
 export function readingLine(viewportHeight: number): number {
   return Math.max(260, viewportHeight * 0.3);
 }
+
+// A running row's speed while the page scrolls by `dy` px in a frame (ScrollMarquee): down runs it its own way, up
+// turns it round, each faster the quicker the scroll (up to 7x), and a frame with no movement keeps the last way.
+export function marqueeRate(dy: number, lastDirection: 1 | -1 | number): { direction: 1 | -1; rate: number } {
+  const direction: 1 | -1 = dy > 0 ? 1 : dy < 0 ? -1 : lastDirection < 0 ? -1 : 1;
+  return { direction, rate: direction * (1 + Math.min(Math.abs(dy) * 0.12, 6)) };
+}

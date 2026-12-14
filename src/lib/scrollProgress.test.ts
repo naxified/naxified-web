@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   layerStack,
+  marqueeRate,
   layerProgressFor,
   activeSection,
   readingLine,
@@ -530,5 +531,19 @@ describe("readingLine", () => {
   it("sits a third of the way down, never above where a contents link lands a section", () => {
     expect(readingLine(1200)).toBe(360);
     expect(readingLine(700)).toBe(260);
+  });
+});
+
+describe("marqueeRate", () => {
+  it("runs the row its own way when scrolling down, faster the quicker the scroll", () => {
+    expect(marqueeRate(10, 1)).toEqual({ direction: 1, rate: 2.2 });
+    expect(marqueeRate(1000, 1)).toEqual({ direction: 1, rate: 7 });
+  });
+  it("turns the row round when scrolling up", () => {
+    expect(marqueeRate(-10, 1)).toEqual({ direction: -1, rate: -2.2 });
+  });
+  it("keeps the last way when the page does not move", () => {
+    expect(marqueeRate(0, -1)).toEqual({ direction: -1, rate: -1 });
+    expect(marqueeRate(0, 1)).toEqual({ direction: 1, rate: 1 });
   });
 });
