@@ -175,8 +175,40 @@ a:is(:hover, :focus-visible) .n-roll > span {
 .pg-logo {
   opacity: 0;
 }
-.pg-logo img {
+.pg-logo svg {
   display: block;
   width: clamp(64px, 6vw, 88px);
   height: auto;
+  overflow: visible;
+}
+.pg-logo .p1 {
+  fill: #f2fff8;
+}
+.pg-logo .p2 {
+  fill: #5fd99e;
+  animation-delay: 0.15s;
+}
+.pg-logo .p3 {
+  fill: #bfebd7;
+  animation-delay: 0.3s;
+}
+.pg-logo .p4 {
+  fill: #7bd3a8;
+  animation-delay: 0.45s;
+}
+/* a loader while the next page loads (client request, 14 Dec): the mark's four pieces light one after another */
+.pg-logo path {
+  animation: pg-load 1.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+@keyframes pg-load {
+  0%,
+  100% {
+    opacity: 0.25;
+    translate: 0 4px;
+  }
+  35%,
+  60% {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
