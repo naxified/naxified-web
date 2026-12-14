@@ -976,3 +976,11 @@
   padding-bottom: 0.16em;
   margin-bottom: -0.16em;
 }
+
+/* ---------- Home "What We Do": the open service's arrow is solid black (asked by the client, 14 Dec; was forest) ---------- */
+:root .g-svc.n-sv7 .sl-row.on .pl:not(#nx) {
+  background: #000;
+  box-shadow:
+    0 0 0 4px rgba(0, 0, 0, 0.08),
+    0 10px 22px -10px rgba(0, 0, 0, 0.7);
+}
