@@ -7,6 +7,8 @@ import { BrandMark } from "./BrandMark";
 
 // How far the pointer may travel between press and release for a click still to count as a click, not a drag (px).
 const DRAG = 6;
+// The curtain covers in 0.42s and lifts in 0.6s: the client found changing pages slow (15 Dec; it was 0.6s, then
+// 0.1s and 0.8s), so a page change spends half a second less on it.
 // Longest the curtain waits for the next page before it lifts anyway (ms).
 const PATIENCE = 4000;
 
@@ -28,11 +30,10 @@ export function PageCurtain() {
     window.clearTimeout(timer.current);
     if (!el || !going.current) return;
     going.current = null;
-    if (logo.current) gsap.to(logo.current, { opacity: 0, y: -24, duration: 0.4, ease: "power2.in", overwrite: true });
+    if (logo.current) gsap.to(logo.current, { opacity: 0, y: -24, duration: 0.3, ease: "power2.in", overwrite: true });
     gsap.to(el, {
       yPercent: -100,
-      duration: 0.8,
-      delay: 0.1,
+      duration: 0.6,
       ease: "expo.inOut",
       overwrite: true,
       onComplete: () => {
@@ -52,6 +53,11 @@ export function PageCurtain() {
     const onDown = (event: PointerEvent) => {
       downX = event.clientX;
       downY = event.clientY;
+      // start fetching the next page on the press, a beat before the click
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (link instanceof HTMLAnchorElement && link.origin === location.origin && link.pathname !== location.pathname) {
+        router.prefetch(link.pathname + link.search);
+      }
     };
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -70,13 +76,13 @@ export function PageCurtain() {
       going.current = href;
       router.prefetch(href);
       gsap.set(el, { visibility: "visible" });
-      if (logo.current) gsap.fromTo(logo.current, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.7, delay: 0.35, ease: "expo.out", overwrite: true });
+      if (logo.current) gsap.fromTo(logo.current, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.5, delay: 0.2, ease: "expo.out", overwrite: true });
       gsap.fromTo(
         el,
         { yPercent: 100 },
         {
           yPercent: 0,
-          duration: 0.6,
+          duration: 0.42,
           ease: "expo.inOut",
           overwrite: true,
           onComplete: () => {

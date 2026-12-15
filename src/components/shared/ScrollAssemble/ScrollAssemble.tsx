@@ -13,10 +13,11 @@ type Tag = "div" | "ol" | "ul";
 // stays in place while the visitor scrolls back up, until its grid has gone below the screen again. The grid
 // itself stays server-rendered; nothing moves with reduced motion.
 // How much of the viewport a card takes to arrive, and how fast it catches up with the scroll: shorter and quicker
-// since the client found the gathering a little too slow (14 Dec; was half the viewport and 0.16).
-const SPAN = 0.3;
-const CATCH_UP = 0.24;
-const LAG = 0.6;
+// since the client found the gathering too slow (14 Dec: was half the viewport and 0.16; 15 Dec, on Brand Identity
+// and SEO & AEO "ektu besi slow": was 0.3, 0.24 and a 0.6 lag for the cards further right).
+const SPAN = 0.18;
+const CATCH_UP = 0.34;
+const LAG = 0.35;
 
 export function ScrollAssemble({ as: Element = "div", className, children }: { as?: Tag; className: string; children: ReactNode }) {
   const root = useRef<HTMLElement>(null);

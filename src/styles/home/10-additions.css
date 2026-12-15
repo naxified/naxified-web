@@ -1247,3 +1247,36 @@
     0 0 0 3px rgba(255, 255, 255, 0.08),
     0 8px 18px -8px rgba(0, 0, 0, 0.5);
 }
+
+/* ---------- Services menu: the service page being shown is marked (asked by the client, 15 Dec: "service er kon
+   page a ami aci oita buja jay na") ----------
+   Its row sits on a mist card and a small "You're Here" tag follows its name, in the laptop menu and the phone menu
+   alike (the link already says aria-current="page" to screen readers). */
+.hp .g-mm .mm-it[aria-current]:not(#nx),
+.hp .m-nav .m-svc a[aria-current]:not(#nx) {
+  margin-inline: -14px;
+  padding-inline: 14px;
+  border-radius: 14px;
+  background: var(--color-mist, #eef5f1);
+  box-shadow: inset 0 0 0 1px rgba(31, 122, 90, 0.16);
+}
+.hp .g-mm .mm-it[aria-current] b::after,
+.hp .m-nav .m-svc a[aria-current] b::after {
+  content: "You're Here";
+  order: 3;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--nx-soft-black);
+}
+.hp .m-nav .m-svc a[aria-current] b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hp .g-mm .mm-it[aria-current] .mm-ar {
+  display: none;
+}
