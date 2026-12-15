@@ -100,7 +100,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "gpa-llp",
     name: "GPA LLP",
     description:
-      "How Naxified designed a website for GPA LLP, a CPA firm in Edmonton and Sherwood Park, Alberta, that makes a careful, numbers-first business feel human and easy to contact.",
+      "How Naxified designed a website for GPA LLP, a CPA firm in Edmonton and Sherwood Park, Alberta, that makes a numbers-first firm feel human and easy to contact.",
     title: "Making An Accounting Firm",
     accent: "Easy To Choose.",
     lead: "GPA LLP is a CPA firm in Edmonton and Sherwood Park, Alberta. We designed a website that makes a careful, numbers-first business feel human and easy to contact.",
