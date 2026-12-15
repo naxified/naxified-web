@@ -20,7 +20,7 @@ import "@/styles/services/index.css";
 const description =
   "Six services across design, development and growth: UI/UX design, brand identity, website and e-commerce development, SEO and AEO, and AI automation.";
 
-export const metadata: Metadata = pageMetadata({ title: "Services", description, path: ROUTES.services });
+export const metadata: Metadata = pageMetadata({ title: "Web Design, Development, SEO & AI Services", description, path: ROUTES.services });
 
 // Services overview, section by section in the order of the "Services · Overview" artboard on the design canvas.
 export default async function ServicesPage() {
