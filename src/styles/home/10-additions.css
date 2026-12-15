@@ -70,11 +70,6 @@
 :is(.rw-kw, .rw-dv, .rv-row).dragging .trk {
   animation-play-state: paused;
 }
-/* The device row holds 14 devices since 15 Dec (was 18; client: no project twice across the site's showcases),
-   so its loop is shortened in step to keep the artboard's speed (260s for 18). */
-.rw-dv .trk {
-  animation-duration: 202s;
-}
 @media (prefers-reduced-motion: reduce) {
   :is(.rw-kw, .rw-dv, .rv-row) {
     cursor: auto;
