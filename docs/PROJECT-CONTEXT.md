@@ -8,7 +8,7 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
-- **Process card 04 black (15 Dec, client: "aie card ta black koro").** On Home, the fourth process card (Automate & Grow) is the soft black `#1c1c1c` with a faint mint glow in its corner, white words and mint accents, in place of the mint gradient (`10-additions.css`). Staging first.
+- **Process card 04 black (15 Dec, client: "aie card ta black koro").** On Home, the fourth process card (Automate & Grow) is the soft black `#1c1c1c` with a faint mint glow in its corner, white words and mint accents, in place of the mint gradient (`10-additions.css`). Then (client: "sov gula black hobe bg") the round arrows of the /services list and the /projects cards are soft black with a white arrow at rest too (were white, forest on hover). The client asked for these on the main site.
 
 - **Industry in the footer (15 Dec, client).** The client sent a footer column titled "Industry" and asked for one on the main site, from our own projects. The footer now has an Industry group (in the place the canvas's sixth column had): E-commerce, Accounting & Advisory, Staffing & Recruiting, Healthcare & Dental, Travel & Tours, Pet Care & Grooming, one per project folder (their names in `industry` on `PROJECT_FOLDERS`, `src/content/projects/projects.ts`). Each links to `/projects?industry=<folder>`, which opens that folder at once and scrolls to it (`IndustryFromUrl` in `ProjectExplorer`, in its own Suspense so the folders stay in the HTML). Also: on phones (no hover) the rolling link labels drop their shadow, which peeked under a label that wraps (the footer's E-commerce Development). Staging first, then main.
 

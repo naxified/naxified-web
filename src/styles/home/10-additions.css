@@ -1015,6 +1015,15 @@
 .cur-b.big:not(#nx) {
   background: rgb(28 28 28 / 0.9);
 }
+/* The round arrows of the services list (/services) and the project cards (/projects) are soft black too, at
+   rest as well as on hover, with a white arrow (asked by the client, 15 Dec: "sov gula black hobe bg"; they were
+   white, turning forest on hover). */
+:is(.p-row, .pj-c) .qgo:not(#nx),
+:is(.p-row, .pj-c):hover .qgo:not(#nx) {
+  background: var(--nx-soft-black);
+  box-shadow: none;
+  color: #fff;
+}
 
 /* ---------- Buttons on dark panels fill white on hover (asked by the client, 14 Dec) ----------
    On the dark panels (.ondark, .hz: "Have A Project In Mind?" and the like) a black or green fill hardly shows, so
