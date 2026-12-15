@@ -12,7 +12,7 @@ import { VideoLightbox } from "@/components/shared/VideoLightbox/VideoLightbox";
 import { SITE } from "@/content/site";
 import { getEnv } from "@/env";
 import { instrumentSans } from "@/lib/fonts";
-import { PRELOAD_SEEN_KEY } from "@/lib/pageReady";
+import { PRELOAD_SCRIPT } from "@/lib/pageReady";
 import "./globals.css";
 
 export function generateMetadata(): Metadata {
@@ -34,14 +34,12 @@ export const viewport: Viewport = {
   themeColor: "#0b3d2e",
 };
 
-const PRELOAD_SCRIPT = `try{if(sessionStorage.getItem("${PRELOAD_SEEN_KEY}"))document.documentElement.dataset.pre="seen"}catch(e){}`;
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: the script below marks <html> before React loads (data-pre)
+    // suppressHydrationWarning: the preloader script below marks <html> before React loads (data-pre)
     <html lang="en" className={instrumentSans.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        {/* the preloader shows once a visit: a later load hides it before the first paint, so it never flashes */}
+        {/* runs the preloader before the first paint, without waiting for the page's JavaScript (src/lib/pageReady.ts) */}
         <script dangerouslySetInnerHTML={{ __html: PRELOAD_SCRIPT }} />
       </head>
       <body>
