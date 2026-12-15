@@ -3,11 +3,12 @@ import selectedWorkCayman from "@/assets/home/selected-work/cayman.webp";
 import selectedWorkCulturefit from "@/assets/home/selected-work/culturefit.webp";
 import selectedWorkFluffy from "@/assets/home/selected-work/fluffy.webp";
 import selectedWorkGpa from "@/assets/home/selected-work/gpa.webp";
-import selectedWorkMorrow from "@/assets/home/selected-work/morrow.webp";
+import selectedWorkTempo from "@/assets/home/selected-work/tempo.webp";
 import { ROUTES } from "@/lib/routes";
 
 // The projects in the Home "Selected Work" stage, in scroll order. The screen is the site's first view. None of them
-// is shown in another project showcase on the site (client, 15 Dec): Morrow took Grace Dental's place.
+// is shown in another project showcase on the site (client, 15 Dec): Tempo took Grace Dental's place
+// (the client's pick).
 export type SelectedWork = {
   category: string;
   name: string;
@@ -51,14 +52,14 @@ export const HOME_SELECTED_WORK: SelectedWork[] = [
     screen: selectedWorkCayman,
   },
   {
-    category: "Coffee Roaster",
-    name: "Morrow Coffee Roasters",
-    why: "Freshness is the reason to buy: the roast date leads the story, and the house blend is on sale before the first scroll.",
-    where: "Portland, Oregon.",
+    category: "Cold Brew Store",
+    name: "Tempo Cold Brew",
+    why: "A bold, can-first store: every flavour carries a tempo for its caffeine, and the bestseller box adds in one tap.",
+    where: "Austin, Texas.",
     services: "E-commerce design and development for desktop and mobile.",
-    href: `${ROUTES.projects}/morrow-coffee-roasters`,
+    href: `${ROUTES.projects}/tempo-cold-brew`,
     cta: "Read The Case Study",
-    screen: selectedWorkMorrow,
+    screen: selectedWorkTempo,
   },
   {
     category: "Recruiting Agency",
