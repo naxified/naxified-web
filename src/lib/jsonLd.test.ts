@@ -65,12 +65,24 @@ describe("graph", () => {
 
 describe("contactPageJsonLd", () => {
   it("marks up the contact page with the studio's email, phone and offices", () => {
-    const page = contactPageJsonLd(origin, "/contact", [{ city: "Decatur", address: "3136 Pheasant Dr., Decatur, GA, USA" }]) as Record<string, unknown>;
+    const page = contactPageJsonLd(origin, "/contact", [
+      { city: "Decatur", postal: { street: "3136 Pheasant Dr.", locality: "Decatur", region: "GA", country: "US" } },
+      { city: "Sonaimuri", postal: { locality: "Sonaimuri", region: "Noakhali", country: "BD" } },
+    ]) as Record<string, unknown>;
     expect(page["@type"]).toBe("ContactPage");
     expect(page.url).toBe("https://naxified.com/contact");
     const org = page.mainEntity as Record<string, unknown>;
     expect(org.email).toBe("hello@naxified.com");
-    expect(org.location).toEqual([{ "@type": "Place", name: "Decatur", address: "3136 Pheasant Dr., Decatur, GA, USA" }]);
+    const decatur = { "@type": "PostalAddress", streetAddress: "3136 Pheasant Dr.", addressLocality: "Decatur", addressRegion: "GA", addressCountry: "US" };
+    expect(org.address).toEqual(decatur);
+    expect(org.location).toEqual([
+      { "@type": "Place", name: "Decatur", address: decatur },
+      {
+        "@type": "Place",
+        name: "Sonaimuri",
+        address: { "@type": "PostalAddress", addressLocality: "Sonaimuri", addressRegion: "Noakhali", addressCountry: "BD" },
+      },
+    ]);
   });
 });
 

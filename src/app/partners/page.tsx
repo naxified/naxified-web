@@ -22,7 +22,7 @@ import "@/styles/home/index.css";
 import "@/styles/partners/index.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Partnership: White Label & Affiliate Programs",
+  title: "White Label & Affiliate Partner Programs",
   description:
     "Resell Naxified's design, development and growth work under your own brand, or refer a business and earn 20% of its first project. Both are free to join.",
   path: ROUTES.partners,

@@ -11,7 +11,7 @@ export const tempoCaseStudy: CaseStudy = {
   slug: "tempo-cold-brew",
   name: "Tempo Cold Brew",
   description:
-    "How Naxified designed and built an online store for Tempo Cold Brew, an Austin cold brew brand, where every can is named for its caffeine and a box adds in one tap.",
+    "How Naxified designed and built an online store for Tempo Cold Brew, an Austin brand, where each can is named for its caffeine and a box adds in one tap.",
   title: "Slow Coffee,",
   accent: "Fast Checkout.",
   lead: "Tempo Cold Brew steeps arabica in cold water for 18 hours and cans it the same day in Austin, Texas. We designed and built a bold online store that helps a shopper pick a can by caffeine and fill the fridge in a few taps.",

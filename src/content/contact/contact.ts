@@ -11,6 +11,8 @@ export type Office = {
   city: string;
   line: string;
   address: string;
+  // the same address in parts, for the PostalAddress in the contact page's structured data (local search)
+  postal: { street?: string; locality: string; region: string; country: string };
   mapUrl: string;
   // the IANA zone the office's live clock shows
   timeZone: string;
@@ -23,6 +25,7 @@ export const OFFICES: Office[] = [
     city: "Decatur",
     line: "Georgia, USA",
     address: "3136 Pheasant Dr., Decatur, GA, USA",
+    postal: { street: "3136 Pheasant Dr.", locality: "Decatur", region: "GA", country: "US" },
     mapUrl: "https://www.google.com/maps/search/?api=1&query=3136+Pheasant+Dr%2C+Decatur%2C+GA",
     timeZone: "America/New_York",
   },
@@ -32,6 +35,7 @@ export const OFFICES: Office[] = [
     city: "Noakhali",
     line: "Our design and development studio",
     address: "Sonaimuri, Noakhali, Bangladesh",
+    postal: { locality: "Sonaimuri", region: "Noakhali", country: "BD" },
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Sonaimuri%2C+Noakhali%2C+Bangladesh",
     timeZone: "Asia/Dhaka",
   },
