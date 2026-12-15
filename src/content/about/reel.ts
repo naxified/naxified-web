@@ -1,8 +1,9 @@
 import { PROJECTS, type Project, type ProjectFolderId } from "@/content/projects/projects";
 
 // The recent work the About page's reel shows, in its order: four projects, each a different kind of business
-// (asked by the client).
-const REEL_IDS = ["gpa", "agg", "grace", "fluffy"];
+// (asked by the client), none of them shown in another project showcase on the site (client, 15 Dec). Calder and
+// Hollis House are concept designs; their case studies say so.
+const REEL_IDS = ["arpin", "petslounge", "calder", "hollis"];
 
 export const REEL_PROJECTS: Project[] = REEL_IDS.map((id) => PROJECTS.find((project) => project.id === id)).filter((project): project is Project =>
   Boolean(project),
