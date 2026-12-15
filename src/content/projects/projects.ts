@@ -33,6 +33,8 @@ export type ProjectFolder = {
   name: string;
   // what the folder holds, on its front
   line: string;
+  // its name in the footer's Industry list, which opens this folder (/projects?industry=<id>)
+  industry: string;
 };
 
 export type Project = {
@@ -47,12 +49,12 @@ export type Project = {
 };
 
 export const PROJECT_FOLDERS: ProjectFolder[] = [
-  { id: "ecommerce", name: "E-commerce", line: "Online stores for coffee brands" },
-  { id: "professional", name: "Professional Services", line: "Accounting and advisory firms" },
-  { id: "staffing", name: "Staffing", line: "Recruiting and staffing agencies" },
-  { id: "healthcare", name: "Healthcare", line: "Dental practices" },
-  { id: "travel", name: "Travel", line: "Tours and excursions" },
-  { id: "pet", name: "Pet Care", line: "Mobile grooming and pet care" },
+  { id: "ecommerce", name: "E-commerce", line: "Online stores for coffee brands", industry: "E-commerce" },
+  { id: "professional", name: "Professional Services", line: "Accounting and advisory firms", industry: "Accounting & Advisory" },
+  { id: "staffing", name: "Staffing", line: "Recruiting and staffing agencies", industry: "Staffing & Recruiting" },
+  { id: "healthcare", name: "Healthcare", line: "Dental practices", industry: "Healthcare & Dental" },
+  { id: "travel", name: "Travel", line: "Tours and excursions", industry: "Travel & Tours" },
+  { id: "pet", name: "Pet Care", line: "Mobile grooming and pet care", industry: "Pet Care & Grooming" },
 ];
 
 export const PROJECTS: Project[] = [
