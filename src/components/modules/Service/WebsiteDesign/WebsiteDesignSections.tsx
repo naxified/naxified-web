@@ -15,9 +15,9 @@ import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import reviewersDwaynedwilliams from "@/assets/home/reviewers/dwaynedwilliams.webp";
 import reviewersRcsmit09 from "@/assets/home/reviewers/rcsmit09.webp";
 import svcKdCards from "@/assets/services/pages/kd-cards.webp";
-import svcSceneAgg from "@/assets/services/pages/scene-agg.webp";
 import svcSceneEmpowered from "@/assets/services/pages/scene-empowered.webp";
-import svcSceneGpa from "@/assets/services/pages/scene-gpa.webp";
+import svcScenePrestige from "@/assets/services/pages/scene-prestige.webp";
+import svcSceneSsusa from "@/assets/services/pages/scene-ssusa.webp";
 import svcSvcSeoB from "@/assets/services/pages/svc-seo-b.webp";
 import toolsClaude from "@/assets/tools/claude.svg";
 import toolsFigma from "@/assets/tools/figma.svg";
@@ -1209,9 +1209,9 @@ export function WebsiteDesignSections() {
             </div>
             <RevealOnView items=".n-pj" margin="-15%" />
             <div className="n-work2">
-              <Link className="n-pj" href={ROUTES.projects}>
+              <Link className="n-pj" href={`${ROUTES.projects}/prestige-staffing`}>
                 <span className="n-fr">
-                  <Image src={svcSceneAgg} sizes="(max-width: 1023px) 100vw, 720px" alt="AGG Legal Staffing website, designed by Naxified" />
+                  <Image src={svcScenePrestige} sizes="(max-width: 1023px) 100vw, 720px" alt="Prestige Staffing website, designed by Naxified" />
                   <span className="n-tab mi">
                     <svg className="vb" viewBox="0 0 24 24" aria-hidden="true">
                       <path
@@ -1221,14 +1221,14 @@ export function WebsiteDesignSections() {
                       <path d="m8.6 12.2 2.4 2.4 4.4-4.6" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                     <span>
-                      Legal Staffing<small>California And Nevada</small>
+                      National Staffing<small>United States</small>
                     </span>
                   </span>
                 </span>
                 <span className="mt">
                   <span>
-                    <h3>AGG Legal Staffing</h3>
-                    <p>Hiring firms and legal professionals each get their own path from the first screen, so both reach their next step without searching.</p>
+                    <h3>Prestige Staffing</h3>
+                    <p>Job seekers and employers split at the search bar, so neither has to scroll through content meant for the other.</p>
                   </span>
                   <span className="n-go" aria-hidden="true">
                     <svg className="" aria-hidden="true">
@@ -1237,9 +1237,9 @@ export function WebsiteDesignSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-pj" href={ROUTES.caseStudy.gpa}>
+              <Link className="n-pj" href={`${ROUTES.projects}/staffing-service-usa`}>
                 <span className="n-fr">
-                  <Image src={svcSceneGpa} sizes="(max-width: 1023px) 100vw, 720px" alt="GPA LLP website, designed by Naxified" />
+                  <Image src={svcSceneSsusa} sizes="(max-width: 1023px) 100vw, 720px" alt="Staffing Service USA website, designed by Naxified" />
                   <span className="n-tab mi">
                     <svg className="vb" viewBox="0 0 24 24" aria-hidden="true">
                       <path
@@ -1249,17 +1249,14 @@ export function WebsiteDesignSections() {
                       <path d="m8.6 12.2 2.4 2.4 4.4-4.6" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                     <span>
-                      Accounting<small>Edmonton, Canada</small>
+                      Staffing<small>Central Pennsylvania</small>
                     </span>
                   </span>
                 </span>
                 <span className="mt">
                   <span>
-                    <h3>GPA LLP</h3>
-                    <p>
-                      Business owners and families see in one line how the firm helps them, with a real client review placed right beside the button to book a
-                      consultation.
-                    </p>
+                    <h3>Staffing Service USA</h3>
+                    <p>Employers and job seekers each get their own button, with the history and review score in a strip below.</p>
                   </span>
                   <span className="n-go" aria-hidden="true">
                     <svg className="" aria-hidden="true">
