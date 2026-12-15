@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useEffectEvent, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { clampPage, pageCount, pageSlice } from "@/lib/pagination";
 
 // Projects on one page of an open folder (asked by the client: never more than six at once).
@@ -21,6 +22,18 @@ type ProjectExplorerProps = {
   // the cards, rendered on the server
   cards: ReactNode[];
 };
+
+// The footer's Industry links land here as /projects?industry=<folder>: that folder opens at once and the
+// portfolio scrolls into view. It sits in its own Suspense boundary, so reading the URL keeps the folders in the
+// page's HTML.
+function IndustryFromUrl({ onPick }: { onPick: (id: string) => void }) {
+  const industry = useSearchParams().get("industry");
+  const pick = useEffectEvent((id: string) => onPick(id));
+  useEffect(() => {
+    if (industry) pick(industry);
+  }, [industry]);
+  return null;
+}
 
 // The portfolio as a file system (asked by the client): seven glass folders, three to a row, with the first
 // screens of their projects peeking out. A click bursts the folder open (the flap drops, the screens fly up,
@@ -69,6 +82,17 @@ export function ProjectExplorer({ folders, cardFolders, cards }: ProjectExplorer
     bringIntoView();
   };
 
+  // from the footer's Industry list: no burst, the folder is simply open, and the page goes to it
+  const showIndustry = (id: string) => {
+    if (id === ALL || !folders.some((f) => f.id === id)) return;
+    window.clearTimeout(timer.current);
+    setBooming(null);
+    lastFolder.current = id;
+    setPage(1);
+    setOpen(id);
+    window.setTimeout(() => root.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  };
+
   const turnTo = (n: number) => {
     setPage(n);
     bringIntoView();
@@ -84,6 +108,9 @@ export function ProjectExplorer({ folders, cardFolders, cards }: ProjectExplorer
 
   return (
     <div className="pj-x" ref={root}>
+      <Suspense fallback={null}>
+        <IndustryFromUrl onPick={showIndustry} />
+      </Suspense>
       {/* the folders' outlines, in the folder's own box (0..1), so they scale with it */}
       <svg className="pj-defs" width="0" height="0" aria-hidden="true" focusable="false">
         <clipPath id="pj-back" clipPathUnits="objectBoundingBox">

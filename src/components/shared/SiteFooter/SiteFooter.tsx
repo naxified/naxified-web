@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Roll } from "@/components/shared/Roll/Roll";
 import { ROUTES } from "@/lib/routes";
 import brandNaxifiedHorizontalReversed from "@/assets/brand/naxified-horizontal-reversed.svg";
+import { PROJECT_FOLDERS } from "@/content/projects/projects";
 import { SITE } from "@/content/site";
 
 const WORDMARK_ROWS = ["base", "bloom", "sheen"] as const;
@@ -142,6 +143,21 @@ export function SiteFooter() {
                   <Roll>AI Automation</Roll>
                 </Link>
               </li>
+            </ul>
+          </div>
+          {/* the industries of our projects (asked by the client): each opens its folder on the projects page */}
+          <div>
+            <h6 role="heading" aria-level={2}>
+              Industry
+            </h6>
+            <ul>
+              {PROJECT_FOLDERS.map((f) => (
+                <li key={f.id}>
+                  <Link href={`${ROUTES.projects}?industry=${f.id}`}>
+                    <Roll>{f.industry}</Roll>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div>

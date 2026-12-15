@@ -150,6 +150,13 @@ a:is(:hover, :focus-visible) > .n-roll > span,
 a:is(:hover, :focus-visible) .n-roll > span {
   translate: 0 -1.6em;
 }
+/* phones have no hover, so no shadow: a label that wraps to two lines (the footer's E-commerce Development)
+   would otherwise show its shadow peeking under the second line */
+@media (hover: none) {
+  .n-roll > span {
+    text-shadow: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .n-roll > span {
     transition: none;
