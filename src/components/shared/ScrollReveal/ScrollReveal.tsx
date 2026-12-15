@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { pageReady } from "@/lib/pageReady";
 import { gsap } from "@/lib/gsap";
 import { splitHeading, type SplitHeading } from "@/lib/splitHeading";
 
@@ -163,7 +164,8 @@ export function ScrollReveal() {
     const title = document.querySelector<HTMLElement>("main h1");
     let titleSplit: SplitHeading | null = null;
     if (title && !title.closest(SKIP)) {
-      void document.fonts.ready.then(() => {
+      // after the preloader, if it shows, so the letters rise as its sheet lifts rather than under it
+      void Promise.all([document.fonts.ready, pageReady()]).then(() => {
         if (!title.isConnected) return;
         for (const el of [title, ...title.querySelectorAll<HTMLElement>(".it, .n-ac")]) el.style.animation = "none";
         titleSplit = splitHeading(title, "chars");
