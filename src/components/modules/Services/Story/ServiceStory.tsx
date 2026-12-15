@@ -34,7 +34,9 @@ export function ServiceStory({ cards, children }: ServiceStoryProps) {
     const dock = story.querySelector<HTMLElement>(".dk");
     const eco = story.querySelector<HTMLElement>(".eco");
     if (!dock || !fit || !canvas || !eco) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // phones and tablets get the still story too: the groups stay open and the diagram shows its own cards
+    // (asked by the client, 15 Dec: no scroll-driven motion that does not suit a phone)
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 1023px)").matches;
     let frame = 0;
     // Once the cards have landed they stay landed while the visitor scrolls back up a little (asked by the
     // client: the diagram vanished as soon as it rose past the middle); the story only rewinds once the

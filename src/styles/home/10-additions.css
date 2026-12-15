@@ -1043,3 +1043,26 @@
 .g-faq .g-q.on button i:not(#nx) {
   background: none;
 }
+
+/* ---------- About: no highlight walk on phones and tablets (asked by the client, 15 Dec) ----------
+   Below the laptop layout the statement no longer pins for 2200px of scroll while the highlight moves through it:
+   it stands as a plain paragraph, its first words lit, and the page scrolls straight on (StatementHighlight skips
+   the scroll at the same width). */
+@media (max-width: 1023px) {
+  .g-state:not(#nx) {
+    min-height: 0;
+  }
+  .g-state > .wrap {
+    position: static;
+  }
+}
+
+/* ---------- Hero: no scroll blur on phones and tablets (asked by the client, 15 Dec) ----------
+   The banner and its text no longer go misty as the page scrolls below the laptop layout: the whole-screen blur
+   is heavy for a phone to redraw while the finger moves. The banner simply scrolls away as drawn. */
+@media (max-width: 1023px) {
+  .g-hero .bg .wash:not(#nx),
+  .g-hero .in.n-hi:not(#nx) {
+    animation: none;
+  }
+}
