@@ -132,3 +132,15 @@
     transform: none !important;
   }
 }
+
+/* ---------- Magnetic buttons (asked by the client, 15 Dec, after musemind.com) ----------
+   MagneticButtons writes how far the pill (--mx, --my) and its round icon (--ix, --iy) lean towards the pointer, in
+   pixels. They use the `translate` property, not `transform`, so the scroll reveal's pop-in and the hover fill are
+   untouched. At rest both are 0: every button sits exactly as drawn. */
+.btn,
+[data-magnetic] {
+  translate: calc(var(--mx, 0) * 1px) calc(var(--my, 0) * 1px);
+}
+.btn .ic {
+  translate: calc(var(--ix, 0) * 1px) calc(var(--iy, 0) * 1px);
+}
