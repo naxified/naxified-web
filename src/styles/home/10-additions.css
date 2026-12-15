@@ -1207,3 +1207,34 @@
     filter: blur(6px);
   }
 }
+
+/* ---------- Process: the fourth card, Automate & Grow, is black (asked by the client, 15 Dec: "aie card ta black
+   koro"; was the mint gradient) ----------
+   The soft black of the round controls with a faint mint glow in its top corner; its words turn white and its
+   accents mint, as on the canvas's dark cards. */
+.hm .hw-card.c4:not(#nx) {
+  --bg: radial-gradient(90% 55% at 100% 0%, rgba(95, 217, 158, 0.16), rgba(95, 217, 158, 0) 65%), var(--nx-soft-black);
+  --fg: #fff;
+  --kc: var(--glow);
+  --tx: rgba(255, 255, 255, 0.72);
+  --li: rgba(255, 255, 255, 0.92);
+  --ac: var(--glow);
+  --ln: rgba(255, 255, 255, 0.12);
+  --sib: rgba(95, 217, 158, 0.12);
+  --sid: rgba(95, 217, 158, 0.32);
+  --sic: var(--glow);
+  --nm: rgba(255, 255, 255, 0.6);
+  --rg: rgba(95, 217, 158, 0.8);
+  --bd: rgba(255, 255, 255, 0.08);
+  --n1: rgba(255, 255, 255, 0.95);
+  --n2: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 0 0 1px var(--bd),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 30px 60px -36px rgba(0, 0, 0, 0.6);
+}
+.hm .hw-card.c4 .tl-i:not(#nx) {
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.08),
+    0 8px 18px -8px rgba(0, 0, 0, 0.5);
+}
