@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 
 // Site rule: every page in the sitemap passes these checks, so a new page is covered as soon as it is listed.
 test("every page in the sitemap has its SEO basics", async ({ page, request }) => {
+  // one test walks every page, so it needs longer than the default as the sitemap grows
+  test.setTimeout(180_000);
   const xml = await (await request.get("/sitemap.xml")).text();
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
   expect(paths.length).toBeGreaterThan(0);
