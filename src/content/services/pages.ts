@@ -22,7 +22,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     key: "uiUx",
     slug: slugOf(ROUTES.service.uiUx),
     name: "Website UI/UX Design",
-    title: "Website UI/UX Design",
+    title: "Website UI/UX Design Services",
     description:
       "Strategy first, screens second. Naxified plans the structure and designs every page in Figma around what your visitors need to take the next step.",
   },
@@ -30,7 +30,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     key: "brand",
     slug: slugOf(ROUTES.service.brand),
     name: "Brand Identity Design",
-    title: "Brand Identity Design",
+    title: "Brand Identity & Logo Design Services",
     description:
       "Logo, colors, type and voice that make your business look established, with brand guidelines anyone can follow and every file named and ready.",
   },
@@ -38,7 +38,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     key: "development",
     slug: slugOf(ROUTES.service.development),
     name: "Website Development",
-    title: "Website Development",
+    title: "Website Development Services",
     description:
       "Websites built on the platform that fits how you work, from WordPress and Webflow to custom Next.js, handed over fast, secure and easy to update.",
   },
@@ -46,7 +46,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     key: "seo",
     slug: slugOf(ROUTES.service.seo),
     name: "SEO & AEO",
-    title: "SEO & AEO Optimization",
+    title: "SEO & AEO Services: Rank On Google & AI",
     description:
       "SEO and AEO in one plan: found on Google, on Google Maps and in AI answers from ChatGPT, Claude, Gemini and Perplexity, with one report a month.",
     faq: SEO_FAQ,
@@ -63,7 +63,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     key: "automation",
     slug: slugOf(ROUTES.service.automation),
     name: "AI Automation",
-    title: "AI Customer Journey Automation",
+    title: "AI Automation For Customer Journeys",
     description:
       "Your customer journey automated, from the first inquiry to the repeat booking. An AI assistant trained on your business answers, books and follows up.",
   },
