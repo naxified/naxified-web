@@ -23,7 +23,7 @@ import "@/styles/home/index.css";
 import "@/styles/about/index.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Us",
+  title: "About Us: Web Design & Growth Studio",
   description:
     "Naxified is a design, development and growth studio. Since 2020 we have helped businesses in six countries look established, get found online and run smarter.",
   path: ROUTES.about,

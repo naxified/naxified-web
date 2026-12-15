@@ -28,7 +28,7 @@ export async function generateMetadata(props: PageProps<"/projects/[slug]">): Pr
   const { slug } = await props.params;
   const study = getCaseStudy(slug);
   if (!study) return {};
-  return pageMetadata({ title: `${study.name} Case Study`, description: study.description, path: `${ROUTES.projects}/${study.slug}` });
+  return pageMetadata({ title: `${study.name} Website Case Study`, description: study.description, path: `${ROUTES.projects}/${study.slug}` });
 }
 
 // A case study, from the "Case Study · GPA LLP" artboard on the design canvas, section by section.

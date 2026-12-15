@@ -14,9 +14,9 @@ import "@/styles/home/index.css";
 import "@/styles/projects/index.css";
 
 const description =
-  "Websites Naxified designed and built for accounting firms, recruiters, dentists, travel and pet care brands, filed by industry. Hover any project to scroll its full homepage.";
+  "Website design portfolio: sites Naxified designed and built for accounting firms, recruiters, dentists, coffee, travel and pet care brands, filed by industry.";
 
-export const metadata: Metadata = pageMetadata({ title: "Projects", description, path: ROUTES.projects });
+export const metadata: Metadata = pageMetadata({ title: "Website Design Portfolio & Case Studies", description, path: ROUTES.projects });
 
 // Projects, from the "Projects · Filterable Portfolio" artboard on the design canvas: the services banner
 // (asked by the client), then the portfolio as folders, six projects to a page.

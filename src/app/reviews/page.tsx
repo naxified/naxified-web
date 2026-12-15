@@ -16,7 +16,7 @@ import "@/styles/home/index.css";
 import "@/styles/reviews/index.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Client Reviews",
+  title: "Client Reviews: 130+ Five-Star Reviews",
   description: "130+ five-star reviews since 2020. Watch seven Naxified clients on camera and read their written reviews, word for word, from six countries.",
   path: ROUTES.reviews,
 });
