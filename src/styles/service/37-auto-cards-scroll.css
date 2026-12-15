@@ -27,14 +27,17 @@
     translate: 0 calc((1 - var(--g, 1)) * 26px);
   }
 
+  /* 15 Dec, client ("paltu", heavy): the bento no longer fans in with the scroll on a laptop either; every card is
+     pushed up 56px and fades in as it comes into view, the ones arriving together 70ms apart (--rd), as on
+     musemind.com and the rest of the site's cards. */
   .aw[data-fly="rise"] > .aw-c {
     transition:
-      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-      translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) var(--rd, 0ms),
+      translate 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) var(--rd, 0ms);
   }
   .aw[data-fly="rise"] > .aw-c:not(.ld) {
     opacity: 0;
-    translate: 0 40px;
+    translate: 0 56px;
   }
 }
 
