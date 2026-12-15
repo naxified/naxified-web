@@ -122,7 +122,19 @@ export function aboutPageJsonLd(origin: string, path: string, team: ReadonlyArra
 }
 
 // The Contact page: the ways to reach Naxified the page shows, and its offices with their addresses.
-export function contactPageJsonLd(origin: string, path: string, offices: ReadonlyArray<{ city: string; address: string }>): Thing {
+type OfficeAddress = { city: string; postal: { street?: string; locality: string; region: string; country: string } };
+
+function postalAddress({ postal }: OfficeAddress): Thing {
+  return {
+    "@type": "PostalAddress",
+    ...(postal.street && { streetAddress: postal.street }),
+    addressLocality: postal.locality,
+    addressRegion: postal.region,
+    addressCountry: postal.country,
+  };
+}
+
+export function contactPageJsonLd(origin: string, path: string, offices: ReadonlyArray<OfficeAddress>): Thing {
   return {
     "@type": "ContactPage",
     "@id": `${origin}${path}#page`,
@@ -136,7 +148,9 @@ export function contactPageJsonLd(origin: string, path: string, offices: Readonl
       email: SITE.email,
       telephone: SITE.phone,
       contactPoint: { "@type": "ContactPoint", contactType: "sales", email: SITE.email, telephone: SITE.phone, availableLanguage: ["English", "Bengali"] },
-      location: offices.map((office) => ({ "@type": "Place", name: office.city, address: office.address })),
+      // the first office is the head office: its address is the business's, for local search (Google Maps)
+      ...(offices[0] && { address: postalAddress(offices[0]) }),
+      location: offices.map((office) => ({ "@type": "Place", name: office.city, address: postalAddress(office) })),
     },
   };
 }

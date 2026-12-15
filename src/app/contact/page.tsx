@@ -16,7 +16,7 @@ import "@/styles/home/index.css";
 import "@/styles/contact/index.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us",
+  title: "Contact Us: Start Your Website Project",
   description:
     "Tell Naxified about your project. Habib reads every message and replies with honest advice, a free 30 minute call and a fixed quote. Email, call or WhatsApp.",
   path: ROUTES.contact,
