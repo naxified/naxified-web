@@ -71,6 +71,7 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
       return { el, minutes: Number(el?.dataset.wait ?? 0), text: el?.textContent ?? "" };
     });
     const knob = box.querySelector<HTMLElement>(".lk-knob");
+    const lineEls = [...board.querySelectorAll<HTMLElement>(".lk-rail, .lk-beam, .lk-knob")];
     const count = box.querySelector<HTMLElement>("[data-count]");
     const lostCount = box.querySelector<HTMLElement>("[data-gone]");
     const pips = [...box.querySelectorAll<HTMLElement>(".lk-pips > li")];
@@ -149,17 +150,30 @@ export function LeakBoard({ rows, children }: LeakBoardProps) {
     let waiting: { from: number; t: number; ms: number } | null = null;
     let dragging = false;
 
+    // Each value is written only when it has changed: a custom property set on the board restyles everything in it,
+    // and writing them all every frame kept the page busy restyling while the board played (client, 15 Dec: the
+    // page filled the memory and its animations stuck).
+    const written = new Map<HTMLElement, Map<string, string>>();
+    const put = (el: HTMLElement, name: string, value: string) => {
+      let own = written.get(el);
+      if (!own) written.set(el, (own = new Map()));
+      if (own.get(name) === value) return;
+      own.set(name, value);
+      el.style.setProperty(name, value);
+    };
     const draw = () => {
       const y = lineAt(p, stops);
-      board.style.setProperty("--y", `${y.toFixed(1)}px`);
+      // only the rail, the line and its handle follow the line: set on them, not the board, so the rows are not
+      // restyled with it
+      for (const el of lineEls) put(el, "--y", `${y.toFixed(1)}px`);
       let answered = 0;
       let lost = 0;
       rowEls.forEach((row, index) => {
         const reveal = revealAt(y, boxes[index] ?? { top: 0, height: 0 });
         const lead = leadWait(w, index, rows);
         const got = reveal >= 0.999;
-        row.style.setProperty("--c", reveal.toFixed(4));
-        row.style.setProperty("--a", (auto ? Math.min(show, lead.arrive) : 1).toFixed(3));
+        put(row, "--c", reveal.toFixed(3));
+        put(row, "--a", (auto ? Math.min(show, lead.arrive) : 1).toFixed(3));
         row.classList.toggle("got", got);
         row.classList.toggle("lost", lead.lost);
         const clock = clocks[index];

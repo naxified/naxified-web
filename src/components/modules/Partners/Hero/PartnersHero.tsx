@@ -91,7 +91,7 @@ export function PartnersHero() {
                 <i />
                 <span className="u">
                   <Icon name="lock" />
-                  preview.youragency.com
+                  <span className="ut">preview.youragency.com</span>
                 </span>
                 <span className="pt-chip">
                   <Icon name="eye-off" />

@@ -297,6 +297,15 @@
   .svp .s6-sc .bk span {
     text-align: center;
   }
+  /* a label that wraps keeps its icon beside its first word, not at the far left of the row (client, 15 Dec) */
+  .svp .s6-sc .bk span {
+    display: block;
+  }
+  .svp .s6-sc .bk span svg {
+    display: inline-block;
+    margin-right: 9px;
+    vertical-align: -3px;
+  }
   .svp .s6-pm {
     grid-template-columns: minmax(0, 1fr);
   }

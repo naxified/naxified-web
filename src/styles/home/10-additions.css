@@ -792,7 +792,10 @@
 /* ---------- Review stars are gold everywhere (asked by the client) ----------
    Every row of rating stars (two or more star icons side by side: the review cards' 5.0 chips, the score lines,
    the Reviews page, the service pages' proof) takes the hero's gold. A lone star used as an icon keeps its colour. */
-.hp :has(> svg + svg > use[href^="#i-star"]) > svg:has(> use[href^="#i-star"]):not(#nx) {
+/* Matched on the star itself (its symbol paints in currentColor), not with :has(): the old ":has(> svg + svg > use)"
+   could be any element, so every frame of a running animation re-checked the whole page (RAM and freezes on the
+   service pages, client, 15 Dec). Same stars as before, checked page by page. */
+.hp svg:not(:only-of-type) > use[href^="#i-star"] {
   color: #f5b83d;
   fill: #f5b83d;
 }
@@ -1255,8 +1258,9 @@
 
 /* ---------- Services menu: the service page being shown is marked (asked by the client, 15 Dec: "service er kon
    page a ami aci oita buja jay na") ----------
-   Its row sits on a mist card and a small "You're Here" tag follows its name, in the laptop menu and the phone menu
-   alike (the link already says aria-current="page" to screen readers). */
+   Its row sits on a mist card, in the laptop menu and the phone menu alike (the link already says
+   aria-current="page" to screen readers). The "You're Here" tag that followed its name is gone (client, 15 Dec:
+   "remove text"). */
 .hp .g-mm .mm-it[aria-current]:not(#nx),
 .hp .m-nav .m-svc a[aria-current]:not(#nx) {
   margin-inline: -14px;
@@ -1264,26 +1268,6 @@
   border-radius: 14px;
   background: var(--color-mist, #eef5f1);
   box-shadow: inset 0 0 0 1px rgba(31, 122, 90, 0.16);
-}
-.hp .g-mm .mm-it[aria-current] b::after,
-.hp .m-nav .m-svc a[aria-current] b::after {
-  content: "You're Here";
-  order: 3;
-  padding: 4px 9px;
-  border-radius: 999px;
-  font: 500 11px/1 var(--sans);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #fff;
-  background: var(--nx-soft-black);
-}
-.hp .m-nav .m-svc a[aria-current] b {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.hp .g-mm .mm-it[aria-current] .mm-ar {
-  display: none;
 }
 
 /* ---------- One banner heading size on every inner page (client, 15 Dec) ----------

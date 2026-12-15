@@ -160,14 +160,19 @@ export function ScrollReveal() {
 
     // The page's title rises letter by letter as the page opens; the CSS holds it back a moment in case this never
     // runs.
+    // If the fonts arrive late (the CSS has shown the title by then) or the tab is in the background, the title is
+    // left as it stands: splitting it then made it vanish and rise again, or wait unseen under its masks (client,
+    // 15 Dec: an empty banner on AI Automation). Whatever happens, the rise is finished after 3s.
     const title = document.querySelector<HTMLElement>("main h1");
     let titleSplit: SplitHeading | null = null;
+    let titleGuard = 0;
+    const opened = performance.now();
     if (title && !title.closest(SKIP)) {
       void document.fonts.ready.then(() => {
-        if (!title.isConnected) return;
+        if (!title.isConnected || document.hidden || performance.now() - opened > 700) return;
         for (const el of [title, ...title.querySelectorAll<HTMLElement>(".it, .n-ac")]) el.style.animation = "none";
         titleSplit = splitHeading(title, "chars");
-        gsap.fromTo(
+        const rise = gsap.fromTo(
           titleSplit.units,
           { yPercent: 115 },
           {
@@ -176,11 +181,13 @@ export function ScrollReveal() {
             ease: "expo.out",
             stagger: { amount: 0.6 },
             onComplete: () => {
+              window.clearTimeout(titleGuard);
               titleSplit?.revert();
               titleSplit = null;
             },
           },
         );
+        titleGuard = window.setTimeout(() => rise.progress(1), 3000);
       });
     }
 
@@ -192,6 +199,7 @@ export function ScrollReveal() {
         gsap.killTweensOf(split.units);
         split.revert();
       }
+      window.clearTimeout(titleGuard);
       if (titleSplit) {
         gsap.killTweensOf(titleSplit.units);
         titleSplit.revert();
