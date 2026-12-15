@@ -20,13 +20,29 @@ import projectSsusa from "@/assets/projects/ssusa.webp";
 import projectTempo from "@/assets/projects/tempo.webp";
 import projectWarren from "@/assets/projects/warren.webp";
 import projectZeifmans from "@/assets/projects/zeifmans.webp";
+import projectCalder from "@/assets/projects/calder.webp";
+import projectEllery from "@/assets/projects/ellery.webp";
+import projectWhitcomb from "@/assets/projects/whitcomb.webp";
+import projectLangford from "@/assets/projects/langford.webp";
+import projectAshcroft from "@/assets/projects/ashcroft.webp";
+import projectThayer from "@/assets/projects/thayer.webp";
+import projectTolliver from "@/assets/projects/tolliver.webp";
+import projectHartwell from "@/assets/projects/hartwell.webp";
+import projectBayline from "@/assets/projects/bayline.webp";
+import projectMarlow from "@/assets/projects/marlow.webp";
+import projectWhitcombe from "@/assets/projects/whitcombe.webp";
+import projectAshford from "@/assets/projects/ashford.webp";
+import projectLinden from "@/assets/projects/linden.webp";
+import projectHollis from "@/assets/projects/hollis.webp";
+import projectDelmar from "@/assets/projects/delmar.webp";
+import projectBrennan from "@/assets/projects/brennan.webp";
 import { ROUTES } from "@/lib/routes";
 
 // The projects page: every website in the portfolio, filed by industry, in the order of the
 // "Projects · Filterable Portfolio" artboard. The screen is the site's full homepage (1200px wide), which the
 // card scrolls through on hover. Every project opens its own case study. The latest work, the E-commerce folder
 // (Morrow, Alto, Tempo), comes first (asked by the client).
-export type ProjectFolderId = "ecommerce" | "professional" | "staffing" | "healthcare" | "travel" | "pet";
+export type ProjectFolderId = "ecommerce" | "professional" | "staffing" | "healthcare" | "travel" | "pet" | "pools" | "wellness";
 
 export type ProjectFolder = {
   id: ProjectFolderId;
@@ -55,6 +71,9 @@ export const PROJECT_FOLDERS: ProjectFolder[] = [
   { id: "healthcare", name: "Healthcare", line: "Dental practices", industry: "Healthcare & Dental" },
   { id: "travel", name: "Travel", line: "Tours and excursions", industry: "Travel & Tours" },
   { id: "pet", name: "Pet Care", line: "Mobile grooming and pet care", industry: "Pet Care & Grooming" },
+  // concept designs for fictional brands, from the client's design canvases (asked by the client, 15 Dec)
+  { id: "pools", name: "Pool Builders", line: "Concept sites for pool builders", industry: "Pool Builders" },
+  { id: "wellness", name: "Wellness", line: "Concept sites for clinics and studios", industry: "Wellness & Therapy" },
 ];
 
 export const PROJECTS: Project[] = [
@@ -246,5 +265,149 @@ export const PROJECTS: Project[] = [
     text: "Before and after photos do the selling, with one booking action repeated down the page.",
     href: `${ROUTES.projects}/pet-beauty-mobile`,
     screen: projectPetbeauty,
+  },
+  {
+    id: "calder",
+    folder: "pools",
+    name: "Calder Pools",
+    kicker: "Pool Builder Concept · Hills District, Sydney",
+    text: "A fixed-price quote form is the hero, with the owner’s face on it and a reply promised within one business day.",
+    href: `${ROUTES.projects}/calder-pools`,
+    screen: projectCalder,
+  },
+  {
+    id: "ellery",
+    folder: "pools",
+    name: "Ellery Pools",
+    kicker: "Pool Builder Concept · United States",
+    text: "One address field starts a free 3D pool design, with 3,010 reviews sitting right under the button.",
+    href: `${ROUTES.projects}/ellery-pools`,
+    screen: projectEllery,
+  },
+  {
+    id: "whitcomb",
+    folder: "pools",
+    name: "Whitcomb Pools & Spas",
+    kicker: "Pool Builder Concept · Andover, Massachusetts",
+    text: "A classic serif headline and a strip of crews, memberships and family history make a New England builder feel built to last.",
+    href: `${ROUTES.projects}/whitcomb-pools-and-spas`,
+    screen: projectWhitcomb,
+  },
+  {
+    id: "langford",
+    folder: "pools",
+    name: "Langford Pools",
+    kicker: "Pool Builder Concept · Dallas–Fort Worth, Texas",
+    text: "The name fills the top of the photo like a magazine cover, and a featured project card shows the work before the scroll.",
+    href: `${ROUTES.projects}/langford-pools`,
+    screen: projectLangford,
+  },
+  {
+    id: "ashcroft",
+    folder: "pools",
+    name: "Ashcroft Pools",
+    kicker: "Pool Builder Concept · Sun Belt, United States",
+    text: "A huge “Since 1954” headline and a written fixed-price promise answer the two worries every pool buyer has.",
+    href: `${ROUTES.projects}/ashcroft-pools`,
+    screen: projectAshcroft,
+  },
+  {
+    id: "thayer",
+    folder: "pools",
+    name: "Thayer Gunite Pools",
+    kicker: "Pool Builder Concept · Massachusetts",
+    text: "A headline about New England winters and a live count of spring dig slots make waiting feel risky.",
+    href: `${ROUTES.projects}/thayer-gunite-pools`,
+    screen: projectThayer,
+  },
+  {
+    id: "tolliver",
+    folder: "pools",
+    name: "Tolliver Pools",
+    kicker: "Pool Builder Concept · Plano, Texas",
+    text: "The rating leads the hero, the headline names Texas summers and a showroom card invites buyers to touch real tile.",
+    href: `${ROUTES.projects}/tolliver-pools`,
+    screen: projectTolliver,
+  },
+  {
+    id: "hartwell",
+    folder: "wellness",
+    name: "Hartwell Counseling Group",
+    kicker: "Counseling Concept · Fayetteville, North Carolina",
+    text: "A calm headline about one honest talk, a free call and a list of who they help, right on the first screen.",
+    href: `${ROUTES.projects}/hartwell-counseling-group`,
+    screen: projectHartwell,
+  },
+  {
+    id: "bayline",
+    folder: "wellness",
+    name: "Bayline Massage & Bodywork",
+    kicker: "Massage Concept · Kent Island, Maryland",
+    text: "A booking bar sits right on the hero photo: pick the treatment and length, see the price and the first opening.",
+    href: `${ROUTES.projects}/bayline-massage-and-bodywork`,
+    screen: projectBayline,
+  },
+  {
+    id: "marlow",
+    folder: "wellness",
+    name: "Marlow Family Counseling",
+    kicker: "Counseling Concept · Allen, Texas",
+    text: "One question, “Who are you here for?”, splits kids, teens, couples and families on the first screen.",
+    href: `${ROUTES.projects}/marlow-family-counseling`,
+    screen: projectMarlow,
+  },
+  {
+    id: "whitcombe",
+    folder: "wellness",
+    name: "Whitcombe Massage Clinic",
+    kicker: "Massage Therapy Concept · Niagara Falls, Ontario",
+    text: "The headline promises direct billing, a card shows today’s next opening and the insurers sit in a row below.",
+    href: `${ROUTES.projects}/whitcombe-massage-clinic`,
+    screen: projectWhitcombe,
+  },
+  {
+    id: "ashford",
+    folder: "wellness",
+    name: "Ashford Whole Life Clinic",
+    kicker: "Acupuncture Concept · Kirkland, Washington",
+    text: "A quiet, monochrome page with one warm photo, two plain promises and the name set huge at the bottom.",
+    href: `${ROUTES.projects}/ashford-whole-life-clinic`,
+    screen: projectAshford,
+  },
+  {
+    id: "linden",
+    folder: "wellness",
+    name: "Linden Yoga Studio",
+    kicker: "Yoga Studio Concept · Cleveland Heights, Ohio",
+    text: "A beginners series leads the hero, and a row of class types lets newcomers find their level in one glance.",
+    href: `${ROUTES.projects}/linden-yoga-studio`,
+    screen: projectLinden,
+  },
+  {
+    id: "hollis",
+    folder: "wellness",
+    name: "Hollis House Wellness",
+    kicker: "Wellness Spa Concept · Guilford, Connecticut",
+    text: "An elegant serif headline and a booking bar on the photo make a historic spa easy to book.",
+    href: `${ROUTES.projects}/hollis-house-wellness`,
+    screen: projectHollis,
+  },
+  {
+    id: "delmar",
+    folder: "wellness",
+    name: "Delmar Nutrition Co.",
+    kicker: "Nutrition Concept · Carlsbad, California",
+    text: "Two result cards float on the photo and a free 20-minute call sits under the headline with the ratings.",
+    href: `${ROUTES.projects}/delmar-nutrition-co`,
+    screen: projectDelmar,
+  },
+  {
+    id: "brennan",
+    folder: "wellness",
+    name: "Brennan Physical Therapy",
+    kicker: "Physical Therapy Concept · Jacksonville, Florida",
+    text: "A bold “Back To Sport” headline, a strength chart beside the photo and one Doctor of PT from first visit to cleared.",
+    href: `${ROUTES.projects}/brennan-physical-therapy`,
+    screen: projectBrennan,
   },
 ];
