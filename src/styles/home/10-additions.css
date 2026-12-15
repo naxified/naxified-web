@@ -1194,3 +1194,20 @@
     gap: 2px;
   }
 }
+
+/* ---------- Hero lead on phones and tablets: drawn at once, then it settles (client, 15 Dec: PageSpeed) ----------
+   The lead paragraph is the page's largest first paint on a phone, and it used to wait invisible (opacity 0) for
+   its turn in the banner's entrance, then under the preloader: Google counted the page as drawn only then (LCP
+   5.5s). Below the laptop layout it is drawn from the first frame and only lifts and clears its blur, a beat
+   sooner; laptops keep the fade. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+  .hm .g-hero .g-lead:not(#nx) {
+    animation: h2-settle 0.8s var(--ease) 0.1s backwards;
+  }
+}
+@keyframes h2-settle {
+  from {
+    translate: 0 14px;
+    filter: blur(6px);
+  }
+}
