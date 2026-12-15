@@ -21,7 +21,8 @@ export function MissionStory({ children }: { children: ReactNode }) {
     const mission = rows?.[0];
     const vision = rows?.[1];
     if (!story || !mission || !vision) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // phones and tablets get the still layout too: no pinned stretch (asked by the client, 15 Dec)
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 1023px)").matches) return;
 
     story.classList.add("live");
     let frame = 0;

@@ -30,8 +30,9 @@ export function CaseStudies() {
           <div className="nw-stage">
             <div className="nw-l">
               <div className="nw-list">
-                {HOME_SELECTED_WORK.map((work) => (
-                  <div className="nw-item" key={work.name}>
+                {HOME_SELECTED_WORK.map((work, i) => (
+                  // --i pairs the project with its screen when the stage stands as a list (phones and tablets)
+                  <div className="nw-item" key={work.name} style={{ "--i": i } as CSSProperties}>
                     <h3 className="nw-fx">
                       <span className="nw-cat">{work.category}</span> <span className="nw-nm">{work.name}</span>
                     </h3>

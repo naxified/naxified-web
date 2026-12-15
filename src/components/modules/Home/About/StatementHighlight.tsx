@@ -4,6 +4,10 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { litWindow, litWord, pinProgress } from "@/lib/scrollProgress";
 import { onScrollFrame } from "@/lib/scrollFrame";
 
+// Below the laptop layout the statement does not pin or move (the client did not want it on phones); the CSS
+// drops the pin at the same width.
+const STILL = "(max-width: 1023px)";
+
 type StatementHighlightProps = {
   // The statement in order: words, and the photo pills (rendered on the server) between them.
   parts: ReadonlyArray<string | ReactNode>;
@@ -19,7 +23,8 @@ export function StatementHighlight({ parts }: StatementHighlightProps) {
 
   useEffect(() => {
     const section = para.current?.closest("section");
-    if (!section) return;
+    // on phones and tablets the statement stands still, its first words lit (asked by the client, 15 Dec)
+    if (!section || window.matchMedia(STILL).matches) return;
     let frame = 0;
     const measure = () => {
       frame = 0;

@@ -115,7 +115,8 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
     // left, a scroll up right, and it sits as drawn when the section is in the middle of the screen.
     const drift = () => {
       const box = el.getBoundingClientRect();
-      const sx = reduce ? 0 : scrollDrift(box.top, box.height, window.innerHeight, DRIFT);
+      // not on phones and tablets, where the row is swiped (asked by the client, 15 Dec)
+      const sx = reduce || window.matchMedia("(max-width: 1023px)").matches ? 0 : scrollDrift(box.top, box.height, window.innerHeight, DRIFT);
       return () => trk.style.setProperty("--sx", `${sx.toFixed(1)}px`);
     };
     measure();
