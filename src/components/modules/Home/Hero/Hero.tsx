@@ -64,7 +64,7 @@ export function Hero() {
           </span>
         </div>
         <h1>
-          We Design, Develop And
+          <span className="n-l1">We Design,</span> Develop And
           <br />
           <span className="n-ac">Automate Your Growth.</span>
         </h1>

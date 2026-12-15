@@ -1066,3 +1066,131 @@
     animation: none;
   }
 }
+
+/* ---------- Home "Real Websites": no pin on phones and tablets (asked by the client, 15 Dec) ----------
+   Below the laptop layout the stage no longer holds the screen for 3700px of scroll while the screens swing round
+   their wheel: each project stands as one block, its screen above its text, and the page scrolls past them like a
+   list. The project list and the screens' panel step aside (display: contents) so that screen i and project i pair
+   up by order; WorkStagePin skips the scroll at the same width. */
+@media (max-width: 1023px) {
+  .nw-pin:not(#nx) {
+    min-height: 0;
+    margin-top: 40px;
+  }
+  .nw-stage:not(#nx) {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 64px);
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0 auto;
+    overflow: visible;
+  }
+  .nw-stage :is(.nw-l, .nw-list, .nw-r):not(#nx) {
+    display: contents;
+  }
+  .nw-card:not(#nx) {
+    order: calc(var(--i, 0) * 2);
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    padding: 8px;
+    border-radius: 22px;
+    transform: none;
+  }
+  .nw-scr:not(#nx) {
+    border-radius: 15px;
+  }
+  .nw-item:not(#nx) {
+    order: calc(var(--i, 0) * 2 + 1);
+    height: auto;
+    padding: 24px 0 64px;
+  }
+  .nw-item:last-child:not(#nx) {
+    padding-bottom: 0;
+  }
+  .nw-item h3:not(#nx) {
+    font-size: 30px;
+  }
+  .nw-fx:not(#nx),
+  .nw-scr img:not(#nx) {
+    opacity: 1;
+    transition: none;
+  }
+}
+@media (max-width: 760px) {
+  .nw-stage:not(#nx) {
+    width: calc(100% - 32px);
+  }
+  .nw-item h3:not(#nx) {
+    font-size: 26px;
+  }
+}
+
+/* ---------- Hero on phones: an even heading and the two buttons on one line (asked by the client, 15 Dec) ----------
+   The heading always breaks as "We Design, / Develop And / Automate Your / Growth." (at 414px "And" was left alone on a
+   line) and its size follows the screen width. The two buttons sit side by side, a size smaller, instead of stacked. */
+@media (max-width: 640px) {
+  .g-hero.n-hero .n-h5 h1:not(#nx) {
+    font-size: clamp(34px, 10.4vw, 46px) !important;
+  }
+  .g-hero.n-hero .n-h5 h1 .n-l1 {
+    display: block;
+  }
+  .g-hero.n-hero .n-h5 .acts:not(#nx) {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .g-hero.n-hero .n-h5 .acts .btn:not(#nx) {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: 48px;
+    padding: 0 5px 0 16px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .g-hero.n-hero .n-h5 .acts .btn .ic:not(#nx) {
+    width: 36px;
+    height: 36px;
+  }
+  .g-hero.n-hero .n-h5 .acts .btn .ic svg:not(#nx) {
+    width: 15px;
+    height: 15px;
+  }
+}
+/* the smallest phones: a little tighter still, and the reviews line keeps inside the screen */
+@media (max-width: 374px) {
+  .g-hero.n-hero .n-h5 .acts .btn:not(#nx) {
+    padding-left: 13px;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .g-hero.n-hero .n-h5 .acts .btn .ic:not(#nx) {
+    width: 32px;
+    height: 32px;
+  }
+  .hp a.n-rv:not(#nx) {
+    gap: 10px;
+  }
+  .n-rv .n-avs img:not(#nx) {
+    width: 34px;
+    height: 34px;
+    margin-left: -10px;
+  }
+  .n-rv .n-avs img:first-child:not(#nx) {
+    margin-left: 0;
+  }
+  .n-rv .t2:not(#nx) {
+    font-size: 14px;
+  }
+  .n-pl:not(#nx) {
+    gap: 6px;
+  }
+  .hp a.n-plt:not(#nx) {
+    gap: 2px;
+  }
+}
