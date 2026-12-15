@@ -1280,3 +1280,28 @@
 .hp .g-mm .mm-it[aria-current] .mm-ar {
   display: none;
 }
+
+/* ---------- One banner heading size on every inner page (client, 15 Dec) ----------
+   "home page bade baki sov page er bennar er heding text size ak howa ucit": the inner pages' banner headings ran
+   from 66px (Reviews) and 72px (the PageHero pages, Contact) to 116px (the service pages, Partnership). Every page
+   but Home now sets its h1, accent line included, at the PageHero size: 72px on a laptop, 64px on a tablet, 44px on
+   a phone, weight 600. Home keeps its own banner. */
+.hp.site.site :is(.p-h1, .n-h1, .xa-hero h1, .xc-hero h1) {
+  font-size: 72px !important;
+  font-weight: 600 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.04em !important;
+}
+.hp.site.site :is(.p-h1, .n-h1, .xa-hero h1, .xc-hero h1) :is(.it, .n-mu, .xc-it) {
+  font-size: 1em !important;
+}
+@media (max-width: 1023px) {
+  .hp.site.site :is(.p-h1, .n-h1, .xa-hero h1, .xc-hero h1) {
+    font-size: 64px !important;
+  }
+}
+@media (max-width: 760px) {
+  .hp.site.site :is(.p-h1, .n-h1, .xa-hero h1, .xc-hero h1) {
+    font-size: 44px !important;
+  }
+}
