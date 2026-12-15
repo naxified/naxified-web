@@ -38,6 +38,7 @@ export function PageCurtain() {
       overwrite: true,
       onComplete: () => {
         gsap.set(el, { yPercent: 100, visibility: "hidden" });
+        el.classList.remove("on");
       },
     });
   };
@@ -76,6 +77,8 @@ export function PageCurtain() {
       going.current = href;
       router.prefetch(href);
       gsap.set(el, { visibility: "visible" });
+      // the mark's loader runs only while the curtain is up (.pg-cur.on in globals.css)
+      el.classList.add("on");
       if (logo.current) gsap.fromTo(logo.current, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.5, delay: 0.2, ease: "expo.out", overwrite: true });
       gsap.fromTo(
         el,

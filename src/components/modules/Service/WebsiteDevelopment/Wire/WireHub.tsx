@@ -78,7 +78,7 @@ function Typed({ x, y, at, out, children }: { x: number; y: number; at: string; 
 // JavaScript, or with reduced motion, it shows every connection at rest.
 export function WireHub() {
   return (
-    <AutoStory className="wh-run" steps={INTEGRATIONS.length} stepMs={3400} holdStart={400} holdEnd={900} watch=".wh-stage" path={PATH}>
+    <AutoStory className="wh-run" steps={INTEGRATIONS.length} stepMs={3400} holdStart={400} holdEnd={900} watch=".wh-stage" path={PATH} pointer=".wh-cur">
       <div className="wh-stage" aria-hidden="true">
         {/* the site, in a browser */}
         <Box x={30} y={50} w={440} h={500} className="wh-br">

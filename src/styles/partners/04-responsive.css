@@ -194,6 +194,16 @@
     flex: none;
     padding: 0 10px;
   }
+  /* the address ends in an ellipsis where the chip leaves it no room, instead of being cut mid-letter (client,
+     15 Dec: nothing may run into or under anything else) */
+  .pt-bar .u .ut {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pt-bar .u svg {
+    flex: none;
+  }
   .pt-snav {
     gap: 8px;
     padding: 0 10px 0 14px;

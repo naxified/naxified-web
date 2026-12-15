@@ -104,7 +104,7 @@ function Wordmark({ className }: { className: string }) {
 // is. The board itself is decoration. Without JavaScript, or with reduced motion, it shows the finished file.
 export function FigmaBoard() {
   return (
-    <AutoStory className="fg-run" steps={FIGMA_STEPS.length} stepMs={2800} watch=".fg-win" path={PATH}>
+    <AutoStory className="fg-run" steps={FIGMA_STEPS.length} stepMs={2800} watch=".fg-win" path={PATH} pointer=".fg-cur">
       <div className="fg-win" aria-hidden="true">
         {/* the toolbar: tools, the file's name, who is in the file */}
         <div className="fg-bar">

@@ -24,8 +24,12 @@ type AutoStoryProps = {
   holdEnd?: number;
   // the element that has to be on screen for it to play (default the whole story)
   watch?: string;
-  // a pointer's path, in the units the CSS reads from --cx / --cy
+  // a pointer's path, in the units the CSS reads from --cx / --cy, and the pointer that reads them (written on it
+  // alone, or on the story when none is named)
   path?: Waypoint[];
+  pointer?: string;
+  // whether the CSS reads --sp (how far through the step): only then is it written, as it changes every frame
+  phase?: boolean;
   children: ReactNode;
 };
 
@@ -34,11 +38,11 @@ type AutoStoryProps = {
 // screen. Each frame it writes, on everything marked data-k="step:from:to", how far it has come in (--u, 0 to 1), on
 // everything marked data-x how far it has gone again (--o), and marks "on" what is only shown meanwhile (data-on). It
 // puts the step on the story (data-step, and --step as a number, with --sp for how far through it, 0 to 1, for
-// a story that repeats one motion every step) for the CSS, marks the children of every [data-steps] list "cur" or "done"
+// a story that repeats one motion every step, when it asks for it with `phase`) for the CSS, marks the children of every [data-steps] list "cur" or "done"
 // and of every [data-caps] list "cur", and moves the pointer along `path` (--cx / --cy). At the end, --end runs over
 // the first 30% of the last step and --hl over 55% to 85% of it. Without JavaScript, or with reduced motion, none of
 // this runs: data-step starts on the last step and every value defaults to the finished state in the CSS.
-export function AutoStory({ className, steps, stepMs, holdStart = 700, holdEnd = 5000, watch, path, children }: AutoStoryProps) {
+export function AutoStory({ className, steps, stepMs, holdStart = 700, holdEnd = 5000, watch, path, pointer, phase = false, children }: AutoStoryProps) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -54,17 +58,29 @@ export function AutoStory({ className, steps, stepMs, holdStart = 700, holdEnd =
       ...[...story.querySelectorAll<HTMLElement>("[data-on]")].map((el) => parse(el, "data-on", "on")),
     ];
     const last = steps - 1;
+    const cursor = (pointer ? story.querySelector<HTMLElement>(pointer) : null) ?? story;
+    // Each frame only what changed is written: a custom property set on the story, even to the value it already
+    // had, restyles everything inside it, and a story rests most of the time (the AI Automation and service pages
+    // filled the RAM and froze, client, 15 Dec).
+    const written = new WeakMap<Element, Map<string, string>>();
+    const put = (el: HTMLElement | SVGElement, name: string, value: string) => {
+      let props = written.get(el);
+      if (!props) written.set(el, (props = new Map()));
+      if (props.get(name) === value) return;
+      props.set(name, value);
+      el.style.setProperty(name, value);
+    };
 
     const draw = (position: number) => {
       const current = deskStep(position, steps);
       for (const item of drawn) {
         const u = deskStroke(position, item.step, item.from, item.to);
         if (item.prop === "on") item.el.classList.toggle("on", u > 0 && u < 1);
-        else item.el.style.setProperty(item.prop, u.toFixed(4));
+        else put(item.el, item.prop, u.toFixed(4));
       }
-      story.dataset.step = String(current);
-      story.style.setProperty("--step", String(current));
-      story.style.setProperty("--sp", stepPhase(position, steps).toFixed(4));
+      if (story.dataset.step !== String(current)) story.dataset.step = String(current);
+      put(story, "--step", String(current));
+      if (phase) put(story, "--sp", stepPhase(position, steps).toFixed(4));
       for (const items of lists) {
         items.forEach((item, index) => {
           item.classList.toggle("cur", index === current);
@@ -72,12 +88,12 @@ export function AutoStory({ className, steps, stepMs, holdStart = 700, holdEnd =
         });
       }
       captions.forEach((caption, index) => caption.classList.toggle("cur", index === current));
-      story.style.setProperty("--end", deskStroke(position, last, 0, 0.3).toFixed(4));
-      story.style.setProperty("--hl", deskStroke(position, last, 0.55, 0.85).toFixed(4));
+      put(story, "--end", deskStroke(position, last, 0, 0.3).toFixed(4));
+      put(story, "--hl", deskStroke(position, last, 0.55, 0.85).toFixed(4));
       if (path) {
         const point = cursorAt(position, path);
-        story.style.setProperty("--cx", point.x.toFixed(1));
-        story.style.setProperty("--cy", point.y.toFixed(1));
+        put(cursor, "--cx", point.x.toFixed(1));
+        put(cursor, "--cy", point.y.toFixed(1));
       }
     };
 
@@ -119,7 +135,7 @@ export function AutoStory({ className, steps, stepMs, holdStart = 700, holdEnd =
       cancelAnimationFrame(frame);
       story.classList.remove("live", "wipe");
     };
-  }, [steps, stepMs, holdStart, holdEnd, watch, path]);
+  }, [steps, stepMs, holdStart, holdEnd, watch, path, pointer, phase]);
 
   return (
     <div className={className} data-step={steps - 1} ref={root}>

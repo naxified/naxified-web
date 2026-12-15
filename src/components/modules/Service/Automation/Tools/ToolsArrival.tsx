@@ -86,7 +86,10 @@ export function ToolsArrival({ count }: { count: number }) {
         const target = card.landed ? 1 : groupShare(progress, card.order, cards.length);
         card.now = easeToward(card.now, target, 0.14);
         if (card.now >= 0.999) land(card, true);
-        else moving = true;
+        // still on its way: once a card has caught up with the scroll the loop rests until the next scroll (it ran
+        // every frame while the cards waited below, measuring each one: the page heated up and filled memory)
+        else if (Math.abs(card.now - target) > 0.0005) moving = true;
+        else card.now = target;
         const show = groupEntrance(card.now, card.tools.length);
         card.el.style.setProperty("--c", show.card.toFixed(4));
         card.tools.forEach((tool, index) => tool.style.setProperty("--tk", show.ticks[index]!.toFixed(4)));

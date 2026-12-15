@@ -24,6 +24,10 @@
     align-self: stretch;
     margin-top: auto;
   }
+  /* The rating row spans the card too, or its quote mark sat on the fifth star (client, 15 Dec). */
+  .rx-wg > .rx-col > .rx-w:last-child > .rx-wt {
+    align-self: stretch;
+  }
 }
 .rx-wg > .rx-col > * {
   position: relative;
