@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { CursorBubble } from "@/components/shared/CursorBubble/CursorBubble";
 import { PageCurtain } from "@/components/shared/PageCurtain/PageCurtain";
-import { Preloader } from "@/components/shared/Preloader/Preloader";
 import { ScrollMarquee } from "@/components/shared/ScrollMarquee/ScrollMarquee";
 import { MediaZoom } from "@/components/shared/MediaZoom/MediaZoom";
 import { OffscreenMotion } from "@/components/shared/OffscreenMotion/OffscreenMotion";
@@ -12,7 +11,6 @@ import { VideoLightbox } from "@/components/shared/VideoLightbox/VideoLightbox";
 import { SITE } from "@/content/site";
 import { getEnv } from "@/env";
 import { instrumentSans } from "@/lib/fonts";
-import { PRELOAD_SCRIPT } from "@/lib/pageReady";
 import "./globals.css";
 
 export function generateMetadata(): Metadata {
@@ -36,14 +34,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: the preloader script below marks <html> before React loads (data-pre)
-    <html lang="en" className={instrumentSans.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        {/* runs the preloader before the first paint, without waiting for the page's JavaScript (src/lib/pageReady.ts) */}
-        <script dangerouslySetInnerHTML={{ __html: PRELOAD_SCRIPT }} />
-      </head>
+    <html lang="en" className={instrumentSans.variable} data-scroll-behavior="smooth">
       <body>
-        <Preloader />
         {children}
         <SmoothScroll />
         <ScrollReveal />
