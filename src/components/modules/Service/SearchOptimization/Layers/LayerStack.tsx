@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { layerProgressFor, layerStack, stickyProgress } from "@/lib/scrollProgress";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 // The SEO & AEO layer stack built with the scroll (asked by the client): on a laptop or larger the stack pins while
 // the page scrolls and the layers are laid from the base up, each one landing on the one before; beside the stack,
@@ -75,11 +76,11 @@ export function LayerStack({ children }: { children: ReactNode }) {
 
     measure();
     run.addEventListener("click", onTab);
-    window.addEventListener("scroll", schedule, { passive: true });
+    const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
       run.removeEventListener("click", onTab);
-      window.removeEventListener("scroll", schedule);
+      offScroll();
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
       run.classList.remove("live", "built");

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   layerStack,
+  marqueeRate,
+  scrollDrift,
   layerProgressFor,
   activeSection,
   readingLine,
@@ -113,16 +115,16 @@ describe("bandOpacity", () => {
 describe("stackAmount", () => {
   it("keeps the cards in one pile while the track is low in the viewport", () => {
     expect(stackAmount(900, 900)).toBe(1);
-    expect(stackAmount(675, 900)).toBe(1);
+    expect(stackAmount(720, 900)).toBe(1);
   });
 
-  it("spreads them into the row once the track has risen to a fifth", () => {
-    expect(stackAmount(180, 900)).toBe(0);
+  it("spreads them into the row once the track has risen to 45%", () => {
+    expect(stackAmount(405, 900)).toBe(0);
     expect(stackAmount(-200, 900)).toBe(0);
   });
 
   it("is half spread halfway", () => {
-    expect(stackAmount(427.5, 900)).toBeCloseTo(0.5);
+    expect(stackAmount(562.5, 900)).toBeCloseTo(0.5);
   });
 });
 
@@ -373,6 +375,10 @@ describe("arrival", () => {
     expect(arrival(700, 1000, 0.5)).toBe(0);
     expect(arrival(450, 1000, 0.25)).toBeCloseTo(0.84375);
   });
+  it("arrives over a shorter run when given one", () => {
+    expect(arrival(800, 1000, 0, 0.3)).toBeCloseTo(0.5);
+    expect(arrival(650, 1000, 0, 0.3)).toBe(1);
+  });
 });
 
 describe("columnLag", () => {
@@ -530,5 +536,31 @@ describe("readingLine", () => {
   it("sits a third of the way down, never above where a contents link lands a section", () => {
     expect(readingLine(1200)).toBe(360);
     expect(readingLine(700)).toBe(260);
+  });
+});
+
+describe("marqueeRate", () => {
+  it("runs the row its own way when scrolling down, faster the quicker the scroll", () => {
+    expect(marqueeRate(10, 1)).toEqual({ direction: 1, rate: 2.2 });
+    expect(marqueeRate(1000, 1)).toEqual({ direction: 1, rate: 7 });
+  });
+  it("turns the row round when scrolling up", () => {
+    expect(marqueeRate(-10, 1)).toEqual({ direction: -1, rate: -2.2 });
+  });
+  it("keeps the last way when the page does not move", () => {
+    expect(marqueeRate(0, -1)).toEqual({ direction: -1, rate: -1 });
+    expect(marqueeRate(0, 1)).toEqual({ direction: 1, rate: 1 });
+  });
+});
+
+describe("scrollDrift", () => {
+  it("starts to the right, sits still in the middle and ends to the left", () => {
+    expect(scrollDrift(900, 500, 900, 140)).toBe(140);
+    expect(scrollDrift(200, 500, 900, 140)).toBe(0);
+    expect(scrollDrift(-500, 500, 900, 140)).toBe(-140);
+  });
+  it("holds at the ends", () => {
+    expect(scrollDrift(2000, 500, 900, 140)).toBe(140);
+    expect(scrollDrift(-3000, 500, 900, 140)).toBe(-140);
   });
 });

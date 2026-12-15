@@ -7,7 +7,7 @@ import { countValue } from "@/lib/countUp";
 // so the CSS can hold its parts back) and set playing (data-a2="on") as its top comes a little way up the screen.
 const PARTS = [".n-rv", ".n-faq"].join(",");
 // How far above the bottom of the screen a block must reach, and how long the review count runs (ms).
-const MARGIN = "-20%";
+const MARGIN = "-10%";
 const COUNT_MS = 1600;
 
 // Counts the reviews card's figure (the digits before its "+") up from 0 to the figure in the HTML, which is where it
@@ -59,19 +59,21 @@ export function ServiceMotion() {
       observer.observe(block);
     }
 
-    let frame = 0;
+    // A catch-up for what a fast scroll or a jump carried past; a few times a second is plenty, and only the blocks
+    // still waiting are measured (it used to measure every block on every scrolled frame).
+    let timer = 0;
     const catchUp = () => {
-      frame = 0;
-      for (const block of blocks) if (block.getBoundingClientRect().bottom < 0) play(block);
+      timer = 0;
+      for (const block of blocks) if (block.dataset.a2 === "wait" && block.getBoundingClientRect().bottom < 0) play(block);
     };
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(catchUp);
+      if (!timer) timer = window.setTimeout(catchUp, 150);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(frame);
+      clearTimeout(timer);
       stops.forEach((stop) => stop());
       blocks.forEach((block) => delete block.dataset.a2);
     };

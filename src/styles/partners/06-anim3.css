@@ -463,9 +463,9 @@
    Once seen, the questions come in one after another like messages, each sliding in with its button turning into
    place. Every answer then arrives as a reply: three typing dots show where it will be, and the answer unfolds
    from its first line down out of them. The first answer does so as the list comes in, and every answer the
-   visitor opens does the same. Beside them, the "Still have a question?" card pops Habib's photo in and pings a
-   ring out from it as if he were coming online, types its question in, raises its note and nudges its arrow
-   towards the call. The dots and rings end invisible, so at rest the block is as drawn. */
+   visitor opens does the same. Beside them, the "Still have a question?" card fades Habib's photo in (no ring
+   growing round it: the client asked for it to go), types its question in, raises its note and nudges its arrow
+   towards the call. The dots end invisible, so at rest the block is as drawn. */
 @keyframes pt3-fq-in {
   from {
     opacity: 0;
@@ -575,16 +575,6 @@
     scale: 1;
   }
 }
-@keyframes pt3-fq-ping {
-  from {
-    opacity: 0.9;
-    scale: 1;
-  }
-  to {
-    opacity: 0;
-    scale: 1.7;
-  }
-}
 @keyframes pt3-fq-type {
   from {
     clip-path: inset(0 100% 0 0);
@@ -611,12 +601,10 @@
 }
 
 /* the scene's own parts: at rest, and without JavaScript, they are not there */
-.ptp .n-fq .qa,
-.ptp .n-faq .lf .n-avs {
+.ptp .n-fq .qa {
   position: relative;
 }
-.ptp .n-fq .qa::before,
-.ptp .n-faq .lf .n-avs::after {
+.ptp .n-fq .qa::before {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -635,11 +623,6 @@
     #fff;
   box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.1);
   transform-origin: left bottom;
-}
-.ptp .n-faq .lf .n-avs::after {
-  inset: 0;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--glow);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -696,12 +679,9 @@
     animation: pt3-fq-typing-in 0.65s ease 0.1s;
   }
 
-  /* Habib comes online */
+  /* Habib's photo simply fades in: no pop and no ring growing round it (client request) */
   .ptp .js .n-faq.in .lf .n-avs {
-    animation: pt3-fq-pop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.35s backwards;
-  }
-  .ptp .js .n-faq.in .lf .n-avs::after {
-    animation: pt3-fq-ping 1.2s ease-out 0.85s 2;
+    animation: pt3-fq-in 0.5s ease 0.35s backwards;
   }
   .ptp .js .n-faq.in .lf .n-c > p {
     animation: pt3-fq-type 0.9s steps(22, end) 0.7s backwards;

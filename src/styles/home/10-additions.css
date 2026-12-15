@@ -690,7 +690,9 @@
 
 /* ---------- Hero: a gentler blur for the first part of the scroll (asked by the client) ----------
    The banner and its text went soft at an even pace from the first pixel; now a small scroll only clouds them a
-   little and the blur builds over the rest of the way, to the same full mist at 980px. */
+   little and the blur builds over the rest of the way. 14 Dec, asked by the client: much less blur (36px down to
+   12px, the text 28px down to 10px) and less grey (saturation held at 0.85), so the hills under the text stay clear
+   instead of a grey band; the white mist is unchanged. */
 @supports (animation-timeline: scroll()) {
   .g-hero .bg .wash {
     animation-name: n-hero-blur-soft;
@@ -705,15 +707,15 @@
     opacity: 1;
   }
   30% {
-    filter: blur(2px);
+    filter: blur(1px);
     opacity: 0.9;
   }
   60% {
-    filter: blur(10px);
+    filter: blur(4px);
     opacity: 0.55;
   }
   to {
-    filter: blur(28px);
+    filter: blur(10px);
     opacity: 0.15;
   }
 }
@@ -724,18 +726,18 @@
     background-color: rgba(255, 255, 255, 0);
   }
   30% {
-    -webkit-backdrop-filter: blur(3px) saturate(0.95) brightness(1.02);
-    backdrop-filter: blur(3px) saturate(0.95) brightness(1.02);
+    -webkit-backdrop-filter: blur(1px) saturate(0.97) brightness(1.02);
+    backdrop-filter: blur(1px) saturate(0.97) brightness(1.02);
     background-color: rgba(255, 255, 255, 0.1);
   }
   60% {
-    -webkit-backdrop-filter: blur(14px) saturate(0.75) brightness(1.1);
-    backdrop-filter: blur(14px) saturate(0.75) brightness(1.1);
+    -webkit-backdrop-filter: blur(5px) saturate(0.9) brightness(1.08);
+    backdrop-filter: blur(5px) saturate(0.9) brightness(1.08);
     background-color: rgba(255, 255, 255, 0.45);
   }
   to {
-    -webkit-backdrop-filter: blur(36px) saturate(0.5) brightness(1.2);
-    backdrop-filter: blur(36px) saturate(0.5) brightness(1.2);
+    -webkit-backdrop-filter: blur(12px) saturate(0.85) brightness(1.15);
+    backdrop-filter: blur(12px) saturate(0.85) brightness(1.15);
     background-color: rgba(255, 255, 255, 0.88);
   }
 }
@@ -911,4 +913,133 @@
   .hw-rings .rp {
     animation: none !important;
   }
+}
+
+/* ---------- Scroll cost: no blur behind the dark showcase card (performance; looks the same) ----------
+   On the dark panels the card's white is 96–98% opaque, so the 24px blur behind it could not be seen, yet the
+   browser redrew it on every frame of the scroll. */
+.dk .sv-card:not(#nx) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- Buttons in the heading gradient (asked by the client, 14 Dec) ----------
+   The main (forest) pills take the green gradient of the headings' accent line ("Automate Your Growth."), label
+   white, round icon white with a forest arrow; on hover they fill with solid black from the bottom (client: "solid black", 14 Dec). Every other
+   pill (white, glow, glass) fills solid black on hover too, its label turning white. */
+.g .btn.btn-forest:not(#nx),
+.g :is(.ondark, .hz) .btn.btn-forest:not(#nx) {
+  --bf-fill: #000;
+  --bf-ink: #fff;
+  --bf-ic: var(--glow);
+  --bf-ic-ink: var(--forest);
+  color: #fff;
+  background: linear-gradient(92deg, #1f7a5a 0%, #2fa872 52%, #55cf95 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(6, 18, 14, 0.18),
+    0 0 0 6px rgba(47, 168, 114, 0.08),
+    0 12px 24px -12px rgba(31, 122, 90, 0.6);
+}
+.g .btn.btn-forest:not(#nx) .ic {
+  background: #fff;
+  color: var(--forest);
+  box-shadow:
+    inset 0 -1px 2px rgba(11, 61, 46, 0.12),
+    0 3px 8px -3px rgba(6, 18, 14, 0.35);
+}
+.g .btn:is(.btn-white, .btn-glow, .btn-ghost, .btn-line):not(#nx) {
+  /* solid black on hover like the main pills (client, 14 Dec; was the gradient) */
+  --bf-fill: #000;
+  --bf-ink: #fff;
+  --bf-ic: #fff;
+  --bf-ic-ink: var(--forest);
+}
+
+/* ---------- Home "Real Websites": the screen in view opens its case study on click (asked by the client) ---------- */
+.nw-r .nw-card {
+  cursor: pointer;
+}
+
+/* ---------- Header: the current page's pill is solid black (asked by the client, 14 Dec; was forest) ----------
+   Over dark sections (.stuck.dk) it stays Glow, where black would not show. */
+.hp header.g-nav:not(.dk) nav a[aria-current]:not(#nx),
+.hp header.g-nav:not(.dk) nav .dd:has(> a[aria-current]):not(#nx) {
+  color: #fff;
+  background: var(--nx-soft-black);
+}
+
+/* ---------- Heading accents keep their descenders (client report, 14 Dec: the g of "Together" was cut) ----------
+   The accent's gradient is painted through the text (background-clip: text), so only what lies inside its box gets
+   colour. On a block accent the box is one line-height tall and the descenders hung out of it, uncoloured. The box
+   now reaches below them; the negative margin keeps every line exactly where it was. */
+:is(h1, h2) :is(span.it, em.it, i.it, .xa-it, .xc-it, .n-mu):not(#nx) {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+/* ---------- Home "What We Do": the open service's arrow is solid black (asked by the client, 14 Dec; was forest) ---------- */
+:root .g-svc.n-sv7 .sl-row.on .pl:not(#nx) {
+  background: var(--nx-soft-black);
+  box-shadow:
+    0 0 0 4px rgba(0, 0, 0, 0.08),
+    0 10px 22px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Running rows keep running under the pointer (client report, 14 Dec) ----------
+   They paused on hover, so with the pointer over the device screens they did not follow the scroll (ScrollMarquee)
+   while the text rows did. They now always run; a drag still holds them. */
+:is(.g-marq, .rw-dv, .rv-row):hover .trk:not(#nx) {
+  animation-play-state: running;
+}
+:is(.g-marq, .rw-dv, .rv-row)[data-still] .trk,
+[data-still] :is(.g-marq, .rw-dv, .rv-row) .trk {
+  animation-play-state: paused;
+}
+
+/* ---------- Video feedback: the row drifts with the scroll (asked by the client, 14 Dec) ----------
+   VideoReviewCarousel writes the drift (--sx) and a drag's offset (--dx); both ride on translate, over the transform
+   the arrows' position classes set. */
+.vf-trk:not(#nx) {
+  translate: calc(var(--dx, 0px) + var(--sx, 0px)) 0;
+}
+
+/* ---------- Round arrows and pills are a soft black (asked by the client, 14 Dec: "halka black"; were forest) ----------
+   One soft black for every small round control and the "View" bubble; the buttons' hover fill stays solid black. */
+:root {
+  --nx-soft-black: #1c1c1c;
+}
+.g .sv-card .go:not(#nx),
+.hp header.g-nav .dd.on .ci:not(#nx),
+.g-nav .dd.on .ci:not(#nx),
+.hp header.g-nav:not(.dk) .r .tl:hover:not(#nx),
+.btn-glow .ic:not(#nx) {
+  background: var(--nx-soft-black);
+}
+.cur-b.big:not(#nx) {
+  background: rgb(28 28 28 / 0.9);
+}
+
+/* ---------- Buttons on dark panels fill white on hover (asked by the client, 14 Dec) ----------
+   On the dark panels (.ondark, .hz: "Have A Project In Mind?" and the like) a black or green fill hardly shows, so
+   every pill there fills white from the bottom, its label turning near black and its round icon soft black. */
+.g :is(.ondark, .hz) .btn:not(#nx):not(#nx2) {
+  --bf-fill: #fff;
+  --bf-ink: var(--nx-soft-black);
+  --bf-ic: var(--nx-soft-black);
+  --bf-ic-ink: #fff;
+}
+
+/* ---------- Header over dark sections: the current page's pill wears the headings' gradient (asked by the client, 14 Dec; was Glow) ---------- */
+.hp header.g-nav.dk nav a[aria-current]:not(#nx):not(#nx2),
+.hp header.g-nav.dk nav .dd:has(> a[aria-current]):not(#nx):not(#nx2) {
+  color: #fff;
+  background: linear-gradient(92deg, #1f7a5a 0%, #2fa872 52%, #55cf95 100%);
+}
+/* the open question's round icon is soft black too, except in the FAQ blocks whose icon is a bare minus (no circle) */
+.g-q.on button i:not(#nx) {
+  background: var(--nx-soft-black);
+}
+.g-faq .g-q.on button i:not(#nx) {
+  background: none;
 }

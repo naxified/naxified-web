@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { missionStory, storyProgress } from "@/lib/scrollProgress";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 // How far ahead of pinning the story starts, as a share of the viewport.
 const LEAD = 0.6;
@@ -41,10 +42,10 @@ export function MissionStory({ children }: { children: ReactNode }) {
       if (!frame) frame = requestAnimationFrame(measure);
     };
     measure();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", schedule);
+      offScroll();
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
       story.classList.remove("live", "v");

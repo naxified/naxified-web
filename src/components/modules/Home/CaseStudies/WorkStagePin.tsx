@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { bandOpacity, pinProgress, screenOpacity, stagePosition } from "@/lib/scrollProgress";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 type WorkStagePinProps = { children: ReactNode };
 
@@ -38,11 +39,29 @@ export function WorkStagePin({ children }: WorkStagePinProps) {
       if (!frame) frame = requestAnimationFrame(measure);
     };
 
+    // A click on the screen in view opens its case study (client request): the screens are decoration, hidden from
+    // screen readers, so the click is handed to the project's own link in the list beside them.
+    const links = [...root.querySelectorAll<HTMLAnchorElement>(".nw-go")];
+    const open = (event: MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const io = (i: number) => Number.parseFloat(cards[i]?.style.getPropertyValue("--io") ?? "0") || 0;
+      const lit = document
+        .elementsFromPoint(event.clientX, event.clientY)
+        .map((el) => cards.indexOf(el as HTMLElement))
+        .filter((i) => i >= 0)
+        .sort((a, b) => io(b) - io(a))[0];
+      if (lit === undefined || io(lit) < 0.5) return;
+      links[lit]?.click();
+    };
+    const screens = root.querySelector<HTMLElement>(".nw-r");
+
     measure();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
+    screens?.addEventListener("click", open);
     return () => {
-      window.removeEventListener("scroll", schedule);
+      offScroll();
+      screens?.removeEventListener("click", open);
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
     };

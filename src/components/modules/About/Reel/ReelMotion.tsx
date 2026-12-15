@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { pinProgress, reelProgress } from "@/lib/scrollProgress";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 // The reel's motion: pins the stretch and, as the page scrolls, shows the projects one at a time: each screen
 // slides in from the right, scrolls through its homepage while it is in front and slides away to the left as the
@@ -48,10 +49,10 @@ export function ReelMotion({ count, children }: { count: number; children: React
       if (!frame) frame = requestAnimationFrame(measure);
     };
     measure();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", schedule);
+      offScroll();
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
       reel.classList.remove("live");

@@ -7,7 +7,6 @@ import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { ScrollAssemble } from "@/components/shared/ScrollAssemble/ScrollAssemble";
 import { ScrollTabs } from "@/components/shared/ScrollTabs/ScrollTabs";
 import { HeroLight } from "@/components/shared/PageHero/HeroLight";
-import { CellLight } from "@/components/modules/Service/CellLight/CellLight";
 import { BrandDesk } from "./Desk/BrandDesk";
 import { SITE } from "@/content/site";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
@@ -127,7 +126,7 @@ export function BrandIdentitySections() {
                 </p>
               </div>
             </div>
-            <CellLight className="k3-sg">
+            <ul className="k3-sg">
               <li className="n-r" style={{ "--d": "0" } as CSSProperties}>
                 <span className="n-ic dk" aria-hidden="true">
                   <svg className="" aria-hidden="true">
@@ -182,7 +181,7 @@ export function BrandIdentitySections() {
                 <b>Something New Is Coming</b>
                 <p>A launch, a new location or a new website is close, and the brand is not ready.</p>
               </li>
-            </CellLight>
+            </ul>
           </div>
         </section>
         <section className="n-sec mi" aria-label="What we design">

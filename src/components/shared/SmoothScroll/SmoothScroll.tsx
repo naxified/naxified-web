@@ -4,13 +4,16 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 // How far a glide to a section may end from it (px) before it is put right.
 const ANCHOR_SLACK = 2;
 
 // Smooth, eased wheel scrolling for the whole site (asked by the client, like outcrowd.io; made a little softer
 // on request). Lenis drives the real window scroll, so sticky sections, scroll listeners and scroll-linked CSS keep
-// working. Touch screens keep their native scrolling, and visitors who ask for reduced motion get the browser's own
+// working. Lenis runs on GSAP's ticker (client request: the site's motion runs on GSAP), the one clock every
+// animation and scroll-linked section shares, so the page and what follows it move in the same frame; GSAP never
+// skips time to catch up while Lenis drives the scroll (lagSmoothing off). Touch screens keep their native scrolling, and visitors who ask for reduced motion get the browser's own
 // scroll.
 //
 // Links to a section of the same page (#…) glide there and land it under the fixed header, by the html
@@ -25,8 +28,13 @@ export function SmoothScroll() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const instance = new Lenis({ autoRaf: true, lerp: 0.075, wheelMultiplier: 0.9, allowNestedScroll: true, stopInertiaOnNavigate: true });
+    const instance = new Lenis({ autoRaf: false, lerp: 0.1, wheelMultiplier: 0.9, allowNestedScroll: true, stopInertiaOnNavigate: true });
     lenis.current = instance;
+    // GSAP's ticker counts in seconds, Lenis in milliseconds; prioritised, so the page moves before anything reads it
+    const raf = (time: number) => instance.raf(time * 1000);
+    gsap.ticker.add(raf, false, true);
+    gsap.ticker.lagSmoothing(0);
+    instance.on("scroll", ScrollTrigger.update);
 
     // A menu that locks the page (body overflow: hidden) locks the smooth scroll too.
     const sync = () => (document.body.style.overflow === "hidden" ? instance.stop() : instance.start());
@@ -60,6 +68,9 @@ export function SmoothScroll() {
     return () => {
       document.removeEventListener("click", onClick);
       observer.disconnect();
+      gsap.ticker.remove(raf);
+      gsap.ticker.lagSmoothing(500, 33);
+      instance.off("scroll", ScrollTrigger.update);
       instance.destroy();
       lenis.current = null;
     };
@@ -72,6 +83,7 @@ export function SmoothScroll() {
     const frame = requestAnimationFrame(() => {
       instance.resize();
       instance.scrollTo(window.scrollY, { immediate: true, force: true });
+      ScrollTrigger.refresh();
     });
     return () => cancelAnimationFrame(frame);
   }, [pathname]);

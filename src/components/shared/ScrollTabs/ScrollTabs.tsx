@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { bookPage, bookProgressFor, stickyProgress, tabProgress } from "@/lib/scrollProgress";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 type ScrollTabsProps = {
   // the toggle group whose tabs the scroll turns (the tabs carry data-tt="<group>:<index>")
@@ -72,11 +73,11 @@ export function ScrollTabs({ group, className, back, children }: ScrollTabsProps
 
     measure();
     run.addEventListener("click", onTab, true);
-    window.addEventListener("scroll", schedule, { passive: true });
+    const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
       run.removeEventListener("click", onTab, true);
-      window.removeEventListener("scroll", schedule);
+      offScroll();
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
       run.classList.remove("live");

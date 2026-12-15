@@ -35,52 +35,23 @@ body {
 }
 
 /* Scroll reveal (ScrollReveal, every page): a target fades and rises into place once it scrolls into view.
-   Uses the individual translate property, so a target's own transforms (hover lifts, piles) are untouched. */
-.rv {
-  opacity: 0;
-  translate: 0 32px;
-  transition:
-    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-    translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--rv-d, 0ms);
-}
-.rv.in {
-  opacity: 1;
-  translate: 0 0;
-}
+   GSAP plays it now (client request), on the individual translate property, so a target's own transforms (hover
+   lifts, piles) are untouched; .rv and .in stay as hooks for sections that start their own motion from them. */
 
 /* Text reveal (every page, asked by the client). The page's h1 rises out of a blur on load; each section
    heading (.txr, set by ScrollReveal) does the same as it scrolls into view, its accent line a beat later.
    Only opacity, translate and a blur that clears move: once in, every heading is exactly as designed. The
    accent keeps its own opacity and filter at rest (the design pins them), so it only lifts and clears. */
 @media (prefers-reduced-motion: no-preference) {
+  /* ScrollReveal raises the h1 word by word with GSAP as the page opens (client request); this is the fallback,
+     held back a moment, for when the script never runs */
   main h1 {
-    animation: txr-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: txr-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both;
   }
   main h1 :is(.it, .n-ac) {
-    animation: txr-accent 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+    animation: txr-accent 1s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s both;
   }
-  .txr {
-    transition:
-      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-      translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-      filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: var(--rv-d, 0ms);
-  }
-  .txr:not(.in) {
-    opacity: 0;
-    translate: 0 0.45em;
-    filter: blur(10px);
-  }
-  .txr :is(.it, .n-ac) {
-    transition:
-      translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--rv-d, 0ms) + 220ms),
-      filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--rv-d, 0ms) + 220ms);
-  }
-  .txr:not(.in) :is(.it, .n-ac) {
-    translate: 0 0.35em;
-    filter: blur(8px);
-  }
+  /* section headings (.txr) are brought in by ScrollReveal with GSAP */
 }
 @keyframes txr-rise {
   from {
@@ -93,5 +64,151 @@ body {
   from {
     translate: 0 0.3em;
     filter: blur(8px);
+  }
+}
+
+/* The banner's moving light (HeroLight). Once Three.js draws it (.gl on the banner, client request), the CSS
+   light steps aside: the canvas inside .p-light paints the same glow, fluting and fade on the graphics card. */
+.gl > .p-light {
+  background: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.gl > .p-light::after {
+  display: none !important;
+}
+
+/* The masks of the GSAP heading rise (splitHeading): room below each word or letter for its descenders (the g of
+   "Together" was cut off on the page titles, client report 14 Dec). */
+.nxw-mask,
+.nxc-mask,
+.nxl-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* The cursor bubble (CursorBubble, client request after musemind.com): hidden until the pointer is over a project
+   picture, where it swells into a "View" bubble (no trailing dot: the client did not want it). The real cursor stays. */
+.cur-b {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-forest);
+  color: #fff;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s ease;
+  mix-blend-mode: normal;
+}
+.cur-b span {
+  font: 500 13px/1 var(--font-sans);
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.cur-b.big {
+  width: 84px;
+  height: 84px;
+  background: rgb(11 61 46 / 0.92);
+}
+.cur-b.big span {
+  opacity: 1;
+  transition-delay: 0.12s;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cur-b {
+    display: none;
+  }
+}
+
+/* Rolling link labels (client request, after musemind.com; Roll in src/components/shared/Roll/): on hover the words
+   slide up out of their line and their shadow, drawn one step below, slides into it. The line clips them, so at rest
+   the label is exactly as drawn. */
+.n-roll {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for the descenders (the j of Projects) inside the clip, without moving the line */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+.n-roll > span {
+  display: block;
+  text-shadow: 0 1.6em currentColor;
+  transition: translate 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+}
+a:is(:hover, :focus-visible) > .n-roll > span,
+a:is(:hover, :focus-visible) .n-roll > span {
+  translate: 0 -1.6em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .n-roll > span {
+    transition: none;
+    text-shadow: none;
+    translate: none !important;
+  }
+}
+
+/* Page change curtain (client request, after musemind.com; PageCurtain in src/components/shared/PageCurtain/): a
+   near-black sheet that rises over the screen between two pages, the Naxified logo in its middle (client request,
+   14 Dec: darker than the first forest one, the logo centred as on musemind). Hidden until a link calls it. */
+.pg-cur {
+  position: fixed;
+  inset: -2px 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  background: var(--color-night);
+  pointer-events: none;
+  will-change: transform;
+}
+.pg-logo {
+  opacity: 0;
+}
+.pg-logo svg {
+  display: block;
+  width: clamp(64px, 6vw, 88px);
+  height: auto;
+  overflow: visible;
+}
+.pg-logo .p1 {
+  fill: #f2fff8;
+}
+.pg-logo .p2 {
+  fill: #5fd99e;
+  animation-delay: 0.15s;
+}
+.pg-logo .p3 {
+  fill: #bfebd7;
+  animation-delay: 0.3s;
+}
+.pg-logo .p4 {
+  fill: #7bd3a8;
+  animation-delay: 0.45s;
+}
+/* a loader while the next page loads (client request, 14 Dec): the mark's four pieces light one after another */
+.pg-logo path {
+  animation: pg-load 1.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+@keyframes pg-load {
+  0%,
+  100% {
+    opacity: 0.25;
+    translate: 0 4px;
+  }
+  35%,
+  60% {
+    opacity: 1;
+    translate: 0 0;
   }
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { collapseProgress, landingProgress, lerp } from "@/lib/scrollProgress";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 type ServiceStoryProps = {
   // The group cards for the dock, rendered on the server, in group order.
@@ -94,10 +95,10 @@ export function ServiceStory({ cards, children }: ServiceStoryProps) {
 
     story.classList.add("live");
     measure();
-    window.addEventListener("scroll", schedule, { passive: true });
+    const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", schedule);
+      offScroll();
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
       story.classList.remove("live");

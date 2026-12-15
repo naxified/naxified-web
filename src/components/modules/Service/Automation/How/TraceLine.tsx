@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { traceFill, traceReached } from "@/lib/automationMotion";
+import { onScrollFrame } from "@/lib/scrollFrame";
 
 // How far down the screen the line's tip rides (0 to 1).
 const READ_AT = 0.62;
@@ -21,32 +22,36 @@ export function TraceLine({ className, children }: { className: string; children
     const stops = [...line.querySelectorAll<HTMLElement>("[data-stop]")];
     line.classList.add("js");
 
-    let frame = 0;
-    const draw = () => {
-      frame = 0;
+    // each stop's place along the line: the middle of its marker (data-mark), or of the stop itself. They only
+    // move with the layout, so they are measured on load and when the timeline changes size, not every frame.
+    let places: number[] = [];
+    const place = () => {
       const box = line.getBoundingClientRect();
-      const fill = traceFill(box.top, box.height, window.innerHeight, READ_AT);
-      // each stop's place along the line: the middle of its marker (data-mark), or of the stop itself
-      const places = stops.map((stop) => {
+      places = stops.map((stop) => {
         const own = (stop.querySelector("[data-mark]") ?? stop).getBoundingClientRect();
         return (own.top + own.height / 2 - box.top) / Math.max(1, box.height);
       });
+    };
+    // reads the scroll, then hands back the writes (onScrollFrame makes them once every section has read)
+    const read = () => {
+      const box = line.getBoundingClientRect();
+      const fill = traceFill(box.top, box.height, window.innerHeight, READ_AT);
       const reached = traceReached(fill, places);
-      line.style.setProperty("--p", fill.toFixed(4));
-      stops.forEach((stop, index) => {
-        if (reached[index]) stop.classList.add("in");
-      });
+      return () => {
+        line.style.setProperty("--p", fill.toFixed(4));
+        stops.forEach((stop, index) => {
+          if (reached[index]) stop.classList.add("in");
+        });
+      };
     };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(draw);
-    };
-    draw();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    place();
+    read()();
+    const offScroll = onScrollFrame(read);
+    const sized = new ResizeObserver(place);
+    sized.observe(line);
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      sized.disconnect();
+      offScroll();
       line.classList.remove("js");
       line.style.removeProperty("--p");
       stops.forEach((stop) => stop.classList.remove("in"));

@@ -12,6 +12,8 @@ test.describe("Button hover", () => {
     const ink = () => button.evaluate((el) => getComputedStyle(el).color);
     const restInk = await ink();
     expect(await fill()).not.toBe("matrix(1, 0, 0, 1, 0, 0)");
+    // the hero's buttons rise into place as the page opens (ScrollReveal); hover once they have landed
+    await expect.poll(() => button.evaluate((el) => getComputedStyle(el).translate)).toBe("none");
     await button.hover();
     await expect.poll(fill).toBe("matrix(1, 0, 0, 1, 0, 0)");
     await expect.poll(ink).not.toBe(restInk);
