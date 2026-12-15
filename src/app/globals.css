@@ -196,6 +196,40 @@ a:is(:hover, :focus-visible) .n-roll > span {
   fill: #7bd3a8;
   animation-delay: 0.45s;
 }
+/* Preloader (client, 15 Dec, after musemind.com; Preloader in src/components/shared/Preloader/): the first time the
+   site opens in a visit, the curtain's sheet already covers the screen, the mark rising into its middle and lighting
+   piece by piece, until the page is in. Never without JavaScript or with reduced motion, nor on a later load in the
+   same visit (the layout's script marks <html data-pre="seen">). The page's own CSS motion waits under the sheet, so
+   the banner plays as it lifts, not behind it. */
+.pg-pre {
+  display: none;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not([data-pre="seen"]) .pg-pre {
+    position: fixed;
+    inset: -2px 0;
+    z-index: 10001;
+    display: grid;
+    place-items: center;
+    background: var(--color-night);
+    will-change: transform;
+  }
+  .pg-pre .pg-logo {
+    opacity: 1;
+  }
+  .pg-pre .pg-logo svg {
+    animation: pg-pre-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+  html:not([data-pre="seen"]) body:has(> .pg-pre) .hp * {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes pg-pre-in {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
 /* a loader while the next page loads (client request, 14 Dec): the mark's four pieces light one after another */
 .pg-logo path {
   animation: pg-load 1.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
