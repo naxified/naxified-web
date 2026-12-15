@@ -26,6 +26,22 @@ import { cohenCaseStudy } from "./case-studies/cohen";
 import { scrubbyCaseStudy } from "./case-studies/scrubby";
 import { caninesCaseStudy } from "./case-studies/canines";
 import { petbeautyCaseStudy } from "./case-studies/petbeauty";
+import { calderCaseStudy } from "./case-studies/calder";
+import { elleryCaseStudy } from "./case-studies/ellery";
+import { whitcombCaseStudy } from "./case-studies/whitcomb";
+import { langfordCaseStudy } from "./case-studies/langford";
+import { ashcroftCaseStudy } from "./case-studies/ashcroft";
+import { thayerCaseStudy } from "./case-studies/thayer";
+import { tolliverCaseStudy } from "./case-studies/tolliver";
+import { hartwellCaseStudy } from "./case-studies/hartwell";
+import { baylineCaseStudy } from "./case-studies/bayline";
+import { marlowCaseStudy } from "./case-studies/marlow";
+import { whitcombeCaseStudy } from "./case-studies/whitcombe";
+import { ashfordCaseStudy } from "./case-studies/ashford";
+import { lindenCaseStudy } from "./case-studies/linden";
+import { hollisCaseStudy } from "./case-studies/hollis";
+import { delmarCaseStudy } from "./case-studies/delmar";
+import { brennanCaseStudy } from "./case-studies/brennan";
 
 // The case studies, one per project, in the order of the projects page, all in the shape of the
 // "Case Study · GPA LLP" artboard (the others in ./case-studies/, asked by the client).
@@ -233,6 +249,22 @@ export const CASE_STUDIES: CaseStudy[] = [
   scrubbyCaseStudy,
   caninesCaseStudy,
   petbeautyCaseStudy,
+  calderCaseStudy,
+  elleryCaseStudy,
+  whitcombCaseStudy,
+  langfordCaseStudy,
+  ashcroftCaseStudy,
+  thayerCaseStudy,
+  tolliverCaseStudy,
+  hartwellCaseStudy,
+  baylineCaseStudy,
+  marlowCaseStudy,
+  whitcombeCaseStudy,
+  ashfordCaseStudy,
+  lindenCaseStudy,
+  hollisCaseStudy,
+  delmarCaseStudy,
+  brennanCaseStudy,
 ];
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {

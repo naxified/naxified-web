@@ -115,9 +115,9 @@ export const petbeautyCaseStudy: CaseStudy = {
     sceneAlt: "Pet Beauty Mobile pages shown in a perspective layout",
   },
   next: {
-    slug: "morrow-coffee-roasters",
-    name: "Morrow Coffee Roasters",
-    line: "From The First Screen.",
-    text: "Freshness is the reason to buy. The roast date leads the story, and the house blend is on sale before the first scroll.",
+    slug: "calder-pools",
+    name: "Calder Pools",
+    line: "Quoted On The First Screen.",
+    text: "A fixed-price quote form is the hero, with the owner’s face on it and a reply promised within one business day.",
   },
 };

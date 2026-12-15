@@ -16,4 +16,6 @@ export const REEL_CATEGORY: Record<ProjectFolderId, string> = {
   healthcare: "Dental",
   travel: "Travel",
   pet: "Pet Care",
+  pools: "Pools",
+  wellness: "Wellness",
 };
