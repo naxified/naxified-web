@@ -1066,3 +1066,66 @@
     animation: none;
   }
 }
+
+/* ---------- Home "Real Websites": no pin on phones and tablets (asked by the client, 15 Dec) ----------
+   Below the laptop layout the stage no longer holds the screen for 3700px of scroll while the screens swing round
+   their wheel: each project stands as one block, its screen above its text, and the page scrolls past them like a
+   list. The project list and the screens' panel step aside (display: contents) so that screen i and project i pair
+   up by order; WorkStagePin skips the scroll at the same width. */
+@media (max-width: 1023px) {
+  .nw-pin:not(#nx) {
+    min-height: 0;
+    margin-top: 40px;
+  }
+  .nw-stage:not(#nx) {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 64px);
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0 auto;
+    overflow: visible;
+  }
+  .nw-stage :is(.nw-l, .nw-list, .nw-r):not(#nx) {
+    display: contents;
+  }
+  .nw-card:not(#nx) {
+    order: calc(var(--i, 0) * 2);
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    padding: 8px;
+    border-radius: 22px;
+    transform: none;
+  }
+  .nw-scr:not(#nx) {
+    border-radius: 15px;
+  }
+  .nw-item:not(#nx) {
+    order: calc(var(--i, 0) * 2 + 1);
+    height: auto;
+    padding: 24px 0 64px;
+  }
+  .nw-item:last-child:not(#nx) {
+    padding-bottom: 0;
+  }
+  .nw-item h3:not(#nx) {
+    font-size: 30px;
+  }
+  .nw-fx:not(#nx),
+  .nw-scr img:not(#nx) {
+    opacity: 1;
+    transition: none;
+  }
+}
+@media (max-width: 760px) {
+  .nw-stage:not(#nx) {
+    width: calc(100% - 32px);
+  }
+  .nw-item h3:not(#nx) {
+    font-size: 26px;
+  }
+}
