@@ -25,7 +25,7 @@ const BLOCKS = [
 const GROUPS = [".g-faq .side", ".g-acc", ".hw-grid", ".g-foot .lk", ".p-two", ".p-facts", "[data-reveal-stagger]"].join(",");
 // Parts that already move on their own (pinned stages, piles, marquees, the services story, the growing
 // showcase, the self-building design review) never reveal.
-const SKIP = ".nw-stage, .eco, .dk, .vf-view, .qlist, .p-fcards, .rw-rows, .rv-rows, .g-state, .cs-grow, .gd-st, [data-no-reveal]";
+const SKIP = ".nw-stage, .eco, .dk, .vf-view, .rw-rows, .rv-rows, .g-state, .cs-grow, .gd-st, [data-no-reveal]";
 // Section headings get the text reveal too (the page's h1 rises in on load, in CSS).
 const HEADINGS = "main h2";
 // Gap between the members of a group, and the most a group waits for its last member (ms).
