@@ -196,58 +196,6 @@ a:is(:hover, :focus-visible) .n-roll > span {
   fill: #7bd3a8;
   animation-delay: 0.45s;
 }
-/* Preloader (client, 15 Dec, after musemind.com; Preloader in src/components/shared/Preloader/, timed by the inline
-   script in src/lib/pageReady.ts): the first time the site opens in a visit, the curtain's sheet already covers the
-   screen, the mark rising into its middle and lighting piece by piece; when the script marks <html data-pre="out">
-   the mark fades and the sheet lifts away like the curtain (expo in-out). Never without JavaScript or with reduced
-   motion, nor on a later load in the same visit (data-pre="seen"). The page's own CSS motion waits under the sheet,
-   so the banner plays as it lifts, not behind it. */
-.pg-pre {
-  display: none;
-}
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  html:not([data-pre="seen"]) .pg-pre {
-    position: fixed;
-    inset: -2px 0;
-    z-index: 10001;
-    display: grid;
-    place-items: center;
-    background: var(--color-night);
-  }
-  .pg-pre .pg-logo {
-    opacity: 1;
-  }
-  .pg-pre .pg-logo svg {
-    animation: pg-pre-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
-  }
-  html[data-pre="out"] .pg-pre {
-    animation: pg-pre-up 0.9s cubic-bezier(0.87, 0, 0.13, 1) 0.15s forwards;
-  }
-  html[data-pre="out"] .pg-pre .pg-logo {
-    animation: pg-pre-fade 0.4s cubic-bezier(0.55, 0, 1, 0.45) forwards;
-  }
-  html:not([data-pre]) .hp * {
-    animation-play-state: paused !important;
-  }
-}
-@keyframes pg-pre-in {
-  from {
-    opacity: 0;
-    translate: 0 28px;
-  }
-}
-@keyframes pg-pre-up {
-  to {
-    translate: 0 -100%;
-    visibility: hidden;
-  }
-}
-@keyframes pg-pre-fade {
-  to {
-    opacity: 0;
-    translate: 0 -24px;
-  }
-}
 /* a loader while the next page loads (client request, 14 Dec): the mark's four pieces light one after another */
 .pg-logo path {
   animation: pg-load 1.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
