@@ -674,12 +674,8 @@
 
 /* ---------- Footer: no Get In Touch column (asked by the client: the social row above already holds the
    contacts) ----------
-   The five groups left share the row as the six did. */
-@media (min-width: 1181px) {
-  .g-foot .lk {
-    grid-template-columns: repeat(5, auto);
-  }
-}
+   Its place is taken by Industry (asked by the client, 15 Dec): the industries of our projects, each opening
+   its folder on the projects page, so the row holds six groups again, as the canvas's 6-column grid draws it. */
 
 /* ---------- Hero: the drifting clouds hold still while the page scrolls (asked by the client) ----------
    The banner photo was fixed but the drifting sky over it scrolled up with the page (03-n.css set it back to
