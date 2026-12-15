@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **One icon style (15 Dec, client: "booking icon ta khub e bakje lage", "kisu icon vlo kisu icon khub e baje", "search icon, code icon agula khub baje").** The Solar Bold Duotone icons looked uneven: where an icon's shape lives in its pale half (search, code, calendar, file, inbox, database, refresh) it read as a faint blob beside the crisp ones (pen, cart, phone). Every content icon in `IconSprite` is now Solar's Linear outline (1.5px) drawn over the duotone's pale half as a 20% tint, so all 47 share one weight and match the arrows; the calendar in "Book A Free Call" is the same outline. Staging first, main after the client checks.
+
 - **Two concept folders on Projects (15 Dec, client: the two Claude Design canvases, each design its own single page).** The client's Pool Builders canvas (7 home pages) and Wellness canvas (9 home pages) are now two new folders on /projects, Pool Builders and Wellness, after Pet Care. Each design is its own project with a case study in the GPA shape (`src/content/projects/case-studies/<id>.ts`): Calder, Ellery, Whitcomb, Langford, Ashcroft, Thayer, Tolliver (pools) and Hartwell, Bayline, Marlow, Whitcombe, Ashford, Linden, Hollis, Delmar, Brennan (wellness). All 16 brands are made up: each page says so, its Client fact reads "(Fictional)", its Industry "<X> Concept" and its Services "Concept Website Design". Screens rendered from the canvases at 1440 and scaled to 1200 (WebP q90). Sitemap, llms.txt, the footer's Industry links and the About reel pick them up. The SEO e2e test walks every page, so its timeout is 180s now. Staging first, main after the client checks.
 
 - **One banner heading size on the inner pages (15 Dec, client: "home page bade baki sov page er bennar er heding text size ak howa ucit").** Measured every inner page's h1: 66px (Reviews), 72px (the PageHero pages, Contact) and 116px (the six service pages and Partnership). All of them now use the PageHero size, accent line included: 72px on a laptop, 64px below 1024px, 44px below 761px, weight 600, line height 1.02, tracking -0.04em (one rule at the end of `10-additions.css`, on `.hp.site`, so Home keeps its own banner). No sideways scroll at 1440 or 390. Same message, the client set the workflow again: staging and main stay identical, every change goes to staging first, and to main only after they check it and say so.
@@ -108,7 +110,7 @@ These are the last things worked on, newest first:
 ## 7. Current state (15 Dec 2026)
 
 - **SEO (15 Dec):** keyword titles, trimmed descriptions, `/llms.txt` and a postal address in the structured data, in a PR into `main`. Waiting on the client: Search Console data for the doc's long-question method, a Google Business Profile for the Decatur office (the map results, "GEO") and Bing Webmaster Tools (ChatGPT search reads Bing).
-- **Icons:** Solar Bold Duotone for the content icons (15 Dec, client); page curtain 0.42s in, 0.6s out.
+- **Icons:** Solar for the content icons (15 Dec, client), drawn as the Linear outline over a 20% tint of the duotone's pale half so they all read alike; page curtain 0.42s in, 0.6s out.
 - **Banner headings:** every inner page's h1 is one size (72/64/44px), Home keeps its own, 15 Dec, client.
 - **Workflow (15 Dec, client):** staging first, the client checks, then main on their word; staging and main stay identical.
 - **Home Process:** card 04 (Automate & Grow) is black, 15 Dec, client.
