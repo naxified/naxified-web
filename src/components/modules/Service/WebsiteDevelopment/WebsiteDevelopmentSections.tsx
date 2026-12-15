@@ -16,8 +16,8 @@ import avatarsA2 from "@/assets/home/avatars/a2.webp";
 import avatarsA4 from "@/assets/home/avatars/a4.webp";
 import avatarsA5 from "@/assets/home/avatars/a5.webp";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
-import projectCayman from "@/assets/projects/cayman.webp";
-import projectEmpowered from "@/assets/projects/empowered.webp";
+import projectCohen from "@/assets/projects/cohen.webp";
+import projectScrubby from "@/assets/projects/scrubby.webp";
 import projectNoble from "@/assets/projects/noble.webp";
 import reviewersAnamariasavin from "@/assets/home/reviewers/anamariasavin.webp";
 import reviewersLoucoghlan from "@/assets/home/reviewers/loucoghlan.webp";
@@ -502,17 +502,13 @@ export function WebsiteDevelopmentSections() {
             </div>
             <ScrollPile list=".d4-live" item=".d4-live > .lv" anchor="first" peek={{ x: 28, y: -24 }} />
             <div className="d4-live">
-              <Link className="lv" href={ROUTES.projects} style={{ "--t": "30s", "--dl": "0s" } as CSSProperties}>
+              <Link className="lv" href={`${ROUTES.projects}/cohen-and-co`} style={{ "--t": "30s", "--dl": "0s" } as CSSProperties}>
                 <span className="lh">
                   <span className="no">01</span>
-                  <span className="tg">Tours And Travel</span>
+                  <span className="tg">Accounting</span>
                 </span>
                 <span className="fr">
-                  <Image
-                    src={projectCayman}
-                    sizes="(max-width: 1023px) 100vw, 620px"
-                    alt="Full Cayman Exquisite Excursions homepage, designed and developed by Naxified"
-                  />
+                  <Image src={projectCohen} sizes="(max-width: 1023px) 100vw, 620px" alt="Full Cohen & Co homepage, designed and developed by Naxified" />
                   <span className="lb">
                     <i />
                     Live Site
@@ -520,12 +516,12 @@ export function WebsiteDevelopmentSections() {
                 </span>
                 <span className="cp">
                   <span>
-                    <b>Cayman Exquisite Excursions</b>
+                    <b>Cohen &amp; Co</b>
                     <small>
                       <svg className="" aria-hidden="true">
                         <use href="#i-map-pin" />
                       </svg>
-                      Grand Cayman, Cayman Islands
+                      United States
                     </small>
                   </span>
                   <span className="n-go" aria-hidden="true">
@@ -535,7 +531,7 @@ export function WebsiteDevelopmentSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="lv" href={ROUTES.projects} style={{ "--t": "36s", "--dl": "-7s" } as CSSProperties}>
+              <Link className="lv" href={`${ROUTES.projects}/noble-smile`} style={{ "--t": "36s", "--dl": "-7s" } as CSSProperties}>
                 <span className="lh">
                   <span className="no">02</span>
                   <span className="tg">Dental Practice</span>
@@ -564,16 +560,16 @@ export function WebsiteDevelopmentSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="lv" href={ROUTES.projects} style={{ "--t": "42s", "--dl": "-14s" } as CSSProperties}>
+              <Link className="lv" href={`${ROUTES.projects}/scrubby-dubby-doo`} style={{ "--t": "42s", "--dl": "-14s" } as CSSProperties}>
                 <span className="lh">
                   <span className="no">03</span>
-                  <span className="tg">Staffing</span>
+                  <span className="tg">Mobile Pet Grooming</span>
                 </span>
                 <span className="fr">
                   <Image
-                    src={projectEmpowered}
+                    src={projectScrubby}
                     sizes="(max-width: 1023px) 100vw, 620px"
-                    alt="Full Empowered Staffing homepage, designed and developed by Naxified"
+                    alt="Full Scrubby Dubby Doo homepage, designed and developed by Naxified"
                   />
                   <span className="lb">
                     <i />
@@ -582,12 +578,12 @@ export function WebsiteDevelopmentSections() {
                 </span>
                 <span className="cp">
                   <span>
-                    <b>Empowered Staffing</b>
+                    <b>Scrubby Dubby Doo</b>
                     <small>
                       <svg className="" aria-hidden="true">
                         <use href="#i-map-pin" />
                       </svg>
-                      United States
+                      Santa Clarita Valley, California
                     </small>
                   </span>
                   <span className="n-go" aria-hidden="true">

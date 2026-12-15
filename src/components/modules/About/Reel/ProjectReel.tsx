@@ -2,6 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { REEL_CATEGORY, REEL_PROJECTS } from "@/content/about/reel";
 import { ROUTES } from "@/lib/routes";
+
+// The folders of concept designs for made-up brands: their screens never say "built".
+const CONCEPT_FOLDERS = new Set(["pools", "wellness"]);
 import { ReelMotion } from "./ReelMotion";
 
 // 7 Recent work, four projects (asked by the client, after Outcrowd's about page, with the kind of business in place of
@@ -19,7 +22,7 @@ export function ProjectReel() {
               Recent Work
             </span>
             <h2 className="xp-h" id="xp-h">
-              Websites for accounting firms, staffing agencies, dental practices, travel and pet care brands,{" "}
+              Websites for dental practices, pet care brands, pool builders, wellness studios and more,{" "}
               <span className="mu">each one built to bring in clients.</span>
             </h2>
             <div className="xp-nm" aria-hidden="true">
@@ -58,7 +61,15 @@ export function ProjectReel() {
                     <i />
                   </span>
                   <span className="xp-pg">
-                    <Image src={project.screen} alt={`${project.name} homepage, designed and built by Naxified`} sizes="(max-width: 640px) 90vw, 440px" />
+                    <Image
+                      src={project.screen}
+                      alt={
+                        CONCEPT_FOLDERS.has(project.folder)
+                          ? `${project.name} concept homepage, designed by Naxified`
+                          : `${project.name} homepage, designed and built by Naxified`
+                      }
+                      sizes="(max-width: 640px) 90vw, 440px"
+                    />
                   </span>
                 </Link>
                 <p className="xp-ln">
