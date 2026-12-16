@@ -236,7 +236,7 @@
 }
 .ab .ab-lm .pin.hot em {
   color: var(--forest);
-  border-color: rgba(11, 61, 46, 0.25);
+  border-color: rgba(0, 0, 0, 0.225);
 }
 .ab .ab-lm[data-focus] .pin:not(.hot) > b {
   opacity: 0.72;

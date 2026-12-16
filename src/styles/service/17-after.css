@@ -27,7 +27,7 @@
 .af-cr {
   background: #fff;
   box-shadow:
-    0 0 0 1px rgba(11, 61, 46, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.054),
     0 34px 59.5px -47.6px rgba(0, 0, 0, 0.225);
 }
 .af-wrap .lb {
@@ -302,7 +302,7 @@
   border-radius: 16px;
   background: #fff;
   box-shadow:
-    inset 0 0 0 1px rgba(11, 61, 46, 0.08),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.072),
     0 10.2px 20.4px -17px rgba(0, 0, 0, 0.3);
   translate: 0 calc(var(--slot) * var(--row));
   scale: calc(1 - clamp(0, var(--slot), 3) * 0.02);

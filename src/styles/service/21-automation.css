@@ -6,8 +6,8 @@
   --fo: #0b3d2e;
   --gr: #1f7a5a;
   --tx: #4a5f57;
-  --bd: rgba(11, 61, 46, 0.1);
-  --ln: rgba(11, 61, 46, 0.18);
+  --bd: rgba(0, 0, 0, 0.09);
+  --ln: rgba(0, 0, 0, 0.162);
   --nt: #06120e;
   --mt: #7fe0ae;
   --mg: linear-gradient(135deg, #eef8f3 0%, #bfebd7 55%, #90e1ba 100%);

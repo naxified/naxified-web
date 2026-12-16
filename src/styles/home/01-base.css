@@ -2,7 +2,7 @@
    Base: page variables (pointing at the brand tokens), buttons, labels, the light beam and board.
    Keep class names in sync with the markup in src/components/modules/Home. */
 .hp{--night:var(--color-night);--forest:var(--color-forest);--glow:var(--color-glow);--mist:var(--color-mist);--white:var(--color-white);--ink:var(--color-ink);--slate:var(--color-slate);--emerald:var(--color-emerald);--mint:var(--color-mint);
-  --line:rgba(11,61,46,.12);--line-d:rgba(255,255,255,.10);--muted-d:rgba(255,255,255,.64);
+  --line:rgba(0, 0, 0, 0.108);--line-d:rgba(255,255,255,.10);--muted-d:rgba(255,255,255,.64);
   --sans:var(--font-sans);--serif:var(--font-sans);--ease:var(--ease-brand);
   width:1440px;font:400 16px/1.65 var(--sans);color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
 .hp *{box-sizing:border-box;margin:0;padding:0}

@@ -621,7 +621,7 @@
     radial-gradient(circle, var(--slate) 2.6px, transparent 3.2px) 20px 50% / 10px 10px no-repeat,
     radial-gradient(circle, var(--slate) 2.6px, transparent 3.2px) 31px 50% / 10px 10px no-repeat,
     #fff;
-  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.1);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.09);
   transform-origin: left bottom;
 }
 
