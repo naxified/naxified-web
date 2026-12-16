@@ -149,7 +149,7 @@
 .xc-nx {
   margin-top: 44px;
   padding-top: 30px;
-  border-top: 1px solid rgba(11, 61, 46, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.108);
 }
 .xc-nx > span {
   font: 500 12px/1 var(--sans);
@@ -178,7 +178,7 @@
   place-items: center;
   border-radius: 50%;
   background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.126);
   font: 500 14px/1 var(--sans);
   font-style: normal;
   color: var(--forest);
@@ -235,8 +235,8 @@
   border-radius: 32px;
   background: #fff;
   box-shadow:
-    0 0 0 1px rgba(11, 61, 46, 0.08),
-    0 40px 80px -48px rgba(11, 61, 46, 0.45);
+    0 0 0 1px rgba(0, 0, 0, 0.072),
+    0 34px 68px -40.8px rgba(0, 0, 0, 0.225);
 }
 .xc-form .fh h2 {
   font: 500 28px/1.15 var(--sans);
@@ -281,7 +281,7 @@
   border-radius: 999px;
   cursor: pointer;
   background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.144);
   font: 500 15px/1 var(--sans);
   color: #2e433b;
   transition:
@@ -290,7 +290,7 @@
     color 0.2s;
 }
 .xc-chips button:hover {
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.4);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.36);
 }
 .xc-chips button .ico {
   display: none;
@@ -334,7 +334,7 @@
   height: 48px;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid rgba(11, 61, 46, 0.2);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.18);
   border-radius: 0;
   background: transparent;
   font: 400 17px/1.4 var(--sans);
@@ -377,7 +377,7 @@
   gap: 24px;
   margin-top: 36px;
   padding-top: 28px;
-  border-top: 1px solid rgba(11, 61, 46, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
 }
 .xc-sb p {
   display: flex;
@@ -437,14 +437,14 @@
 .xc-done dl {
   width: 100%;
   margin: 36px 0 0;
-  border-top: 1px solid rgba(11, 61, 46, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
 }
 .xc-done dl div {
   display: grid;
   grid-template-columns: 140px minmax(0, 1fr);
   gap: 20px;
   padding: 16px 0;
-  border-bottom: 1px solid rgba(11, 61, 46, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.09);
 }
 .xc-done dt {
   font: 500 15px/1.4 var(--sans);
@@ -643,7 +643,7 @@
   height: 26px;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.12);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.108);
 }
 .xc-off .tm {
   display: inline-flex;
@@ -656,7 +656,7 @@
   font: 500 14px/1 var(--sans);
   font-variant-numeric: tabular-nums;
   color: var(--forest);
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.072);
 }
 .xc-off .tm i {
   width: 7px;
@@ -688,7 +688,7 @@
   gap: 24px;
   margin-top: 40px;
   padding-top: 24px;
-  border-top: 1px solid rgba(11, 61, 46, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.108);
 }
 .xc-off .ad p {
   font: 400 17px/1.5 var(--sans);
@@ -740,10 +740,10 @@
   margin-top: 36px;
 }
 .xc-acc {
-  border-top: 1px solid rgba(11, 61, 46, 0.14);
+  border-top: 1px solid rgba(0, 0, 0, 0.126);
 }
 .xc-acc .qi {
-  border-bottom: 1px solid rgba(11, 61, 46, 0.14);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.126);
 }
 .xc-acc h3 {
   margin: 0;
@@ -771,7 +771,7 @@
   place-items: center;
   border-radius: 50%;
   background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.108);
   color: var(--forest);
   transition:
     background 0.25s,
@@ -822,7 +822,7 @@
   gap: 12px;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid rgba(11, 61, 46, 0.2);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.18);
   background: transparent;
   cursor: pointer;
   font: 400 17px/1.4 var(--sans);
@@ -848,7 +848,7 @@
   transition: transform 0.25s;
 }
 .xc-dd .tg:hover {
-  border-bottom-color: rgba(11, 61, 46, 0.45);
+  border-bottom-color: rgba(0, 0, 0, 0.405);
 }
 .xc-dd.open .tg {
   border-bottom-color: var(--emerald);
@@ -869,8 +869,8 @@
   border-radius: 18px;
   background: #fff;
   box-shadow:
-    0 0 0 1px rgba(11, 61, 46, 0.1),
-    0 24px 48px -20px rgba(11, 61, 46, 0.4);
+    0 0 0 1px rgba(0, 0, 0, 0.09),
+    0 20.4px 40.8px -17px rgba(0, 0, 0, 0.2);
   animation: xc-dd 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 @keyframes xc-dd {
@@ -905,7 +905,7 @@
   display: grid;
   place-items: center;
   border-radius: 6px;
-  box-shadow: inset 0 0 0 1.5px rgba(11, 61, 46, 0.3);
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.27);
   color: transparent;
 }
 .xc-dd .bx .ico {
@@ -923,7 +923,7 @@
   height: 20px;
   flex: none;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px rgba(11, 61, 46, 0.3);
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.27);
 }
 .xc-dd li.on .rd {
   box-shadow: inset 0 0 0 6px var(--forest);
@@ -1154,7 +1154,7 @@
 :root .hz.au:not(.xc-dir .pn):not(#nx) {
   box-shadow:
     var(--nx-lit),
-    0 30px 60px -30px rgba(6, 18, 14, 0.55);
+    0 25.5px 51px -25.5px rgba(0, 0, 0, 0.275);
 }
 /* --- Ink: dense dark content (map, footer) --- */
 
@@ -1165,11 +1165,11 @@
   gap: 9px;
   border-radius: 999px;
   background: #fff;
-  border: 1px solid rgba(31, 122, 90, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.162);
   box-shadow:
     inset 0 1px 0 #fff,
-    0 1px 2px rgba(14, 26, 22, 0.04),
-    0 8px 22px -12px rgba(31, 122, 90, 0.5);
+    0 1px 1.7px rgba(0, 0, 0, 0.02),
+    0 6.8px 18.7px -10.2px rgba(0, 0, 0, 0.25);
   font: 600 12px/1 var(--sans);
   letter-spacing: 0.14em;
   color: #1f7a5a;

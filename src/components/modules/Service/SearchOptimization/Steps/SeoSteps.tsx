@@ -34,7 +34,7 @@ export function SeoSteps() {
         <RevealOnView items=".s6-sc > ol, .s6-sc > ol > li, .s6-sc .bk" margin="-10%" />
         {/* then, while Report is on screen, the monthly loop: a month at a time, Build's work runs along the span to
             Report, Report's month and bar come in, and the report's next priorities run back to Build */}
-        <AutoStory className="s6-sc" steps={SEO_REPORT_MONTHS} stepMs={3600} holdStart={2400} holdEnd={6000} watch=".c4">
+        <AutoStory className="s6-sc" steps={SEO_REPORT_MONTHS} stepMs={3600} holdStart={2400} holdEnd={6000} watch=".c4" phase>
           <ol>
             {SEO_STEPS.map((step, index) => (
               <li key={step.title} className={`c${index + 1}`} style={{ "--d": String(index) } as CSSProperties}>

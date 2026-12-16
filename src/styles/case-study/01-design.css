@@ -361,7 +361,7 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   margin-top: 64px;
-  border-top: 1px solid rgba(14, 26, 22, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.108);
 }
 .p-facts > div {
   padding: 22px 24px 0 0;
@@ -384,7 +384,7 @@
   margin-top: 72px;
   border-radius: 40px;
   overflow: hidden;
-  box-shadow: 0 60px 100px -60px rgba(6, 18, 14, 0.6);
+  box-shadow: 0 51px 85px -51px rgba(0, 0, 0, 0.3);
 }
 .p-wide img {
   display: block;
@@ -428,7 +428,7 @@
   background: #0e1a16;
   box-shadow:
     inset 0 1px 0 rgba(191, 235, 215, 0.12),
-    0 50px 90px -70px rgba(6, 18, 14, 0.55);
+    0 42.5px 76.5px -59.5px rgba(0, 0, 0, 0.275);
 }
 :root .gd-st.hz .hz-fx::before {
   height: 96% !important;
@@ -491,7 +491,7 @@
   background: #1b2a30;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 40px 80px -40px rgba(0, 0, 0, 0.7);
+    0 34px 68px -34px rgba(0, 0, 0, 0.35);
 }
 .gd-base img {
   position: absolute;
@@ -563,7 +563,7 @@
   white-space: nowrap;
   font: 600 13px/1 var(--sans);
   color: var(--forest);
-  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 10.2px 23.8px -8.5px rgba(0, 0, 0, 0.3);
   transition: opacity 0.35s;
 }
 .gd-pn i {
@@ -753,7 +753,7 @@
   background: #0e1a16;
   box-shadow:
     inset 0 0 0 1px rgba(95, 217, 158, 0.25),
-    0 40px 80px -40px rgba(0, 0, 0, 0.7);
+    0 34px 68px -34px rgba(0, 0, 0, 0.35);
 }
 .p-phone img {
   display: block;

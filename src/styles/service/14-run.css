@@ -15,8 +15,8 @@
   border-radius: 34px;
   background: #fff;
   box-shadow:
-    0 0 0 1px rgba(11, 61, 46, 0.06),
-    0 40px 70px -56px rgba(11, 61, 46, 0.45);
+    0 0 0 1px rgba(0, 0, 0, 0.054),
+    0 34px 59.5px -47.6px rgba(0, 0, 0, 0.225);
 }
 
 /* the stepper */
@@ -26,7 +26,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   padding: 4px 6px 26px;
-  border-bottom: 1px solid rgba(11, 61, 46, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.072);
 }
 .ms-bar li {
   position: relative;
@@ -163,7 +163,7 @@
 .ms-run:not(.live) .ms-p + .ms-p {
   margin-top: 30px;
   padding-top: 30px;
-  border-top: 1px solid rgba(11, 61, 46, 0.08);
+  border-top: 1px solid rgba(0, 0, 0, 0.072);
 }
 .ms-p .tx {
   padding: 10px 0 10px 8px;
@@ -283,7 +283,7 @@
   padding: 20px 22px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 30px 50px -30px rgba(11, 61, 46, 0.6);
+  box-shadow: 0 25.5px 42.5px -25.5px rgba(0, 0, 0, 0.3);
   font-family: var(--sans);
   color: #0b3d2e;
 }
@@ -297,7 +297,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 0;
-  border-top: 1px solid rgba(11, 61, 46, 0.08);
+  border-top: 1px solid rgba(0, 0, 0, 0.072);
   font-size: 14px;
 }
 .ms-doc .row small {
@@ -382,7 +382,7 @@
   padding: 8px 12px;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 11.9px 20.4px -10.2px rgba(0, 0, 0, 0.225);
   font-size: 13px;
   line-height: 1.35;
 }
@@ -391,7 +391,7 @@
   align-items: center;
   gap: 10px;
   padding: 9px 0;
-  border-top: 1px solid rgba(11, 61, 46, 0.08);
+  border-top: 1px solid rgba(0, 0, 0, 0.072);
   font-size: 14px;
 }
 .ms-chk .it i {
@@ -434,7 +434,7 @@
   display: flex;
   justify-content: space-between;
   padding: 9px 2px;
-  border-top: 1px solid rgba(11, 61, 46, 0.08);
+  border-top: 1px solid rgba(0, 0, 0, 0.072);
   font-size: 14px;
 }
 .ms-live .acc b {

@@ -14,8 +14,8 @@
   border-radius: 34px;
   background: #fff;
   box-shadow:
-    0 0 0 1px rgba(11, 61, 46, 0.06),
-    0 40px 70px -56px rgba(11, 61, 46, 0.45);
+    0 0 0 1px rgba(0, 0, 0, 0.054),
+    0 34px 59.5px -47.6px rgba(0, 0, 0, 0.225);
 }
 
 /* the panel on the left */
@@ -256,7 +256,7 @@
   padding: 20px 22px 24px;
   border-radius: 22px;
   background: #f3f8f5;
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.045);
   overflow: hidden;
   transition:
     background 0.45s ease,
@@ -277,7 +277,7 @@
   border-radius: 14px;
   background: #fff;
   color: var(--emerald);
-  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.08);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.072);
 }
 .ck-grid .ic .ico {
   width: 20px;
@@ -353,7 +353,7 @@
   background: #fff;
   font: 500 13px/1.2 var(--sans);
   color: #3d5a4f;
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.072);
 }
 .ck-grid ul li i {
   display: grid;
@@ -388,7 +388,7 @@
   background: #fff;
   box-shadow:
     inset 0 0 0 1.5px rgba(31, 122, 90, 0.55),
-    0 20px 36px -22px rgba(11, 61, 46, 0.55);
+    0 17px 30.6px -18.7px rgba(0, 0, 0, 0.275);
 }
 .ck-run.live .ck-grid > li.cur::before {
   content: "";

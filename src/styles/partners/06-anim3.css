@@ -181,7 +181,7 @@
   font: 700 13px/1 var(--sans);
   color: var(--glow);
   background: linear-gradient(160deg, #145c45, #0b3d2e);
-  box-shadow: 0 6px 12px -4px rgba(11, 61, 46, 0.6);
+  box-shadow: 0 5.1px 10.2px -3.4px rgba(0, 0, 0, 0.3);
 }
 .pt-as > li::after {
   content: "";
@@ -213,7 +213,7 @@
   font: 700 15px/1 var(--sans);
   color: var(--glow);
   background: linear-gradient(160deg, #145c45, #0b3d2e);
-  box-shadow: 0 8px 16px -6px rgba(11, 61, 46, 0.7);
+  box-shadow: 0 6.8px 13.6px -5.1px rgba(0, 0, 0, 0.35);
 }
 @media (max-width: 640px) {
   .pt-as {
@@ -621,7 +621,7 @@
     radial-gradient(circle, var(--slate) 2.6px, transparent 3.2px) 20px 50% / 10px 10px no-repeat,
     radial-gradient(circle, var(--slate) 2.6px, transparent 3.2px) 31px 50% / 10px 10px no-repeat,
     #fff;
-  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.1);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.09);
   transform-origin: left bottom;
 }
 

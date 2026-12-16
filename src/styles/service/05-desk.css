@@ -24,7 +24,7 @@
 .dk-steps li {
   position: relative;
   padding: 12px 0 12px 24px;
-  border-left: 2px solid rgba(11, 61, 46, 0.1);
+  border-left: 2px solid rgba(0, 0, 0, 0.09);
   transition: opacity 0.35s ease;
 }
 .dk-steps .dk-bar {
@@ -105,7 +105,7 @@
     24px 24px,
     24px 24px;
   background-position: center;
-  box-shadow: 0 40px 70px -48px rgba(6, 18, 14, 0.75);
+  box-shadow: 0 34px 59.5px -40.8px rgba(0, 0, 0, 0.375);
 }
 .dk-ruler,
 .dk-ruler::after {

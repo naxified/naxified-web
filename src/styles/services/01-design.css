@@ -157,7 +157,7 @@ p {
   grid-template-columns: 360px minmax(0, 1fr);
   gap: 64px;
   padding: 72px 0;
-  border-top: 1px solid rgba(14, 26, 22, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
 }
 .p-grp:first-of-type {
   border-top: 0;
@@ -242,7 +242,7 @@ p {
   display: grid;
   place-items: center;
   background: #fff;
-  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.12);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.108);
   color: var(--forest);
   transition: all 0.35s;
 }
@@ -272,20 +272,20 @@ p {
   box-shadow:
     inset 0 1px 0 rgba(191, 235, 215, 0.2),
     inset 0 0 0 1px rgba(95, 217, 158, 0.15),
-    0 30px 60px -30px rgba(6, 18, 14, 0.55);
+    0 25.5px 51px -25.5px rgba(0, 0, 0, 0.275);
   overflow: hidden;
 }
 .p-fc.qmi {
   background: #fff;
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(14, 26, 22, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.09);
 }
 .p-fc.qgl {
   background: linear-gradient(180deg, #8bf0c0, #5fd99e 55%, #3fbf83);
   color: var(--forest);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 30px 60px -30px rgba(31, 122, 90, 0.6);
+    0 25.5px 51px -25.5px rgba(0, 0, 0, 0.3);
 }
 .p-fc h3 {
   margin: 28px 0 0;
@@ -320,7 +320,7 @@ p {
 }
 .p-fc.qmi .qft,
 .p-fc.qgl .qft {
-  border-top-color: rgba(11, 61, 46, 0.14);
+  border-top-color: rgba(0, 0, 0, 0.126);
 }
 .p-fc .qft a {
   color: inherit;
@@ -342,7 +342,7 @@ p {
   aspect-ratio: 1;
   border-radius: 20px;
   background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(14, 26, 22, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.072);
   display: grid;
   place-items: center;
   align-content: center;
@@ -468,8 +468,8 @@ p {
   border-radius: 999px;
   background: #fff;
   box-shadow:
-    inset 0 0 0 1px rgba(11, 61, 46, 0.1),
-    0 6px 14px -8px rgba(11, 61, 46, 0.25);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.09),
+    0 5.1px 11.9px -6.8px rgba(0, 0, 0, 0.125);
   font: 500 14px/1 var(--sans);
   color: #0b3d2e;
   white-space: nowrap;
@@ -477,7 +477,7 @@ p {
 .qv2 span.hi {
   background: #0b3d2e;
   color: #fff;
-  box-shadow: 0 10px 24px -10px rgba(11, 61, 46, 0.7);
+  box-shadow: 0 8.5px 20.4px -8.5px rgba(0, 0, 0, 0.35);
 }
 .qv2 span.hi i {
   width: 7px;
@@ -634,18 +634,18 @@ p {
 .qob .g1 {
   width: 130px;
   height: 130px;
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.144);
   background: rgba(255, 255, 255, 0.3);
 }
 .qob .g2 {
   width: 236px;
   height: 236px;
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.108);
 }
 .qob .g3 {
   width: 350px;
   height: 350px;
-  border: 1px dashed rgba(11, 61, 46, 0.16);
+  border: 1px dashed rgba(0, 0, 0, 0.144);
   animation: qsp 80s linear infinite;
 }
 @keyframes qsp {
@@ -668,7 +668,7 @@ p {
   color: #fff;
   font: 600 13px/1 var(--sans);
   white-space: nowrap;
-  box-shadow: 0 14px 30px -12px rgba(11, 61, 46, 0.7);
+  box-shadow: 0 11.9px 25.5px -10.2px rgba(0, 0, 0, 0.35);
 }
 .qob .qcn i {
   width: 8px;
@@ -688,7 +688,7 @@ p {
   padding: 0 13px 0 5px;
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 10px 24px -12px rgba(11, 61, 46, 0.55);
+  box-shadow: 0 8.5px 20.4px -10.2px rgba(0, 0, 0, 0.275);
   font: 500 12.5px/1 var(--sans);
   color: #0b3d2e;
   white-space: nowrap;
@@ -747,7 +747,7 @@ p {
   box-shadow:
     inset 0 1px 0 rgba(191, 235, 215, 0.12),
     inset 0 0 0 1px rgba(95, 217, 158, 0.1),
-    0 30px 60px -30px rgba(6, 18, 14, 0.7);
+    0 25.5px 51px -25.5px rgba(0, 0, 0, 0.35);
 }
 .qv1.qtk {
   background:
@@ -783,7 +783,7 @@ p {
   grid-template-columns: 380px minmax(0, 1fr);
   gap: 72px;
   padding: 80px 0;
-  border-top: 1px solid rgba(14, 26, 22, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
 }
 .p-grp.qv23:first-of-type {
   border-top: 0;
@@ -821,7 +821,7 @@ p {
 }
 
 .p-grp.qv23 .qlist {
-  border-top: 1px solid rgba(14, 26, 22, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
 }
 .p-grp.qv23 .p-row {
   grid-template-columns: 300px minmax(0, 1fr) auto;
@@ -830,7 +830,7 @@ p {
   margin: 0;
   padding: 24px 20px 24px 0;
   border-radius: 0;
-  border-bottom: 1px solid rgba(14, 26, 22, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.09);
   position: relative;
   transition: padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -859,7 +859,7 @@ p {
 .p-grp.qv23 .p-row .qth {
   height: 200px;
   border-radius: 22px;
-  box-shadow: 0 18px 40px -28px rgba(11, 61, 46, 0.55);
+  box-shadow: 0 15.3px 34px -23.8px rgba(0, 0, 0, 0.275);
 }
 .p-grp.qv23 .p-row .qcd {
   display: block;

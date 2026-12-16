@@ -27,8 +27,8 @@
 .af-cr {
   background: #fff;
   box-shadow:
-    0 0 0 1px rgba(11, 61, 46, 0.06),
-    0 40px 70px -56px rgba(11, 61, 46, 0.45);
+    0 0 0 1px rgba(0, 0, 0, 0.054),
+    0 34px 59.5px -47.6px rgba(0, 0, 0, 0.225);
 }
 .af-wrap .lb {
   font: 600 12px/1 var(--sans);
@@ -52,7 +52,7 @@
   padding: 14px 16px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 20px 36px -26px rgba(11, 61, 46, 0.55);
+  box-shadow: 0 17px 30.6px -22.1px rgba(0, 0, 0, 0.275);
 }
 .af-own .oi {
   display: grid;
@@ -231,7 +231,7 @@
   background: #fff;
   box-shadow:
     inset 0 0 0 1.5px rgba(31, 122, 90, 0.45),
-    0 16px 30px -22px rgba(11, 61, 46, 0.6);
+    0 13.6px 25.5px -18.7px rgba(0, 0, 0, 0.3);
 }
 .af-ho.live .af-rows li:not(.cur):not(.done) {
   background: rgba(255, 255, 255, 0.35);
@@ -302,8 +302,8 @@
   border-radius: 16px;
   background: #fff;
   box-shadow:
-    inset 0 0 0 1px rgba(11, 61, 46, 0.08),
-    0 12px 24px -20px rgba(11, 61, 46, 0.6);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.072),
+    0 10.2px 20.4px -17px rgba(0, 0, 0, 0.3);
   translate: 0 calc(var(--slot) * var(--row));
   scale: calc(1 - clamp(0, var(--slot), 3) * 0.02);
   opacity: clamp(0, calc(var(--slot) + 1), 1);

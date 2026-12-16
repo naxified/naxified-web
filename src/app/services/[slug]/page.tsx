@@ -55,7 +55,7 @@ export default async function ServicePageRoute(props: PageProps<"/services/[slug
   const path = `${ROUTES.services}/${page.slug}`;
 
   return (
-    <div className="hp g site svp" id="top">
+    <div className="hp g site svp" id="top" data-svc={page.key}>
       <JsonLd
         data={graph(
           breadcrumbJsonLd(origin, [

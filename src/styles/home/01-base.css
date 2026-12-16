@@ -2,7 +2,7 @@
    Base: page variables (pointing at the brand tokens), buttons, labels, the light beam and board.
    Keep class names in sync with the markup in src/components/modules/Home. */
 .hp{--night:var(--color-night);--forest:var(--color-forest);--glow:var(--color-glow);--mist:var(--color-mist);--white:var(--color-white);--ink:var(--color-ink);--slate:var(--color-slate);--emerald:var(--color-emerald);--mint:var(--color-mint);
-  --line:rgba(11,61,46,.12);--line-d:rgba(255,255,255,.10);--muted-d:rgba(255,255,255,.64);
+  --line:rgba(0, 0, 0, 0.108);--line-d:rgba(255,255,255,.10);--muted-d:rgba(255,255,255,.64);
   --sans:var(--font-sans);--serif:var(--font-sans);--ease:var(--ease-brand);
   width:1440px;font:400 16px/1.65 var(--sans);color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased;position:relative;overflow:hidden}
 .hp *{box-sizing:border-box;margin:0;padding:0}
@@ -17,7 +17,7 @@
 .btn-glow{background:linear-gradient(180deg,#86EDBC 0%,#5FD99E 55%,#4CC98B 100%);color:var(--forest);
   box-shadow:0 18px 40px -14px rgba(95,217,158,.95),0 0 0 1px rgba(255,255,255,.25) inset,0 1px 0 rgba(255,255,255,.7) inset,0 -2px 6px rgba(11,61,46,.12) inset}
 .btn-glow .ic{background:var(--forest);color:var(--glow);box-shadow:0 0 0 4px rgba(255,255,255,.18)}
-.btn-forest{background:linear-gradient(180deg,#145440,#0B3D2E);color:#fff;box-shadow:0 16px 34px -16px rgba(11,61,46,.8),0 1px 0 rgba(255,255,255,.18) inset}
+.btn-forest{background:linear-gradient(180deg,#145440,#0B3D2E);color:#fff;box-shadow:0 13.6px 28.9px -13.6px rgba(0, 0, 0, 0.4),0 1px 0 rgba(255,255,255,.18) inset}
 .btn-forest .ic{background:var(--glow);color:var(--forest);box-shadow:0 0 18px rgba(95,217,158,.6)}
 .btn-ghost{padding:0 26px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .btn-sm{height:46px;font-size:15px;padding-left:20px}

@@ -2,7 +2,7 @@
 
 /* Client reviews: the 130+ card's green ground. The canvas gives every page's 130+ card this ground (.hp .n-c.gl);
    the shared service rules never had it, so, as on AI Automation, it is held to this page. */
-.hp:has(.sx6) .n-c.gl {
+.hp[data-svc="seo"] .n-c.gl {
   background: radial-gradient(420px 260px at 90% 0%, rgba(255, 255, 255, 0.5), transparent 62%), linear-gradient(165deg, #93f0c4 0%, #5fd99e 54%, #47c686 100%);
   color: var(--forest);
   box-shadow:
@@ -126,7 +126,7 @@
     }
     .s6-wf > article:hover {
       transform: translateY(-5px);
-      box-shadow: 0 26px 50px -30px rgba(6, 40, 28, 0.35);
+      box-shadow: 0 22.1px 42.5px -25.5px rgba(0, 0, 0, 0.175);
     }
   }
 }

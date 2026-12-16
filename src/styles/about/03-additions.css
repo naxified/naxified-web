@@ -36,7 +36,7 @@
   flex-direction: column-reverse;
   justify-content: flex-end;
   padding-top: 20px;
-  border-top: 1px solid rgba(11, 61, 46, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.108);
 }
 .ab-st dd {
   margin: 0;
@@ -208,7 +208,7 @@
   border-radius: 50%;
   border: 3px solid #fff;
   margin-left: -10px;
-  box-shadow: 0 6px 14px -6px rgba(11, 61, 46, 0.35);
+  box-shadow: 0 5.1px 11.9px -5.1px rgba(0, 0, 0, 0.175);
   transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .xa-crew .fc img {
@@ -474,10 +474,10 @@
    group's promise and its services. The panel opens by animating its grid row from 0fr to 1fr. */
 .xr {
   margin-top: 56px;
-  border-top: 1px solid rgba(11, 61, 46, 0.14);
+  border-top: 1px solid rgba(0, 0, 0, 0.126);
 }
 .xr-r {
-  border-bottom: 1px solid rgba(11, 61, 46, 0.14);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.126);
 }
 .xr-r h3 {
   margin: 0;
@@ -526,8 +526,8 @@
   place-items: center;
   background: #fff;
   box-shadow:
-    inset 0 0 0 1px rgba(11, 61, 46, 0.08),
-    0 6px 14px -8px rgba(11, 61, 46, 0.25);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.072),
+    0 5.1px 11.9px -6.8px rgba(0, 0, 0, 0.125);
   opacity: 0.55;
   filter: grayscale(1);
   transition:
@@ -545,7 +545,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.144);
   color: var(--forest);
   transition:
     background 0.6s ease,
@@ -645,7 +645,7 @@
   padding: 0;
 }
 .xr-tx li + li {
-  border-top: 1px solid rgba(11, 61, 46, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
 }
 .xr-tx li a {
   display: grid;
@@ -753,8 +753,8 @@
   border-radius: 26px;
   background: #e4eee8;
   box-shadow:
-    inset 0 0 0 1px rgba(11, 61, 46, 0.06),
-    0 40px 70px -40px rgba(11, 61, 46, 0.5);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.054),
+    0 34px 59.5px -34px rgba(0, 0, 0, 0.25);
 }
 .xp-bar {
   display: flex;

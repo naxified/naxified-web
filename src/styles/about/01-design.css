@@ -7,7 +7,7 @@
 .ab-trust {
   padding: 56px 0 52px;
   background: #fff;
-  border-bottom: 1px solid rgba(11, 61, 46, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.072);
 }
 .ab-trust .lb {
   text-align: center;
@@ -39,8 +39,8 @@
   place-items: center;
   background: #fff;
   box-shadow:
-    0 0 0 1px rgba(11, 61, 46, 0.07),
-    0 6px 14px -8px rgba(11, 61, 46, 0.35);
+    0 0 0 1px rgba(0, 0, 0, 0.063),
+    0 5.1px 11.9px -6.8px rgba(0, 0, 0, 0.175);
 }
 .ab .sc .tl img {
   width: 19px;
@@ -57,7 +57,7 @@
   align-items: center;
   gap: 16px;
   padding: 20px 0;
-  border-top: 1px solid rgba(11, 61, 46, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.108);
 }
 .ab .sc li b {
   display: flex;
@@ -105,7 +105,7 @@
   margin-top: 52px;
   border-radius: 28px;
   background: #fff;
-  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.08);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.072);
 }
 .ax-sv .sc {
   display: grid;
@@ -114,7 +114,7 @@
   padding: 40px 40px 32px;
 }
 .ax-sv .sc + .sc {
-  border-left: 1px solid rgba(11, 61, 46, 0.09);
+  border-left: 1px solid rgba(0, 0, 0, 0.081);
 }
 .ax-sv .sc h3 {
   font: 500 32px/1.08 var(--sans);
@@ -133,12 +133,12 @@
   flex-direction: column;
   margin: 22px 0 0;
   padding: 0;
-  border-top: 1px solid rgba(11, 61, 46, 0.09);
+  border-top: 1px solid rgba(0, 0, 0, 0.081);
 }
 .ax-sv .sc li {
   flex: 1;
   display: flex;
-  border-bottom: 1px solid rgba(11, 61, 46, 0.09);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.081);
 }
 .ax-sv .sc li a {
   flex: 1;
@@ -294,7 +294,7 @@
 }
 .xa-who dl div {
   padding-top: 26px;
-  border-top: 1px solid rgba(11, 61, 46, 0.14);
+  border-top: 1px solid rgba(0, 0, 0, 0.126);
 }
 .xa-who dd {
   margin: 0;
@@ -342,7 +342,7 @@
 }
 .xa-why li {
   padding-top: 28px;
-  border-top: 1px solid rgba(11, 61, 46, 0.14);
+  border-top: 1px solid rgba(0, 0, 0, 0.126);
 }
 .xa-why li i {
   display: block;
@@ -388,7 +388,7 @@
   align-items: flex-start;
   gap: 8px;
   padding-right: 28px;
-  border-right: 1px solid rgba(11, 61, 46, 0.12);
+  border-right: 1px solid rgba(0, 0, 0, 0.108);
 }
 .xa-rv .sm .rs > b {
   font: 500 44px/1 var(--sans);
@@ -471,7 +471,7 @@
   gap: 12px;
   margin-top: 26px;
   padding-top: 20px;
-  border-top: 1px solid rgba(11, 61, 46, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
 }
 .xa-rv .c figcaption img {
   width: 42px;
@@ -617,11 +617,11 @@
 }
 .xa-rv .c:not(.ft) {
   background: #fff;
-  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.07);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.063);
 }
 .xa-rv .sm {
   background: #fff;
-  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.07);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.063);
 }
 .xa-why li h3 {
   font-size: 24px;
@@ -770,7 +770,7 @@
 .xt-tm {
   padding: 136px 0 176px;
   background: #fff;
-  border-top: 1px solid rgba(11, 61, 46, 0.08);
+  border-top: 1px solid rgba(0, 0, 0, 0.072);
 }
 .xt-tm .xt-gr {
   display: grid;
@@ -816,8 +816,8 @@
   border-radius: 31px;
   background: #e4eee8;
   box-shadow:
-    inset 0 0 0 1px rgba(11, 61, 46, 0.07),
-    0 30px 60px -36px rgba(11, 61, 46, 0.35);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.063),
+    0 25.5px 51px -30.6px rgba(0, 0, 0, 0.175);
   transition:
     box-shadow 0.5s,
     background 0.5s;
@@ -825,8 +825,8 @@
 .xt-tm .m:hover {
   background: #d6e7dd;
   box-shadow:
-    inset 0 0 0 1px rgba(11, 61, 46, 0.1),
-    0 40px 70px -34px rgba(11, 61, 46, 0.45);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.09),
+    0 34px 59.5px -28.9px rgba(0, 0, 0, 0.225);
 }
 .xt-tm .m .in {
   position: relative;
