@@ -91,7 +91,7 @@
   .g .btn-ghost:focus-visible .ic.lg {
     box-shadow:
       inset 0 0 0 1px rgba(11, 61, 46, 0.16),
-      0 4px 12px -4px rgba(0, 0, 0, 0.25);
+      0 3.4px 10.2px -3.4px rgba(0, 0, 0, 0.125);
   }
   /* the arrow nudges on the way it points */
   .g .btn:hover .ic svg:has(use[href="#i-arrow-up-right"]),

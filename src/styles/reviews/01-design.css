@@ -399,7 +399,7 @@
   margin-left: -7px;
   box-shadow:
     0 0 0 2px #fff,
-    0 4px 10px -4px rgba(6, 18, 14, 0.4);
+    0 3.4px 8.5px -3.4px rgba(0, 0, 0, 0.2);
 }
 .rx-flags img:first-child {
   margin-left: 0;
@@ -418,7 +418,7 @@
   color: var(--forest);
   box-shadow:
     0 0 0 8px rgba(255, 255, 255, 0.22),
-    0 18px 40px -12px rgba(6, 18, 14, 0.6);
+    0 15.3px 34px -10.2px rgba(0, 0, 0, 0.3);
   transition:
     transform 0.35s var(--ease),
     background 0.3s;
@@ -483,7 +483,7 @@ a:hover > .rx-pl {
   background: var(--ink);
   box-shadow:
     0 0 0 1px rgba(11, 61, 46, 0.08),
-    0 40px 80px -36px rgba(6, 18, 14, 0.55);
+    0 34px 68px -30.6px rgba(0, 0, 0, 0.275);
   text-decoration: none;
   transition: transform 0.5s var(--ease);
 }
@@ -568,7 +568,7 @@ a:hover > .rx-pl {
   box-shadow:
     inset 0 1px 0 #fff,
     0 0 0 1px rgba(11, 61, 46, 0.08),
-    0 30px 60px -30px rgba(6, 18, 14, 0.45);
+    0 25.5px 51px -25.5px rgba(0, 0, 0, 0.225);
 }
 .rx-hq > div {
   display: flex;
@@ -661,7 +661,7 @@ a:hover > .rx-pl {
   background: var(--ink);
   box-shadow:
     0 0 0 1px rgba(11, 61, 46, 0.08),
-    0 50px 90px -48px rgba(6, 18, 14, 0.6);
+    0 42.5px 76.5px -40.8px rgba(0, 0, 0, 0.3);
 }
 .rx-fv img {
   width: 100%;
@@ -747,7 +747,7 @@ a:hover > .rx-pl {
   box-shadow:
     inset 0 1px 0 #fff,
     0 1px 0 rgba(255, 255, 255, 0.4),
-    0 44px 80px -40px rgba(0, 0, 0, 0.75);
+    0 37.4px 68px -34px rgba(0, 0, 0, 0.375);
   transition:
     transform 0.45s var(--ease),
     box-shadow 0.45s var(--ease);
@@ -758,7 +758,7 @@ a:hover > .rx-pl {
     inset 0 1px 0 #fff,
     0 0 0 1px rgba(95, 217, 158, 0.55),
     0 0 60px -10px rgba(95, 217, 158, 0.35),
-    0 54px 90px -40px rgba(0, 0, 0, 0.8);
+    0 45.9px 76.5px -34px rgba(0, 0, 0, 0.4);
 }
 .rx-vm {
   position: relative;
@@ -819,7 +819,7 @@ a:hover > .rx-pl {
   place-items: center;
   background: var(--forest);
   color: var(--glow);
-  box-shadow: 0 10px 22px -12px rgba(11, 61, 46, 0.8);
+  box-shadow: 0 8.5px 18.7px -10.2px rgba(0, 0, 0, 0.4);
 }
 .rx-qi svg {
   width: 17px;
@@ -949,7 +949,7 @@ a:hover > .rx-pl {
   background: #fff;
   box-shadow:
     0 0 0 1px rgba(11, 61, 46, 0.06),
-    0 16px 34px -26px rgba(11, 61, 46, 0.45);
+    0 13.6px 28.9px -22.1px rgba(0, 0, 0, 0.225);
 }
 .rx-wt {
   display: flex;
@@ -1013,7 +1013,7 @@ a:hover > .rx-pl {
   color: #fff;
   box-shadow:
     inset 0 1px 0 rgba(191, 235, 215, 0.18),
-    0 30px 60px -30px rgba(6, 18, 14, 0.55);
+    0 25.5px 51px -25.5px rgba(0, 0, 0, 0.275);
   position: relative;
   overflow: hidden;
 }
@@ -1060,7 +1060,7 @@ a:hover > .rx-pl {
   background: linear-gradient(160deg, #fff 0%, #e4f4ec 100%);
   box-shadow:
     0 0 0 1px rgba(31, 122, 90, 0.16),
-    0 20px 40px -28px rgba(31, 122, 90, 0.6);
+    0 17px 34px -23.8px rgba(0, 0, 0, 0.3);
 }
 .rx-nxi {
   width: 46px;
@@ -1071,7 +1071,7 @@ a:hover > .rx-pl {
   color: var(--emerald);
   box-shadow:
     inset 0 0 0 1px rgba(14, 26, 22, 0.08),
-    0 12px 24px -16px rgba(31, 122, 90, 0.55);
+    0 10.2px 20.4px -13.6px rgba(0, 0, 0, 0.275);
 }
 .rx-nx h3 {
   margin: 24px 0 0;

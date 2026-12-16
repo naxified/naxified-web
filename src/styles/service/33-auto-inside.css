@@ -19,7 +19,7 @@
   border-radius: 32px;
   background: var(--nt);
   color: #fff;
-  box-shadow: 0 50px 90px -60px rgba(6, 18, 14, 0.9);
+  box-shadow: 0 42.5px 76.5px -51px rgba(0, 0, 0, 0.45);
 }
 .ai-top {
   display: flex;
@@ -794,7 +794,7 @@
   background: #fff;
   box-shadow:
     0 0 0 1.5px var(--gr),
-    0 24px 40px -30px rgba(11, 61, 46, 0.6);
+    0 20.4px 34px -25.5px rgba(0, 0, 0, 0.3);
   translate: 0 -4px;
 }
 

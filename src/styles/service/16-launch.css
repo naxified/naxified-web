@@ -15,7 +15,7 @@
   background: #fff;
   box-shadow:
     0 0 0 1px rgba(11, 61, 46, 0.06),
-    0 40px 70px -56px rgba(11, 61, 46, 0.45);
+    0 34px 59.5px -47.6px rgba(0, 0, 0, 0.225);
 }
 
 /* the panel on the left */
@@ -388,7 +388,7 @@
   background: #fff;
   box-shadow:
     inset 0 0 0 1.5px rgba(31, 122, 90, 0.55),
-    0 20px 36px -22px rgba(11, 61, 46, 0.55);
+    0 17px 30.6px -18.7px rgba(0, 0, 0, 0.275);
 }
 .ck-run.live .ck-grid > li.cur::before {
   content: "";
