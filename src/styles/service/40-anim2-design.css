@@ -80,7 +80,7 @@
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 15'%3E%3Cpath d='M1 1v11.2l3.1-2.9 2.3 5.1 2.1-.9-2.3-5H11z' fill='%23fff'/%3E%3C/svg%3E")
         8px 50% / 11px 14px no-repeat,
       var(--emerald);
-    box-shadow: 0 8px 20px -8px rgba(11, 61, 46, 0.55);
+    box-shadow: 0 6.8px 17px -6.8px rgba(0, 0, 0, 0.275);
     pointer-events: none;
     opacity: 0;
     animation: a2d-cursor 3.2s cubic-bezier(0.6, 0, 0.25, 1) 0.95s both;

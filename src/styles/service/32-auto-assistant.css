@@ -44,7 +44,7 @@
   translate: 0 -2px;
   box-shadow:
     0 0 0 1px rgba(11, 61, 46, 0.2),
-    0 18px 30px -22px rgba(11, 61, 46, 0.55);
+    0 15.3px 25.5px -18.7px rgba(0, 0, 0, 0.275);
 }
 .aa-tab:focus-visible,
 .aa-pause:focus-visible {
@@ -319,7 +319,7 @@
   background: #fff;
   box-shadow:
     0 0 0 1px var(--bd),
-    0 22px 40px -30px rgba(11, 61, 46, 0.6);
+    0 18.7px 34px -25.5px rgba(0, 0, 0, 0.3);
 }
 .aa-out .cal {
   flex: none;
@@ -396,7 +396,7 @@
 /* the handover comes as a toast from your team's side */
 .aa-out.ho {
   background: var(--nt);
-  box-shadow: 0 22px 40px -26px rgba(6, 18, 14, 0.8);
+  box-shadow: 0 18.7px 34px -22.1px rgba(0, 0, 0, 0.4);
 }
 .aa-out.ho .tx small {
   color: var(--mt);

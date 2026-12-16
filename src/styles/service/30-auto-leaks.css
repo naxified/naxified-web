@@ -796,7 +796,7 @@
   box-shadow:
     0 0 0 2px var(--mt),
     0 0 0 7px rgba(95, 217, 158, 0.2),
-    0 12px 24px -8px rgba(6, 18, 14, 0.6);
+    0 10.2px 20.4px -6.8px rgba(0, 0, 0, 0.3);
   translate: -50% -50%;
   cursor: grab;
   touch-action: none;
