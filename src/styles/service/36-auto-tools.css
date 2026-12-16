@@ -246,7 +246,7 @@
   color: var(--gr);
   box-shadow:
     0 0 0 5px rgba(255, 255, 255, 0.06),
-    0 12px 24px -10px rgba(0, 0, 0, 0.6);
+    0 10.2px 20.4px -8.5px rgba(0, 0, 0, 0.3);
   transition: box-shadow 0.35s;
 }
 .tc-n .lo img,

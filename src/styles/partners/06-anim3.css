@@ -181,7 +181,7 @@
   font: 700 13px/1 var(--sans);
   color: var(--glow);
   background: linear-gradient(160deg, #145c45, #0b3d2e);
-  box-shadow: 0 6px 12px -4px rgba(11, 61, 46, 0.6);
+  box-shadow: 0 5.1px 10.2px -3.4px rgba(0, 0, 0, 0.3);
 }
 .pt-as > li::after {
   content: "";
@@ -213,7 +213,7 @@
   font: 700 15px/1 var(--sans);
   color: var(--glow);
   background: linear-gradient(160deg, #145c45, #0b3d2e);
-  box-shadow: 0 8px 16px -6px rgba(11, 61, 46, 0.7);
+  box-shadow: 0 6.8px 13.6px -5.1px rgba(0, 0, 0, 0.35);
 }
 @media (max-width: 640px) {
   .pt-as {

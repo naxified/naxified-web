@@ -126,7 +126,7 @@
     }
     .s6-wf > article:hover {
       transform: translateY(-5px);
-      box-shadow: 0 26px 50px -30px rgba(6, 40, 28, 0.35);
+      box-shadow: 0 22.1px 42.5px -25.5px rgba(0, 0, 0, 0.175);
     }
   }
 }

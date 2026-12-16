@@ -16,7 +16,7 @@
   background: #fff;
   box-shadow:
     0 0 0 1px rgba(11, 61, 46, 0.06),
-    0 40px 70px -56px rgba(11, 61, 46, 0.45);
+    0 34px 59.5px -47.6px rgba(0, 0, 0, 0.225);
 }
 
 /* the stepper */
@@ -283,7 +283,7 @@
   padding: 20px 22px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 30px 50px -30px rgba(11, 61, 46, 0.6);
+  box-shadow: 0 25.5px 42.5px -25.5px rgba(0, 0, 0, 0.3);
   font-family: var(--sans);
   color: #0b3d2e;
 }
@@ -382,7 +382,7 @@
   padding: 8px 12px;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 11.9px 20.4px -10.2px rgba(0, 0, 0, 0.225);
   font-size: 13px;
   line-height: 1.35;
 }
