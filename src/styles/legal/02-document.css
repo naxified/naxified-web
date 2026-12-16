@@ -17,7 +17,7 @@
 .lg-meta > div {
   min-width: 0;
   padding-top: 18px;
-  border-top: 1px solid rgba(11, 61, 46, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.108);
 }
 .lg-meta dt {
   font: 500 12px/1 var(--sans);
@@ -64,7 +64,7 @@
   padding: 24px 22px 20px;
   border-radius: 24px;
   background: var(--mist);
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.054);
 }
 .lg-toc .hd {
   display: flex;
@@ -145,7 +145,7 @@
   margin: 16px 0 0;
   padding: 16px 2px 0;
   width: 100%;
-  border-top: 1px solid rgba(11, 61, 46, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
   font: 500 14px/1.3 var(--sans);
   color: var(--forest);
 }
@@ -200,7 +200,7 @@
   padding: 22px 22px 22px 20px;
   border-radius: 20px;
   background: var(--mist);
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.054);
 }
 .lg-glance .bx {
   grid-row: span 2;
@@ -214,7 +214,7 @@
   box-shadow:
     0 1px 1.7px rgba(0, 0, 0, 0.02),
     0 6.8px 18.7px -10.2px rgba(0, 0, 0, 0.25),
-    inset 0 0 0 1px rgba(31, 122, 90, 0.14);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.126);
 }
 .lg-glance .bx .ico {
   width: 19px;
@@ -235,7 +235,7 @@
 .lg-sec + .lg-sec {
   margin-top: 64px;
   padding-top: 64px;
-  border-top: 1px solid rgba(11, 61, 46, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
 }
 .lg-sec h2 {
   display: flex;
@@ -255,7 +255,7 @@
   padding: 0 11px;
   border-radius: 999px;
   background: #fff;
-  border: 1px solid rgba(31, 122, 90, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.162);
   box-shadow:
     inset 0 1px 0 #fff,
     0 1px 1.7px rgba(0, 0, 0, 0.02),
@@ -278,7 +278,7 @@
   padding: 20px 24px 22px;
   border-radius: 20px;
   background: linear-gradient(180deg, rgba(191, 235, 215, 0.58), rgba(191, 235, 215, 0.34));
-  box-shadow: inset 0 0 0 1px rgba(31, 122, 90, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.126);
 }
 .lg-sum .lb {
   display: inline-flex;
@@ -337,7 +337,7 @@
   padding: 22px 24px 24px;
   border-radius: 20px;
   background: var(--mist);
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.054);
 }
 .lg-cards h3 {
   font: 500 17px/1.3 var(--sans);
@@ -360,7 +360,7 @@
   padding: 28px 28px 28px 32px;
   border-radius: 24px;
   background: var(--mist);
-  box-shadow: inset 0 0 0 1px rgba(11, 61, 46, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.054);
   transition:
     background 0.3s,
     box-shadow 0.3s;
@@ -405,7 +405,7 @@
 }
 .lg-next:hover {
   background: rgba(191, 235, 215, 0.45);
-  box-shadow: inset 0 0 0 1px rgba(31, 122, 90, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.162);
 }
 .lg-next:hover .go {
   transform: translateX(4px);

@@ -885,7 +885,7 @@ section:has(> .n-w > .aj-run) {
     height: calc(60 * var(--u));
     display: grid;
     place-items: center;
-    border: calc(1.5 * var(--u)) dashed rgba(11, 61, 46, 0.14);
+    border: calc(1.5 * var(--u)) dashed rgba(0, 0, 0, 0.126);
     border-radius: calc(14 * var(--u));
     font: 500 calc(13 * var(--u)) / 1 var(--sans);
     color: #7c8c86;

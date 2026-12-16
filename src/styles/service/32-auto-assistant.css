@@ -43,7 +43,7 @@
 .aa-tab:hover:not(.on) {
   translate: 0 -2px;
   box-shadow:
-    0 0 0 1px rgba(11, 61, 46, 0.2),
+    0 0 0 1px rgba(0, 0, 0, 0.18),
     0 15.3px 25.5px -18.7px rgba(0, 0, 0, 0.275);
 }
 .aa-tab:focus-visible,
@@ -134,7 +134,7 @@
   display: flex;
 }
 .aa-pause:hover {
-  box-shadow: 0 0 0 1px rgba(11, 61, 46, 0.25);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.225);
 }
 /* two bars, or a triangle once paused */
 .aa-pause .ic {

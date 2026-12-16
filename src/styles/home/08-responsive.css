@@ -161,7 +161,7 @@
   .hp .m-nav .m-main a {
     display: block;
     padding: 14px 0;
-    border-bottom: 1px solid rgba(11, 61, 46, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.09);
     font: 600 24px/1.2 var(--sans);
     letter-spacing: -0.02em;
     color: var(--color-forest);

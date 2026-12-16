@@ -90,7 +90,7 @@
   .g .btn-ghost:hover .ic.lg,
   .g .btn-ghost:focus-visible .ic.lg {
     box-shadow:
-      inset 0 0 0 1px rgba(11, 61, 46, 0.16),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.144),
       0 3.4px 10.2px -3.4px rgba(0, 0, 0, 0.125);
   }
   /* the arrow nudges on the way it points */

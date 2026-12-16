@@ -22,7 +22,7 @@ section:has(> .n-w > .sk-stack) {
   background: #fff;
   overflow: hidden;
   box-shadow:
-    0 0 0 1px rgba(11, 61, 46, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.054),
     0 34px 59.5px -42.5px rgba(0, 0, 0, 0.275);
 }
 .sk-stack .cd.p3 {
@@ -289,7 +289,7 @@ section:has(> .n-w > .sk-stack) {
   justify-content: space-between;
   gap: 12px;
   padding: 11px 0;
-  border-top: 1px solid rgba(11, 61, 46, 0.08);
+  border-top: 1px solid rgba(0, 0, 0, 0.072);
   font-size: 14px;
   color: #0b3d2e;
 }
