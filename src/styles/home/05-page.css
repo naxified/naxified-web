@@ -250,7 +250,7 @@ body{margin:0;background:#F2F7F4}
 .g .btn .ic.lg img{width:20px;height:20px;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .g .ondark .btn.btn-forest,.g .hz .btn.btn-forest{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(6,18,14,.45),0 0 0 1px rgba(95,217,158,.34),0 0 0 6px rgba(95,217,158,.08),0 13.6px 28.9px -11.9px rgba(0, 0, 0, 0.325)}
 .g-stage{border-radius:28px}
-.g .g-stage{box-shadow:0 0 0 1px rgba(95,217,158,.38),0 0 0 6px rgba(95,217,158,.08),0 1px 1.7px rgba(0, 0, 0, 0.05),0 34px 68px -39.1px rgba(0, 0, 0, 0.3)}
+.g .g-stage{box-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04),0 24px 48px -18px rgba(0,0,0,.16)}
 .sv-show::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;z-index:5;pointer-events:none;background:linear-gradient(to top,rgba(6,18,14,.7) 0%,rgba(6,18,14,.35) 30%,rgba(6,18,14,0) 60%)}
 .sv-card .edge path,.sv-card .edge-r path{stroke:#5FD99E;stroke-width:3}
 .sv-card .edge,.sv-card .edge-r{filter:drop-shadow(0 0 5px rgba(95,217,158,.9))}
