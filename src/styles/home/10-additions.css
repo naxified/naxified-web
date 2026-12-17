@@ -998,6 +998,12 @@
     0 0 0 4px rgba(0, 0, 0, 0.08),
     0 8.5px 18.7px -8.5px rgba(0, 0, 0, 0.35);
 }
+/* Its arrow, and the round arrow of the open service's panel, are white on the black (asked by the client, 17 Dec:
+   "active thakle bitorer icon gular color white thakbe"; they were mint). */
+:root .g-svc.n-sv7 .sl-row.on .pl:not(#nx),
+.g .sv-card .go:not(#nx) {
+  color: #fff;
+}
 
 /* ---------- Running rows keep running under the pointer (client report, 14 Dec) ----------
    They paused on hover, so with the pointer over the device screens they did not follow the scroll (ScrollMarquee)
