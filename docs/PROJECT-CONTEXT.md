@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Every round arrow white on its dark circle (17 Dec, client: "icon white" on page after page).** The white and glow pills' forest or soft black circle ("View All Services", "Book A Free Call") has a white arrow at rest (hover still fills the circle white with a forest arrow); About's open service row arrow and the "Watch Her Review" play icon are white. Play buttons on white circles (Home video cards, Reviews) keep their forest icon. All in `10-additions.css`.
+
 - **White arrows on the dark "Next Project" band (17 Dec, client).** The band closing every case study (and the one on Projects) has white arrows in "View Case Study" and "See All Projects" (`10-additions.css`). Same day, all the 17 Dec icon changes went to main on the client's word.
 
 - **SEO & AEO: white Next Step arrow, blue verified steps (17 Dec, client).** The plans' "Next Step" card's mint circle has a white arrow, and the four steps' "You approve / review / receive" line wears the blue `VerifiedBadge` in place of the green check (`SeoSteps.tsx`, `10-additions.css`).
