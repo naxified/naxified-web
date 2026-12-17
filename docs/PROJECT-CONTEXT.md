@@ -10,7 +10,7 @@ These are the last things worked on, newest first:
 
 - **SEO & AEO: white Next Step arrow, blue verified steps (17 Dec, client).** The plans' "Next Step" card's mint circle has a white arrow, and the four steps' "You approve / review / receive" line wears the blue `VerifiedBadge` in place of the green check (`SeoSteps.tsx`, `10-additions.css`).
 
-- **White open icons, white "Next", no View bubble on service project cards (17 Dec, client, main site).** An open question's × (service pages, Partnership, Contact) is white on its dark circle; the Website Design decisions' "Next: …" pill has a white label and arrow at rest (`10-additions.css`); the "View" cursor bubble no longer shows over any project card on the service pages (`CursorBubble` skips `.svp` unless an element asks with `data-cursor`).
+- **White open icons, white "Next", no View bubble on service project cards (17 Dec, client, main site).** An open question's × (service pages, Partnership, Contact) is white on its dark circle; the Website Design decisions' "Next: …" pill has a white label and arrow at rest (`10-additions.css`); the "View" cursor bubble no longer shows over any project card on the service pages (`CursorBubble` skips `.svp` and, the same day, every card on Projects `.pj-site`, unless an element asks with `data-cursor`).
 
 - **White arrow on the main pills' hover (17 Dec, client: "icon white", Home "View All Projects").** On hover the forest (main) pills fill black and their round icon fills mint; its arrow was forest and is white now, on every forest pill site-wide (`--bf-ic-ink` in `10-additions.css`). The other pills' icons fill white on hover, so their arrow stays forest. Staging, then main.
 
