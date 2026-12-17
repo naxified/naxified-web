@@ -35,7 +35,9 @@ export function CursorBubble() {
       }
       toX(event.clientX);
       toY(event.clientY);
-      const target = (event.target as Element | null)?.closest?.(VIEW) ?? null;
+      const found = (event.target as Element | null)?.closest?.(VIEW) ?? null;
+      // no bubble over the service pages' project cards (asked by the client, 17 Dec: "aie card gulay view lagbe na")
+      const target = found && !(found as HTMLElement).dataset.cursor && found.closest(".svp") ? null : found;
       if (target === over) return;
       over = target;
       if (target) {

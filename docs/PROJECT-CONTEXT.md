@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **White open icons, white "Next", no View bubble on service project cards (17 Dec, client, main site).** An open question's × (service pages, Partnership, Contact) is white on its dark circle; the Website Design decisions' "Next: …" pill has a white label and arrow at rest (`10-additions.css`); the "View" cursor bubble no longer shows over any project card on the service pages (`CursorBubble` skips `.svp` unless an element asks with `data-cursor`).
+
 - **White arrow on the main pills' hover (17 Dec, client: "icon white", Home "View All Projects").** On hover the forest (main) pills fill black and their round icon fills mint; its arrow was forest and is white now, on every forest pill site-wide (`--bf-ic-ink` in `10-additions.css`). The other pills' icons fill white on hover, so their arrow stays forest. Staging, then main.
 
 - **White arrows on the open service (17 Dec, client: "active thakle bitorer icon gular color white thakbe", main site).** On Home "What We Do", the open service's round arrow and the round arrow on its panel card were mint on soft black; both are white now (`10-additions.css`). Staging, then main on the client's word in the same message.
