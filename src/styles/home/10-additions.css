@@ -1338,3 +1338,11 @@
 .s6-sc .gt svg:not(#nx) {
   box-shadow: none;
 }
+
+/* ---------- The dark "Next Project" band: white arrows (asked by the client, 17 Dec) ----------
+   "aie card joto jaygay ace sov jaygar icon white": on the band that closes every case study (and wherever the
+   band is used), the round arrows of "View Case Study" and "See All Projects" were mint; they are white, at rest
+   and on hover (its hover circle is soft black on the dark panel). */
+.g .p-band .btn .ic:not(.ph):not(.lg):not(#nx):not(#nx2) {
+  color: #fff;
+}
