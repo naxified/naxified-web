@@ -945,7 +945,8 @@
   --bf-fill: #000;
   --bf-ink: #fff;
   --bf-ic: var(--glow);
-  --bf-ic-ink: var(--forest);
+  /* the arrow on the mint circle is white (asked by the client, 17 Dec: "icon white"; was forest) */
+  --bf-ic-ink: #fff;
   color: #fff;
   background: linear-gradient(92deg, #1f7a5a 0%, #2fa872 52%, #55cf95 100%);
   box-shadow:
@@ -960,6 +961,12 @@
   box-shadow:
     inset 0 -1px 2px rgba(11, 61, 46, 0.12),
     0 2.5px 6.8px -2.5px rgba(0, 0, 0, 0.175);
+}
+@media (hover: hover) {
+  .g .btn.btn-forest:hover:not(#nx) .ic:not(.ph):not(.lg),
+  .g .btn.btn-forest:focus-visible:not(#nx) .ic:not(.ph):not(.lg) {
+    color: var(--bf-ic-ink);
+  }
 }
 .g .btn:is(.btn-white, .btn-glow, .btn-ghost, .btn-line):not(#nx) {
   /* solid black on hover like the main pills (client, 14 Dec; was the gradient) */
@@ -1308,4 +1315,49 @@
   .hp.site.site :is(.p-h1, .n-h1, .xa-hero h1, .xc-hero h1) {
     font-size: 44px !important;
   }
+}
+
+/* ---------- Open FAQ icon and the decision "Next" button in white (asked by the client, 17 Dec) ----------
+   "active a icon white hobe": an open question's × on the service pages, Partnership and Contact was mint on its
+   dark circle; it is white now. "white text": the Website Design decisions' "Next: Message" pill on the dark
+   panel had a mint label and arrow; both are white at rest (its hover still fills mint with a forest label). */
+.n-fq.on .pm:not(#nx),
+.xc-acc .qi.on .pm:not(#nx) {
+  color: #fff;
+}
+.n-acc .nx:not(:hover):not(#nx) {
+  color: #fff;
+}
+
+/* ---------- SEO & AEO: white arrow on the Next Step circle, blue verified badges on the steps (client, 17 Dec) ----------
+   "icon white": the mint circle of the plans' "Next Step" card carried a forest arrow; it is white now. "blu varify
+   icon": the steps' "You approve / review / receive" line wears the blue verified badge in place of the green check. */
+.sp-go .n-go:not(#nx) {
+  color: #fff;
+}
+.s6-sc .gt svg:not(#nx) {
+  box-shadow: none;
+}
+
+/* ---------- The dark "Next Project" band: white arrows (asked by the client, 17 Dec) ----------
+   "aie card joto jaygay ace sov jaygar icon white": on the band that closes every case study (and wherever the
+   band is used), the round arrows of "View Case Study" and "See All Projects" were mint; they are white, at rest
+   and on hover (its hover circle is soft black on the dark panel). */
+.g .p-band .btn .ic:not(.ph):not(.lg):not(#nx):not(#nx2) {
+  color: #fff;
+}
+
+/* ---------- Every round button arrow is white on its dark circle (asked by the client, 17 Dec: "icon white") ----------
+   The white and glow pills ("View All Services", "Book A Free Call" and the like) carry a forest or soft black
+   circle whose arrow was mint; it is white at rest. On hover the circle fills white and the arrow turns forest, as
+   before. About's open service row does the same with its round down arrow. */
+.g .btn:is(.btn-white, .btn-glow):not(:hover):not(:focus-visible) .ic:not(.ph):not(.lg):not(#nx) {
+  color: #fff;
+}
+.xr-r.on .xr-h .ar:not(#nx) {
+  color: #fff;
+}
+/* the play icon on About's "Watch Her Review" mint circle is white too (client, 17 Dec) */
+.xa-rv .c.ft a.vd .c2:not(#nx) {
+  color: #fff;
 }

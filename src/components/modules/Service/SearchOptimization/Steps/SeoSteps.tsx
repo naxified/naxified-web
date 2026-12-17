@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { AutoStory } from "@/components/shared/AutoStory/AutoStory";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
+import { VerifiedBadge } from "@/components/shared/VerifiedBadge/VerifiedBadge";
 import { SEO_BUILD_ADDS, SEO_REPORT_MONTHS, SEO_STEPS } from "@/content/services/seoSteps";
 
 const MONTHS = Array.from({ length: SEO_REPORT_MONTHS }, (_, index) => String(index + 1).padStart(2, "0"));
@@ -53,9 +54,8 @@ export function SeoSteps() {
                   </div>
                 </div>
                 <div className="gt">
-                  <svg className="" aria-hidden="true">
-                    <use href="#i-badge-check" />
-                  </svg>
+                  {/* the blue verified badge (asked by the client, 17 Dec: "blu varify icon"; was a green check) */}
+                  <VerifiedBadge />
                   <span>
                     <small>{step.you.verb}</small>
                     {step.you.what}

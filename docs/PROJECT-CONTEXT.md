@@ -8,6 +8,16 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Every round arrow white on its dark circle (17 Dec, client: "icon white" on page after page).** The white and glow pills' forest or soft black circle ("View All Services", "Book A Free Call") has a white arrow at rest (hover still fills the circle white with a forest arrow); About's open service row arrow and the "Watch Her Review" play icon are white. Play buttons on white circles (Home video cards, Reviews) keep their forest icon. All in `10-additions.css`.
+
+- **White arrows on the dark "Next Project" band (17 Dec, client).** The band closing every case study (and the one on Projects) has white arrows in "View Case Study" and "See All Projects" (`10-additions.css`). Same day, all the 17 Dec icon changes went to main on the client's word.
+
+- **SEO & AEO: white Next Step arrow, blue verified steps (17 Dec, client).** The plans' "Next Step" card's mint circle has a white arrow, and the four steps' "You approve / review / receive" line wears the blue `VerifiedBadge` in place of the green check (`SeoSteps.tsx`, `10-additions.css`).
+
+- **White open icons, white "Next", no View bubble on service project cards (17 Dec, client, main site).** An open question's × (service pages, Partnership, Contact) is white on its dark circle; the Website Design decisions' "Next: …" pill has a white label and arrow at rest (`10-additions.css`); the "View" cursor bubble no longer shows over any project card on the service pages (`CursorBubble` skips `.svp` and, the same day, every card on Projects `.pj-site`, unless an element asks with `data-cursor`).
+
+- **White arrow on the main pills' hover (17 Dec, client: "icon white", Home "View All Projects").** On hover the forest (main) pills fill black and their round icon fills mint; its arrow was forest and is white now, on every forest pill site-wide (`--bf-ic-ink` in `10-additions.css`). The other pills' icons fill white on hover, so their arrow stays forest. Staging, then main.
+
 - **White arrows on the open service (17 Dec, client: "active thakle bitorer icon gular color white thakbe", main site).** On Home "What We Do", the open service's round arrow and the round arrow on its panel card were mint on soft black; both are white now (`10-additions.css`). Staging, then main on the client's word in the same message.
 
 - **FAQ's last card ran over the next section (16 Dec, client, on naxified.com).** Two causes. The AI Automation workflow bento is also called `.aw`, like each FAQ answer's wrapper; after a visit to AI Automation its stylesheet stays in the page, and its grid areas and 16px gap added two empty rows under every question (cards 88px to 120px). And on a laptop (1361px up) the question list carried the artboard's inline `position: absolute`, so the section did not grow with it and the last card ran 101px past it. Now the FAQ's `.aw` resets `grid-template-areas` and `gap`, and the list sits in the grid at the artboard's place (12px up, 62px left, 784px wide) on a laptop too (`10-additions.css`). Home, Services and Contact measured at 1440, 1405, 1280 and 390, direct and after AI Automation: the last card stays inside its section. Naming rule: give a new section's classes a page prefix, never a bare short name another page may use.
@@ -128,6 +138,7 @@ These are the last things worked on, newest first:
 - **Icons:** Phosphor Bold for every icon, the arrows' family (15 Dec, client's pick from four styles); page curtain 0.42s in, 0.6s out.
 - **Banner headings:** every inner page's h1 is one size (72/64/44px), Home keeps its own, 15 Dec, client.
 - **Workflow (15 Dec, client):** staging first, the client checks, then main on their word; staging and main stay identical.
+- **Main pills:** the arrow on the mint hover circle is white, 17 Dec, client.
 - **Home What We Do:** the open service's arrow and its panel's arrow are white on soft black, 17 Dec, client.
 - **Home Process:** card 04 (Automate & Grow) is black, 15 Dec, client.
 - **Footer:** an Industry group (the project folders, each opening its folder on /projects), 15 Dec, client.
