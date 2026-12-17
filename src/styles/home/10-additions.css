@@ -1346,3 +1346,18 @@
 .g .p-band .btn .ic:not(.ph):not(.lg):not(#nx):not(#nx2) {
   color: #fff;
 }
+
+/* ---------- Every round button arrow is white on its dark circle (asked by the client, 17 Dec: "icon white") ----------
+   The white and glow pills ("View All Services", "Book A Free Call" and the like) carry a forest or soft black
+   circle whose arrow was mint; it is white at rest. On hover the circle fills white and the arrow turns forest, as
+   before. About's open service row does the same with its round down arrow. */
+.g .btn:is(.btn-white, .btn-glow):not(:hover):not(:focus-visible) .ic:not(.ph):not(.lg):not(#nx) {
+  color: #fff;
+}
+.xr-r.on .xr-h .ar:not(#nx) {
+  color: #fff;
+}
+/* the play icon on About's "Watch Her Review" mint circle is white too (client, 17 Dec) */
+.xa-rv .c.ft a.vd .c2:not(#nx) {
+  color: #fff;
+}
