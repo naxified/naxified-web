@@ -1316,3 +1316,15 @@
     font-size: 44px !important;
   }
 }
+
+/* ---------- Open FAQ icon and the decision "Next" button in white (asked by the client, 17 Dec) ----------
+   "active a icon white hobe": an open question's × on the service pages, Partnership and Contact was mint on its
+   dark circle; it is white now. "white text": the Website Design decisions' "Next: Message" pill on the dark
+   panel had a mint label and arrow; both are white at rest (its hover still fills mint with a forest label). */
+.n-fq.on .pm:not(#nx),
+.xc-acc .qi.on .pm:not(#nx) {
+  color: #fff;
+}
+.n-acc .nx:not(:hover):not(#nx) {
+  color: #fff;
+}
