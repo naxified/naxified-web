@@ -1328,3 +1328,13 @@
 .n-acc .nx:not(:hover):not(#nx) {
   color: #fff;
 }
+
+/* ---------- SEO & AEO: white arrow on the Next Step circle, blue verified badges on the steps (client, 17 Dec) ----------
+   "icon white": the mint circle of the plans' "Next Step" card carried a forest arrow; it is white now. "blu varify
+   icon": the steps' "You approve / review / receive" line wears the blue verified badge in place of the green check. */
+.sp-go .n-go:not(#nx) {
+  color: #fff;
+}
+.s6-sc .gt svg:not(#nx) {
+  box-shadow: none;
+}
