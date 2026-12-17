@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **White arrow on the main pills' hover (17 Dec, client: "icon white", Home "View All Projects").** On hover the forest (main) pills fill black and their round icon fills mint; its arrow was forest and is white now, on every forest pill site-wide (`--bf-ic-ink` in `10-additions.css`). The other pills' icons fill white on hover, so their arrow stays forest. Staging, then main.
+
 - **White arrows on the open service (17 Dec, client: "active thakle bitorer icon gular color white thakbe", main site).** On Home "What We Do", the open service's round arrow and the round arrow on its panel card were mint on soft black; both are white now (`10-additions.css`). Staging, then main on the client's word in the same message.
 
 - **FAQ's last card ran over the next section (16 Dec, client, on naxified.com).** Two causes. The AI Automation workflow bento is also called `.aw`, like each FAQ answer's wrapper; after a visit to AI Automation its stylesheet stays in the page, and its grid areas and 16px gap added two empty rows under every question (cards 88px to 120px). And on a laptop (1361px up) the question list carried the artboard's inline `position: absolute`, so the section did not grow with it and the last card ran 101px past it. Now the FAQ's `.aw` resets `grid-template-areas` and `gap`, and the list sits in the grid at the artboard's place (12px up, 62px left, 784px wide) on a laptop too (`10-additions.css`). Home, Services and Contact measured at 1440, 1405, 1280 and 390, direct and after AI Automation: the last card stays inside its section. Naming rule: give a new section's classes a page prefix, never a bare short name another page may use.
@@ -128,6 +130,7 @@ These are the last things worked on, newest first:
 - **Icons:** Phosphor Bold for every icon, the arrows' family (15 Dec, client's pick from four styles); page curtain 0.42s in, 0.6s out.
 - **Banner headings:** every inner page's h1 is one size (72/64/44px), Home keeps its own, 15 Dec, client.
 - **Workflow (15 Dec, client):** staging first, the client checks, then main on their word; staging and main stay identical.
+- **Main pills:** the arrow on the mint hover circle is white, 17 Dec, client.
 - **Home What We Do:** the open service's arrow and its panel's arrow are white on soft black, 17 Dec, client.
 - **Home Process:** card 04 (Automate & Grow) is black, 15 Dec, client.
 - **Footer:** an Industry group (the project folders, each opening its folder on /projects), 15 Dec, client.
