@@ -10,6 +10,11 @@ These are the last things worked on, newest first:
 
 - **Full-width buttons no longer look half empty (19 Dec, client: "button amn j j jaygay amn koorso oi sov jaygay ata thik koro", a phone screenshot of Contact's "Send Your Message").** Every page was scanned at 390, 768, 1024, 1180 and 1440 (and the phone menu opened) for pill buttons whose label and icon sat left with an empty right side. Two were found, both on phones: Contact's send button (it stretches below 1024px) now keeps its label left and its round icon at the right end, like the FAQ card's and the phone menu's full-width pills (`contact/03-responsive.css`); the phone menu's "Chat On WhatsApp" had no pill drawn at all (`btn-line` has no style) and no icon, so it is now a white pill with the WhatsApp logo at the right end (`MobileMenu.tsx`). Rule for new full-width pills: label left, icon at the right end (`justify-content: space-between`). Staging first.
 
+- **Reviews banner on phones and tablets (19 Dec, client: "aie section ta amn kno??").** Below 1181px the three video reviews kept the laptop fan's absolute places: on a phone the middle video stayed 230px wide, the right one ran off the screen and the written review covered the names; on a tablet it covered the outer two names. Now (below 1181px) the three videos stand side by side in a row, the outer two tilted 4° and a little lower, and the written review sits under them; on a phone the 5.0 score sits beside its stars with the six flags on a line under them. `src/styles/reviews/02-responsive.css`; 1181px up unchanged. Staging first, main on the client's word.
+
+- **Phone menu: Services is an accordion (19 Dec, client: "ata ki kaj koro buji na").** The services stood open under a small "SERVICES" label below Contact Us, so the menu read as one long list. Services is now a row after Home (the desktop order), drawn like the other links with a chevron; a tap opens All Services, the six services and the free call below it, the chevron turns, and the list grows smoothly (grid rows, none with reduced motion; closed links are `inert`). It starts open on a services page. `MobileMenu.tsx`, `10-additions.css`. Staging first, main after the client checks.
+- **About team in number order on phones (19 Dec, client: "1,3,5 aie bhabe kno??").** The team runs in two offset columns (odd numbers left, even right); below 641px the columns stacked, so the list read 01, 03, 05, 07, 09, then 02 … 08. Now the columns fold into one list and each card takes its place by its number (`--n` on the card, `03-additions.css`). Tablet and laptop unchanged. Staging first, main on the client's word.
+
 - **Partnership: "From Introduction To Payout" stands still (17 Dec, client: "black scroll animation er dorkar nai").** The dark payout timeline no longer fills its line and raises its stops with the scroll: all four stops show at once, the last one lit, as the artboard draws it. `PayoutLine` and its rules in `partners/03-motion.css` are removed.
 
 - **Every round arrow white on its dark circle (17 Dec, client: "icon white" on page after page).** The white and glow pills' forest or soft black circle ("View All Services", "Book A Free Call") has a white arrow at rest (hover still fills the circle white with a forest arrow); About's open service row arrow and the "Watch Her Review" play icon are white. Play buttons on white circles (Home video cards, Reviews) keep their forest icon. All in `10-additions.css`.
@@ -135,6 +140,8 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **Phone menu (19 Dec, client):** Services is an accordion after Home with an "All Services" link; on staging, main after the client checks.
+- **About team (19 Dec, client):** on phones the cards run 01 to 09 in order; on staging, main after the client checks.
 - **Error screen:** a page that breaks reloads itself once and logs the error to the server (`/api/client-error`); the cause of the client's two "Something went wrong" screens waits on that log, 15 Dec.
 - **Shadows (16 Dec, client):** every card drop shadow and thin card border is a light black (`rgba(0, 0, 0, …)`), no green tint; on staging, main with PR #92.
 - **SEO (15 Dec):** keyword titles, trimmed descriptions, `/llms.txt` and a postal address in the structured data, in a PR into `main`. Waiting on the client: Search Console data for the doc's long-question method, a Google Business Profile for the Decatur office (the map results, "GEO") and Bing Webmaster Tools (ChatGPT search reads Bing).
@@ -142,6 +149,7 @@ These are the last things worked on, newest first:
 - **Icons:** Phosphor Bold for every icon, the arrows' family (15 Dec, client's pick from four styles); page curtain 0.42s in, 0.6s out.
 - **Banner headings:** every inner page's h1 is one size (72/64/44px), Home keeps its own, 15 Dec, client.
 - **Workflow (15 Dec, client):** staging first, the client checks, then main on their word; staging and main stay identical.
+- **Reviews banner (19 Dec, client):** below 1181px the video reviews are a row of three with the written review under them, no overlap; on staging, main after the client checks.
 - **Main pills:** the arrow on the mint hover circle is white, 17 Dec, client.
 - **Full-width pills:** label left, round icon at the right end (Contact send button and phone menu WhatsApp fixed 19 Dec, client); staging, main after the client checks.
 - **Home What We Do:** the open service's arrow and its panel's arrow are white on soft black, 17 Dec, client.
