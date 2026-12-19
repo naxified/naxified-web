@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MAIN_NAV, SERVICE_NAV } from "@/content/navigation";
+import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
 import { SITE } from "@/content/site";
 import { ROUTES } from "@/lib/routes";
 
@@ -94,8 +96,11 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             </svg>
           </span>
         </Link>
-        <a className="btn btn-line" href={SITE.links.whatsapp} target="_blank" rel="noopener noreferrer" onClick={onClose}>
+        <a className="btn btn-white" href={SITE.links.whatsapp} target="_blank" rel="noopener noreferrer" onClick={onClose}>
           Chat On WhatsApp
+          <span className="ic lg">
+            <Image src={toolsWhatsapp} alt="" />
+          </span>
         </a>
         <a className="m-tel" href={SITE.links.phone}>
           Call {SITE.phone}
