@@ -180,7 +180,42 @@
   background: var(--forest);
   font: 500 13px/1 var(--sans);
   color: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   transition: background 0.3s ease;
+}
+/* on hover a solid black fill rises from the bottom, like every other button on the site
+   (asked by the client, 19 Dec: "button hover black like other buttons"; was forest only) */
+.pj-fd .fr .ct::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #000;
+  transform: translate3d(0, 101%, 0);
+  transition: transform 0.18s cubic-bezier(0.4, 0, 1, 1);
+}
+@media (hover: hover) {
+  .pj-fd:hover .fr .ct::after {
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+.pj-fd:focus-visible .fr .ct::after {
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj-fd .fr .ct::after {
+    transform: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .pj-fd:is(:hover, :focus-visible) .fr .ct::after {
+    opacity: 1;
+  }
 }
 .pj-fd .fr .ct svg {
   width: 14px;
