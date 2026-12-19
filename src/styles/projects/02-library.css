@@ -226,6 +226,15 @@
 .pj-fd:hover .fr .ct svg {
   transform: rotate(45deg);
 }
+/* the arrow turns white on hover (asked by the client, 19 Dec: "hover icon white"; was mint) */
+.pj-fd .fr .ct svg {
+  transition:
+    transform 0.3s ease,
+    color 0.2s ease;
+}
+.pj-fd:is(:hover, :focus-visible) .fr .ct svg {
+  color: #fff;
+}
 
 /* ---------- the burst: the flap drops, the screens fly up, a ring of light, the folder pops ---------- */
 .pj-fd .burst {
