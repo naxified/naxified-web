@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Home "What We Do" card on phones, clean sides (19 Dec, client: "ata side gula thik koro").** At 640px and below the open card's picture sits above its words with no overlap: the card lost its notched top, the two website pages keep 36px from both sides (the back page ran off the right edge) and end above the card, the brand photos fill only the picture area, the SEO and automation diagrams get a shorter area, and the tools row wraps instead of running off the right edge (`08-responsive.css`). Laptop unchanged. Staging, main when the client says all is done.
+
 - **SEO & AEO steps: whole numbers on phones (19 Dec, client: "number kata jay ata thikk koro").** Below 641px each step card's big 01-04 sits inside the card with 20px under it, instead of running off the bottom edge as on a laptop (`service/03-responsive.css`). Staging; main once the client says all is done.
 
 - **No breadcrumb or eyebrow pill in the banners on phones (19 Dec, client: "mobile a uporer aie 2 ta sov page theke sorai dio").** Below 641px every inner page's banner hides its breadcrumb (`nav[aria-label="Breadcrumb"]`) and the `.s-tag` pill right after it (service pages, Partnership), so it starts with the heading; the BreadcrumbList JSON-LD stays (`10-additions.css`). Staging; main once the client says all is done.
