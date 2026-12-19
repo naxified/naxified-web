@@ -1269,6 +1269,17 @@
     margin-top: 18px;
   }
 }
+/* ---------- What We Do heading in two lines on phones (client, 19 Dec: "text 2 line a KORO") ----------
+   "From Design To Automation." stays on one line under "What We Do.": the heading's size follows the screen width
+   (the accent line is about 12.7em wide), from 34px down to 22px on the smallest phones. */
+@media (max-width: 640px) {
+  .hp .g-svc .g-h2:not(#nx) {
+    font-size: clamp(22px, calc((100vw - 40px) / 13), 34px) !important;
+  }
+  .hp .g-svc .g-h2 .it:not(#nx) {
+    white-space: nowrap;
+  }
+}
 /* the smallest phones: a little tighter still, and the reviews line keeps inside the screen */
 @media (max-width: 374px) {
   .g-hero.n-hero .n-h5 .acts .btn:not(#nx) {
