@@ -8,6 +8,7 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Phone menu: Services is an accordion (19 Dec, client: "ata ki kaj koro buji na").** The services stood open under a small "SERVICES" label below Contact Us, so the menu read as one long list. Services is now a row after Home (the desktop order), drawn like the other links with a chevron; a tap opens All Services, the six services and the free call below it, the chevron turns, and the list grows smoothly (grid rows, none with reduced motion; closed links are `inert`). It starts open on a services page. `MobileMenu.tsx`, `10-additions.css`. Staging first, main after the client checks.
 - **About team in number order on phones (19 Dec, client: "1,3,5 aie bhabe kno??").** The team runs in two offset columns (odd numbers left, even right); below 641px the columns stacked, so the list read 01, 03, 05, 07, 09, then 02 … 08. Now the columns fold into one list and each card takes its place by its number (`--n` on the card, `03-additions.css`). Tablet and laptop unchanged. Staging first, main on the client's word.
 
 - **Partnership: "From Introduction To Payout" stands still (17 Dec, client: "black scroll animation er dorkar nai").** The dark payout timeline no longer fills its line and raises its stops with the scroll: all four stops show at once, the last one lit, as the artboard draws it. `PayoutLine` and its rules in `partners/03-motion.css` are removed.
@@ -135,6 +136,7 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **Phone menu (19 Dec, client):** Services is an accordion after Home with an "All Services" link; on staging, main after the client checks.
 - **About team (19 Dec, client):** on phones the cards run 01 to 09 in order; on staging, main after the client checks.
 - **Error screen:** a page that breaks reloads itself once and logs the error to the server (`/api/client-error`); the cause of the client's two "Something went wrong" screens waits on that log, 15 Dec.
 - **Shadows (16 Dec, client):** every card drop shadow and thin card border is a light black (`rgba(0, 0, 0, …)`), no green tint; on staging, main with PR #92.
