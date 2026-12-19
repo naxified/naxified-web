@@ -7,6 +7,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 // each group open; each control carries data-tt="group:index", and the parts it switches carry data-tc (the
 // "on" class), data-te (aria-expanded or aria-pressed) and data-to (the panel, shown or hidden).
 const CLOSABLE = new Set(["sq"]);
+const NARROW = "(max-width: 1023px)";
 
 export function ServiceToggles({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -42,7 +43,15 @@ export function ServiceToggles({ children }: { children: ReactNode }) {
       const [group = "", raw] = (control.getAttribute("data-tt") ?? "").split(":");
       const index = Number(raw);
       const now = current.get(group) ?? 0;
+      // Below the laptop layout a card can open under its own tab and close above it (03-responsive.css), which
+      // moves the tapped tab; keep it where it was on screen. Phones scroll natively, so an instant scroll does it.
+      const own = control.closest("[data-tc]")?.getAttribute("data-tc") === control.getAttribute("data-tt");
+      const held = own && window.matchMedia(NARROW).matches ? control.getBoundingClientRect().top : null;
       set(group, CLOSABLE.has(group) && now === index ? -1 : index);
+      if (held !== null) {
+        const moved = control.getBoundingClientRect().top - held;
+        if (Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: "instant" });
+      }
     };
     box.addEventListener("click", click);
     return () => box.removeEventListener("click", click);
