@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **SEO & AEO steps: whole numbers on phones (19 Dec, client: "number kata jay ata thikk koro").** Below 641px each step card's big 01-04 sits inside the card with 20px under it, instead of running off the bottom edge as on a laptop (`service/03-responsive.css`). Staging; main once the client says all is done.
+
 - **No breadcrumb or eyebrow pill in the banners on phones (19 Dec, client: "mobile a uporer aie 2 ta sov page theke sorai dio").** Below 641px every inner page's banner hides its breadcrumb (`nav[aria-label="Breadcrumb"]`) and the `.s-tag` pill right after it (service pages, Partnership), so it starts with the heading; the BreadcrumbList JSON-LD stays (`10-additions.css`). Staging; main once the client says all is done.
 
 - **Service page tab lists: the card opens under the tapped tab (19 Dec, client: "j heading oi heading er niche card hobe").** Below 1024px, Brand Identity's "Brand Guidelines" (2.1 to 2.4) and Website Development's platforms show the open card right under the tapped tab, not below the list (`03-responsive.css`, scoped `:has` on the block only); `ServiceToggles` keeps the tapped tab still on screen. Laptop unchanged (the scroll-turned book). Staging, main after the client checks.
