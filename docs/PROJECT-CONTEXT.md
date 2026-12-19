@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Website Design "What We Decide" redesigned for phones (19 Dec, client: "aie design ta mobile a jay na, pc jonno rakho, mobile er jonno onno bhabe design koro").** Below 641px the four decisions were stacked rows with the open one a dark card holding the white brief, so the brief was squeezed inside two frames. On phones they are tabs now: Audience, Message, Path and Measure sit side by side as small cards (number, icon, name), the open one dark; the open decision's brief fills the width under them, its footer ("Decision 01 of 04", a soft black "Next" pill) below. Visitors keep their "Show" note as a white chip under the words, goals keep their "Goal" tick top right, and the path's four pages are rows on a line, the button at the end. Laptop and tablet unchanged. CSS only, end of `08-accordion.css`. Staging, main after the client checks.
+
 - **Reviews page on phones, round 2 (19 Dec, client).** The client logos under the banner run as a marquee below 1024px ("marquee style hobe"; two sets in `.rx-lg .trk`, a row as drawn on a laptop). "Best Website Designer / In The Land!" stays on two lines on a phone ("2 line a diba": size follows the width, `min(40px, 8.6vw)`). Every video review card on a phone has its words 14px in (was 30-56px) and a 52px play button (was 60 and 84px), and the written review cards 22px padding ("padding begi and video play icon besi boro", "review all card a same"). `02-responsive.css`, `ReviewsHero.tsx`. Staging first; the client wants all of it finished, then main.
 - **Smaller buttons on phones, pairs on one line (19 Dec, client: "mobile a button gula arektu choto hole vlo dekhabe", "button 2 ta ek line a").** At 640px and below every pill is 48px tall (was 56) with a 14px label and a 36px icon (was 15 and 40), the small pills 44px: the size the Home banner's buttons already had on phones. The two buttons under every inner banner (PageHero on Services, Projects, Reviews; the service pages; Partnership) now sit side by side like Home's, label left and icon right, a size smaller below 375px. The dark "Next Project" band's "View Case Study" and "See All Projects" (case studies, Projects) share one line too, 13px; below 375px they stack at full width, as they cannot fit. All at the end of `10-additions.css`. Laptops unchanged. Staging first.
 
@@ -147,6 +149,7 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **Website Design decisions on phones (19 Dec, client):** tabs above one full-width brief below 641px; on staging, main after the client checks.
 - **Phone buttons (19 Dec, client):** every pill 48px (small 44px) below 641px; paired banner and Next Project buttons on one line; staging, main after the client checks.
 - **Home services on phones (19 Dec, client):** the card opens under the tapped service, no autoplay on phones; on staging, main after the client checks.
 - **Projects folder pills (19 Dec, client):** "N Projects" fills black on hover, arrow white; on staging, main after the client checks.
