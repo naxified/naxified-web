@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Home "What We Do" on phones: the card opens under the tapped service (19 Dec, client: "jetay click korbe oitar niche card ta dekhabe ..sobar niche na").** At 640px and below the showcase card sits right under the service tapped instead of below the whole list; the tapped row stays where it was on screen while the other card closes. The services no longer change on their own on phones (the card would jump from row to row). Tablet and laptop unchanged (`08-responsive.css`, `ServiceTabs.tsx`). Staging, main after the client checks.
+
 - **Projects folder buttons fill black on hover (19 Dec, client: "button hover black like other buttons", screenshot of the industry cards).** Each folder card's "N Projects" pill on `/projects` (All Projects, E-commerce, Staffing …) now fills solid black from the bottom on hover or keyboard focus, like every other pill on the site, and its arrow turns white (client: "hover icon white"); at rest it stays forest with a mint arrow (`projects/02-library.css`). Staging first, main on the client's word.
 
 - **Full-width buttons no longer look half empty (19 Dec, client: "button amn j j jaygay amn koorso oi sov jaygay ata thik koro", a phone screenshot of Contact's "Send Your Message").** Every page was scanned at 390, 768, 1024, 1180 and 1440 (and the phone menu opened) for pill buttons whose label and icon sat left with an empty right side. Two were found, both on phones: Contact's send button (it stretches below 1024px) now keeps its label left and its round icon at the right end, like the FAQ card's and the phone menu's full-width pills (`contact/03-responsive.css`); the phone menu's "Chat On WhatsApp" had no pill drawn at all (`btn-line` has no style) and no icon, so it is now a white pill with the WhatsApp logo at the right end (`MobileMenu.tsx`). Rule for new full-width pills: label left, icon at the right end (`justify-content: space-between`). Staging first.
@@ -142,6 +144,7 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **Home services on phones (19 Dec, client):** the card opens under the tapped service, no autoplay on phones; on staging, main after the client checks.
 - **Projects folder pills (19 Dec, client):** "N Projects" fills black on hover, arrow white; on staging, main after the client checks.
 - **Phone menu (19 Dec, client):** Services is an accordion after Home with an "All Services" link; on staging, main after the client checks.
 - **About team (19 Dec, client):** on phones the cards run 01 to 09 in order; on staging, main after the client checks.
