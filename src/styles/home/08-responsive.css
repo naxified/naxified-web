@@ -406,6 +406,32 @@
   :root .g-svc.n-sv7 .sl-list {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* The showcase opens right under the service tapped, not below the whole list (client, 19 Dec: "jetay click
+     korbe oitar niche card ta dekhabe"). The column and list step aside (display: contents) so the rows and the
+     stage share one column, ordered by --i and --sel from ServiceTabs. The services do not change on their own
+     here, or the open card would jump from row to row under the reader's thumb. */
+  :root .g-svc.n-sv7 .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  :root .g-svc.n-sv7 :is(.sl-col, .sl-list) {
+    display: contents;
+  }
+  :root .g-svc.n-sv7 .sl-row {
+    order: calc(var(--i, 0) * 2);
+  }
+  :root .g-svc.n-sv7 .sl-row:first-child {
+    border-top: 1px solid rgba(0, 0, 0, 0.126);
+  }
+  :root .g-svc.n-sv7 .g-stage.sl-stage {
+    order: calc(var(--sel, 0) * 2 + 1);
+    width: 100%;
+    margin: 16px 0 20px;
+  }
+  :root .g-svc.n-sv7 .sl-row .n-pr {
+    display: none;
+  }
   :root .g-svc.n-sv7 .sl-row {
     grid-template-columns: 34px minmax(0, 1fr) 36px;
     padding: 16px 0;
