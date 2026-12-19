@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Projects folder buttons fill black on hover (19 Dec, client: "button hover black like other buttons", screenshot of the industry cards).** Each folder card's "N Projects" pill on `/projects` (All Projects, E-commerce, Staffing …) now fills solid black from the bottom on hover or keyboard focus, like every other pill on the site; at rest it stays forest (`projects/02-library.css`). Staging first, main on the client's word.
+
 - **Full-width buttons no longer look half empty (19 Dec, client: "button amn j j jaygay amn koorso oi sov jaygay ata thik koro", a phone screenshot of Contact's "Send Your Message").** Every page was scanned at 390, 768, 1024, 1180 and 1440 (and the phone menu opened) for pill buttons whose label and icon sat left with an empty right side. Two were found, both on phones: Contact's send button (it stretches below 1024px) now keeps its label left and its round icon at the right end, like the FAQ card's and the phone menu's full-width pills (`contact/03-responsive.css`); the phone menu's "Chat On WhatsApp" had no pill drawn at all (`btn-line` has no style) and no icon, so it is now a white pill with the WhatsApp logo at the right end (`MobileMenu.tsx`). Rule for new full-width pills: label left, icon at the right end (`justify-content: space-between`). Staging first.
 
 - **Reviews banner on phones and tablets (19 Dec, client: "aie section ta amn kno??").** Below 1181px the three video reviews kept the laptop fan's absolute places: on a phone the middle video stayed 230px wide, the right one ran off the screen and the written review covered the names; on a tablet it covered the outer two names. Now (below 1181px) the three videos stand side by side in a row, the outer two tilted 4° and a little lower, and the written review sits under them; on a phone the 5.0 score sits beside its stars with the six flags on a line under them. `src/styles/reviews/02-responsive.css`; 1181px up unchanged. Staging first, main on the client's word.
@@ -140,6 +142,7 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **Projects folder pills (19 Dec, client):** "N Projects" fills black on hover; on staging, main after the client checks.
 - **Phone menu (19 Dec, client):** Services is an accordion after Home with an "All Services" link; on staging, main after the client checks.
 - **About team (19 Dec, client):** on phones the cards run 01 to 09 in order; on staging, main after the client checks.
 - **Error screen:** a page that breaks reloads itself once and logs the error to the server (`/api/client-error`); the cause of the client's two "Something went wrong" screens waits on that log, 15 Dec.
