@@ -154,117 +154,74 @@
 }
 
 /* ---------- Website Design, "What We Decide": a phone layout of its own (asked by the client, 19 Dec) ----------
-   "aie design ta mobile a jay na, pc jonno rakho, mobile er jonno onno bhabe design koro": below 641px the four
-   decisions stacked as rows with the open one a dark card holding the white brief, so the brief was squeezed into a
-   narrow column inside two frames. On a phone they are tabs now: the four decisions sit side by side as one row of
-   small cards (number, icon, name), the open one dark, and the open decision's brief fills the width under them,
-   with its footer below it. The lists inside the brief are laid out for the width: the visitors and goals keep their
-   icon beside the name with the "Show" note under it, and the four pages of the path are rows on a line. The laptop
-   and tablet layouts are unchanged. Each .ac becomes display: contents so its tab, brief and footer can each take a
-   row of the grid; the markup and its toggles stay as they are. */
+   "aie design ta mobile a jay na, pc jonno rakho, mobile er jonno onno bhabe design koro": below 641px the open
+   decision was a dark card holding the white brief, so the brief was squeezed inside two frames. A first try with tabs
+   did not please the client ("aie bhabe o vlo lagtese na"); from three drawn options they picked a light accordion.
+   The decisions stay rows; the open one is a white card with its number, name and line, the brief's content sits
+   straight in it (no dark frame, no card inside the card, no "Strategy Brief" bar) and its footer closes it. The
+   lists inside are laid out for the width: the "Show" note sits under the words as a chip, the "Goal" tick top right,
+   and the path's pages are rows on a line with their button at the end. Laptop and tablet unchanged. */
 @media (max-width: 640px) {
   .svp .n-stg.n-acc {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    height: auto;
+    gap: 12px;
   }
-  .svp .n-acc .ac,
+  .svp .n-acc .ac {
+    border-radius: 24px;
+  }
   .svp .n-acc .ac.on {
-    display: contents;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.08),
+      0 24px 44px -30px rgba(0, 0, 0, 0.3);
   }
-  /* the four tabs */
-  .svp .n-acc .hb,
-  .svp .n-acc .on .hb {
-    grid-row: 1;
-    height: auto;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-    padding: 12px 4px 13px;
-    border-radius: 18px;
-    background: #f2f7f4;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.054);
-    text-align: center;
-    cursor: pointer;
-    transition:
-      background 0.3s ease,
-      box-shadow 0.3s ease;
+  .svp .n-acc .hb {
+    gap: 14px;
+    padding: 16px 18px;
   }
-  .svp .n-acc .on .hb {
-    background: #0b3d2e;
-    box-shadow: 0 18px 30px -20px rgba(0, 0, 0, 0.45);
-    cursor: default;
+  .svp .n-acc .nm {
+    font-size: 26px;
+    color: rgba(11, 61, 46, 0.25);
   }
-  .svp .n-acc .hb:focus-visible {
-    border-radius: 18px;
-  }
-  .svp .n-acc .nm,
-  .svp .n-acc .on .nm {
-    font: 600 12px/1 var(--sans);
-    letter-spacing: 0.06em;
-    color: rgba(11, 61, 46, 0.45);
-  }
-  .svp .n-acc .on .nm {
-    color: var(--glow);
-  }
-  .svp .n-acc .ti,
-  .svp .n-acc .on .ti {
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    padding: 0;
-  }
-  .svp .n-acc .ik,
-  .svp .n-acc .on .ik {
-    display: grid;
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-  }
-  .svp .n-acc .on .ik {
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--glow);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-  }
-  .svp .n-acc .ik .ico {
-    width: 17px;
-    height: 17px;
-  }
-  .svp .n-acc .ti b,
-  .svp .n-acc .on .ti b {
-    font: 600 13px/1.15 var(--sans);
-    letter-spacing: -0.01em;
-    color: var(--forest);
-  }
-  .svp .n-acc .on .ti b {
-    color: #fff;
-  }
-  .svp .n-acc .ti small,
-  .svp .n-acc .on .ti small {
+  .svp .n-acc .ik {
     display: none;
   }
-  /* the open decision's brief, full width under the tabs */
+  .svp .n-acc .ti b {
+    font-size: 18px;
+  }
+  .svp .n-acc .on .hb {
+    align-items: flex-start;
+    padding: 20px 18px 8px;
+  }
+  .svp .n-acc .on .nm {
+    font-size: 30px;
+    color: var(--emerald);
+  }
+  .svp .n-acc .on .ti {
+    gap: 4px;
+    padding-top: 0;
+  }
+  .svp .n-acc .on .ti b {
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+  }
+  .svp .n-acc .on .ti small {
+    margin-top: 0;
+    font: 400 14px/1.45 var(--sans);
+    color: var(--slate);
+  }
+  /* the brief's content straight in the card */
   .svp .n-acc .on .pn {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    display: block;
-    padding: 6px 0 0;
+    padding: 10px 18px 4px;
   }
   .svp .n-acc .on .bf {
-    padding: 18px 16px 20px;
-    border-radius: 22px;
-    box-shadow:
-      0 0 0 1px rgba(0, 0, 0, 0.072),
-      0 24px 44px -32px rgba(0, 0, 0, 0.3);
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
   }
-  .svp .n-stg .bh {
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-    font-size: 12.5px;
+  .svp .n-acc .bh {
+    display: none;
   }
   .svp .n-stg .bq {
     font-size: 17px;
@@ -370,11 +327,9 @@
   }
   /* the footer: which decision, and the next one */
   .svp .n-acc .on .ft {
-    grid-row: 3;
-    grid-column: 1 / -1;
-    margin: 0;
-    padding: 14px 4px 0;
-    border-top: 0;
+    margin: 12px 18px 0;
+    padding: 14px 0 18px;
+    border-top: 1px solid rgba(0, 0, 0, 0.07);
     color: var(--slate);
     font-size: 11px;
   }
@@ -389,30 +344,5 @@
   }
   .svp .n-acc .nx:focus-visible {
     outline-color: var(--emerald);
-  }
-}
-@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
-  /* the tabs stay put when switching; only the brief plays its opening. Scrolling in, the tabs rise one after another */
-  .svp .n-acc .hb > *,
-  .svp .n-acc .on .hb > *,
-  .svp .n-acc .ac:not(.on) .hb > * {
-    animation: none;
-  }
-  .svp .js .n-acc:not(.in) .hb,
-  .svp .js .n-acc:not(.in) .pn,
-  .svp .js .n-acc:not(.in) .ft {
-    opacity: 0;
-  }
-  .svp .js .n-acc.in .hb {
-    animation: acc-rise 0.7s var(--ease) backwards;
-  }
-  .svp .js .n-acc.in .ac:nth-child(2) .hb {
-    animation-delay: 0.07s;
-  }
-  .svp .js .n-acc.in .ac:nth-child(3) .hb {
-    animation-delay: 0.14s;
-  }
-  .svp .js .n-acc.in .ac:nth-child(4) .hb {
-    animation-delay: 0.21s;
   }
 }
