@@ -1197,6 +1197,78 @@
     height: 15px;
   }
 }
+/* ---------- Hero on phones: smaller reviews and platform badges, one-line client label (client, 19 Dec: "agular size
+   arektu choto koro", "text ata ekline a koro") ----------
+   The reviews line (faces, stars, "130+ Five-Star Reviews") and the Behance / Dribbble / Clutch laurels are about a
+   fifth smaller. "Trusted By Businesses Like These" stays on one line: its side rules shrink to fit instead. */
+@media (max-width: 640px) {
+  .hp a.n-rv:not(#nx) {
+    gap: 11px;
+  }
+  .n-rv .n-avs img:not(#nx) {
+    width: 32px;
+    height: 32px;
+    margin-left: -9px;
+  }
+  .n-rv .n-avs img:first-child:not(#nx) {
+    margin-left: 0;
+  }
+  .n-rv .tx:not(#nx) {
+    gap: 5px;
+  }
+  .n-rv .n-stars svg:not(#nx) {
+    width: 12px;
+    height: 12px;
+  }
+  .n-rv .t2:not(#nx) {
+    font-size: 14px;
+  }
+  .n-pf .n-pl:not(#nx) {
+    gap: 10px;
+  }
+  .hp a.n-plt:not(#nx) {
+    gap: 3px;
+  }
+  .n-plt .lr:not(#nx) {
+    width: 11px;
+    height: 32px;
+  }
+  .n-plt .c:not(#nx) {
+    gap: 4px;
+  }
+  .n-plt .pg:not(#nx) {
+    width: 20px;
+    height: 20px;
+  }
+  .n-plt .cw:not(#nx) {
+    font-size: 17px;
+  }
+  .n-plt .nm:not(#nx) {
+    font-size: 8px;
+  }
+  .n-plt .st svg:not(#nx) {
+    width: 7.5px;
+    height: 7.5px;
+  }
+  .g-hero.n-hero .g-trust .lb:not(#nx) {
+    gap: 12px;
+    white-space: nowrap;
+  }
+  .g-hero.n-hero .g-trust .lb:not(#nx)::before,
+  .g-hero.n-hero .g-trust .lb:not(#nx)::after {
+    flex: 0 1 120px;
+    width: auto;
+    min-width: 16px;
+  }
+  /* the client logos below it, about two thirds of their size (client, 19 Dec: "logo size aro choto koro"); each
+     logo keeps its own height from the markup, so the whole row is scaled */
+  .g-hero.n-hero .g-marq .set:not(#nx) {
+    zoom: 0.68;
+  }
+  .g-hero.n-hero .g-marq:not(#nx) {
+    margin-top: 18px;
+  }
+}
 /* the smallest phones: a little tighter still, and the reviews line keeps inside the screen */
 @media (max-width: 374px) {
   .g-hero.n-hero .n-h5 .acts .btn:not(#nx) {
@@ -1212,17 +1284,17 @@
     gap: 10px;
   }
   .n-rv .n-avs img:not(#nx) {
-    width: 34px;
-    height: 34px;
-    margin-left: -10px;
+    width: 28px;
+    height: 28px;
+    margin-left: -8px;
   }
   .n-rv .n-avs img:first-child:not(#nx) {
     margin-left: 0;
   }
   .n-rv .t2:not(#nx) {
-    font-size: 14px;
+    font-size: 13px;
   }
-  .n-pl:not(#nx) {
+  .n-pf .n-pl:not(#nx) {
     gap: 6px;
   }
   .hp a.n-plt:not(#nx) {
