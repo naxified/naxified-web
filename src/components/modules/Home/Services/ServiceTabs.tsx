@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { HOME_SERVICE_TABS } from "@/content/home/services";
 import { cycle } from "@/lib/cycle";
 import { tabAtScroll } from "@/lib/scrollProgress";
 import { onScrollFrame } from "@/lib/scrollFrame";
 
 const SHOWCASE_WIDTH = 880;
+// Where the showcase opens under its own tab instead of below the list (08-responsive.css).
+const PHONE = "(max-width: 640px)";
 
 type ServiceTabsProps = {
   // One server-rendered panel per tab, in HOME_SERVICE_TABS order.
@@ -23,6 +25,26 @@ export function ServiceTabs({ panels }: ServiceTabsProps) {
   const [scale, setScale] = useState<number>();
   const stage = useRef<HTMLDivElement>(null);
   const count = HOME_SERVICE_TABS.length;
+  // On a phone the showcase opens under the tapped service (CSS order), so the rows below it move. The tapped
+  // row's place on screen before the change, to keep it there once the other showcase has closed above it.
+  const anchor = useRef<{ index: number; top: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const held = anchor.current;
+    anchor.current = null;
+    if (!held || held.index !== selected) return;
+    const row = document.getElementById(`svc-tab-${held.index}`);
+    if (!row) return;
+    const moved = row.getBoundingClientRect().top - held.top;
+    // phones scroll natively (Lenis leaves touch alone), so a plain instant scroll keeps the row still
+    if (Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: "instant" });
+  }, [selected]);
+
+  const choose = (i: number, row: HTMLElement) => {
+    if (i === selected) return;
+    if (window.matchMedia(PHONE).matches) anchor.current = { index: i, top: row.getBoundingClientRect().top };
+    setSelected(i);
+  };
 
   // Each showcase is one 880px-wide composition. Scale it to the stage so it keeps its layout on any
   // screen; on the 1440 design the stage is 784px, which gives the artboard's own 0.8909.
@@ -120,7 +142,8 @@ export function ServiceTabs({ panels }: ServiceTabsProps) {
                 aria-selected={isSelected}
                 aria-controls="svc-panel"
                 tabIndex={isSelected ? 0 : -1}
-                onClick={() => setSelected(i)}
+                style={{ "--i": i } as CSSProperties}
+                onClick={(event) => choose(i, event.currentTarget)}
               >
                 {/* Fills while this service plays; when it is full the next one is selected. */}
                 <span className="n-pr" aria-hidden="true" onAnimationEnd={() => setSelected((current) => (current === i ? cycle(i, 1, count) : current))} />
@@ -144,7 +167,7 @@ export function ServiceTabs({ panels }: ServiceTabsProps) {
         id="svc-panel"
         role="tabpanel"
         aria-labelledby={`svc-tab-${selected}`}
-        style={scale ? ({ "--sv-scale": scale } as CSSProperties) : undefined}
+        style={{ "--sel": selected, ...(scale ? { "--sv-scale": scale } : {}) } as CSSProperties}
       >
         {panels[selected]}
       </div>

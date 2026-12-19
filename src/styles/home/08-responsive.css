@@ -158,7 +158,7 @@
   .hp .m-nav ul {
     list-style: none;
   }
-  .hp .m-nav .m-main a {
+  .hp .m-nav .m-main > li > a {
     display: block;
     padding: 14px 0;
     border-bottom: 1px solid rgba(0, 0, 0, 0.09);
@@ -166,14 +166,7 @@
     letter-spacing: -0.02em;
     color: var(--color-forest);
   }
-  .hp .m-nav .m-main a[aria-current] {
-    color: var(--color-emerald);
-  }
-  .hp .m-nav .m-h {
-    margin-top: 24px;
-    font: 500 12px/1 var(--sans);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+  .hp .m-nav .m-main > li > a[aria-current] {
     color: var(--color-emerald);
   }
   .hp .m-nav .m-cta {
@@ -220,7 +213,7 @@
   .hp header.g-nav.stuck ~ .m-nav {
     padding-top: 92px;
   }
-  .hp .m-nav .m-main a {
+  .hp .m-nav .m-main > li > a {
     font-size: 22px;
   }
   .hp .m-nav .m-cta .btn {
@@ -413,6 +406,32 @@
   :root .g-svc.n-sv7 .sl-list {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* The showcase opens right under the service tapped, not below the whole list (client, 19 Dec: "jetay click
+     korbe oitar niche card ta dekhabe"). The column and list step aside (display: contents) so the rows and the
+     stage share one column, ordered by --i and --sel from ServiceTabs. The services do not change on their own
+     here, or the open card would jump from row to row under the reader's thumb. */
+  :root .g-svc.n-sv7 .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  :root .g-svc.n-sv7 :is(.sl-col, .sl-list) {
+    display: contents;
+  }
+  :root .g-svc.n-sv7 .sl-row {
+    order: calc(var(--i, 0) * 2);
+  }
+  :root .g-svc.n-sv7 .sl-row:first-child {
+    border-top: 1px solid rgba(0, 0, 0, 0.126);
+  }
+  :root .g-svc.n-sv7 .g-stage.sl-stage {
+    order: calc(var(--sel, 0) * 2 + 1);
+    width: 100%;
+    margin: 16px 0 20px;
+  }
+  :root .g-svc.n-sv7 .sl-row .n-pr {
+    display: none;
+  }
   :root .g-svc.n-sv7 .sl-row {
     grid-template-columns: 34px minmax(0, 1fr) 36px;
     padding: 16px 0;
@@ -434,6 +453,54 @@
   :root .g-svc.n-sv7 .sl-stage .sv-show::after {
     display: none;
   }
+  /* The picture sits above the words, edge to edge with even sides, and the words never cover it (client, 19 Dec:
+     "ata side gula thik koro"). The two website pages keep 36px from both sides (the back page bled off the right
+     edge) and end 36px above the card; the brand photos fill the picture area only; the SEO and automation
+     diagrams get a shorter area, as they end higher. The card loses its notched top and starts under the picture. */
+  :root .g-svc.n-sv7 .sl-stage :is(.sv-seo, .sv-auto) {
+    padding-top: 470px;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-pg.fr {
+    height: 526px !important;
+    --vh: 526px !important;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-pg.bk {
+    width: 270px !important;
+    height: 500px !important;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-col {
+    bottom: auto;
+    height: 640px;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card {
+    -webkit-mask: none;
+    mask: none;
+  }
+  /* The tools ran off the card's right edge (client, 19 Dec: "3 ta diye more dite paro"): the label takes its own
+     line, then the first three tools and a "+N more" chip, each label on one line. */
+  :root .g-svc.n-sv7 .sl-stage .sv-card .g-tools {
+    flex-wrap: wrap;
+    gap: 8px 5px;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card .g-tools .lb {
+    flex-basis: 100%;
+    margin: 0;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card .g-tool {
+    height: 32px;
+    padding: 0 8px 0 7px;
+    gap: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card .g-tool:nth-child(n + 5):not(.g-more) {
+    display: none;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card .g-tool.g-more {
+    display: inline-flex;
+    padding: 0 9px;
+    color: var(--slate);
+  }
   :root .g-svc.n-sv7 .sl-stage .sv-card {
     position: relative;
     zoom: calc(1 / var(--sv-scale, 1));
@@ -444,6 +511,17 @@
   }
   :root .g-svc.n-sv7 .sl-stage .sv-card :is(.edge, .edge-m, .edge-r) {
     display: none;
+  }
+  /* the card's notched mask (drawn for the 1440 stage) left its top right corner see-through, and its glass let the
+     pictures show through, so the screens seemed to run into the text (client, 19 Dec: "ata responsive"): on a
+     phone it is a plain solid card under the picture, square on top where it meets it */
+  :root .g-svc.n-sv7 .sl-stage .sv-card:not(#nx) {
+    -webkit-mask: none;
+    mask: none;
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06);
   }
   :root .g-svc.n-sv7 .sl-stage .sv-card > div:nth-of-type(2) {
     padding-top: 18px;

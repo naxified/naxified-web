@@ -20,12 +20,17 @@ test.describe("phone menu", () => {
     await toggle.click();
     const sheet = page.locator("#m-nav");
     await expect(sheet).toBeVisible();
-    // each service with its line, then every service and a free call
+    // Services is an accordion: closed on Home, a tap opens each service with its line, every service and a free call
+    const services = sheet.getByRole("button", { name: "Services" });
+    await expect(services).toHaveAttribute("aria-expanded", "false");
+    await expect(sheet.locator(".m-acc-p")).toHaveAttribute("inert", "");
+    await services.click();
+    await expect(services).toHaveAttribute("aria-expanded", "true");
     const development = sheet.getByRole("link", { name: /^Website Development/ });
     await expect(development).toBeVisible();
     await expect(development).toContainText("Fast sites your team can edit.");
     expect((await development.boundingBox())!.height).toBeGreaterThanOrEqual(64);
-    await expect(sheet.getByRole("link", { name: "View All Services" })).toHaveAttribute("href", "/services");
+    await expect(sheet.getByRole("link", { name: "All Services" })).toHaveAttribute("href", "/services");
     await expect(sheet.getByRole("link", { name: /Book A Free Call/ })).toHaveAttribute("href", /cal\.com/);
     await expect(page.getByRole("button", { name: "Close the menu" })).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Escape");

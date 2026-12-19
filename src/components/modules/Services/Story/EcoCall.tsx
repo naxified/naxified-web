@@ -13,13 +13,13 @@ const REVEAL = 2200;
 // The diagram's "call" (asked by the client): one at a time, a light runs from one group along its curve into
 // the hub, the hub rings once, and the light runs out to one tool, which lights up. Groups take turns and the
 // tools change each time. It only starts once the group cards have landed (the story adds "landed"), runs only
-// while the diagram is on screen, and never with reduced motion.
+// while the diagram is on screen, and never with reduced motion or on a phone (client, 19 Dec: no animation there).
 export function EcoCall() {
   const marker = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const eco = marker.current?.closest<HTMLElement>(".eco");
-    if (!eco || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!eco || window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 760px)").matches) return;
     const story = eco.closest(".sv-story");
     const flowsIn = [...eco.querySelectorAll<SVGPathElement>(".fl.in")];
     const flowsOut = [...eco.querySelectorAll<SVGPathElement>(".fl.out")];

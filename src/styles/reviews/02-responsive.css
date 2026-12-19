@@ -10,6 +10,45 @@
   .rv-pg .rx-hv {
     max-width: 640px;
   }
+  /* The banner's reviews below the laptop layout (asked by the client, 19 Dec: "aie section ta amn kno??").
+     The laptop fan kept its absolute places: on a phone the middle video stayed 230px wide and the right one
+     ran off the screen, and on a phone and a tablet the written review sat over the names. Here the three
+     videos stand side by side, the outer two tilted a little and lower, all inside the screen, and the
+     written review sits under them, covering none. */
+  .rv-pg .rx-hv {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .rv-pg .rx-hv .rx-reel {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+  .rv-pg .rx-hv .rx-reel.r1 {
+    margin-top: 22px;
+    transform: rotate(-4deg);
+  }
+  .rv-pg .rx-hv .rx-reel.r3 {
+    margin-top: 22px;
+    transform: rotate(4deg);
+  }
+  .rv-pg .rx-hv .rx-reel.r1:hover {
+    transform: rotate(-3deg) translateY(-4px);
+  }
+  .rv-pg .rx-hv .rx-reel.r3:hover {
+    transform: rotate(3deg) translateY(-4px);
+  }
+  .rv-pg .rx-hv .rx-hq {
+    position: relative;
+    inset: auto;
+    grid-column: 1 / -1;
+    margin-top: 28px;
+  }
   .rv-pg .rx-wg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -18,6 +57,17 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: inherit;
+  }
+}
+
+@keyframes rx-marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .rv-pg .rx-lg .trk {
+    animation: none;
   }
 }
 
@@ -42,22 +92,80 @@
   .rv-pg .p-hero .p-dawn::before {
     background-size: cover;
   }
-  .rv-pg .rx-logos > div {
-    flex-wrap: wrap;
-    justify-content: center;
+  /* the client logos run as a marquee, like Home's (asked by the client, 19 Dec: "marquee style hobe"): they
+     wrapped to three ragged rows. Two sets, the track moving one set a loop. */
+  .rv-pg .rx-logos > .rx-lg {
+    display: block;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .rv-pg .rx-lg .trk {
+    display: flex;
+    width: max-content;
+    animation: rx-marq 34s linear infinite;
+  }
+  .rv-pg .rx-lg .rx-ls,
+  .rv-pg .rx-lg .rx-ls + .rx-ls {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    padding-right: 44px;
+    height: 56px;
+  }
+  .rv-pg .rx-lg img {
+    flex: none;
   }
 }
 
 @media (max-width: 640px) {
+  .rv-pg .rx-hv .rx-reel .rx-pl {
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    box-shadow:
+      0 0 0 5px rgba(255, 255, 255, 0.22),
+      0 10px 24px -8px rgba(0, 0, 0, 0.3);
+  }
+  .rv-pg .rx-hv .rx-reel .rx-pl svg {
+    width: 14px;
+    height: 14px;
+    margin-left: 2px;
+  }
+  .rv-pg .rx-hv .rx-rn {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    gap: 2px;
+  }
+  .rv-pg .rx-hv .rx-rn b {
+    font-size: 13px;
+  }
+  .rv-pg .rx-hv .rx-rn em {
+    font-size: 11px;
+  }
   .rv-pg .rx-hv {
-    height: 470px;
+    gap: 10px;
   }
-  .rv-pg .rx-reel {
-    width: 150px;
-    height: 268px;
+  .rv-pg .rx-hv .rx-reel {
+    border-radius: 18px;
   }
-  .rv-pg .rx-hq {
-    width: min(300px, 82vw);
+  .rv-pg .rx-hv .rx-hq {
+    padding: 20px;
+  }
+  .rv-pg .rx-hq blockquote {
+    font-size: 17px;
+  }
+  /* the score: 5.0 beside its stars, the six flags on their own line under them, not alone at the right edge */
+  .rv-pg .rx-score {
+    gap: 14px 18px;
+  }
+  .rv-pg .rx-score > div {
+    flex: 1 1 180px;
+  }
+  .rv-pg .rx-score .rx-flags {
+    flex-basis: 100%;
+    margin-left: 0;
   }
   .rv-pg .rx-ht .p-h1 {
     font-size: 42px;
@@ -85,11 +193,42 @@
   .rv-pg .rx-vcb .rx-vq {
     font-size: 24px;
   }
+  /* every video review card on a phone (asked by the client, 19 Dec: "padding begi and video play icon besi
+     boro", "review all card a same"): the words start 14px in, level with the still above them, not 30-56px,
+     and every play button is 52px (was 60px, and 84px on the wide cards) */
+  .rv-pg .rx-vc .rx-vt:not(#nx) {
+    padding: 22px 14px 14px;
+  }
+  .rv-pg .rx-vc .rx-vm .rx-pl:not(#nx) {
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+  }
+  .rv-pg .rx-vc .rx-vm .rx-pl:not(#nx) svg {
+    width: 18px;
+    height: 18px;
+  }
+  /* the written review cards the same: 22px in, not 28px */
+  .rv-pg .rx-wg .rx-w {
+    padding: 22px;
+  }
+  .rv-pg .rx-vcb .rx-qi {
+    width: 40px;
+    height: 40px;
+    margin-top: 20px;
+    border-radius: 12px;
+  }
   .rv-pg .rx-score {
     flex-wrap: wrap;
   }
+  /* "Best Website Designer / In The Land!" on two lines (asked by the client, 19 Dec: "2 line a diba"): at
+     40px the first line broke after "Website", so its size now follows the screen width */
   .rv-pg .rx-big {
-    font-size: 40px;
+    font-size: min(40px, 8.6vw);
+    white-space: nowrap;
+  }
+  .rv-pg .rx-big .it {
+    display: block;
   }
 }
 

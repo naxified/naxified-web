@@ -468,3 +468,93 @@
     filter: none;
   }
 }
+
+/* ---------- Phones: the diagram as one still card (asked by the client, 19 Dec) ----------
+   "aie animation ta mobile er jonno nah, tumi pc te rakho and mobile a onno bhabe design banao": below 761px the
+   diagram kept 420px of empty space above it (room for the dock's cards to land, which phones never play) and its
+   tools still came in one by one and lit up in turn. On a phone it is one still card now, right under the services:
+   the three groups as rows, a short line down to the Naxified mark, and the tools as a grid of small tiles under it.
+   No calls (EcoCall stays off), no arrival, no hover tip. Laptops and tablets keep the animated diagram. */
+@media (max-width: 760px) {
+  .svo .dk {
+    display: none;
+  }
+  .eco {
+    padding-top: 0;
+    margin-top: 24px;
+  }
+  .eco-cv {
+    gap: 0;
+    padding: 14px 14px 20px;
+    border-radius: 26px;
+    background: #f3f8f5;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.054);
+  }
+  .eco-cv::before {
+    content: none;
+  }
+  .eco-groups {
+    gap: 8px;
+  }
+  .eco-gc,
+  .eco .eco-gc {
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.06),
+      0 10px 20px -16px rgba(0, 0, 0, 0.25);
+  }
+  /* a short line from the groups to the mark, and from the mark to the tools */
+  .eco-hub {
+    width: 84px !important;
+    height: 84px !important;
+    margin: 44px 0;
+    opacity: 1 !important;
+  }
+  .eco-hub::before,
+  .eco-hub::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 2px;
+    height: 32px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: rgba(31, 122, 90, 0.25);
+    animation: none;
+  }
+  .eco-hub::before {
+    bottom: calc(100% + 6px);
+  }
+  .eco-hub::after {
+    top: calc(100% + 6px);
+  }
+  .eco-hub img {
+    width: 52px;
+    height: auto;
+  }
+  .eco-ring {
+    display: none;
+  }
+  .eco-tools {
+    width: 100% !important;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .eco-tools li,
+  .sv-story.live .eco-tools li,
+  .sv-story.live .eco:not(.landed) .eco-tools li {
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .eco-tools li img {
+    width: 26px;
+    height: 26px;
+  }
+  .eco-tip {
+    display: none;
+  }
+}

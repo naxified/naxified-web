@@ -1144,8 +1144,9 @@
     height: auto;
     padding: 24px 0 64px;
   }
+  /* the section keeps room under the last project's "View The Project" (client, 19 Dec: "ekhane padding nai") */
   .nw-item:last-child:not(#nx) {
-    padding-bottom: 0;
+    padding-bottom: 88px;
   }
   .nw-item h3:not(#nx) {
     font-size: 30px;
@@ -1162,6 +1163,9 @@
   }
   .nw-item h3:not(#nx) {
     font-size: 26px;
+  }
+  .nw-item:last-child:not(#nx) {
+    padding-bottom: 64px;
   }
 }
 
@@ -1197,6 +1201,104 @@
     height: 15px;
   }
 }
+/* ---------- Hero on phones: smaller reviews and platform badges, one-line client label (client, 19 Dec: "agular size
+   arektu choto koro", "text ata ekline a koro") ----------
+   The reviews line (faces, stars, "130+ Five-Star Reviews") and the Behance / Dribbble / Clutch laurels are about a
+   fifth smaller. "Trusted By Businesses Like These" stays on one line: its side rules shrink to fit instead. */
+@media (max-width: 640px) {
+  .hp a.n-rv:not(#nx) {
+    gap: 11px;
+  }
+  .n-rv .n-avs img:not(#nx) {
+    width: 32px;
+    height: 32px;
+    margin-left: -9px;
+  }
+  .n-rv .n-avs img:first-child:not(#nx) {
+    margin-left: 0;
+  }
+  .n-rv .tx:not(#nx) {
+    gap: 5px;
+  }
+  .n-rv .n-stars svg:not(#nx) {
+    width: 12px;
+    height: 12px;
+  }
+  .n-rv .t2:not(#nx) {
+    font-size: 14px;
+  }
+  .n-pf .n-pl:not(#nx) {
+    gap: 10px;
+  }
+  .hp a.n-plt:not(#nx) {
+    gap: 3px;
+  }
+  .n-plt .lr:not(#nx) {
+    width: 11px;
+    height: 32px;
+  }
+  .n-plt .c:not(#nx) {
+    gap: 4px;
+  }
+  .n-plt .pg:not(#nx) {
+    width: 20px;
+    height: 20px;
+  }
+  .n-plt .cw:not(#nx) {
+    font-size: 17px;
+  }
+  .n-plt .nm:not(#nx) {
+    font-size: 8px;
+  }
+  .n-plt .st svg:not(#nx) {
+    width: 7.5px;
+    height: 7.5px;
+  }
+  .g-hero.n-hero .g-trust .lb:not(#nx) {
+    gap: 12px;
+    white-space: nowrap;
+  }
+  .g-hero.n-hero .g-trust .lb:not(#nx)::before,
+  .g-hero.n-hero .g-trust .lb:not(#nx)::after {
+    flex: 0 1 120px;
+    width: auto;
+    min-width: 16px;
+  }
+  /* the client logos below it, about two thirds of their size (client, 19 Dec: "logo size aro choto koro"); each
+     logo keeps its own height from the markup, so the whole row is scaled */
+  .g-hero.n-hero .g-marq .set:not(#nx) {
+    zoom: 0.68;
+  }
+  .g-hero.n-hero .g-marq:not(#nx) {
+    margin-top: 18px;
+  }
+}
+/* ---------- What We Do heading in two lines on phones (client, 19 Dec: "text 2 line a KORO") ----------
+   "From Design To Automation." stays on one line under "What We Do.": the heading's size follows the screen width
+   (the accent line is about 12.7em wide), from 34px down to 22px on the smallest phones. */
+@media (max-width: 640px) {
+  .hp .g-svc .g-h2:not(#nx) {
+    font-size: clamp(22px, calc((100vw - 40px) / 13), 34px) !important;
+  }
+  .hp .g-svc .g-h2 .it:not(#nx) {
+    white-space: nowrap;
+  }
+}
+/* ---------- Process on phones: no orb (client, 19 Dec: "movile a ata dorkar nai") ----------
+   The Naxified orb and its rings above the four cards are left out on phones; the "Naxified Studio" tag stays and
+   the cards move up under it. Tablets and laptops keep the orb. */
+@media (max-width: 640px) {
+  .hm .hw-core:not(#nx),
+  .hm .hw-rings:not(#nx) {
+    display: none;
+  }
+  .hm .hw-map:not(#nx) {
+    padding-top: 52px;
+  }
+  .hm .hw-tag:not(#nx) {
+    top: 0;
+  }
+}
 /* the smallest phones: a little tighter still, and the reviews line keeps inside the screen */
 @media (max-width: 374px) {
   .g-hero.n-hero .n-h5 .acts .btn:not(#nx) {
@@ -1212,17 +1314,17 @@
     gap: 10px;
   }
   .n-rv .n-avs img:not(#nx) {
-    width: 34px;
-    height: 34px;
-    margin-left: -10px;
+    width: 28px;
+    height: 28px;
+    margin-left: -8px;
   }
   .n-rv .n-avs img:first-child:not(#nx) {
     margin-left: 0;
   }
   .n-rv .t2:not(#nx) {
-    font-size: 14px;
+    font-size: 13px;
   }
-  .n-pl:not(#nx) {
+  .n-pf .n-pl:not(#nx) {
     gap: 6px;
   }
   .hp a.n-plt:not(#nx) {
@@ -1316,6 +1418,14 @@
     font-size: 44px !important;
   }
 }
+/* Brand Identity's banner heading in three lines on phones (client, 19 Dec: "text 3 line a niye aso"): at 44px
+   "Brand Identity Design" broke in two and the heading took four lines. Below 641px it follows the screen width so
+   that line stays whole (about 9.3em wide), 44px at most. The other service headings already take three lines. */
+@media (max-width: 640px) {
+  .hp.site.site[data-svc="brand"] .n-h1 {
+    font-size: clamp(28px, calc((100vw - 40px) / 9.5), 44px) !important;
+  }
+}
 
 /* ---------- Open FAQ icon and the decision "Next" button in white (asked by the client, 17 Dec) ----------
    "active a icon white hobe": an open question's × on the service pages, Partnership and Contact was mint on its
@@ -1327,6 +1437,11 @@
 }
 .n-acc .nx:not(:hover):not(#nx) {
   color: #fff;
+}
+/* On a white section (AI Automation's FAQ) the open circle kept the mist fill of its closed state, so its white ×
+   all but vanished (client, 19 Dec): an open question's circle is the canvas's forest everywhere. */
+.n-fq.on .pm:not(#nx) {
+  background: var(--forest);
 }
 
 /* ---------- SEO & AEO: white arrow on the Next Step circle, blue verified badges on the steps (client, 17 Dec) ----------
@@ -1360,4 +1475,234 @@
 /* the play icon on About's "Watch Her Review" mint circle is white too (client, 17 Dec) */
 .xa-rv .c.ft a.vd .c2:not(#nx) {
   color: #fff;
+}
+
+/* ---------- Phone menu: Services is an accordion (asked by the client, 19 Dec: "ata ki kaj koro buji na") ----------
+   The services stood open under a small "SERVICES" label below Contact Us, so they read as part of the page.
+   Services is now a row of its own after Home, as in the desktop header, drawn like the other links with a chevron;
+   a tap opens its list below it (All Services, the six services, the free call) and turns the chevron. It starts
+   open on a services page. The list grows from 0 with grid rows, so nothing jumps. */
+@media (max-width: 1180px) {
+  .hp .m-nav .m-acc-t {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+    background: none;
+    font: 600 24px/1.2 var(--sans);
+    letter-spacing: -0.02em;
+    color: var(--color-forest);
+    text-align: start;
+    cursor: pointer;
+  }
+  .hp .m-nav .m-acc-t .m-cur {
+    color: var(--color-emerald);
+  }
+  .hp .m-nav .m-acc-t svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    transition: rotate 0.35s var(--ease-brand);
+  }
+  .hp .m-nav .m-acc.on .m-acc-t svg {
+    rotate: 180deg;
+  }
+  .hp .m-nav .m-acc-p {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s var(--ease-brand);
+  }
+  .hp .m-nav .m-acc.on .m-acc-p {
+    grid-template-rows: 1fr;
+  }
+  /* the side padding leaves room for the current service's mist card, which reaches 14px out */
+  .hp .m-nav .m-acc-in {
+    min-height: 0;
+    overflow: hidden;
+    margin-inline: -14px;
+    padding-inline: 14px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .hp .m-nav .m-acc.on .m-acc-in {
+    opacity: 1;
+    transition-delay: 0.08s;
+  }
+  .hp .m-nav .m-all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    margin-top: 4px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+    font: 600 16px/1 var(--sans);
+    color: var(--color-forest);
+  }
+  .hp .m-nav .m-all svg {
+    width: 15px;
+    height: 15px;
+  }
+  .hp .m-nav .m-acc .m-sf {
+    margin-top: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+  }
+}
+@media (max-width: 640px) {
+  .hp .m-nav .m-acc-t {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp .m-nav .m-acc-t svg,
+  .hp .m-nav .m-acc-p,
+  .hp .m-nav .m-acc-in {
+    transition: none;
+  }
+}
+
+/* ---------- Every button a size smaller on phones (asked by the client, 19 Dec: "mobile a button gula arektu choto") ----------
+   At 640px and below every pill takes the size the Home banner's two buttons already had on phones: 48px tall (was
+   56), a 14px label (was 15), a 36px round icon (was 40). The small pills go from 48 to 44. Width, colours, the hover
+   fill and the full-width pills' layout (label left, icon at the right end) stay as they are. */
+@media (max-width: 640px) {
+  .g .btn:not(#nx) {
+    height: 48px;
+    padding: 0 6px 0 20px;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .g .btn .ic:not(#nx) {
+    width: 36px;
+    height: 36px;
+  }
+  .g .btn .ic svg:not(#nx) {
+    width: 15px;
+    height: 15px;
+  }
+  .g .btn.btn-sm:not(#nx) {
+    height: 44px;
+    padding: 0 5px 0 18px;
+    gap: 10px;
+  }
+  .g .btn.btn-sm .ic:not(#nx) {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ---------- Banner buttons side by side on phones (asked by the client, 19 Dec: "button 2 ta ek line a") ----------
+   The two buttons under each inner page's banner (PageHero on Services, Projects, Reviews; every service page;
+   Partnership) were stacked on phones. They now share one line, like the Home banner's: each takes its share of the
+   row, label left and icon at the right end, a little tighter. On the smallest phones (below 375px) a size smaller. */
+@media (max-width: 640px) {
+  .hp :is(.p-acts, .n-sh .n-acts):not(#nx) {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .hp :is(.p-acts, .n-sh .n-acts) > .btn:not(#nx) {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: space-between;
+    padding-left: 16px;
+    gap: 8px;
+  }
+}
+@media (max-width: 374px) {
+  .hp :is(.p-acts, .n-sh .n-acts) > .btn:not(#nx) {
+    padding-left: 13px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .hp :is(.p-acts, .n-sh .n-acts) > .btn .ic:not(#nx) {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ---------- The "Next Project" band's two buttons on one line on phones (asked by the client, 19 Dec: "button ek line a") ----------
+   On every case study and on Projects the band's "View Case Study" and "See All Projects" were stacked on phones; they
+   now share one line, label left and icon at the right end, a size smaller than the other pills to fit the dark card.
+   On the smallest phones (below 375px) the two cannot fit side by side, so they stack at full width. */
+@media (max-width: 640px) {
+  .p-band .qacts:not(#nx) { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; }
+  .p-band .qacts > .btn:not(#nx) { flex: 1 1 auto; min-width: 0; justify-content: space-between; padding: 0 5px 0 14px; gap: 6px; font-size: 13px; }
+  .p-band .qacts > .btn .ic:not(#nx) { width: 32px; height: 32px; }
+}
+@media (max-width: 374px) {
+  .p-band .qacts:not(#nx) { flex-wrap: wrap; gap: 6px; }
+  .p-band .qacts > .btn:not(#nx) { padding-left: 12px; gap: 4px; font-size: 12px; }
+  .p-band .qacts > .btn .ic:not(#nx) { width: 28px; height: 28px; }
+}
+
+/* ---------- Section spacing on phones: 50px (client, 19 Dec: "section to section top button a ektu besi padding
+   mone hoy 50 px kore dite paro", "amn onek section a heding er niche gap besi") ----------
+   Below 641px every content section keeps 50px above and below (was 64px to 140px by page), and every banner 50px
+   below. The banners keep their own room under the header, and sections the design runs together (no padding on one side) keep that side at 0.
+   About's mission head keeps 20px between its heading and its paragraph (was 64px). */
+@media (max-width: 640px) {
+  .hp
+    :is(
+      .g-state,
+      .g-svc,
+      .g-vfb,
+      .g-rw,
+      .g-rvw,
+      .g-faq,
+      .g-how,
+      .ax-sv,
+      .xa-mp,
+      .xa-who,
+      .xa-why,
+      .xp,
+      .xt-tm,
+      .n-sec,
+      .p-dk.hz,
+      .zsec.zmi,
+      .xc-faq,
+      .xc-off
+    ):not(#nx) {
+    padding-top: 50px !important;
+    padding-bottom: 50px !important;
+  }
+  .hp :is(.xa-rv, .xm, .hm .zsec.zpa):not(#nx),
+  .hp:not(.hm) .zsec.zpa:not(.cs-shot, .pj):not(#nx) {
+    padding-top: 50px !important;
+  }
+  .hp :is(.g-cta2, .xa-rv):not(#nx),
+  .hp:not(.hm) .zsec.zpa:not(.cs-shot):not(#nx) {
+    padding-bottom: 50px !important;
+  }
+  .hm .g-cta2:not(#nx) {
+    padding-top: 50px !important;
+  }
+  /* the banners' bottom too, and the legal pages' closing question */
+  .hp :is(.p-hero:not(.rx-hero), .n-sh, .xc-hero, .lg-ask):not(#nx) {
+    padding-bottom: 50px !important;
+  }
+  .hm .nw-item:last-child:not(#nx) {
+    padding-bottom: 50px;
+  }
+  .hp .xm .xm-hd:not(#nx) {
+    gap: 20px;
+  }
+}
+
+/* ---------- Banners on phones: no breadcrumb and no eyebrow pill above the heading (client, 19 Dec: "mobile a
+   uporer aie 2 ta sov page theke sorai dio") ----------
+   Below 641px every inner page's banner starts with its heading. The breadcrumb's structured data (JSON-LD) stays
+   in the page, so search engines still see the trail. */
+@media (max-width: 640px) {
+  .hp nav[aria-label="Breadcrumb"]:not(#nx),
+  .hp nav[aria-label="Breadcrumb"] + .s-tag:not(#nx) {
+    display: none;
+  }
+}
+
+/* ---------- What We Do: the "+N more" tools chip shows on phones only (08-responsive.css, client, 19 Dec) ---------- */
+.g-tool.g-more {
+  display: none;
 }

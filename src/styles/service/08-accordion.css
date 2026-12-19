@@ -152,3 +152,197 @@
     translate: 0 0;
   }
 }
+
+/* ---------- Website Design, "What We Decide": a phone layout of its own (asked by the client, 19 Dec) ----------
+   "aie design ta mobile a jay na, pc jonno rakho, mobile er jonno onno bhabe design koro": below 641px the open
+   decision was a dark card holding the white brief, so the brief was squeezed inside two frames. A first try with tabs
+   did not please the client ("aie bhabe o vlo lagtese na"); from three drawn options they picked a light accordion.
+   The decisions stay rows; the open one is a white card with its number, name and line, the brief's content sits
+   straight in it (no dark frame, no card inside the card, no "Strategy Brief" bar) and its footer closes it. The
+   lists inside are laid out for the width: the "Show" note sits under the words as a chip, the "Goal" tick top right,
+   and the path's pages are rows on a line with their button at the end. Laptop and tablet unchanged. */
+@media (max-width: 640px) {
+  .svp .n-stg.n-acc {
+    gap: 12px;
+  }
+  .svp .n-acc .ac {
+    border-radius: 24px;
+  }
+  .svp .n-acc .ac.on {
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.08),
+      0 24px 44px -30px rgba(0, 0, 0, 0.3);
+  }
+  .svp .n-acc .hb {
+    gap: 14px;
+    padding: 16px 18px;
+  }
+  .svp .n-acc .nm {
+    font-size: 26px;
+    color: rgba(11, 61, 46, 0.25);
+  }
+  .svp .n-acc .ik {
+    display: none;
+  }
+  .svp .n-acc .ti b {
+    font-size: 18px;
+  }
+  .svp .n-acc .on .hb {
+    align-items: flex-start;
+    padding: 20px 18px 8px;
+  }
+  .svp .n-acc .on .nm {
+    font-size: 30px;
+    color: var(--emerald);
+  }
+  .svp .n-acc .on .ti {
+    gap: 4px;
+    padding-top: 0;
+  }
+  .svp .n-acc .on .ti b {
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+  }
+  .svp .n-acc .on .ti small {
+    margin-top: 0;
+    font: 400 14px/1.45 var(--sans);
+    color: var(--slate);
+  }
+  /* the brief's content straight in the card */
+  .svp .n-acc .on .pn {
+    padding: 10px 18px 4px;
+  }
+  .svp .n-acc .on .bf {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .svp .n-acc .bh {
+    display: none;
+  }
+  .svp .n-stg .bq {
+    font-size: 17px;
+    line-height: 1.38;
+    margin-bottom: 16px;
+  }
+  /* visitors and goals: icon beside the name, the "Show" note under it */
+  .svp .n-stg .au li,
+  .svp .n-stg .gl li {
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 10px;
+    align-items: start;
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .svp .n-stg .gl li:not(#nx) {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+  }
+  .svp .n-stg .av {
+    width: 40px;
+    height: 40px;
+  }
+  .svp .n-stg .au .sh {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: #fff;
+    text-align: left;
+  }
+  .svp .n-stg .gl li > .tk:not(#nx) {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    height: 26px;
+    padding: 0 10px;
+  }
+  /* the message: the page sketch, then its four parts */
+  .svp .n-stg .ms {
+    gap: 22px;
+    padding-left: 30px;
+  }
+  /* the path: four pages as rows on one line, the button at the end */
+  .svp .n-stg .pt {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .svp .n-stg .pt::before {
+    content: "";
+    position: absolute;
+    left: 25px;
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    border-radius: 1px;
+    background: rgba(31, 122, 90, 0.22);
+  }
+  .svp .n-stg .pt .ar {
+    display: none;
+  }
+  .svp .n-stg .pg {
+    position: relative;
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+    min-height: 0;
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .svp .n-stg .pg .pn2 {
+    grid-row: 1 / span 2;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--glow);
+    color: var(--forest);
+    font: 700 11px/1 var(--sans);
+    letter-spacing: 0;
+  }
+  .svp .n-stg .pg b {
+    grid-column: 2;
+  }
+  .svp .n-stg .pg small {
+    grid-column: 2;
+    margin-top: 2px;
+  }
+  .svp .n-stg .pg .bt {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin: 0;
+    height: 26px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+  /* the footer: which decision, and the next one */
+  .svp .n-acc .on .ft {
+    margin: 12px 18px 0;
+    padding: 14px 0 18px;
+    border-top: 1px solid rgba(0, 0, 0, 0.07);
+    color: var(--slate);
+    font-size: 11px;
+  }
+  .svp .n-acc .nx:not(#nx) {
+    height: 40px;
+    background: var(--nx-soft-black, #1c1c1c);
+    color: #fff;
+  }
+  .svp .n-acc .nx:not(#nx):hover {
+    background: #000;
+    color: #fff;
+  }
+  .svp .n-acc .nx:focus-visible {
+    outline-color: var(--emerald);
+  }
+}

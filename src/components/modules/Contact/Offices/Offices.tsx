@@ -16,9 +16,7 @@ export function Offices() {
               Our Locations
             </span>
             <h2 className="xc-h2" id="xc-off-h">
-              Where To
-              <br />
-              <span className="xc-it">Find Us.</span>
+              Where To <span className="xc-it xc-nl">Find Us.</span>
             </h2>
           </div>
           <p>Meet us in Decatur, Georgia, or at our studio in Bangladesh. Working across both time zones, we keep your project moving every day.</p>

@@ -30,6 +30,9 @@ type AutoStoryProps = {
   pointer?: string;
   // whether the CSS reads --sp (how far through the step): only then is it written, as it changes every frame
   phase?: boolean;
+  // a media query (such as "(max-width: 640px)") under which it stands still in its finished state, as with
+  // reduced motion
+  stillOn?: string;
   children: ReactNode;
 };
 
@@ -42,13 +45,26 @@ type AutoStoryProps = {
 // and of every [data-caps] list "cur", and moves the pointer along `path` (--cx / --cy). At the end, --end runs over
 // the first 30% of the last step and --hl over 55% to 85% of it. Without JavaScript, or with reduced motion, none of
 // this runs: data-step starts on the last step and every value defaults to the finished state in the CSS.
-export function AutoStory({ className, steps, stepMs, holdStart = 700, holdEnd = 5000, watch, path, pointer, phase = false, children }: AutoStoryProps) {
+export function AutoStory({
+  className,
+  steps,
+  stepMs,
+  holdStart = 700,
+  holdEnd = 5000,
+  watch,
+  path,
+  pointer,
+  phase = false,
+  stillOn,
+  children,
+}: AutoStoryProps) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const story = root.current;
     const seenEl = watch ? story?.querySelector<HTMLElement>(watch) : story;
     if (!story || !seenEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (stillOn && window.matchMedia(stillOn).matches) return;
     const marked = [...story.querySelectorAll<HTMLElement>("[data-steps] > li")].map((el) => ({ el, list: el.parentElement! }));
     const lists = [...new Set(marked.map((item) => item.list))].map((list) => [...list.children] as HTMLElement[]);
     const captions = [...story.querySelectorAll<HTMLElement>("[data-caps] > li")];
@@ -135,7 +151,7 @@ export function AutoStory({ className, steps, stepMs, holdStart = 700, holdEnd =
       cancelAnimationFrame(frame);
       story.classList.remove("live", "wipe");
     };
-  }, [steps, stepMs, holdStart, holdEnd, watch, path, pointer, phase]);
+  }, [steps, stepMs, holdStart, holdEnd, watch, path, pointer, phase, stillOn]);
 
   return (
     <div className={className} data-step={steps - 1} ref={root}>

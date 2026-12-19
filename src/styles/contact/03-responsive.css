@@ -72,6 +72,11 @@
     align-items: stretch;
     gap: 16px;
   }
+  /* the send button runs the full width here: its label stays left and its round icon goes to the right end, like
+     the FAQ card's and the phone menu's full-width pills (client, 19 Dec: the right half sat empty) */
+  .ct .xc-sb .btn {
+    justify-content: space-between;
+  }
   .ct .xc-off h3 {
     font-size: 48px;
   }
@@ -133,5 +138,13 @@
   .ct .xc-done dl > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
+  }
+}
+
+/* "Where To Find Us." on one line on phones (client, 19 Dec: "one line"). The break is no longer a <br> (the
+   heading's line split honours it even when hidden): the accent is a block, its own line, above 640px only. */
+@media (min-width: 641px) {
+  .xc-h2 .xc-nl {
+    display: block;
   }
 }
