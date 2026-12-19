@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Website Development "Checked Before Launch" as still cards on phones (19 Dec, client: "mobile er jonno amn animation lagbe na card desing kore banai daw").** Below 641px the launch control no longer runs: `AutoStory` takes `stillOn` (a media query under which it stands in its finished state, as with reduced motion) and `LaunchControl` passes `(max-width: 640px)`. The white frame goes, the dark panel is a compact summary card (no meter: heading, "All eight passed", the launch card, the tools) and the eight checks are small cards two by two: icon with its tick, name, items as a short ticked list (no Passed pill or number). Laptop and tablet unchanged. `16-launch.css`. Staging, main after the client checks.
+
 - **No breadcrumb or eyebrow pill in the banners on phones (19 Dec, client: "mobile a uporer aie 2 ta sov page theke sorai dio").** Below 641px every inner page's banner hides its breadcrumb (`nav[aria-label="Breadcrumb"]`) and the `.s-tag` pill right after it (service pages, Partnership), so it starts with the heading; the BreadcrumbList JSON-LD stays (`10-additions.css`). Staging; main once the client says all is done.
 
 - **Service page tab lists: the card opens under the tapped tab (19 Dec, client: "j heading oi heading er niche card hobe").** Below 1024px, Brand Identity's "Brand Guidelines" (2.1 to 2.4) and Website Development's platforms show the open card right under the tapped tab, not below the list (`03-responsive.css`, scoped `:has` on the block only); `ServiceToggles` keeps the tapped tab still on screen. Laptop unchanged (the scroll-turned book). Staging, main after the client checks.
@@ -157,6 +159,7 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **Website Development launch checks on phones (19 Dec, client):** still cards two by two below 641px, no animation; on staging, main after the client checks.
 - **Website Design decisions on phones (19 Dec, client):** a light accordion below 641px (the open one a white card, no dark frame; client's pick after tabs); on staging, main after the client checks.
 - **Home on phones (19 Dec, client):** smaller hero badges and logos, one-line client label, two-line What We Do heading, no Process orb, room under Selected Work, smaller case study gap under the framed site; 50px between sections on every page, tighter service heads, one-line Contact "Where To Find Us.", three-line Brand Identity banner; on staging, main when the client says all is done.
 - **Phone buttons (19 Dec, client):** every pill 48px (small 44px) below 641px; paired banner and Next Project buttons on one line; staging, main after the client checks.
