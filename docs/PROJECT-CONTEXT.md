@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Reviews banner on phones and tablets (19 Dec, client: "aie section ta amn kno??").** Below 1181px the three video reviews kept the laptop fan's absolute places: on a phone the middle video stayed 230px wide, the right one ran off the screen and the written review covered the names; on a tablet it covered the outer two names. Now (below 1181px) the three videos stand side by side in a row, the outer two tilted 4° and a little lower, and the written review sits under them; on a phone the 5.0 score sits beside its stars with the six flags on a line under them. `src/styles/reviews/02-responsive.css`; 1181px up unchanged. Staging first, main on the client's word.
+
 - **Phone menu: Services is an accordion (19 Dec, client: "ata ki kaj koro buji na").** The services stood open under a small "SERVICES" label below Contact Us, so the menu read as one long list. Services is now a row after Home (the desktop order), drawn like the other links with a chevron; a tap opens All Services, the six services and the free call below it, the chevron turns, and the list grows smoothly (grid rows, none with reduced motion; closed links are `inert`). It starts open on a services page. `MobileMenu.tsx`, `10-additions.css`. Staging first, main after the client checks.
 - **About team in number order on phones (19 Dec, client: "1,3,5 aie bhabe kno??").** The team runs in two offset columns (odd numbers left, even right); below 641px the columns stacked, so the list read 01, 03, 05, 07, 09, then 02 … 08. Now the columns fold into one list and each card takes its place by its number (`--n` on the card, `03-additions.css`). Tablet and laptop unchanged. Staging first, main on the client's word.
 
@@ -145,6 +147,7 @@ These are the last things worked on, newest first:
 - **Icons:** Phosphor Bold for every icon, the arrows' family (15 Dec, client's pick from four styles); page curtain 0.42s in, 0.6s out.
 - **Banner headings:** every inner page's h1 is one size (72/64/44px), Home keeps its own, 15 Dec, client.
 - **Workflow (15 Dec, client):** staging first, the client checks, then main on their word; staging and main stay identical.
+- **Reviews banner (19 Dec, client):** below 1181px the video reviews are a row of three with the written review under them, no overlap; on staging, main after the client checks.
 - **Main pills:** the arrow on the mint hover circle is white, 17 Dec, client.
 - **Home What We Do:** the open service's arrow and its panel's arrow are white on soft black, 17 Dec, client.
 - **Home Process:** card 04 (Automate & Grow) is black, 15 Dec, client.
