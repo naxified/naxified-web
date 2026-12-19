@@ -256,12 +256,6 @@
 
 /* ---------- Phone and tablet sheet: the same services as a plain list ---------- */
 @media (max-width: 1180px) {
-  .hp .m-nav .m-h {
-    font: 500 12px/1 var(--sans);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-slate);
-  }
   /* the three groups as columns, as on the desktop menu; one list on a phone */
   .hp .m-nav .m-svc {
     display: grid;
