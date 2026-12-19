@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Smaller buttons on phones, pairs on one line (19 Dec, client: "mobile a button gula arektu choto hole vlo dekhabe", "button 2 ta ek line a").** At 640px and below every pill is 48px tall (was 56) with a 14px label and a 36px icon (was 15 and 40), the small pills 44px: the size the Home banner's buttons already had on phones. The two buttons under every inner banner (PageHero on Services, Projects, Reviews; the service pages; Partnership) now sit side by side like Home's, label left and icon right, a size smaller below 375px. The dark "Next Project" band's "View Case Study" and "See All Projects" (case studies, Projects) share one line too, 13px; below 375px they stack at full width, as they cannot fit. All at the end of `10-additions.css`. Laptops unchanged. Staging first.
+
 - **Projects folder buttons fill black on hover (19 Dec, client: "button hover black like other buttons", screenshot of the industry cards).** Each folder card's "N Projects" pill on `/projects` (All Projects, E-commerce, Staffing …) now fills solid black from the bottom on hover or keyboard focus, like every other pill on the site, and its arrow turns white (client: "hover icon white"); at rest it stays forest with a mint arrow (`projects/02-library.css`). Staging first, main on the client's word.
 
 - **Full-width buttons no longer look half empty (19 Dec, client: "button amn j j jaygay amn koorso oi sov jaygay ata thik koro", a phone screenshot of Contact's "Send Your Message").** Every page was scanned at 390, 768, 1024, 1180 and 1440 (and the phone menu opened) for pill buttons whose label and icon sat left with an empty right side. Two were found, both on phones: Contact's send button (it stretches below 1024px) now keeps its label left and its round icon at the right end, like the FAQ card's and the phone menu's full-width pills (`contact/03-responsive.css`); the phone menu's "Chat On WhatsApp" had no pill drawn at all (`btn-line` has no style) and no icon, so it is now a white pill with the WhatsApp logo at the right end (`MobileMenu.tsx`). Rule for new full-width pills: label left, icon at the right end (`justify-content: space-between`). Staging first.
@@ -142,6 +144,7 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **Phone buttons (19 Dec, client):** every pill 48px (small 44px) below 641px; paired banner and Next Project buttons on one line; staging, main after the client checks.
 - **Projects folder pills (19 Dec, client):** "N Projects" fills black on hover, arrow white; on staging, main after the client checks.
 - **Phone menu (19 Dec, client):** Services is an accordion after Home with an "All Services" link; on staging, main after the client checks.
 - **About team (19 Dec, client):** on phones the cards run 01 to 09 in order; on staging, main after the client checks.
