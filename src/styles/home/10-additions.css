@@ -1418,6 +1418,14 @@
     font-size: 44px !important;
   }
 }
+/* Brand Identity's banner heading in three lines on phones (client, 19 Dec: "text 3 line a niye aso"): at 44px
+   "Brand Identity Design" broke in two and the heading took four lines. Below 641px it follows the screen width so
+   that line stays whole (about 9.3em wide), 44px at most. The other service headings already take three lines. */
+@media (max-width: 640px) {
+  .hp.site.site[data-svc="brand"] .n-h1 {
+    font-size: clamp(28px, calc((100vw - 40px) / 9.5), 44px) !important;
+  }
+}
 
 /* ---------- Open FAQ icon and the decision "Next" button in white (asked by the client, 17 Dec) ----------
    "active a icon white hobe": an open question's × on the service pages, Partnership and Contact was mint on its
@@ -1624,3 +1632,4 @@
   .p-band .qacts > .btn:not(#nx) { padding-left: 12px; gap: 4px; font-size: 12px; }
   .p-band .qacts > .btn .ic:not(#nx) { width: 28px; height: 28px; }
 }
+
