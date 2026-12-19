@@ -1280,6 +1280,21 @@
     white-space: nowrap;
   }
 }
+/* ---------- Process on phones: no orb (client, 19 Dec: "movile a ata dorkar nai") ----------
+   The Naxified orb and its rings above the four cards are left out on phones; the "Naxified Studio" tag stays and
+   the cards move up under it. Tablets and laptops keep the orb. */
+@media (max-width: 640px) {
+  .hm .hw-core:not(#nx),
+  .hm .hw-rings:not(#nx) {
+    display: none;
+  }
+  .hm .hw-map:not(#nx) {
+    padding-top: 52px;
+  }
+  .hm .hw-tag:not(#nx) {
+    top: 0;
+  }
+}
 /* the smallest phones: a little tighter still, and the reviews line keeps inside the screen */
 @media (max-width: 374px) {
   .g-hero.n-hero .n-h5 .acts .btn:not(#nx) {
