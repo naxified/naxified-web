@@ -8,7 +8,7 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
-- **Home on phones, five fixes (19 Dec, client screenshots at 425px: "agular size arektu choto koro", "text ata ekline a koro", "logo size aro choto koro", "text 2 line a KORO", "movile a ata dorkar nai", "ekhane padding nai").** At 640px and below: the hero's reviews line and Behance / Dribbble / Clutch laurels are about a fifth smaller, the client logos about two thirds (`zoom` on the row, each logo keeps its inline height), and "Trusted By Businesses Like These" stays on one line; "What We Do. / From Design To Automation." is two lines, its size following the screen width; the Process orb and rings are hidden (tablets keep them). Below 1024px the Selected Work section keeps 88px (64px on phones) under the last "View The Project". All in `10-additions.css`. Staging first.
+- **Home on phones, five fixes (19 Dec, client screenshots at 425px: "agular size arektu choto koro", "text ata ekline a koro", "logo size aro choto koro", "text 2 line a KORO", "movile a ata dorkar nai", "ekhane padding nai").** At 640px and below: the hero's reviews line and Behance / Dribbble / Clutch laurels are about a fifth smaller, the client logos about two thirds (`zoom` on the row, each logo keeps its inline height), and "Trusted By Businesses Like These" stays on one line; "What We Do. / From Design To Automation." is two lines, its size following the screen width; the Process orb and rings are hidden (tablets keep them). Below 1024px the Selected Work section keeps 88px (64px on phones) under the last "View The Project". All in `10-additions.css`. On every case study ("padding besi"), the gap between the framed site and "The Brief" on phones is 64px, was 176px (`case-study/04-responsive.css`). Staging, then main on the client's word ("sov age ses koro then main site a nibo").
 
 - **Projects folder buttons fill black on hover (19 Dec, client: "button hover black like other buttons", screenshot of the industry cards).** Each folder card's "N Projects" pill on `/projects` (All Projects, E-commerce, Staffing …) now fills solid black from the bottom on hover or keyboard focus, like every other pill on the site, and its arrow turns white (client: "hover icon white"); at rest it stays forest with a mint arrow (`projects/02-library.css`). Staging first, main on the client's word.
 
@@ -144,7 +144,7 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
-- **Home on phones (19 Dec, client):** smaller hero badges and logos, one-line client label, two-line What We Do heading, no Process orb, room under Selected Work; on staging, main on the client's word.
+- **Home on phones (19 Dec, client):** smaller hero badges and logos, one-line client label, two-line What We Do heading, no Process orb, room under Selected Work, smaller case study gap under the framed site; on staging and main.
 - **Projects folder pills (19 Dec, client):** "N Projects" fills black on hover, arrow white; on staging, main after the client checks.
 - **Phone menu (19 Dec, client):** Services is an accordion after Home with an "All Services" link; on staging, main after the client checks.
 - **About team (19 Dec, client):** on phones the cards run 01 to 09 in order; on staging, main after the client checks.
