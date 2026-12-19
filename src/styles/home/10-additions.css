@@ -1550,3 +1550,77 @@
     transition: none;
   }
 }
+
+/* ---------- Every button a size smaller on phones (asked by the client, 19 Dec: "mobile a button gula arektu choto") ----------
+   At 640px and below every pill takes the size the Home banner's two buttons already had on phones: 48px tall (was
+   56), a 14px label (was 15), a 36px round icon (was 40). The small pills go from 48 to 44. Width, colours, the hover
+   fill and the full-width pills' layout (label left, icon at the right end) stay as they are. */
+@media (max-width: 640px) {
+  .g .btn:not(#nx) {
+    height: 48px;
+    padding: 0 6px 0 20px;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .g .btn .ic:not(#nx) {
+    width: 36px;
+    height: 36px;
+  }
+  .g .btn .ic svg:not(#nx) {
+    width: 15px;
+    height: 15px;
+  }
+  .g .btn.btn-sm:not(#nx) {
+    height: 44px;
+    padding: 0 5px 0 18px;
+    gap: 10px;
+  }
+  .g .btn.btn-sm .ic:not(#nx) {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ---------- Banner buttons side by side on phones (asked by the client, 19 Dec: "button 2 ta ek line a") ----------
+   The two buttons under each inner page's banner (PageHero on Services, Projects, Reviews; every service page;
+   Partnership) were stacked on phones. They now share one line, like the Home banner's: each takes its share of the
+   row, label left and icon at the right end, a little tighter. On the smallest phones (below 375px) a size smaller. */
+@media (max-width: 640px) {
+  .hp :is(.p-acts, .n-sh .n-acts):not(#nx) {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .hp :is(.p-acts, .n-sh .n-acts) > .btn:not(#nx) {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: space-between;
+    padding-left: 16px;
+    gap: 8px;
+  }
+}
+@media (max-width: 374px) {
+  .hp :is(.p-acts, .n-sh .n-acts) > .btn:not(#nx) {
+    padding-left: 13px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .hp :is(.p-acts, .n-sh .n-acts) > .btn .ic:not(#nx) {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ---------- The "Next Project" band's two buttons on one line on phones (asked by the client, 19 Dec: "button ek line a") ----------
+   On every case study and on Projects the band's "View Case Study" and "See All Projects" were stacked on phones; they
+   now share one line, label left and icon at the right end, a size smaller than the other pills to fit the dark card.
+   On the smallest phones (below 375px) the two cannot fit side by side, so they stack at full width. */
+@media (max-width: 640px) {
+  .p-band .qacts:not(#nx) { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; }
+  .p-band .qacts > .btn:not(#nx) { flex: 1 1 auto; min-width: 0; justify-content: space-between; padding: 0 5px 0 14px; gap: 6px; font-size: 13px; }
+  .p-band .qacts > .btn .ic:not(#nx) { width: 32px; height: 32px; }
+}
+@media (max-width: 374px) {
+  .p-band .qacts:not(#nx) { flex-wrap: wrap; gap: 6px; }
+  .p-band .qacts > .btn:not(#nx) { padding-left: 12px; gap: 4px; font-size: 12px; }
+  .p-band .qacts > .btn .ic:not(#nx) { width: 28px; height: 28px; }
+}
