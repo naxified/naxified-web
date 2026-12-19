@@ -118,3 +118,15 @@
     text-wrap: balance;
   }
 }
+
+/* ---------- The framed site and the brief closer on phones (client, 19 Dec: "padding besi") ----------
+   Both sections kept their full padding (88px under the framed site, 88px above the brief), a 176px gap on the same
+   background. On phones the framed site keeps 16px under it and the brief 48px above. */
+@media (max-width: 640px) {
+  .cs .cs-shot.zsec {
+    padding-bottom: 16px;
+  }
+  .cs .cs-shot + .zsec {
+    padding-top: 48px;
+  }
+}

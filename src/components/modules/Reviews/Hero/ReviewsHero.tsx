@@ -22,8 +22,22 @@ import videoReviewsV3 from "@/assets/home/video-reviews/v3.webp";
 import videoReviewsV5b from "@/assets/home/video-reviews/v5b.webp";
 import videoReviewsV7 from "@/assets/home/video-reviews/v7.webp";
 
+const CLIENTS = [
+  { image: clientsRamidara, alt: "ramidara logo" },
+  { image: clientsCmWholesale, alt: "cm wholesale logo" },
+  { image: clientsA2zEcomm, alt: "a2z ecomm logo" },
+  { image: clientsRecoveryLounge, alt: "recovery lounge logo" },
+  { image: clientsLiDanceForce, alt: "li dance force logo" },
+  { image: clientsFerranti, alt: "ferranti logo" },
+  { image: clientsFluffyPuppy, alt: "fluffy puppy logo" },
+  { image: clientsKeturahHamilton, alt: "keturah hamilton logo" },
+  { image: clientsDavidsBarbershop, alt: "davids barbershop logo" },
+  { image: clientsPartyRentals, alt: "party rentals logo" },
+];
+
 // 1 The Reviews banner from the artboard: the promise and the score beside three video reviews and a written
-// one, over the logos of businesses we have worked with.
+// one, over the logos of businesses we have worked with. The logos stand in a row on a laptop; below 1024px they run
+// as a marquee (client request, 19 Dec), so a second set, hidden from screen readers, follows the first.
 export function ReviewsHero() {
   return (
     <section className="p-hero rx-hero" aria-labelledby="rx-h1">
@@ -167,17 +181,16 @@ export function ReviewsHero() {
       </div>
       <div className="zwrap rx-logos">
         <p>Trusted By Businesses Like These</p>
-        <div>
-          <Image src={clientsRamidara} alt="ramidara logo" sizes="160px" />
-          <Image src={clientsCmWholesale} alt="cm wholesale logo" sizes="160px" />
-          <Image src={clientsA2zEcomm} alt="a2z ecomm logo" sizes="160px" />
-          <Image src={clientsRecoveryLounge} alt="recovery lounge logo" sizes="160px" />
-          <Image src={clientsLiDanceForce} alt="li dance force logo" sizes="160px" />
-          <Image src={clientsFerranti} alt="ferranti logo" sizes="160px" />
-          <Image src={clientsFluffyPuppy} alt="fluffy puppy logo" sizes="160px" />
-          <Image src={clientsKeturahHamilton} alt="keturah hamilton logo" sizes="160px" />
-          <Image src={clientsDavidsBarbershop} alt="davids barbershop logo" sizes="160px" />
-          <Image src={clientsPartyRentals} alt="party rentals logo" sizes="160px" />
+        <div className="rx-lg">
+          <div className="trk">
+            {[0, 1].map((copy) => (
+              <div className="rx-ls" key={copy} aria-hidden={copy ? true : undefined}>
+                {CLIENTS.map((client) => (
+                  <Image key={client.alt} src={client.image} alt={copy ? "" : client.alt} sizes="160px" />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

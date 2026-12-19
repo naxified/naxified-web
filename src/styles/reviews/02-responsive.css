@@ -60,6 +60,17 @@
   }
 }
 
+@keyframes rx-marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .rv-pg .rx-lg .trk {
+    animation: none;
+  }
+}
+
 /* one video card to a row, the still beside the words: from 1100 down two to a row left the quote a column
    160-200px wide, a word or two a line */
 @media (max-width: 1100px) {
@@ -81,9 +92,29 @@
   .rv-pg .p-hero .p-dawn::before {
     background-size: cover;
   }
-  .rv-pg .rx-logos > div {
-    flex-wrap: wrap;
-    justify-content: center;
+  /* the client logos run as a marquee, like Home's (asked by the client, 19 Dec: "marquee style hobe"): they
+     wrapped to three ragged rows. Two sets, the track moving one set a loop. */
+  .rv-pg .rx-logos > .rx-lg {
+    display: block;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .rv-pg .rx-lg .trk {
+    display: flex;
+    width: max-content;
+    animation: rx-marq 34s linear infinite;
+  }
+  .rv-pg .rx-lg .rx-ls,
+  .rv-pg .rx-lg .rx-ls + .rx-ls {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    padding-right: 44px;
+    height: 56px;
+  }
+  .rv-pg .rx-lg img {
+    flex: none;
   }
 }
 
@@ -162,11 +193,42 @@
   .rv-pg .rx-vcb .rx-vq {
     font-size: 24px;
   }
+  /* every video review card on a phone (asked by the client, 19 Dec: "padding begi and video play icon besi
+     boro", "review all card a same"): the words start 14px in, level with the still above them, not 30-56px,
+     and every play button is 52px (was 60px, and 84px on the wide cards) */
+  .rv-pg .rx-vc .rx-vt:not(#nx) {
+    padding: 22px 14px 14px;
+  }
+  .rv-pg .rx-vc .rx-vm .rx-pl:not(#nx) {
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+  }
+  .rv-pg .rx-vc .rx-vm .rx-pl:not(#nx) svg {
+    width: 18px;
+    height: 18px;
+  }
+  /* the written review cards the same: 22px in, not 28px */
+  .rv-pg .rx-wg .rx-w {
+    padding: 22px;
+  }
+  .rv-pg .rx-vcb .rx-qi {
+    width: 40px;
+    height: 40px;
+    margin-top: 20px;
+    border-radius: 12px;
+  }
   .rv-pg .rx-score {
     flex-wrap: wrap;
   }
+  /* "Best Website Designer / In The Land!" on two lines (asked by the client, 19 Dec: "2 line a diba"): at
+     40px the first line broke after "Website", so its size now follows the screen width */
   .rv-pg .rx-big {
-    font-size: 40px;
+    font-size: min(40px, 8.6vw);
+    white-space: nowrap;
+  }
+  .rv-pg .rx-big .it {
+    display: block;
   }
 }
 
