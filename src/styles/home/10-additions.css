@@ -1144,8 +1144,9 @@
     height: auto;
     padding: 24px 0 64px;
   }
+  /* the section keeps room under the last project's "View The Project" (client, 19 Dec: "ekhane padding nai") */
   .nw-item:last-child:not(#nx) {
-    padding-bottom: 0;
+    padding-bottom: 88px;
   }
   .nw-item h3:not(#nx) {
     font-size: 30px;
@@ -1162,6 +1163,9 @@
   }
   .nw-item h3:not(#nx) {
     font-size: 26px;
+  }
+  .nw-item:last-child:not(#nx) {
+    padding-bottom: 64px;
   }
 }
 
