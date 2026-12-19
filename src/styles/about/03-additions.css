@@ -931,3 +931,20 @@
 .xt-tm .m .in {
   background: linear-gradient(#0a0f0d calc(100% - 128px), #fff calc(100% - 128px));
 }
+
+/* Team on a phone (client, 19 Dec: "1,3,5 aie bhabe kno??"): the two offset columns (odd left, even right)
+   stacked one under the other, so the list read 01, 03, 05 … then 02, 04 …. Below 641px the columns fold
+   into the list itself and each card takes its place by its number. */
+@media (max-width: 640px) {
+  .ab .xt-tm .xt-r {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .ab .xt-tm .xt-c {
+    display: contents;
+  }
+  .ab .xt-tm .m {
+    order: var(--n);
+  }
+}
