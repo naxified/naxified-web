@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **FAQ open × visible on white sections (19 Dec, client screenshot of AI Automation).** `.n-sec.wh .n-fq .pm` gave the open circle the mist fill, so its white × vanished; an open question's circle is forest everywhere now (`10-additions.css`). Staging; main once the client says all is done.
+
 - **SEO & AEO steps: whole numbers on phones (19 Dec, client: "number kata jay ata thikk koro").** Below 641px each step card's big 01-04 sits inside the card with 20px under it, instead of running off the bottom edge as on a laptop (`service/03-responsive.css`). Staging; main once the client says all is done.
 
 - **No breadcrumb or eyebrow pill in the banners on phones (19 Dec, client: "mobile a uporer aie 2 ta sov page theke sorai dio").** Below 641px every inner page's banner hides its breadcrumb (`nav[aria-label="Breadcrumb"]`) and the `.s-tag` pill right after it (service pages, Partnership), so it starts with the heading; the BreadcrumbList JSON-LD stays (`10-additions.css`). Staging; main once the client says all is done.
