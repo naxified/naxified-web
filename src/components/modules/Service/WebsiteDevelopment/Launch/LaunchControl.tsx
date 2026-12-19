@@ -33,10 +33,11 @@ function Tick() {
 // card grid): a launch control. The eight checks run one after another once it is on screen: the check running is
 // scanned, its items tick one by one and its bar fills, then it is marked Passed; the meter on the left fills an arc
 // and its count goes up. When all eight have passed, the locked Launch button opens and lights up. Then it rests and
-// runs again. Without JavaScript, or with reduced motion, every check stands passed and the launch is ready.
+// runs again. Without JavaScript, or with reduced motion, every check stands passed and the launch is ready. On a
+// phone it stands still the same way, as a set of cards (client, 19 Dec: "mobile er jonno amn animation lagbe na").
 export function LaunchControl() {
   return (
-    <AutoStory className="ck-run" steps={STEPS} stepMs={1600} holdStart={600} holdEnd={6000} watch=".ck-wrap">
+    <AutoStory className="ck-run" steps={STEPS} stepMs={1600} holdStart={600} holdEnd={6000} watch=".ck-wrap" stillOn="(max-width: 640px)">
       <div className="ck-wrap">
         <div className="ck-ps">
           <small className="lb">Launch Checklist</small>

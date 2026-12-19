@@ -8,6 +8,10 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Services diagram still on phones, Home service card no longer over its picture (19 Dec, client: "aie animation ta mobile er jonno nah, tumi pc te rakho and mobile a onno bhabe desing banao", "ata responsive").** On /services below 761px the Design / Development / Growth diagram kept 420px of empty space above it (room for the dock's cards to land, which phones never play) and its tools lit up in turn: it is one still mist card now (the three groups, a short line to the Naxified mark, the tools as a 5-column grid), the dock is hidden and `EcoCall` does not run (`04-story.css`). On Home "What We Do" below 641px the caption card under each showcase kept the 1440 notched mask and glass, so its top right was see-through and the screens seemed to run into the text: it is a plain solid white card under the picture (`08-responsive.css`). Laptops and tablets unchanged. Staging, main after the client checks.
+
+- **Website Development "Checked Before Launch" as still cards on phones (19 Dec, client: "mobile er jonno amn animation lagbe na card desing kore banai daw").** Below 641px the launch control no longer runs: `AutoStory` takes `stillOn` (a media query under which it stands in its finished state, as with reduced motion) and `LaunchControl` passes `(max-width: 640px)`. The white frame goes, the dark panel is a compact summary card (no meter: heading, "All eight passed", the launch card, the tools) and the eight checks are small cards two by two: icon with its tick, name, items as a short ticked list (no Passed pill or number). Laptop and tablet unchanged. `16-launch.css`. Staging, main after the client checks.
+
 - **FAQ open × visible on white sections (19 Dec, client screenshot of AI Automation).** `.n-sec.wh .n-fq .pm` gave the open circle the mist fill, so its white × vanished; an open question's circle is forest everywhere now (`10-additions.css`). Staging; main once the client says all is done.
 
 - **SEO & AEO steps: whole numbers on phones (19 Dec, client: "number kata jay ata thikk koro").** Below 641px each step card's big 01-04 sits inside the card with 20px under it, instead of running off the bottom edge as on a laptop (`service/03-responsive.css`). Staging; main once the client says all is done.
@@ -161,6 +165,8 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **Services diagram and Home service card on phones (19 Dec, client):** still diagram card, solid caption card; on staging, main after the client checks.
+- **Website Development launch checks on phones (19 Dec, client):** still cards two by two below 641px, no animation; on staging, main after the client checks.
 - **Website Design decisions on phones (19 Dec, client):** a light accordion below 641px (the open one a white card, no dark frame; client's pick after tabs); on staging, main after the client checks.
 - **Home on phones (19 Dec, client):** smaller hero badges and logos, one-line client label, two-line What We Do heading, no Process orb, room under Selected Work, smaller case study gap under the framed site; 50px between sections on every page, tighter service heads, one-line Contact "Where To Find Us.", three-line Brand Identity banner; on staging, main when the client says all is done.
 - **Phone buttons (19 Dec, client):** every pill 48px (small 44px) below 641px; paired banner and Next Project buttons on one line; staging, main after the client checks.
