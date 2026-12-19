@@ -630,6 +630,15 @@ a:hover > .rx-pl {
   justify-content: space-between;
   gap: 28px;
 }
+/* on a laptop the logos stand in one row: the track and the first set lay out as that row, the copy the
+   marquee needs below 1024px is hidden */
+.rx-lg .trk,
+.rx-lg .rx-ls {
+  display: contents;
+}
+.rx-lg .rx-ls + .rx-ls {
+  display: none;
+}
 .rx-logos img {
   height: 34px;
   width: auto;
