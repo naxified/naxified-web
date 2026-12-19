@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Full-width buttons no longer look half empty (19 Dec, client: "button amn j j jaygay amn koorso oi sov jaygay ata thik koro", a phone screenshot of Contact's "Send Your Message").** Every page was scanned at 390, 768, 1024, 1180 and 1440 (and the phone menu opened) for pill buttons whose label and icon sat left with an empty right side. Two were found, both on phones: Contact's send button (it stretches below 1024px) now keeps its label left and its round icon at the right end, like the FAQ card's and the phone menu's full-width pills (`contact/03-responsive.css`); the phone menu's "Chat On WhatsApp" had no pill drawn at all (`btn-line` has no style) and no icon, so it is now a white pill with the WhatsApp logo at the right end (`MobileMenu.tsx`). Rule for new full-width pills: label left, icon at the right end (`justify-content: space-between`). Staging first.
+
 - **Partnership: "From Introduction To Payout" stands still (17 Dec, client: "black scroll animation er dorkar nai").** The dark payout timeline no longer fills its line and raises its stops with the scroll: all four stops show at once, the last one lit, as the artboard draws it. `PayoutLine` and its rules in `partners/03-motion.css` are removed.
 
 - **Every round arrow white on its dark circle (17 Dec, client: "icon white" on page after page).** The white and glow pills' forest or soft black circle ("View All Services", "Book A Free Call") has a white arrow at rest (hover still fills the circle white with a forest arrow); About's open service row arrow and the "Watch Her Review" play icon are white. Play buttons on white circles (Home video cards, Reviews) keep their forest icon. All in `10-additions.css`.
@@ -141,6 +143,7 @@ These are the last things worked on, newest first:
 - **Banner headings:** every inner page's h1 is one size (72/64/44px), Home keeps its own, 15 Dec, client.
 - **Workflow (15 Dec, client):** staging first, the client checks, then main on their word; staging and main stay identical.
 - **Main pills:** the arrow on the mint hover circle is white, 17 Dec, client.
+- **Full-width pills:** label left, round icon at the right end (Contact send button and phone menu WhatsApp fixed 19 Dec, client); staging, main after the client checks.
 - **Home What We Do:** the open service's arrow and its panel's arrow are white on soft black, 17 Dec, client.
 - **Home Process:** card 04 (Automate & Grow) is black, 15 Dec, client.
 - **Footer:** an Industry group (the project folders, each opening its folder on /projects), 15 Dec, client.
