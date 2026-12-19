@@ -453,6 +453,54 @@
   :root .g-svc.n-sv7 .sl-stage .sv-show::after {
     display: none;
   }
+  /* The picture sits above the words, edge to edge with even sides, and the words never cover it (client, 19 Dec:
+     "ata side gula thik koro"). The two website pages keep 36px from both sides (the back page bled off the right
+     edge) and end 36px above the card; the brand photos fill the picture area only; the SEO and automation
+     diagrams get a shorter area, as they end higher. The card loses its notched top and starts under the picture. */
+  :root .g-svc.n-sv7 .sl-stage :is(.sv-seo, .sv-auto) {
+    padding-top: 470px;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-pg.fr {
+    height: 526px !important;
+    --vh: 526px !important;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-pg.bk {
+    width: 270px !important;
+    height: 500px !important;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-col {
+    bottom: auto;
+    height: 640px;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card {
+    -webkit-mask: none;
+    mask: none;
+  }
+  /* The tools ran off the card's right edge (client, 19 Dec: "3 ta diye more dite paro"): the label takes its own
+     line, then the first three tools and a "+N more" chip, each label on one line. */
+  :root .g-svc.n-sv7 .sl-stage .sv-card .g-tools {
+    flex-wrap: wrap;
+    gap: 8px 5px;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card .g-tools .lb {
+    flex-basis: 100%;
+    margin: 0;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card .g-tool {
+    height: 32px;
+    padding: 0 8px 0 7px;
+    gap: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card .g-tool:nth-child(n + 5):not(.g-more) {
+    display: none;
+  }
+  :root .g-svc.n-sv7 .sl-stage .sv-card .g-tool.g-more {
+    display: inline-flex;
+    padding: 0 9px;
+    color: var(--slate);
+  }
   :root .g-svc.n-sv7 .sl-stage .sv-card {
     position: relative;
     zoom: calc(1 / var(--sv-scale, 1));

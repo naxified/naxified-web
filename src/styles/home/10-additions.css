@@ -1701,3 +1701,8 @@
     display: none;
   }
 }
+
+/* ---------- What We Do: the "+N more" tools chip shows on phones only (08-responsive.css, client, 19 Dec) ---------- */
+.g-tool.g-more {
+  display: none;
+}
