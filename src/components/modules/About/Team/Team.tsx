@@ -9,7 +9,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 function Member({ member, number, delay }: { member: TeamMember; number: number; delay: number }) {
   return (
-    <div className="m" role="listitem" style={{ "--d": `${delay}ms` } as CSSProperties}>
+    <div className="m" role="listitem" style={{ "--d": `${delay}ms`, "--n": number } as CSSProperties}>
       <div className="in">
         <Image
           src={member.photo}
@@ -37,7 +37,8 @@ function Member({ member, number, delay }: { member: TeamMember; number: number;
 }
 
 // 5 Our team: the heading sticks on the left while the portraits run down two offset columns (odd numbers
-// left, even right), each card rising in as it scrolls into view.
+// left, even right), each card rising in as it scrolls into view. On a phone the two columns fold into one
+// list in number order (01 to 09), through `--n`.
 export function Team() {
   const columns = [0, 1].map((column) => TEAM.map((member, i) => ({ member, number: i + 1 })).filter((_, i) => i % 2 === column));
   return (

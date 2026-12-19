@@ -10,6 +10,8 @@ These are the last things worked on, newest first:
 
 - **Reviews banner on phones and tablets (19 Dec, client: "aie section ta amn kno??").** Below 1181px the three video reviews kept the laptop fan's absolute places: on a phone the middle video stayed 230px wide, the right one ran off the screen and the written review covered the names; on a tablet it covered the outer two names. Now (below 1181px) the three videos stand side by side in a row, the outer two tilted 4° and a little lower, and the written review sits under them; on a phone the 5.0 score sits beside its stars with the six flags on a line under them. `src/styles/reviews/02-responsive.css`; 1181px up unchanged. Staging first, main on the client's word.
 
+- **About team in number order on phones (19 Dec, client: "1,3,5 aie bhabe kno??").** The team runs in two offset columns (odd numbers left, even right); below 641px the columns stacked, so the list read 01, 03, 05, 07, 09, then 02 … 08. Now the columns fold into one list and each card takes its place by its number (`--n` on the card, `03-additions.css`). Tablet and laptop unchanged. Staging first, main on the client's word.
+
 - **Partnership: "From Introduction To Payout" stands still (17 Dec, client: "black scroll animation er dorkar nai").** The dark payout timeline no longer fills its line and raises its stops with the scroll: all four stops show at once, the last one lit, as the artboard draws it. `PayoutLine` and its rules in `partners/03-motion.css` are removed.
 
 - **Every round arrow white on its dark circle (17 Dec, client: "icon white" on page after page).** The white and glow pills' forest or soft black circle ("View All Services", "Book A Free Call") has a white arrow at rest (hover still fills the circle white with a forest arrow); About's open service row arrow and the "Watch Her Review" play icon are white. Play buttons on white circles (Home video cards, Reviews) keep their forest icon. All in `10-additions.css`.
@@ -135,6 +137,7 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **About team (19 Dec, client):** on phones the cards run 01 to 09 in order; on staging, main after the client checks.
 - **Error screen:** a page that breaks reloads itself once and logs the error to the server (`/api/client-error`); the cause of the client's two "Something went wrong" screens waits on that log, 15 Dec.
 - **Shadows (16 Dec, client):** every card drop shadow and thin card border is a light black (`rgba(0, 0, 0, …)`), no green tint; on staging, main with PR #92.
 - **SEO (15 Dec):** keyword titles, trimmed descriptions, `/llms.txt` and a postal address in the structured data, in a PR into `main`. Waiting on the client: Search Console data for the doc's long-question method, a Google Business Profile for the Decatur office (the map results, "GEO") and Bing Webmaster Tools (ChatGPT search reads Bing).
