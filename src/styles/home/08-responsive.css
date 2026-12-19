@@ -464,6 +464,17 @@
   :root .g-svc.n-sv7 .sl-stage .sv-card :is(.edge, .edge-m, .edge-r) {
     display: none;
   }
+  /* the card's notched mask (drawn for the 1440 stage) left its top right corner see-through, and its glass let the
+     pictures show through, so the screens seemed to run into the text (client, 19 Dec: "ata responsive"): on a
+     phone it is a plain solid card under the picture, square on top where it meets it */
+  :root .g-svc.n-sv7 .sl-stage .sv-card:not(#nx) {
+    -webkit-mask: none;
+    mask: none;
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06);
+  }
   :root .g-svc.n-sv7 .sl-stage .sv-card > div:nth-of-type(2) {
     padding-top: 18px;
   }
