@@ -1685,3 +1685,14 @@
     gap: 20px;
   }
 }
+
+/* ---------- Banners on phones: no breadcrumb and no eyebrow pill above the heading (client, 19 Dec: "mobile a
+   uporer aie 2 ta sov page theke sorai dio") ----------
+   Below 641px every inner page's banner starts with its heading. The breadcrumb's structured data (JSON-LD) stays
+   in the page, so search engines still see the trail. */
+@media (max-width: 640px) {
+  .hp nav[aria-label="Breadcrumb"]:not(#nx),
+  .hp nav[aria-label="Breadcrumb"] + .s-tag:not(#nx) {
+    display: none;
+  }
+}
