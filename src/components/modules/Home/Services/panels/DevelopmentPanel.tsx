@@ -127,6 +127,10 @@ export function DevelopmentPanel() {
               <Image src={toolsWix} alt="" />
               Wix
             </span>
+            {/* on a phone only the first three tools show, then this (08-responsive.css, client request) */}
+            <span className="g-tool g-more" aria-hidden="true">
+              +3 more
+            </span>
           </div>
         </div>
       </div>

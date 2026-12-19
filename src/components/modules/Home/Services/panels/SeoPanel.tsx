@@ -353,6 +353,10 @@ export function SeoPanel() {
               <Image src={toolsSemrush} alt="" />
               Semrush
             </span>
+            {/* on a phone only the first three tools show, then this (08-responsive.css, client request) */}
+            <span className="g-tool g-more" aria-hidden="true">
+              +1 more
+            </span>
           </div>
         </div>
       </div>

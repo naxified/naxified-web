@@ -1438,6 +1438,11 @@
 .n-acc .nx:not(:hover):not(#nx) {
   color: #fff;
 }
+/* On a white section (AI Automation's FAQ) the open circle kept the mist fill of its closed state, so its white ×
+   all but vanished (client, 19 Dec): an open question's circle is the canvas's forest everywhere. */
+.n-fq.on .pm:not(#nx) {
+  background: var(--forest);
+}
 
 /* ---------- SEO & AEO: white arrow on the Next Step circle, blue verified badges on the steps (client, 17 Dec) ----------
    "icon white": the mint circle of the plans' "Next Step" card carried a forest arrow; it is white now. "blu varify
@@ -1695,4 +1700,9 @@
   .hp nav[aria-label="Breadcrumb"] + .s-tag:not(#nx) {
     display: none;
   }
+}
+
+/* ---------- What We Do: the "+N more" tools chip shows on phones only (08-responsive.css, client, 19 Dec) ---------- */
+.g-tool.g-more {
+  display: none;
 }
