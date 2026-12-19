@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Projects folder buttons fill black on hover (19 Dec, client: "button hover black like other buttons", screenshot of the industry cards).** Each folder card's "N Projects" pill on `/projects` (All Projects, E-commerce, Staffing …) now fills solid black from the bottom on hover or keyboard focus, like every other pill on the site, and its arrow turns white (client: "hover icon white"); at rest it stays forest with a mint arrow (`projects/02-library.css`). Staging, then main on the client's word ("main site a marge koro").
+
 - **Partnership: "From Introduction To Payout" stands still (17 Dec, client: "black scroll animation er dorkar nai").** The dark payout timeline no longer fills its line and raises its stops with the scroll: all four stops show at once, the last one lit, as the artboard draws it. `PayoutLine` and its rules in `partners/03-motion.css` are removed.
 
 - **Every round arrow white on its dark circle (17 Dec, client: "icon white" on page after page).** The white and glow pills' forest or soft black circle ("View All Services", "Book A Free Call") has a white arrow at rest (hover still fills the circle white with a forest arrow); About's open service row arrow and the "Watch Her Review" play icon are white. Play buttons on white circles (Home video cards, Reviews) keep their forest icon. All in `10-additions.css`.
@@ -133,6 +135,7 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **Projects folder pills (19 Dec, client):** "N Projects" fills black on hover, arrow white; on staging and main.
 - **Error screen:** a page that breaks reloads itself once and logs the error to the server (`/api/client-error`); the cause of the client's two "Something went wrong" screens waits on that log, 15 Dec.
 - **Shadows (16 Dec, client):** every card drop shadow and thin card border is a light black (`rgba(0, 0, 0, …)`), no green tint; on staging, main with PR #92.
 - **SEO (15 Dec):** keyword titles, trimmed descriptions, `/llms.txt` and a postal address in the structured data, in a PR into `main`. Waiting on the client: Search Console data for the doc's long-question method, a Google Business Profile for the Decatur office (the map results, "GEO") and Bing Webmaster Tools (ChatGPT search reads Bing).
