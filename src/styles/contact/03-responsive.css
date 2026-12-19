@@ -72,6 +72,11 @@
     align-items: stretch;
     gap: 16px;
   }
+  /* the send button runs the full width here: its label stays left and its round icon goes to the right end, like
+     the FAQ card's and the phone menu's full-width pills (client, 19 Dec: the right half sat empty) */
+  .ct .xc-sb .btn {
+    justify-content: space-between;
+  }
   .ct .xc-off h3 {
     font-size: 48px;
   }
