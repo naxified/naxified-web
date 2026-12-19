@@ -1144,8 +1144,9 @@
     height: auto;
     padding: 24px 0 64px;
   }
+  /* the section keeps room under the last project's "View The Project" (client, 19 Dec: "ekhane padding nai") */
   .nw-item:last-child:not(#nx) {
-    padding-bottom: 0;
+    padding-bottom: 88px;
   }
   .nw-item h3:not(#nx) {
     font-size: 30px;
@@ -1162,6 +1163,9 @@
   }
   .nw-item h3:not(#nx) {
     font-size: 26px;
+  }
+  .nw-item:last-child:not(#nx) {
+    padding-bottom: 64px;
   }
 }
 
@@ -1197,6 +1201,104 @@
     height: 15px;
   }
 }
+/* ---------- Hero on phones: smaller reviews and platform badges, one-line client label (client, 19 Dec: "agular size
+   arektu choto koro", "text ata ekline a koro") ----------
+   The reviews line (faces, stars, "130+ Five-Star Reviews") and the Behance / Dribbble / Clutch laurels are about a
+   fifth smaller. "Trusted By Businesses Like These" stays on one line: its side rules shrink to fit instead. */
+@media (max-width: 640px) {
+  .hp a.n-rv:not(#nx) {
+    gap: 11px;
+  }
+  .n-rv .n-avs img:not(#nx) {
+    width: 32px;
+    height: 32px;
+    margin-left: -9px;
+  }
+  .n-rv .n-avs img:first-child:not(#nx) {
+    margin-left: 0;
+  }
+  .n-rv .tx:not(#nx) {
+    gap: 5px;
+  }
+  .n-rv .n-stars svg:not(#nx) {
+    width: 12px;
+    height: 12px;
+  }
+  .n-rv .t2:not(#nx) {
+    font-size: 14px;
+  }
+  .n-pf .n-pl:not(#nx) {
+    gap: 10px;
+  }
+  .hp a.n-plt:not(#nx) {
+    gap: 3px;
+  }
+  .n-plt .lr:not(#nx) {
+    width: 11px;
+    height: 32px;
+  }
+  .n-plt .c:not(#nx) {
+    gap: 4px;
+  }
+  .n-plt .pg:not(#nx) {
+    width: 20px;
+    height: 20px;
+  }
+  .n-plt .cw:not(#nx) {
+    font-size: 17px;
+  }
+  .n-plt .nm:not(#nx) {
+    font-size: 8px;
+  }
+  .n-plt .st svg:not(#nx) {
+    width: 7.5px;
+    height: 7.5px;
+  }
+  .g-hero.n-hero .g-trust .lb:not(#nx) {
+    gap: 12px;
+    white-space: nowrap;
+  }
+  .g-hero.n-hero .g-trust .lb:not(#nx)::before,
+  .g-hero.n-hero .g-trust .lb:not(#nx)::after {
+    flex: 0 1 120px;
+    width: auto;
+    min-width: 16px;
+  }
+  /* the client logos below it, about two thirds of their size (client, 19 Dec: "logo size aro choto koro"); each
+     logo keeps its own height from the markup, so the whole row is scaled */
+  .g-hero.n-hero .g-marq .set:not(#nx) {
+    zoom: 0.68;
+  }
+  .g-hero.n-hero .g-marq:not(#nx) {
+    margin-top: 18px;
+  }
+}
+/* ---------- What We Do heading in two lines on phones (client, 19 Dec: "text 2 line a KORO") ----------
+   "From Design To Automation." stays on one line under "What We Do.": the heading's size follows the screen width
+   (the accent line is about 12.7em wide), from 34px down to 22px on the smallest phones. */
+@media (max-width: 640px) {
+  .hp .g-svc .g-h2:not(#nx) {
+    font-size: clamp(22px, calc((100vw - 40px) / 13), 34px) !important;
+  }
+  .hp .g-svc .g-h2 .it:not(#nx) {
+    white-space: nowrap;
+  }
+}
+/* ---------- Process on phones: no orb (client, 19 Dec: "movile a ata dorkar nai") ----------
+   The Naxified orb and its rings above the four cards are left out on phones; the "Naxified Studio" tag stays and
+   the cards move up under it. Tablets and laptops keep the orb. */
+@media (max-width: 640px) {
+  .hm .hw-core:not(#nx),
+  .hm .hw-rings:not(#nx) {
+    display: none;
+  }
+  .hm .hw-map:not(#nx) {
+    padding-top: 52px;
+  }
+  .hm .hw-tag:not(#nx) {
+    top: 0;
+  }
+}
 /* the smallest phones: a little tighter still, and the reviews line keeps inside the screen */
 @media (max-width: 374px) {
   .g-hero.n-hero .n-h5 .acts .btn:not(#nx) {
@@ -1212,17 +1314,17 @@
     gap: 10px;
   }
   .n-rv .n-avs img:not(#nx) {
-    width: 34px;
-    height: 34px;
-    margin-left: -10px;
+    width: 28px;
+    height: 28px;
+    margin-left: -8px;
   }
   .n-rv .n-avs img:first-child:not(#nx) {
     margin-left: 0;
   }
   .n-rv .t2:not(#nx) {
-    font-size: 14px;
+    font-size: 13px;
   }
-  .n-pl:not(#nx) {
+  .n-pf .n-pl:not(#nx) {
     gap: 6px;
   }
   .hp a.n-plt:not(#nx) {
@@ -1314,6 +1416,14 @@
 @media (max-width: 760px) {
   .hp.site.site :is(.p-h1, .n-h1, .xa-hero h1, .xc-hero h1) {
     font-size: 44px !important;
+  }
+}
+/* Brand Identity's banner heading in three lines on phones (client, 19 Dec: "text 3 line a niye aso"): at 44px
+   "Brand Identity Design" broke in two and the heading took four lines. Below 641px it follows the screen width so
+   that line stays whole (about 9.3em wide), 44px at most. The other service headings already take three lines. */
+@media (max-width: 640px) {
+  .hp.site.site[data-svc="brand"] .n-h1 {
+    font-size: clamp(28px, calc((100vw - 40px) / 9.5), 44px) !important;
   }
 }
 
@@ -1521,4 +1631,57 @@
   .p-band .qacts:not(#nx) { flex-wrap: wrap; gap: 6px; }
   .p-band .qacts > .btn:not(#nx) { padding-left: 12px; gap: 4px; font-size: 12px; }
   .p-band .qacts > .btn .ic:not(#nx) { width: 28px; height: 28px; }
+}
+
+/* ---------- Section spacing on phones: 50px (client, 19 Dec: "section to section top button a ektu besi padding
+   mone hoy 50 px kore dite paro", "amn onek section a heding er niche gap besi") ----------
+   Below 641px every content section keeps 50px above and below (was 64px to 140px by page), and every banner 50px
+   below. The banners keep their own room under the header, and sections the design runs together (no padding on one side) keep that side at 0.
+   About's mission head keeps 20px between its heading and its paragraph (was 64px). */
+@media (max-width: 640px) {
+  .hp
+    :is(
+      .g-state,
+      .g-svc,
+      .g-vfb,
+      .g-rw,
+      .g-rvw,
+      .g-faq,
+      .g-how,
+      .ax-sv,
+      .xa-mp,
+      .xa-who,
+      .xa-why,
+      .xp,
+      .xt-tm,
+      .n-sec,
+      .p-dk.hz,
+      .zsec.zmi,
+      .xc-faq,
+      .xc-off
+    ):not(#nx) {
+    padding-top: 50px !important;
+    padding-bottom: 50px !important;
+  }
+  .hp :is(.xa-rv, .xm, .hm .zsec.zpa):not(#nx),
+  .hp:not(.hm) .zsec.zpa:not(.cs-shot, .pj):not(#nx) {
+    padding-top: 50px !important;
+  }
+  .hp :is(.g-cta2, .xa-rv):not(#nx),
+  .hp:not(.hm) .zsec.zpa:not(.cs-shot):not(#nx) {
+    padding-bottom: 50px !important;
+  }
+  .hm .g-cta2:not(#nx) {
+    padding-top: 50px !important;
+  }
+  /* the banners' bottom too, and the legal pages' closing question */
+  .hp :is(.p-hero:not(.rx-hero), .n-sh, .xc-hero, .lg-ask):not(#nx) {
+    padding-bottom: 50px !important;
+  }
+  .hm .nw-item:last-child:not(#nx) {
+    padding-bottom: 50px;
+  }
+  .hp .xm .xm-hd:not(#nx) {
+    gap: 20px;
+  }
 }
