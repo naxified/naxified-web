@@ -597,3 +597,14 @@
     margin-bottom: 44px;
   }
 }
+
+/* ---------- SEO & AEO steps on phones: the whole number shows (client, 19 Dec: "number kata jay ata thikk koro")
+   ----------
+   On a laptop each card's big 01-04 runs off its bottom edge, as drawn; at the phone's 63px only its top half was
+   left. Below 641px the number sits inside the card. */
+@media (max-width: 640px) {
+  .svp .s6-sc .nb {
+    margin-bottom: 0;
+    padding-bottom: 20px;
+  }
+}
