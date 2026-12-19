@@ -1507,3 +1507,18 @@
     height: 32px;
   }
 }
+
+/* ---------- The "Next Project" band's two buttons on one line on phones (asked by the client, 19 Dec: "button ek line a") ----------
+   On every case study and on Projects the band's "View Case Study" and "See All Projects" were stacked on phones; they
+   now share one line, label left and icon at the right end, a size smaller than the other pills to fit the dark card.
+   On the smallest phones (below 375px) the two cannot fit side by side, so they stack at full width. */
+@media (max-width: 640px) {
+  .p-band .qacts:not(#nx) { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; }
+  .p-band .qacts > .btn:not(#nx) { flex: 1 1 auto; min-width: 0; justify-content: space-between; padding: 0 5px 0 14px; gap: 6px; font-size: 13px; }
+  .p-band .qacts > .btn .ic:not(#nx) { width: 32px; height: 32px; }
+}
+@media (max-width: 374px) {
+  .p-band .qacts:not(#nx) { flex-wrap: wrap; gap: 6px; }
+  .p-band .qacts > .btn:not(#nx) { padding-left: 12px; gap: 4px; font-size: 12px; }
+  .p-band .qacts > .btn .ic:not(#nx) { width: 28px; height: 28px; }
+}
