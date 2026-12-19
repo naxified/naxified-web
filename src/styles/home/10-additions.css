@@ -1478,3 +1478,32 @@
     height: 34px;
   }
 }
+
+/* ---------- Banner buttons side by side on phones (asked by the client, 19 Dec: "button 2 ta ek line a") ----------
+   The two buttons under each inner page's banner (PageHero on Services, Projects, Reviews; every service page;
+   Partnership) were stacked on phones. They now share one line, like the Home banner's: each takes its share of the
+   row, label left and icon at the right end, a little tighter. On the smallest phones (below 375px) a size smaller. */
+@media (max-width: 640px) {
+  .hp :is(.p-acts, .n-sh .n-acts):not(#nx) {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .hp :is(.p-acts, .n-sh .n-acts) > .btn:not(#nx) {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: space-between;
+    padding-left: 16px;
+    gap: 8px;
+  }
+}
+@media (max-width: 374px) {
+  .hp :is(.p-acts, .n-sh .n-acts) > .btn:not(#nx) {
+    padding-left: 13px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .hp :is(.p-acts, .n-sh .n-acts) > .btn .ic:not(#nx) {
+    width: 32px;
+    height: 32px;
+  }
+}
