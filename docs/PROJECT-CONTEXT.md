@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Website Development launch checks on phones, round 2 (20 Dec, client: "aie desing ta vlo hoy nai khub baje hoise", "mobile er jonno").** The two by two still cards were turned down; from three drawn options (white checklist, swipe cards, dark checklist; `/mnt/project-files/website-design-decisions-mobile/launch-checks-options-390.png`) the client picked the white checklist. Below 641px the eight checks are rows of one white card: icon on a mist tile, the name over its items joined by dots, a "Passed" pill at the end. The dark summary card above and the still (no animation) behaviour stay. Laptop and tablet unchanged. `16-launch.css`. Staging, main after the client checks.
+
 - **Phones: 70px between sections (20 Dec, client: "sry section top buttom a pading kom hoi gese..70 px kore daw").** The site-wide phone section spacing of 19 Dec went from 50px to 70px (same block at the end of `10-additions.css`: every content section top and bottom, every banner bottom). Staging; main once the client says so.
 
 - **Home "What We Do" card on phones, clean sides (19 Dec, client: "ata side gula thik koro").** At 640px and below the open card's picture sits above its words with no overlap: the card lost its notched top, the two website pages keep 36px from both sides (the back page ran off the right edge) and end above the card, the brand photos fill only the picture area, the SEO and automation diagrams get a shorter area, and the tools row shows its label on a line, then the first three tools and a "+N more" chip (client: "3 ta diye more dite paro"; the chip is in the panel markup, hidden above 640px in `10-additions.css`) (`08-responsive.css`). SEO's three tools have long names, so its "+1 more" takes a second line. Laptop unchanged. Staging, main when the client says all is done.
@@ -170,7 +172,7 @@ These are the last things worked on, newest first:
 ## 7. Current state (15 Dec 2026)
 
 - **Services diagram and Home service card on phones (19 Dec, client):** still diagram card, solid caption card; on staging, main after the client checks.
-- **Website Development launch checks on phones (19 Dec, client):** still cards two by two below 641px, no animation; on staging, main after the client checks.
+- **Website Development launch checks on phones (20 Dec, client):** a white checklist card below 641px (client's pick), no animation; on staging, main after the client checks.
 - **Website Design decisions on phones (19 Dec, client):** a light accordion below 641px (the open one a white card, no dark frame; client's pick after tabs); on staging, main after the client checks.
 - **Home on phones (19 Dec, client):** smaller hero badges and logos, one-line client label, two-line What We Do heading, no Process orb, room under Selected Work, smaller case study gap under the framed site; 70px between sections on every page (50px on 19 Dec, 70px on 20 Dec), tighter service heads, one-line Contact "Where To Find Us.", three-line Brand Identity banner; on staging, main when the client says all is done.
 - **Phone buttons (19 Dec, client):** every pill 48px (small 44px) below 641px; paired banner and Next Project buttons on one line; staging, main after the client checks.
