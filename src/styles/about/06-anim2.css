@@ -25,12 +25,6 @@
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ab .p-hero .p-light {
-    animation: ah-sweep 2.4s cubic-bezier(0.45, 0, 0.3, 1) 0.2s backwards;
-  }
-  .ab .p-hero .p-light::after {
-    animation: ah-off 2.6s linear backwards;
-  }
   .ab .p-hero .p-crumb {
     animation: ah-left 0.7s var(--ease) 0.05s backwards;
   }
@@ -55,29 +49,6 @@
   }
   .ab .p-hero .ab-st dt {
     animation: ah-rise 0.7s var(--ease) calc(var(--d) + 0.45s) backwards;
-  }
-}
-/* the light is centred on the banner at rest: it travels from the left edge to the right one and fades */
-@keyframes ah-sweep {
-  0% {
-    opacity: 0;
-    translate: -48% 0;
-  }
-  30% {
-    opacity: 0.7;
-  }
-  70% {
-    opacity: 0.5;
-  }
-  100% {
-    opacity: 0;
-    translate: 48% 0;
-  }
-}
-@keyframes ah-off {
-  from,
-  to {
-    opacity: 0;
   }
 }
 @keyframes ah-left {

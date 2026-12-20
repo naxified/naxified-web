@@ -4,19 +4,11 @@
    banner and the FAQ are shared with other pages. With reduced motion nothing moves. Loaded last. */
 
 /* ---------- Banner: the studio switches on (asked by the client) ----------
-   The heading rises out of its blur as before. On load, the pointer's Glow light passes once across the fluted
-   ground, left to right, as if the studio were switching on (the flutes it carries stay hidden while it moves, so
-   only the light travels); meanwhile the banner assembles: the breadcrumb slides in, the lead clears, the two
+   The heading rises out of its blur as before, and the banner assembles (the Glow light no longer passes across the
+   banner on load: the client did not want a gradient moving over it on its own, 20 Dec; it only follows the pointer): the breadcrumb slides in, the lead clears, the two
    ways in rise one after the other, and the proof gathers: the reviewers' faces slide into their stack, the five
-   stars light up in turn and the count follows. Plays once, in about two and a half seconds. The pointer light
-   works as before once it has passed. */
+   stars light up in turn and the count follows. Plays once, in about two seconds. */
 @media (prefers-reduced-motion: no-preference) {
-  .svo .p-hero .p-light {
-    animation: so-sweep 2.4s cubic-bezier(0.45, 0, 0.3, 1) 0.2s backwards;
-  }
-  .svo .p-hero .p-light::after {
-    animation: so-off 2.6s linear backwards;
-  }
   .svo .p-hero .p-crumb {
     animation: so-left 0.7s var(--ease) 0.05s backwards;
   }
@@ -49,29 +41,6 @@
   }
   .svo .p-hero .p-mini > span:last-child {
     animation: so-rise 0.7s var(--ease) 1.45s backwards;
-  }
-}
-/* the light is centred on the banner at rest: it travels from the left edge to the right one and fades */
-@keyframes so-sweep {
-  0% {
-    opacity: 0;
-    translate: -48% 0;
-  }
-  30% {
-    opacity: 0.7;
-  }
-  70% {
-    opacity: 0.5;
-  }
-  100% {
-    opacity: 0;
-    translate: 48% 0;
-  }
-}
-@keyframes so-off {
-  from,
-  to {
-    opacity: 0;
   }
 }
 @keyframes so-rise {
