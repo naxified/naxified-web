@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **No gradient passing over the banners on its own (20 Dec, client: "aie page a dukle bannaer er upor di halka kore ekta grediyent color auto cole jay ata thik koro", screenshot of /services).** On load the Services and About banners ran the pointer's green Glow light once across the fluted ground, left to right (`so-sweep` in `services/06-anim2.css`, `ah-sweep` in `about/06-anim2.css`). Both are removed; the light now shows only where the pointer is, as on every other page. The rest of those banners' entrance (breadcrumb, lead, buttons, stars, About's records) is unchanged. Every other banner was checked: none moves a light on its own. Staging, main after the client checks.
+
 - **Website Development launch checks on phones, round 2 (20 Dec, client: "aie desing ta vlo hoy nai khub baje hoise", "mobile er jonno").** The two by two still cards were turned down; from three drawn options (white checklist, swipe cards, dark checklist; `/mnt/project-files/website-design-decisions-mobile/launch-checks-options-390.png`) the client picked the white checklist. Below 641px the eight checks are rows of one white card: icon on a mist tile, the name over its items joined by dots, a "Passed" pill at the end. The dark summary card above and the still (no animation) behaviour stay. Laptop and tablet unchanged. `16-launch.css`. Staging, main after the client checks.
 
 - **Phones: 70px between sections (20 Dec, client: "sry section top buttom a pading kom hoi gese..70 px kore daw").** The site-wide phone section spacing of 19 Dec went from 50px to 70px (same block at the end of `10-additions.css`: every content section top and bottom, every banner bottom). Staging; main once the client says so.
@@ -171,6 +173,7 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **Banner light (20 Dec, client):** no banner sweeps its green light on load (Services and About did); the light only follows the pointer; on staging, main after the client checks.
 - **Services diagram and Home service card on phones (19 Dec, client):** still diagram card, solid caption card; on staging, main after the client checks.
 - **Website Development launch checks on phones (20 Dec, client):** a white checklist card below 641px (client's pick), no animation; on staging, main after the client checks.
 - **Website Design decisions on phones (19 Dec, client):** a light accordion below 641px (the open one a white card, no dark frame; client's pick after tabs); on staging, main after the client checks.
