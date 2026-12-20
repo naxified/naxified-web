@@ -1638,11 +1638,12 @@
   .p-band .qacts > .btn .ic:not(#nx) { width: 28px; height: 28px; }
 }
 
-/* ---------- Section spacing on phones: 50px (client, 19 Dec: "section to section top button a ektu besi padding
-   mone hoy 50 px kore dite paro", "amn onek section a heding er niche gap besi") ----------
-   Below 641px every content section keeps 50px above and below (was 64px to 140px by page), and every banner 50px
-   below. The banners keep their own room under the header, and sections the design runs together (no padding on one side) keep that side at 0.
-   About's mission head keeps 20px between its heading and its paragraph (was 64px). */
+/* ---------- Section spacing on phones: 70px (client: 50px on 19 Dec, "section to section top button a ektu besi
+   padding mone hoy 50 px kore dite paro"; then 70px on 20 Dec, "pading kom hoi gese..70 px kore daw") ----------
+   Below 641px every content section keeps 70px above and below (was 64px to 140px by page), and every banner 70px
+   below. The banners keep their own room under the header, and sections the design runs together (no padding on
+   one side) keep that side at 0. About's mission head keeps 20px between its heading and its paragraph (was 64px,
+   client: "amn onek section a heding er niche gap besi"). */
 @media (max-width: 640px) {
   .hp
     :is(
@@ -1665,26 +1666,26 @@
       .xc-faq,
       .xc-off
     ):not(#nx) {
-    padding-top: 50px !important;
-    padding-bottom: 50px !important;
+    padding-top: 70px !important;
+    padding-bottom: 70px !important;
   }
   .hp :is(.xa-rv, .xm, .hm .zsec.zpa):not(#nx),
   .hp:not(.hm) .zsec.zpa:not(.cs-shot, .pj):not(#nx) {
-    padding-top: 50px !important;
+    padding-top: 70px !important;
   }
   .hp :is(.g-cta2, .xa-rv):not(#nx),
   .hp:not(.hm) .zsec.zpa:not(.cs-shot):not(#nx) {
-    padding-bottom: 50px !important;
+    padding-bottom: 70px !important;
   }
   .hm .g-cta2:not(#nx) {
-    padding-top: 50px !important;
+    padding-top: 70px !important;
   }
   /* the banners' bottom too, and the legal pages' closing question */
   .hp :is(.p-hero:not(.rx-hero), .n-sh, .xc-hero, .lg-ask):not(#nx) {
-    padding-bottom: 50px !important;
+    padding-bottom: 70px !important;
   }
   .hm .nw-item:last-child:not(#nx) {
-    padding-bottom: 50px;
+    padding-bottom: 70px;
   }
   .hp .xm .xm-hd:not(#nx) {
     gap: 20px;
