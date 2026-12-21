@@ -44,9 +44,13 @@ export function WebsiteDesignSections() {
           <HeroLight />
           <div className="n-w">
             <nav className="n-crumb" aria-label="Breadcrumb">
-              <Link href={ROUTES.home}>Home</Link>
+              <Link prefetch={false} href={ROUTES.home}>
+                Home
+              </Link>
               <i aria-hidden="true" />
-              <Link href={ROUTES.services}>Services</Link>
+              <Link prefetch={false} href={ROUTES.services}>
+                Services
+              </Link>
               <i aria-hidden="true" />
               <b aria-current="page">Website Design</b>
             </nav>
@@ -66,7 +70,7 @@ export function WebsiteDesignSections() {
               </p>
               <div className="rt">
                 <div className="n-acts">
-                  <Link className="btn btn-forest" href={ROUTES.contact}>
+                  <Link prefetch={false} className="btn btn-forest" href={ROUTES.contact}>
                     Start A Project
                     <span className="ic">
                       <svg aria-hidden="true">
@@ -831,7 +835,7 @@ export function WebsiteDesignSections() {
                 <p className="n-lead">
                   Each step ends with files you review and approve before the next one starts. All of it is listed in your proposal under one fixed price.
                 </p>
-                <Link className="btn btn-forest" href={ROUTES.contact}>
+                <Link prefetch={false} className="btn btn-forest" href={ROUTES.contact}>
                   Get A Fixed Quote
                   <span className="ic">
                     <svg aria-hidden="true">
@@ -1169,7 +1173,7 @@ export function WebsiteDesignSections() {
                   </div>
                   <div className="stub">
                     <p className="nt">Built by our development team, or handed to your developer with specs.</p>
-                    <Link className="n-link" href={ROUTES.service.development}>
+                    <Link prefetch={false} className="n-link" href={ROUTES.service.development}>
                       Website Development
                       <svg className="" aria-hidden="true">
                         <use href="#i-arrow-up-right" />
@@ -1199,7 +1203,7 @@ export function WebsiteDesignSections() {
               </div>
               <div className="rt">
                 <p className="n-lead">Two recent websites where the structure did the heavy lifting.</p>
-                <Link className="n-link" href={ROUTES.projects}>
+                <Link prefetch={false} className="n-link" href={ROUTES.projects}>
                   See All Projects
                   <svg className="" aria-hidden="true">
                     <use href="#i-arrow-up-right" />
@@ -1209,7 +1213,7 @@ export function WebsiteDesignSections() {
             </div>
             <RevealOnView items=".n-pj" margin="-15%" />
             <div className="n-work2">
-              <Link className="n-pj" href={`${ROUTES.projects}/prestige-staffing`}>
+              <Link prefetch={false} className="n-pj" href={`${ROUTES.projects}/prestige-staffing`}>
                 <span className="n-fr">
                   <Image src={svcScenePrestige} sizes="(max-width: 1023px) 100vw, 720px" alt="Prestige Staffing website, designed by Naxified" />
                   <span className="n-tab mi">
@@ -1237,7 +1241,7 @@ export function WebsiteDesignSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-pj" href={`${ROUTES.projects}/staffing-service-usa`}>
+              <Link prefetch={false} className="n-pj" href={`${ROUTES.projects}/staffing-service-usa`}>
                 <span className="n-fr">
                   <Image src={svcSceneSsusa} sizes="(max-width: 1023px) 100vw, 720px" alt="Staffing Service USA website, designed by Naxified" />
                   <span className="n-tab mi">
@@ -1284,7 +1288,7 @@ export function WebsiteDesignSections() {
               </div>
             </div>
             <div className="n-rv">
-              <Link className="n-c gl rate n-r" href={ROUTES.reviews}>
+              <Link prefetch={false} className="n-c gl rate n-r" href={ROUTES.reviews}>
                 <div className="n-top">
                   <span className="n-k">Client Reviews</span>
                   <span className="n-go" aria-hidden="true">
@@ -1527,7 +1531,7 @@ export function WebsiteDesignSections() {
             </div>
             <ScrollPile list=".n-rel" item=".n-rl" anchor="last" peek={{ x: 44, y: 34 }} />
             <div className="n-rel">
-              <Link className="n-c n-rl" href={ROUTES.service.development}>
+              <Link prefetch={false} className="n-c n-rl" href={ROUTES.service.development}>
                 <span className="n-fr">
                   <Image src={svcSceneEmpowered} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1551,7 +1555,7 @@ export function WebsiteDesignSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl" href={ROUTES.service.brand}>
+              <Link prefetch={false} className="n-c n-rl" href={ROUTES.service.brand}>
                 <span className="n-fr">
                   <Image src={svcKdCards} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1575,7 +1579,7 @@ export function WebsiteDesignSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl" href={ROUTES.service.seo}>
+              <Link prefetch={false} className="n-c n-rl" href={ROUTES.service.seo}>
                 <span className="n-fr">
                   <Image src={svcSvcSeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">

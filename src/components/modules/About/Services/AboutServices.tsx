@@ -25,7 +25,7 @@ export function AboutServices() {
               </span>
             </h2>
           </div>
-          <Link className="btn btn-white" href={ROUTES.services}>
+          <Link prefetch={false} className="btn btn-white" href={ROUTES.services}>
             View All Services
             <span className="ic">
               <svg aria-hidden="true">
@@ -37,7 +37,7 @@ export function AboutServices() {
         <ServiceRows groups={SERVICE_GROUPS} />
         <p className="ind">
           Recent projects include dental clinics, accounting firms, staffing agencies, pet care brands and a travel company.{" "}
-          <Link href={ROUTES.projects}>
+          <Link prefetch={false} href={ROUTES.projects}>
             See Our Work
             <svg className="ico" aria-hidden="true">
               <use href="#i-arrow-right" />

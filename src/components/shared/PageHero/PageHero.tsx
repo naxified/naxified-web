@@ -35,11 +35,15 @@ export function PageHero({ crumb, trail = [], title, accent, lead, actions = tru
       <HeroLight />
       <div className="zwrap p-center">
         <nav className="p-crumb" aria-label="Breadcrumb">
-          <Link href={ROUTES.home}>Home</Link>
+          <Link prefetch={false} href={ROUTES.home}>
+            Home
+          </Link>
           <i aria-hidden="true" />
           {trail.map((step) => (
             <Fragment key={step.href}>
-              <Link href={step.href}>{step.name}</Link>
+              <Link prefetch={false} href={step.href}>
+                {step.name}
+              </Link>
               <i aria-hidden="true" />
             </Fragment>
           ))}
@@ -53,7 +57,7 @@ export function PageHero({ crumb, trail = [], title, accent, lead, actions = tru
         {actions && (
           <>
             <div className="p-acts">
-              <Link className="btn btn-forest" href={ROUTES.contact}>
+              <Link prefetch={false} className="btn btn-forest" href={ROUTES.contact}>
                 Start A Project
                 <span className="ic">
                   <svg aria-hidden="true">
@@ -62,7 +66,7 @@ export function PageHero({ crumb, trail = [], title, accent, lead, actions = tru
                 </span>
               </Link>
               {secondary ? (
-                <Link className="btn btn-white" href={secondary.href}>
+                <Link prefetch={false} className="btn btn-white" href={secondary.href}>
                   {secondary.label}
                   <span className="ic">
                     <svg aria-hidden="true">

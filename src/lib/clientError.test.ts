@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { AUTO_RELOAD_GAP_MS, clientErrorSchema, describeError, mayAutoReload } from "./clientError";
+import { AUTO_RELOAD_GAP_MS, describeError, mayAutoReload } from "./clientError";
+import { clientErrorSchema } from "./clientErrorSchema";
 
 describe("mayAutoReload", () => {
   it("reloads the first time", () => expect(mayAutoReload(null, 1000)).toBe(true));

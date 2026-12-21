@@ -30,7 +30,9 @@ export function LegalHero({ doc }: { doc: LegalDocument }) {
         <div>
           <dt>Also Read</dt>
           <dd>
-            <Link href={doc.related.href}>{doc.related.name}</Link>
+            <Link prefetch={false} href={doc.related.href}>
+              {doc.related.name}
+            </Link>
           </dd>
         </div>
       </dl>

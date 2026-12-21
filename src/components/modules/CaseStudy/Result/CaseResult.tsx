@@ -39,7 +39,7 @@ export function CaseResult({ study }: { study: CaseStudy }) {
             <p>{next.text}</p>
           </div>
           <div className="qacts">
-            <Link className="btn btn-glow" href={`${ROUTES.projects}/${next.slug}`}>
+            <Link prefetch={false} className="btn btn-glow" href={`${ROUTES.projects}/${next.slug}`}>
               View Case Study
               <span className="ic">
                 <svg aria-hidden="true">
@@ -47,7 +47,7 @@ export function CaseResult({ study }: { study: CaseStudy }) {
                 </svg>
               </span>
             </Link>
-            <Link className="btn btn-white" href={ROUTES.projects}>
+            <Link prefetch={false} className="btn btn-white" href={ROUTES.projects}>
               See All Projects
               <span className="ic">
                 <svg aria-hidden="true">

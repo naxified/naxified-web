@@ -5,7 +5,7 @@ import { emailField, isTrapped, oneLine, SPAM_MARK, SPAM_NOTE, trapFields } from
 
 // The partner application: what the Partnership page's form sends to /api/contact (marked kind "partner"), what
 // the server checks, and the email it becomes. Kept free of the DOM and the network so it can be tested. The
-// name and email are checked in the browser with checkRequired from contactForm, the same rule as the contact form.
+// name and email are checked in the browser with checkRequired from formFields, the same rule as the contact form.
 
 const PROGRAM_KEYS = PARTNER_PROGRAMS.map((program) => program.key) as [ProgramKey, ...ProgramKey[]];
 

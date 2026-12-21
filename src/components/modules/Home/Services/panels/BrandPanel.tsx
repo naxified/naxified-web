@@ -46,7 +46,7 @@ export function BrandPanel() {
           <svg className="edge-r" viewBox="0 0 22 30" aria-hidden="true">
             <path d="M0 0 A22 22 0 0 1 22 22 V30" />
           </svg>
-          <Link className="go" href={ROUTES.service.brand} aria-label="Explore Brand Identity Design">
+          <Link prefetch={false} className="go" href={ROUTES.service.brand} aria-label="Explore Brand Identity Design">
             <svg aria-hidden="true">
               <use href="#i-arrow-up-right" />
             </svg>

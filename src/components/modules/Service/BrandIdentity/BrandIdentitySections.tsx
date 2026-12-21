@@ -34,9 +34,13 @@ export function BrandIdentitySections() {
           <HeroLight />
           <div className="n-w">
             <nav className="n-crumb" aria-label="Breadcrumb">
-              <Link href={ROUTES.home}>Home</Link>
+              <Link prefetch={false} href={ROUTES.home}>
+                Home
+              </Link>
               <i aria-hidden="true" />
-              <Link href={ROUTES.services}>Services</Link>
+              <Link prefetch={false} href={ROUTES.services}>
+                Services
+              </Link>
               <i aria-hidden="true" />
               <b aria-current="page">Brand Identity</b>
             </nav>
@@ -56,7 +60,7 @@ export function BrandIdentitySections() {
               </p>
               <div className="rt">
                 <div className="n-acts">
-                  <Link className="btn btn-forest" href={ROUTES.contact}>
+                  <Link prefetch={false} className="btn btn-forest" href={ROUTES.contact}>
                     Start A Project
                     <span className="ic">
                       <svg aria-hidden="true">
@@ -1662,7 +1666,7 @@ export function BrandIdentitySections() {
               </div>
             </div>
             <div className="n-rv">
-              <Link className="n-c gl rate n-r" href={ROUTES.reviews}>
+              <Link prefetch={false} className="n-c gl rate n-r" href={ROUTES.reviews}>
                 <div className="n-top">
                   <span className="n-k">Client Reviews</span>
                   <span className="n-go" aria-hidden="true">
@@ -1930,7 +1934,7 @@ export function BrandIdentitySections() {
             </div>
             <ScrollPile list=".n-rel" item=".n-rl" anchor="last" peek={{ x: 44, y: 34 }} />
             <div className="n-rel">
-              <Link className="n-c n-rl" href={ROUTES.service.uiUx}>
+              <Link prefetch={false} className="n-c n-rl" href={ROUTES.service.uiUx}>
                 <span className="n-fr">
                   <Image src={svcSceneAgg} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1954,7 +1958,7 @@ export function BrandIdentitySections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl" href={ROUTES.service.development}>
+              <Link prefetch={false} className="n-c n-rl" href={ROUTES.service.development}>
                 <span className="n-fr">
                   <Image src={svcSceneEmpowered} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -1978,7 +1982,7 @@ export function BrandIdentitySections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl" href={ROUTES.service.seo}>
+              <Link prefetch={false} className="n-c n-rl" href={ROUTES.service.seo}>
                 <span className="n-fr">
                   <Image src={svcSvcSeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">

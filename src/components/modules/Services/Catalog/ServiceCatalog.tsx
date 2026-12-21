@@ -29,7 +29,7 @@ export function ServiceCatalog() {
               </div>
               <div className="qlist">
                 {group.services.map((service) => (
-                  <Link className="p-row" href={service.href} key={service.code}>
+                  <Link prefetch={false} className="p-row" href={service.href} key={service.code}>
                     <span className="qth">
                       <Image src={service.image} alt="" sizes="288px" />
                     </span>

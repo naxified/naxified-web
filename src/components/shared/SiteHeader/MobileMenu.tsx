@@ -56,7 +56,13 @@ function Sheet({ onClose }: { onClose: () => void }) {
                   </button>
                   <div className="m-acc-p" id={panelId} inert={!svcOpen}>
                     <div className="m-acc-in">
-                      <Link className="m-all" href={ROUTES.services} onClick={onClose} aria-current={pathname === ROUTES.services ? "page" : undefined}>
+                      <Link
+                        prefetch={false}
+                        className="m-all"
+                        href={ROUTES.services}
+                        onClick={onClose}
+                        aria-current={pathname === ROUTES.services ? "page" : undefined}
+                      >
                         All Services
                         <svg aria-hidden="true">
                           <use href="#i-arrow-right" />
@@ -71,7 +77,7 @@ function Sheet({ onClose }: { onClose: () => void }) {
                             <ul aria-labelledby={`m-g${index}`}>
                               {group.links.map((svc) => (
                                 <li key={svc.href}>
-                                  <Link href={svc.href} onClick={onClose} aria-current={svc.href === pathname ? "page" : undefined}>
+                                  <Link prefetch={false} href={svc.href} onClick={onClose} aria-current={svc.href === pathname ? "page" : undefined}>
                                     <svg className="m-ic" aria-hidden="true">
                                       <use href={`#i-${svc.icon}`} />
                                     </svg>
@@ -103,7 +109,7 @@ function Sheet({ onClose }: { onClose: () => void }) {
         </ul>
       </nav>
       <div className="m-cta">
-        <Link className="btn btn-forest" href={ROUTES.contact} onClick={onClose}>
+        <Link prefetch={false} className="btn btn-forest" href={ROUTES.contact} onClick={onClose}>
           Start A Project
           <span className="ic">
             <svg aria-hidden="true">
@@ -130,7 +136,7 @@ function MainItem({ link, pathname, onClose, children }: { link: NavLink; pathna
   return (
     <>
       <li>
-        <Link href={link.href} onClick={onClose} aria-current={link.href === pathname ? "page" : undefined}>
+        <Link prefetch={false} href={link.href} onClick={onClose} aria-current={link.href === pathname ? "page" : undefined}>
           {link.label}
         </Link>
       </li>

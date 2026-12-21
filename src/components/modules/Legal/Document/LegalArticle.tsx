@@ -80,7 +80,7 @@ export function LegalArticle({ doc }: { doc: LegalDocument }) {
           ))}
         </section>
       ))}
-      <Link className="lg-next" href={doc.related.href}>
+      <Link prefetch={false} className="lg-next" href={doc.related.href}>
         <span className="tx">
           <small>Read Next</small>
           <b>{doc.related.name}</b>

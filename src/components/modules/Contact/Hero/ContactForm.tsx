@@ -6,7 +6,7 @@ import Link from "next/link";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import { CONTACT_BUDGETS, CONTACT_SERVICES } from "@/content/contact/form";
 import { SITE } from "@/content/site";
-import { checkRequired, firstName, servicesLabel, TRAP_FIELD, type FieldErrors } from "@/lib/contactForm";
+import { checkRequired, firstName, servicesLabel, TRAP_FIELD, type FieldErrors } from "@/lib/formFields";
 import { ROUTES } from "@/lib/routes";
 
 type Fields = { name: string; email: string; site: string; phone: string; message: string };
@@ -319,7 +319,11 @@ export function ContactForm() {
               <use href="#i-shield-check" />
             </svg>
             <span>
-              Your details stay private. See our <Link href={ROUTES.privacy}>Privacy Policy</Link>.
+              Your details stay private. See our{" "}
+              <Link prefetch={false} href={ROUTES.privacy}>
+                Privacy Policy
+              </Link>
+              .
             </span>
           </p>
           <button type="submit" className="btn btn-forest" disabled={sending}>

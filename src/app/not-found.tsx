@@ -17,7 +17,11 @@ export default function NotFound() {
       </h1>
       <p className="max-w-md text-base text-slate">The page you are looking for is not here yet. Head back home, or tell us about your project.</p>
       <div className="mt-2 flex flex-wrap justify-center gap-3">
-        <Link className="rounded-full bg-forest px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-emerald" href={ROUTES.home}>
+        <Link
+          prefetch={false}
+          className="rounded-full bg-forest px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-emerald"
+          href={ROUTES.home}
+        >
           Back To Home
         </Link>
         <a

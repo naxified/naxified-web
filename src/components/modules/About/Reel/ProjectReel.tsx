@@ -42,7 +42,7 @@ export function ProjectReel() {
                 </div>
               ))}
             </div>
-            <Link className="btn btn-forest xp-all" href={ROUTES.projects}>
+            <Link prefetch={false} className="btn btn-forest xp-all" href={ROUTES.projects}>
               See All Projects
               <span className="ic">
                 <svg aria-hidden="true">
@@ -54,7 +54,7 @@ export function ProjectReel() {
           <ul className="xp-tr" aria-label="Recent work">
             {REEL_PROJECTS.map((project, i) => (
               <li key={project.id} className="xp-c" data-i={i}>
-                <Link href={project.href} className="xp-sc">
+                <Link prefetch={false} href={project.href} className="xp-sc">
                   <span className="xp-bar" aria-hidden="true">
                     <i />
                     <i />
@@ -74,7 +74,9 @@ export function ProjectReel() {
                 </Link>
                 <p className="xp-ln">
                   <span>{project.kicker}</span>
-                  <Link href={project.href}>{project.name}</Link>
+                  <Link prefetch={false} href={project.href}>
+                    {project.name}
+                  </Link>
                 </p>
               </li>
             ))}

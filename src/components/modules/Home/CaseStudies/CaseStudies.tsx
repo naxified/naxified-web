@@ -40,7 +40,7 @@ export function CaseStudies() {
                     <p className="nw-fx nw-p">
                       <b>{work.where}</b> {work.services}
                     </p>
-                    <Link className="nw-fx nw-go" href={work.href} aria-label={`${work.cta}: ${work.name}`}>
+                    <Link prefetch={false} className="nw-fx nw-go" href={work.href} aria-label={`${work.cta}: ${work.name}`}>
                       {work.cta}
                       <svg aria-hidden="true">
                         <use href="#i-arrow-up-right" />

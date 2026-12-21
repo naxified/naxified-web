@@ -72,7 +72,7 @@ export function Hero() {
           We help startups and growing businesses stand out and win more customers online, with branding, web design, development, SEO and AI automation.
         </p>
         <div className="acts">
-          <Link className="btn btn-forest" href={ROUTES.contact}>
+          <Link prefetch={false} className="btn btn-forest" href={ROUTES.contact}>
             Start A Project
             <span className="ic">
               <svg aria-hidden="true">
@@ -80,7 +80,7 @@ export function Hero() {
               </svg>
             </span>
           </Link>
-          <Link className="btn btn-white" href={ROUTES.projects}>
+          <Link prefetch={false} className="btn btn-white" href={ROUTES.projects}>
             See Our Work
             <span className="ic">
               <svg aria-hidden="true">
@@ -90,7 +90,7 @@ export function Hero() {
           </Link>
         </div>
         <div className="n-pf">
-          <Link className="n-rv" href={ROUTES.reviews}>
+          <Link prefetch={false} className="n-rv" href={ROUTES.reviews}>
             <span className="n-avs" aria-hidden="true">
               <Image sizes="48px" src={avatarsA1} alt="" />
               <Image sizes="48px" src={avatarsA4} alt="" />

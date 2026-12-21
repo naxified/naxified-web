@@ -68,7 +68,7 @@ export function PartnerTeam() {
                 ))}
               </svg>
             </div>
-            <Link className="n-link" href={`${ROUTES.about}#team`}>
+            <Link prefetch={false} className="n-link" href={`${ROUTES.about}#team`}>
               Meet The Team
               <Icon name="arrow-up-right" />
             </Link>

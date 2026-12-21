@@ -41,9 +41,13 @@ export function WebsiteDevelopmentSections() {
           <HeroLight />
           <div className="n-w">
             <nav className="n-crumb" aria-label="Breadcrumb">
-              <Link href={ROUTES.home}>Home</Link>
+              <Link prefetch={false} href={ROUTES.home}>
+                Home
+              </Link>
               <i aria-hidden="true" />
-              <Link href={ROUTES.services}>Services</Link>
+              <Link prefetch={false} href={ROUTES.services}>
+                Services
+              </Link>
               <i aria-hidden="true" />
               <b aria-current="page">Development</b>
             </nav>
@@ -62,7 +66,7 @@ export function WebsiteDevelopmentSections() {
               </p>
               <div className="rt">
                 <div className="n-acts">
-                  <Link className="btn btn-forest" href={ROUTES.contact}>
+                  <Link prefetch={false} className="btn btn-forest" href={ROUTES.contact}>
                     Start A Project
                     <span className="ic">
                       <svg aria-hidden="true">
@@ -492,7 +496,7 @@ export function WebsiteDevelopmentSections() {
               </div>
               <div className="rt">
                 <p className="n-lead">Three client websites we designed, built and launched.</p>
-                <Link className="n-link" href={ROUTES.projects}>
+                <Link prefetch={false} className="n-link" href={ROUTES.projects}>
                   See All Projects
                   <svg className="" aria-hidden="true">
                     <use href="#i-arrow-up-right" />
@@ -502,7 +506,7 @@ export function WebsiteDevelopmentSections() {
             </div>
             <ScrollPile list=".d4-live" item=".d4-live > .lv" anchor="first" peek={{ x: 28, y: -24 }} />
             <div className="d4-live">
-              <Link className="lv" href={`${ROUTES.projects}/cohen-and-co`} style={{ "--t": "30s", "--dl": "0s" } as CSSProperties}>
+              <Link prefetch={false} className="lv" href={`${ROUTES.projects}/cohen-and-co`} style={{ "--t": "30s", "--dl": "0s" } as CSSProperties}>
                 <span className="lh">
                   <span className="no">01</span>
                   <span className="tg">Accounting</span>
@@ -531,7 +535,7 @@ export function WebsiteDevelopmentSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="lv" href={`${ROUTES.projects}/noble-smile`} style={{ "--t": "36s", "--dl": "-7s" } as CSSProperties}>
+              <Link prefetch={false} className="lv" href={`${ROUTES.projects}/noble-smile`} style={{ "--t": "36s", "--dl": "-7s" } as CSSProperties}>
                 <span className="lh">
                   <span className="no">02</span>
                   <span className="tg">Dental Practice</span>
@@ -560,7 +564,7 @@ export function WebsiteDevelopmentSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="lv" href={`${ROUTES.projects}/scrubby-dubby-doo`} style={{ "--t": "42s", "--dl": "-14s" } as CSSProperties}>
+              <Link prefetch={false} className="lv" href={`${ROUTES.projects}/scrubby-dubby-doo`} style={{ "--t": "42s", "--dl": "-14s" } as CSSProperties}>
                 <span className="lh">
                   <span className="no">03</span>
                   <span className="tg">Mobile Pet Grooming</span>
@@ -637,7 +641,7 @@ export function WebsiteDevelopmentSections() {
               </div>
             </div>
             <div className="n-rv">
-              <Link className="n-c gl rate n-r" href={ROUTES.reviews}>
+              <Link prefetch={false} className="n-c gl rate n-r" href={ROUTES.reviews}>
                 <div className="n-top">
                   <span className="n-k">Client Reviews</span>
                   <span className="n-go" aria-hidden="true">
@@ -888,7 +892,7 @@ export function WebsiteDevelopmentSections() {
             </div>
             <ScrollPile list=".n-rel" item=".n-rl" anchor="last" peek={{ x: 44, y: 34 }} />
             <div className="n-rel">
-              <Link className="n-c n-rl" href={ROUTES.service.uiUx}>
+              <Link prefetch={false} className="n-c n-rl" href={ROUTES.service.uiUx}>
                 <span className="n-fr">
                   <Image src={svcSceneAgg} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -912,7 +916,7 @@ export function WebsiteDevelopmentSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl" href={ROUTES.service.seo}>
+              <Link prefetch={false} className="n-c n-rl" href={ROUTES.service.seo}>
                 <span className="n-fr">
                   <Image src={svcSvcSeoB} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">
@@ -936,7 +940,7 @@ export function WebsiteDevelopmentSections() {
                   </span>
                 </span>
               </Link>
-              <Link className="n-c n-rl" href={ROUTES.service.ecommerce}>
+              <Link prefetch={false} className="n-c n-rl" href={ROUTES.service.ecommerce}>
                 <span className="n-fr">
                   <Image src={svcEcomWide} sizes="(max-width: 1023px) 100vw, 720px" alt="" />
                   <span className="n-tab mi">

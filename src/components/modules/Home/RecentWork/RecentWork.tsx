@@ -25,7 +25,7 @@ export function RecentWork() {
           </div>
           <div className="side">
             <p className="g-p">A rolling look at sites we have recently designed and built, shown on the screens your customers actually use.</p>
-            <Link className="btn btn-forest" href={ROUTES.projects}>
+            <Link prefetch={false} className="btn btn-forest" href={ROUTES.projects}>
               View All Projects
               <span className="ic">
                 <svg aria-hidden="true">

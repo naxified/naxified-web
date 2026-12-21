@@ -1,5 +1,9 @@
 import { z } from "@/lib/zod";
 import { CONTACT_BUDGETS, CONTACT_SERVICES } from "@/content/contact/form";
+import { TRAP_FIELD } from "@/lib/formFields";
+
+// The browser's helpers live in formFields.ts, free of zod; the server and the tests still read them from here.
+export { checkRequired, firstName, servicesLabel, TRAP_FIELD, type FieldErrors } from "@/lib/formFields";
 
 // The contact form's message: what the browser sends and the server checks, and the email it becomes. Kept
 // free of the DOM and the network so it can be tested.
@@ -22,7 +26,6 @@ export const emailField = z.string().trim().max(200).refine(isEmail, EMAIL_ERROR
 // name and label are ones no browser or password manager autofills (the old "company" was, and a real message was then
 // lost). A message with it filled is still delivered, marked as possible spam, so a real lead can never vanish.
 // "company" is still read from pages opened before the rename.
-export const TRAP_FIELD = "nx_hp";
 export const trapFields = {
   [TRAP_FIELD]: z.string().max(500).default(""),
   company: z.string().max(500).optional(),
@@ -47,28 +50,6 @@ export const contactSchema = z.object({
 });
 
 export type ContactMessage = z.infer<typeof contactSchema>;
-
-export type FieldErrors = Partial<Record<"name" | "email", string>>;
-
-// The two required fields, checked in the browser before sending, with the artboard's wording.
-export function checkRequired(name: string, email: string): FieldErrors {
-  const errors: FieldErrors = {};
-  if (!name.trim()) errors.name = "Please add your name.";
-  if (!isEmail(email.trim())) errors.email = EMAIL_ERROR;
-  return errors;
-}
-
-// The services line the form's picker shows: the first choice and how many more.
-export function servicesLabel(picked: readonly string[]): string {
-  if (picked.length === 0) return "Select services";
-  if (picked.length === 1) return picked[0] ?? "";
-  return `${picked[0]} +${picked.length - 1}`;
-}
-
-// The visitor's first name, for the thank-you.
-export function firstName(name: string): string {
-  return name.trim().split(/\s+/)[0] ?? "";
-}
 
 // The email Habib receives: a subject that names the sender and what they want, and a plain text body.
 export function contactEmail(m: ContactMessage): { subject: string; text: string } {

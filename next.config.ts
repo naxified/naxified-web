@@ -59,9 +59,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [new URL("https://cdn.sanity.io/images/bvprc5dk/**")],
   },
   experimental: {
-    // Most visitors to an agency site are first-time visitors from search, so the stylesheet
-    // arrives inside the HTML instead of as a render-blocking request.
-    inlineCss: true,
+    // Off since the speed audit (client, 21 Dec 2026). Inlined CSS was sent twice, once in a
+    // <style> tag and again inside the page's RSC data, was never cached between pages and
+    // put every service page at 1.4 to 1.8 MB of HTML, close to the 2 MB Google reads.
+    // Separate stylesheets are cached for a year and measured faster on every page tested.
+    inlineCss: false,
   },
   // Tailwind v4 runs as a Turbopack loader (there is no postcss.config).
   turbopack: {

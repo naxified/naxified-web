@@ -1,5 +1,5 @@
 import { isSameOrigin, readBody } from "@/lib/apiRequest";
-import { clientErrorSchema } from "@/lib/clientError";
+import { clientErrorSchema } from "@/lib/clientErrorSchema";
 import { logger } from "@/lib/logger";
 import { clientAddress, createRateLimiter } from "@/lib/rateLimit";
 

@@ -108,7 +108,7 @@ export function LegalContents({ sections, related }: LegalContentsProps) {
           ))}
         </ol>
       </div>
-      <Link className="rel" href={related.href}>
+      <Link prefetch={false} className="rel" href={related.href}>
         Also Read: {related.name}
         <svg className="ico" aria-hidden="true">
           <use href="#i-arrow-right" />

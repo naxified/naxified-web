@@ -44,7 +44,7 @@ export function UiUxPanel() {
           <svg className="edge-r" viewBox="0 0 22 30" aria-hidden="true">
             <path d="M0 0 A22 22 0 0 1 22 22 V30" />
           </svg>
-          <Link className="go" href={ROUTES.service.uiUx} aria-label="Explore Website UI/UX Design">
+          <Link prefetch={false} className="go" href={ROUTES.service.uiUx} aria-label="Explore Website UI/UX Design">
             <svg aria-hidden="true">
               <use href="#i-arrow-up-right" />
             </svg>

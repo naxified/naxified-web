@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { CursorBubble } from "@/components/shared/CursorBubble/CursorBubble";
+import { IntentPrefetch } from "@/components/shared/IntentPrefetch/IntentPrefetch";
 import { PageCurtain } from "@/components/shared/PageCurtain/PageCurtain";
 import { ScrollMarquee } from "@/components/shared/ScrollMarquee/ScrollMarquee";
 import { MediaZoom } from "@/components/shared/MediaZoom/MediaZoom";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PageCurtain />
         <ScrollMarquee />
         <VideoLightbox />
+        <IntentPrefetch />
       </body>
     </html>
   );

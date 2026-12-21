@@ -1126,7 +1126,7 @@ a:hover > .rx-pl {
   position: absolute;
   inset: 0 0 auto 0;
   height: 640px;
-  background: url(/images/home/sky-meadow.webp) 50% 0/100% auto no-repeat;
+  background: url(../../assets/banner/sky-meadow.webp) 50% 0/100% auto no-repeat;
   -webkit-mask-image: linear-gradient(180deg, #000 22%, transparent 74%);
   mask-image: linear-gradient(180deg, #000 22%, transparent 74%);
   filter: saturate(0.95) hue-rotate(6deg) brightness(1.05);

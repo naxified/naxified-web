@@ -81,7 +81,7 @@ export function Combinations() {
                 <span className="s-chip">SEO Setup</span>
               </div>
               <div className="qft">
-                <Link href={ROUTES.contact}>
+                <Link prefetch={false} href={ROUTES.contact}>
                   Ask About This{" "}
                   <svg className="x" aria-hidden="true">
                     <use href="#i-arrow-up-right" />
@@ -147,7 +147,7 @@ export function Combinations() {
                 <span className="s-chip">Development</span>
               </div>
               <div className="qft">
-                <Link href={ROUTES.contact}>
+                <Link prefetch={false} href={ROUTES.contact}>
                   Ask About This{" "}
                   <svg className="x" aria-hidden="true">
                     <use href="#i-arrow-up-right" />
@@ -200,7 +200,7 @@ export function Combinations() {
                 <span className="s-chip">AI Automation</span>
               </div>
               <div className="qft">
-                <Link href={ROUTES.contact}>
+                <Link prefetch={false} href={ROUTES.contact}>
                   Ask About This{" "}
                   <svg className="x" aria-hidden="true">
                     <use href="#i-arrow-up-right" />

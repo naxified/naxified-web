@@ -45,7 +45,7 @@ export function SiteHeader() {
     <>
       <header className={headerClass}>
         <div className="n-lk">
-          <Link className="brand" href={ROUTES.home} aria-label="Naxified home">
+          <Link prefetch={false} className="brand" href={ROUTES.home} aria-label="Naxified home">
             <Image src={brandNaxifiedHorizontalFullcolor} alt="Naxified" />
             <span>
               Design, Build
@@ -54,11 +54,11 @@ export function SiteHeader() {
             </span>
           </Link>
           <nav aria-label="Main">
-            <Link href={ROUTES.home} aria-current={current(ROUTES.home)}>
+            <Link prefetch={false} href={ROUTES.home} aria-current={current(ROUTES.home)}>
               <Roll>Home</Roll>
             </Link>{" "}
             <span ref={ddRef} className={menuOpen ? "dd on" : "dd"} onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
-              <Link href={ROUTES.services} aria-current={current(ROUTES.services)} onClick={closeMenu}>
+              <Link prefetch={false} href={ROUTES.services} aria-current={current(ROUTES.services)} onClick={closeMenu}>
                 <Roll>Services</Roll>
               </Link>
               <button
@@ -75,16 +75,16 @@ export function SiteHeader() {
                 </svg>
               </button>
             </span>{" "}
-            <Link href={ROUTES.projects} aria-current={current(ROUTES.projects)}>
+            <Link prefetch={false} href={ROUTES.projects} aria-current={current(ROUTES.projects)}>
               <Roll>Projects</Roll>
             </Link>
-            <Link href={ROUTES.reviews} aria-current={current(ROUTES.reviews)}>
+            <Link prefetch={false} href={ROUTES.reviews} aria-current={current(ROUTES.reviews)}>
               <Roll>Reviews</Roll>
             </Link>
-            <Link href={ROUTES.about} aria-current={current(ROUTES.about)}>
+            <Link prefetch={false} href={ROUTES.about} aria-current={current(ROUTES.about)}>
               <Roll>About Us</Roll>
             </Link>
-            <Link href={ROUTES.contact} aria-current={current(ROUTES.contact)}>
+            <Link prefetch={false} href={ROUTES.contact} aria-current={current(ROUTES.contact)}>
               <Roll>Contact Us</Roll>
             </Link>
           </nav>
@@ -95,7 +95,7 @@ export function SiteHeader() {
               <use href="#i-phone" />
             </svg>
           </a>{" "}
-          <Link className="btn btn-forest btn-sm" href={ROUTES.contact}>
+          <Link prefetch={false} className="btn btn-forest btn-sm" href={ROUTES.contact}>
             Start A Project
             <span className="ic">
               <svg aria-hidden="true">

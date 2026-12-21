@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { z } from "@/lib/zod";
 import { checkRequired, contactEmail, contactSchema, firstName, isTrapped, servicesLabel, SPAM_NOTE } from "./contactForm";
+import { EMAIL } from "./formFields";
 
 describe("checkRequired", () => {
   it("asks for a name and a valid email", () => {
@@ -9,6 +11,10 @@ describe("checkRequired", () => {
     // commas, quotes and brackets would make an address the mail service refuses as reply-to
     expect(checkRequired("Jane", "a,b@company.com").email).toBeDefined();
     expect(checkRequired("Jane", "<jane>@company.com").email).toBeDefined();
+  });
+
+  it("checks the email in the browser exactly as the server does, without zod", () => {
+    expect(EMAIL.source).toBe(z.regexes.email.source);
   });
 });
 
