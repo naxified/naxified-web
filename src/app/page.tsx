@@ -22,7 +22,15 @@ export const metadata: Metadata = {
   title: { absolute: `${SITE.name} · Websites, Branding, SEO & AI Automation Agency` },
   description: SITE.description,
   alternates: { canonical: "/" },
-  openGraph: { url: "/", title: `${SITE.name} · We Design, Develop And Automate Your Growth`, description: SITE.description },
+  // a page's openGraph replaces the layout's, so the type and site name are named again here
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_US",
+    url: "/",
+    title: `${SITE.name} · We Design, Develop And Automate Your Growth`,
+    description: SITE.description,
+  },
 };
 
 // Home, section by section in the order of the "Home" artboard on the design canvas.

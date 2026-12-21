@@ -7,19 +7,20 @@ import { SITE } from "@/content/site";
 type Thing = Record<string, unknown>;
 
 export function organizationJsonLd(origin: string): Thing {
-  const sameAs = Object.values(SITE.social).filter(Boolean);
+  const sameAs = [...Object.values(SITE.social), ...Object.values(SITE.listings)].filter(Boolean);
   return {
     "@type": "ProfessionalService",
     "@id": `${origin}/#organization`,
     name: SITE.name,
     legalName: SITE.legalName,
     url: `${origin}/`,
-    logo: `${origin}/brand/naxified-horizontal-fullcolor.svg`,
+    // PNG: Bing and the social networks do not all read an SVG logo
+    logo: `${origin}/brand/naxified-horizontal-fullcolor.png`,
     image: `${origin}/opengraph-image.jpg`,
     description: SITE.description,
     email: SITE.email,
     telephone: SITE.phone.replace(/\s/g, ""),
-    founder: { "@type": "Person", name: SITE.founder },
+    founder: { "@type": "Person", ...SITE.founder },
     areaServed: SITE.areaServed.map((name) => ({ "@type": "Country", name })),
     knowsAbout: [
       "Website UI/UX Design",
@@ -146,8 +147,15 @@ export function contactPageJsonLd(origin: string, path: string, offices: Readonl
       "@type": "ProfessionalService",
       name: SITE.name,
       email: SITE.email,
-      telephone: SITE.phone,
-      contactPoint: { "@type": "ContactPoint", contactType: "sales", email: SITE.email, telephone: SITE.phone, availableLanguage: ["English", "Bengali"] },
+      // one format on every page (E.164), as the Home markup writes it, so the number matches everywhere
+      telephone: SITE.phone.replace(/\s/g, ""),
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: SITE.email,
+        telephone: SITE.phone.replace(/\s/g, ""),
+        availableLanguage: ["English", "Bengali"],
+      },
       // the first office is the head office: its address is the business's, for local search (Google Maps)
       ...(offices[0] && { address: postalAddress(offices[0]) }),
       location: offices.map((office) => ({ "@type": "Place", name: office.city, address: postalAddress(office) })),

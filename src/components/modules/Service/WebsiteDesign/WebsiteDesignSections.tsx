@@ -33,6 +33,7 @@ import toolsShopify from "@/assets/tools/shopify.svg";
 import toolsWebflow from "@/assets/tools/webflow.svg";
 import toolsWix from "@/assets/tools/wix.svg";
 import toolsWordpress from "@/assets/tools/wordpress.svg";
+import { WEBSITE_DESIGN_FAQ } from "@/content/services/designFaq";
 
 // The "WebsiteDesign" service page's sections, from its artboard on the design canvas (converted from the design's
 // markup; the toggles carry data-t* attributes that ServiceToggles drives).
@@ -1417,91 +1418,26 @@ export function WebsiteDesignSections() {
               </div>
             </div>
             <div className="n-r">
-              <div className="n-fq on" data-tc="sq:0">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:0" aria-expanded="true" data-te="sq:0">
-                    What is the difference between website design and UI/UX?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:0">
-                  <div className="qa">
-                    UI/UX is the thinking: who visits, what they need and the path they take. Website design is how that looks on every page. We do both in one
-                    project, so the strategy and the screens never drift apart.
+              {WEBSITE_DESIGN_FAQ.map((item, index) => {
+                const open = index === 0;
+                return (
+                  <div key={item.question} className={open ? "n-fq on" : "n-fq"} data-tc={`sq:${index}`}>
+                    <h3 style={{ margin: "0" }}>
+                      <button type="button" data-tt={`sq:${index}`} aria-expanded={open} data-te={`sq:${index}`}>
+                        {item.question}
+                        <span className="pm">
+                          <svg className="" aria-hidden="true">
+                            <use href="#i-plus" />
+                          </svg>
+                        </span>
+                      </button>
+                    </h3>
+                    <div className="sv-if" data-to={`sq:${index}`} data-off={open ? undefined : ""}>
+                      <div className="qa">{item.answer}</div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:1">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:1" aria-expanded="false" data-te="sq:1">
-                    How is the price set?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:1" data-off="">
-                  <div className="qa">
-                    Every project has one fixed price, agreed after the first call. It depends on how many pages you need and what they have to do. You see the
-                    full price and the list of files before any work starts.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:2">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:2" aria-expanded="false" data-te="sq:2">
-                    Will the design work on phones?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:2" data-off="">
-                  <div className="qa">
-                    Yes. We design desktop, tablet and mobile layouts for every key page, so each screen size is considered, not squeezed.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:3">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:3" aria-expanded="false" data-te="sq:3">
-                    Can you redesign our site without losing what works?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:3" data-off="">
-                  <div className="qa">Yes. We start with an audit of your current site, keep what performs and fix what confuses visitors.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:4">
-                <h3 style={{ margin: "0", position: "relative" }}>
-                  <button type="button" data-tt="sq:4" aria-expanded="false" data-te="sq:4">
-                    Can another developer build our design?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:4" data-off="">
-                  <div className="qa">
-                    Yes. You get organized Figma files with a design system and specs. Or we build it, so nothing gets lost between design and code.
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </section>

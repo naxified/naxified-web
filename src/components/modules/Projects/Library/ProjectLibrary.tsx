@@ -37,6 +37,7 @@ export function ProjectLibrary() {
           cards={PROJECTS.map((p) => (
             <ProjectCard key={p.id} project={p} />
           ))}
+          links={PROJECTS.filter((p) => p.href.startsWith("/")).map((p) => ({ href: p.href, label: `${p.name} website case study` }))}
         />
         {/* its light, words and button come in once seen (RevealOnView, 04-anim2.css), so the scroll reveal leaves it */}
         <div className="p-band dkx hz" data-no-reveal>

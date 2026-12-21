@@ -23,6 +23,7 @@ import svcKdTote from "@/assets/services/pages/kd-tote.webp";
 import svcSceneAgg from "@/assets/services/pages/scene-agg.webp";
 import svcSceneEmpowered from "@/assets/services/pages/scene-empowered.webp";
 import svcSvcSeoB from "@/assets/services/pages/svc-seo-b.webp";
+import { BRAND_FAQ } from "@/content/services/brandFaq";
 
 // The "BrandIdentity" service page's sections, from its artboard on the design canvas (converted from the design's
 // markup; the toggles carry data-t* attributes that ServiceToggles drives).
@@ -1794,119 +1795,26 @@ export function BrandIdentitySections() {
               </div>
             </div>
             <div className="n-r">
-              <div className="n-fq on" data-tc="sq:0">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:0" aria-expanded="true" data-te="sq:0">
-                    What is the difference between a logo and a brand identity?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:0">
-                  <div className="qa">
-                    A logo is one mark. A brand identity is the full system around it: logo versions, colors, type, voice and the rules for using them, so
-                    everything you make looks like one company.
+              {BRAND_FAQ.map((item, index) => {
+                const open = index === 0;
+                return (
+                  <div key={item.question} className={open ? "n-fq on" : "n-fq"} data-tc={`sq:${index}`}>
+                    <h3 style={{ margin: "0" }}>
+                      <button type="button" data-tt={`sq:${index}`} aria-expanded={open} data-te={`sq:${index}`}>
+                        {item.question}
+                        <span className="pm">
+                          <svg className="" aria-hidden="true">
+                            <use href="#i-plus" />
+                          </svg>
+                        </span>
+                      </button>
+                    </h3>
+                    <div className="sv-if" data-to={`sq:${index}`} data-off={open ? undefined : ""}>
+                      <div className="qa">{item.answer}</div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:1">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:1" aria-expanded="false" data-te="sq:1">
-                    How many logo directions will we see?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:1" data-off="">
-                  <div className="qa">Two to three distinct directions, each shown on real applications, then we refine the one you choose.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:2">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:2" aria-expanded="false" data-te="sq:2">
-                    How is the price set?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:2" data-off="">
-                  <div className="qa">
-                    Every project has one fixed price, agreed after the first call. It depends on how much you need, from a logo suite to full guidelines and
-                    launch files. You see the full price before any work starts.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:3">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:3" aria-expanded="false" data-te="sq:3">
-                    Can you refresh our logo instead of starting over?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:3" data-off="">
-                  <div className="qa">Yes. If your logo has recognition worth keeping, we refine it and build the missing system around it.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:4">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:4" aria-expanded="false" data-te="sq:4">
-                    Do we own the logo and files?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:4" data-off="">
-                  <div className="qa">Yes. Once the project is paid, the logo, source files and guidelines are yours.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:5">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:5" aria-expanded="false" data-te="sq:5">
-                    What do you need from us to start?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:5" data-off="">
-                  <div className="qa">
-                    A short call, a few brands you like and dislike, and any logo files or materials you already have. We take it from there.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:6">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:6" aria-expanded="false" data-te="sq:6">
-                    Can the website launch with the new brand?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:6" data-off="">
-                  <div className="qa">Yes. Brand and website projects often run together, so both launch on the same day.</div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </section>

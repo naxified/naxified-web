@@ -21,6 +21,8 @@ type ProjectExplorerProps = {
   cardFolders: string[];
   // the cards, rendered on the server
   cards: ReactNode[];
+  // every case study's address and name, linked while the folders are closed
+  links: { href: string; label: string }[];
 };
 
 // The footer's Industry links land here as /projects?industry=<folder>: that folder opens at once and the
@@ -38,8 +40,9 @@ function IndustryFromUrl({ onPick }: { onPick: (id: string) => void }) {
 // The portfolio as a file system (asked by the client): seven glass folders, three to a row, with the first
 // screens of their projects peeking out. A click bursts the folder open (the flap drops, the screens fly up,
 // a ring of light) and its projects spring out from the middle into a grid, six to a page. "All Folders"
-// goes back. Every card is in the HTML; the ones not on the open page are hidden.
-export function ProjectExplorer({ folders, cardFolders, cards }: ProjectExplorerProps) {
+// goes back. The cards exist only once a folder opens; while the folders show, every case study is a plain link in a
+// hidden list, so search engines (which never click a folder) still find them (SEO audit, 21 Dec 2026).
+export function ProjectExplorer({ folders, cardFolders, cards, links }: ProjectExplorerProps) {
   const [open, setOpen] = useState<string | null>(null);
   const [booming, setBooming] = useState<string | null>(null);
   const [page, setPage] = useState(1);
@@ -122,35 +125,44 @@ export function ProjectExplorer({ folders, cardFolders, cards }: ProjectExplorer
       </svg>
 
       {!folder ? (
-        <div className={booming ? "pj-folders booming" : "pj-folders"} role="list" aria-label="Project folders">
-          {folders.map((f, i) => (
-            <div key={f.id} role="listitem" className="pj-fw" style={{ "--k": i } as CSSProperties}>
-              <button type="button" className={booming === f.id ? "pj-fd boom" : "pj-fd"} data-folder={f.id} onClick={() => openFolder(f.id)}>
-                <span className="bk" aria-hidden="true" />
-                <span className="pp" aria-hidden="true">
-                  {f.peeks.map((peek, j) => (
-                    <span key={j} className={`sh s${j}`}>
-                      {peek}
+        <>
+          <div className={booming ? "pj-folders booming" : "pj-folders"} role="list" aria-label="Project folders">
+            {folders.map((f, i) => (
+              <div key={f.id} role="listitem" className="pj-fw" style={{ "--k": i } as CSSProperties}>
+                <button type="button" className={booming === f.id ? "pj-fd boom" : "pj-fd"} data-folder={f.id} onClick={() => openFolder(f.id)}>
+                  <span className="bk" aria-hidden="true" />
+                  <span className="pp" aria-hidden="true">
+                    {f.peeks.map((peek, j) => (
+                      <span key={j} className={`sh s${j}`}>
+                        {peek}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="fr">
+                    <span className="tx">
+                      <span className="nm">{f.name}</span>
+                      <span className="ln">{f.line}</span>
                     </span>
-                  ))}
-                </span>
-                <span className="fr">
-                  <span className="tx">
-                    <span className="nm">{f.name}</span>
-                    <span className="ln">{f.line}</span>
+                    <span className="ct">
+                      {f.count} {f.count === 1 ? "Project" : "Projects"}
+                      <svg aria-hidden="true">
+                        <use href="#i-arrow-up-right" />
+                      </svg>
+                    </span>
                   </span>
-                  <span className="ct">
-                    {f.count} {f.count === 1 ? "Project" : "Projects"}
-                    <svg aria-hidden="true">
-                      <use href="#i-arrow-up-right" />
-                    </svg>
-                  </span>
-                </span>
-                <span className="burst" aria-hidden="true" />
-              </button>
-            </div>
-          ))}
-        </div>
+                  <span className="burst" aria-hidden="true" />
+                </button>
+              </div>
+            ))}
+          </div>
+          <ul hidden>
+            {links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </>
       ) : (
         <div className="pj-open">
           <div className="pj-bar">

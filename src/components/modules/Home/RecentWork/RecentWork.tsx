@@ -188,7 +188,7 @@ function Device({ device, copy }: { device: RecentDevice; copy: boolean }) {
                   </svg>
                 </span>
               </span>
-              <Image sizes="580px" src={device.screen} alt="" />
+              <Image sizes="580px" src={device.screen} alt={copy ? "" : device.label} />
             </span>
           </span>
           <i className="cam" />
@@ -205,7 +205,7 @@ function Device({ device, copy }: { device: RecentDevice; copy: boolean }) {
         <i className="k4" />
         <span className="bz">
           <span className="sc">
-            <Image sizes="189px" src={device.screen} alt="" />
+            <Image sizes="189px" src={device.screen} alt={copy ? "" : device.label} />
             <span className={`sb ${device.tone}`}>
               <b>9:41</b>
               <PhoneIcons />

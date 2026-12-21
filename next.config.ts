@@ -50,8 +50,16 @@ const nextConfig: NextConfig = {
   },
   // Answer engine optimization is part of the SEO & AEO page now (client request): its old address, linked from
   // the menus before the merge, moves there for good (308), so links and search results that kept it still land.
+  // The old WordPress site's pages that Google still listed on 21 Dec 2026 (SEO audit) answered 404: each moves for
+  // good to the page that now covers it, so its search results and links land somewhere useful.
   async redirects() {
-    return [{ source: "/services/answer-engine-optimization", destination: "/services/seo", permanent: true }];
+    return [
+      { source: "/services/answer-engine-optimization", destination: "/services/seo", permanent: true },
+      { source: "/landscaping-website-design", destination: "/services/website-ui-ux-design", permanent: true },
+      { source: "/10-best-landscaping-websites-in-2026", destination: "/projects", permanent: true },
+      { source: "/search-engine-optimization-seo", destination: "/services/seo", permanent: true },
+      { source: "/logo-branding", destination: "/services/brand-identity-design", permanent: true },
+    ];
   },
 };
 

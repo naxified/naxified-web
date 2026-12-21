@@ -53,9 +53,11 @@ export function CaseStudies() {
             <div className="nw-r" aria-hidden="true">
               {HOME_SELECTED_WORK.map((work, i) => (
                 // --i places the screen on the wheel; the first one is lit before any scroll.
+                // The wheel is hidden from screen readers (the text beside it says the same); the alt names the site for
+                // image search (SEO audit, 21 Dec).
                 <div className="nw-card" key={work.name} style={{ "--i": i, "--io": i === 0 ? 1 : 0 } as CSSProperties}>
                   <div className="nw-scr">
-                    <Image src={work.screen} alt="" sizes="(max-width: 900px) 100vw, 48vw" />
+                    <Image src={work.screen} alt={`${work.name}, ${work.category.toLowerCase()} website homepage`} sizes="(max-width: 900px) 100vw, 48vw" />
                   </div>
                 </div>
               ))}
