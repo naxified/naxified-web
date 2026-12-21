@@ -1,0 +1,32 @@
+# Security audit, 21 Dec 2026: proposes updates as pull requests, never merges them. Pull requests go to
+# feat/home-page, so every update reaches staging first and main only on the client's word, like any change.
+version: 2
+updates:
+  # The actions in .github/workflows, pinned by commit.
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: feat/home-page
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  # The Node.js base image in the Dockerfile.
+  - package-ecosystem: docker
+    directory: /
+    target-branch: feat/home-page
+    schedule:
+      interval: weekly
+  # npm packages: minor and patch updates in one weekly pull request; new majors are never proposed.
+  - package-ecosystem: npm
+    directory: /
+    target-branch: feat/home-page
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

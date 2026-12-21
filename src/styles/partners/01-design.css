@@ -389,8 +389,11 @@
   .hp.ptp .n-shx .n-h1 {
     font-size: 60px !important;
   }
+  /* minmax(0, 1fr), not 1fr: a bare 1fr column grows to its widest line (the trust line, the button row), which
+     pushed the lead, "Book A Partner Call" and the trust line past the right edge on phones (responsive audit,
+     21 Dec) */
   .ptp .n-shx .rw {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
     margin-top: 36px;
   }
