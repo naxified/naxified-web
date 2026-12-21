@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
@@ -51,6 +51,11 @@ export function ApplyForm() {
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState("");
   const [done, setDone] = useState<Done | null>(null);
+  const thanks = useRef<HTMLHeadingElement>(null);
+  // Once sent, focus goes to the thank-you heading, so keyboard and screen reader users hear it (front-end review).
+  useEffect(() => {
+    if (done) thanks.current?.focus();
+  }, [done]);
   const [trap, setTrap] = useState("");
 
   useEffect(() => {
@@ -154,7 +159,7 @@ export function ApplyForm() {
         <span className="ok">
           <Check />
         </span>
-        <h3>
+        <h3 ref={thanks} tabIndex={-1}>
           Thanks, {done.name}.
           <br />
           <span className="g2">Your Application Is In.</span>
