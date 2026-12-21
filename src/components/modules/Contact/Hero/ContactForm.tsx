@@ -6,7 +6,7 @@ import Link from "next/link";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import { CONTACT_BUDGETS, CONTACT_SERVICES } from "@/content/contact/form";
 import { SITE } from "@/content/site";
-import { checkRequired, firstName, servicesLabel, type FieldErrors } from "@/lib/contactForm";
+import { checkRequired, firstName, servicesLabel, type FieldErrors } from "@/lib/formFields";
 import { ROUTES } from "@/lib/routes";
 
 type Fields = { name: string; email: string; site: string; phone: string; message: string };

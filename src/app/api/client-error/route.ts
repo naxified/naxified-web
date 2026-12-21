@@ -1,4 +1,4 @@
-import { clientErrorSchema } from "@/lib/clientError";
+import { clientErrorSchema } from "@/lib/clientErrorSchema";
 import { logger } from "@/lib/logger";
 
 // A page that fell into its error screen (src/app/error.tsx, global-error.tsx) reports what was thrown here, so

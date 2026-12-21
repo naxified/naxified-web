@@ -7,7 +7,7 @@ import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import { PARTNER_CHANNELS, PARTNER_MESSAGE_PROMPT, PARTNER_OFFER_SERVICES, PARTNER_ROLES, PARTNER_VOLUMES } from "@/content/partners/form";
 import { PARTNER_PROGRAMS, programName, type ProgramKey } from "@/content/partners/programs";
 import { SITE } from "@/content/site";
-import { checkRequired, firstName, type FieldErrors } from "@/lib/contactForm";
+import { checkRequired, firstName, type FieldErrors } from "@/lib/formFields";
 import { ROUTES } from "@/lib/routes";
 
 type Fields = { name: string; email: string; site: string; message: string };
