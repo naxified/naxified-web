@@ -50,7 +50,9 @@ export function ServiceRows({ groups }: { groups: ServiceGroup[] }) {
           >
             <h3>
               <button type="button" className="xr-h" aria-expanded={isOpen} aria-controls={`xr-p${i}`} onClick={() => setOpen(i)}>
-                <span className="no">{pad(i)}</span>
+                <span className="no" aria-hidden="true">
+                  {pad(i)}
+                </span>
                 <span className="nm">{group.name}</span>
                 <span className="tl" aria-hidden="true">
                   {group.tools.map((tool) => (
