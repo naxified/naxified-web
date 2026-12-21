@@ -1342,6 +1342,20 @@
     animation: h2-settle 0.8s var(--ease) 0.1s backwards;
   }
 }
+/* The same for the inner banners (client, 21 Dec: speed audit, "desing conseft thik rekhe"). Their lead was the
+   largest first paint on a phone too and waited invisible for its entrance, so Google counted Services, About,
+   Projects, Website Design, Brand Identity, SEO & AEO and E-commerce as drawn only at 4.2 to 5.3s. Below the laptop
+   layout it is drawn at once and only lifts and clears its blur; laptops keep each page's own entrance. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+  .svo .p-hero .s-lead:not(#nx),
+  .ab .p-hero .s-lead:not(#nx),
+  .pj-site .p-hero .s-lead:not(#nx),
+  .n-sh[data-a2="design"] .rw .n-lead:not(#nx),
+  .n-sh[data-a2="brand"] .rw .n-lead:not(#nx),
+  .hp:is([data-svc="ecommerce"], [data-svc="seo"]) .n-shx .rw .n-lead:not(#nx) {
+    animation: h2-settle 0.8s var(--ease) 0.1s backwards;
+  }
+}
 @keyframes h2-settle {
   from {
     translate: 0 14px;
