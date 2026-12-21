@@ -7,7 +7,17 @@ import { easeToward } from "@/lib/scrollProgress";
 // How long the orbits take to spin up once the last group is connected (ms).
 const SPIN_MS = 3000;
 
-type Card = { el: HTMLElement; tools: HTMLElement[]; note: HTMLElement | null; beam: SVGGElement | undefined; now: number; landed: boolean; order: number };
+type Card = {
+  el: HTMLElement;
+  tools: HTMLElement[];
+  note: HTMLElement | null;
+  beam: SVGGElement | undefined;
+  now: number;
+  landed: boolean;
+  order: number;
+  // where the card's beam ends, inside the block: measured on load and resize, never per frame
+  end: { x: number; y: number } | null;
+};
 
 // Where an element sits inside `root`, from the offsets of the elements between them, so a card's own flight does not
 // move it; null when `root` is not one of its offset parents.
@@ -51,6 +61,7 @@ export function ToolsArrival({ count }: { count: number }) {
       now: 1,
       landed: true,
       order: index,
+      end: null,
     }));
     cards.forEach((card) => card.el.classList.add("ld"));
 
@@ -66,6 +77,15 @@ export function ToolsArrival({ count }: { count: number }) {
       if (card.landed === done) return;
       card.landed = done;
       card.el.classList.toggle("ld", done);
+    };
+    // the cards' places and widths, read together so the frame loop only writes (it read them card by card between
+    // its writes, so the browser laid the page out again for every card on every frame)
+    const measure = () => {
+      for (const card of cards) {
+        const home = offsetIn(card.el, block);
+        card.end = home ? { x: home.left + card.el.offsetWidth, y: home.top + card.el.offsetHeight / 2 } : null;
+      }
+      if (block.dataset.fly === "scroll") for (const card of cards) card.el.style.setProperty("--d", `${card.el.offsetWidth}px`);
     };
     const step = (time: number) => {
       frame = 0;
@@ -95,10 +115,9 @@ export function ToolsArrival({ count }: { count: number }) {
         card.tools.forEach((tool, index) => tool.style.setProperty("--tk", show.ticks[index]!.toFixed(4)));
         card.note?.style.setProperty("--nt", show.note.toFixed(4));
         // the beam, from the hub to the side the card comes out of
-        const home = offsetIn(card.el, block);
+        const to = card.end;
         const [trace, head] = card.beam ? [...card.beam.children] : [];
-        if (card.beam && home && trace && head) {
-          const to = { x: home.left + card.el.offsetWidth, y: home.top + card.el.offsetHeight / 2 };
+        if (card.beam && to && trace && head) {
           trace.setAttribute("d", beamPath(from, to));
           head.setAttribute("d", beamPath(from, to));
           card.beam.style.opacity = show.glow.toFixed(3);
@@ -149,8 +168,8 @@ export function ToolsArrival({ count }: { count: number }) {
         ranked.forEach((card, order) => (card.order = order));
         const hubBox = hub.getBoundingClientRect();
         const progress = hubProgress(hubBox.top + hubBox.height / 2, height);
+        measure();
         for (const card of cards) {
-          card.el.style.setProperty("--d", `${card.el.offsetWidth}px`);
           // where a card starts: where the scroll has it, so in place if the page opened below the block
           if (card.landed) {
             card.now = groupShare(progress, card.order, cards.length);
@@ -172,9 +191,12 @@ export function ToolsArrival({ count }: { count: number }) {
       }
     };
     const resize = () => {
-      if (block.dataset.fly === "scroll") cards.forEach((card) => card.el.style.setProperty("--d", `${card.el.offsetWidth}px`));
+      measure();
       queue();
     };
+    // the cards can change size without the window doing so (a web font arriving): measure again then too
+    const sized = new ResizeObserver(resize);
+    sized.observe(block);
     choose();
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", resize);
@@ -183,6 +205,7 @@ export function ToolsArrival({ count }: { count: number }) {
     return () => {
       cancelAnimationFrame(frame);
       rise.disconnect();
+      sized.disconnect();
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", resize);
       wide.removeEventListener("change", choose);
