@@ -69,7 +69,8 @@ export function Faq({ items }: FaqProps) {
                     </svg>
                   </span>
                   <span className="t">
-                    <em>Email The Studio</em>hello@naxified.com
+                    <em>Email The Studio</em>
+                    {SITE.email}
                   </span>
                   <svg className="ar" aria-hidden="true">
                     <use href="#i-arrow-up-right" />

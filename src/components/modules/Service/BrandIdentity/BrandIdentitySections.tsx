@@ -781,7 +781,7 @@ export function BrandIdentitySections() {
                             </figcaption>
                           </figure>
                           <figure className="ph">
-                            <span className="tl" style={{ background: "url(hp/kd/kd-cards.jpg) 0 0/900px auto" }}>
+                            <span className="tl" style={{ background: `url(${svcKdCards.src}) 0 0/900px auto` }}>
                               <svg className="ks" viewBox="-4 -195.16 344.3 231.16" aria-hidden="true">
                                 <g transform="translate(129.15 -191.16) scale(0.78)">
                                   <path fill="#EADFCB" d="M0 122 L0 50 A50 50 0 0 1 100 50 L100 122 Z" />

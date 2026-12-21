@@ -59,20 +59,17 @@ test.describe("Video reviews", () => {
     await expect(track).toHaveClass(/\bp1\b/);
   });
 
-  test("arrives as a pile and spreads into the row on scroll", async ({ page }) => {
+  test("stands as a row while it scrolls in, without the old pile", async ({ page }) => {
+    // the pile that spread out with the scroll is off (client, 14 Dec: "aie section er scroll animation bad daw")
     await page.goto("/");
     const view = page.locator(".vf-view");
-    const piled = async () => Number(await view.evaluate((el) => el.style.getPropertyValue("--s")));
-    await scrollPast(page, ".vf-view", -850);
-    await expect.poll(piled).toBe(1);
+    const piled = async () => Number((await view.evaluate((el) => el.style.getPropertyValue("--s"))) || 0);
     const second = page.locator(".vf").nth(1);
-    expect((await second.boundingBox())!.x).toBeLessThan(200);
+    await scrollPast(page, ".vf-view", -850);
+    expect(await piled()).toBe(0);
     await scrollPast(page, ".vf-view", -120);
-    await expect.poll(piled).toBe(0);
-    expect((await second.boundingBox())!.x).toBeGreaterThan(800);
-    // scrolling back up leaves the row as it is
-    await scrollPast(page, ".vf-view", -600);
-    await expect.poll(piled).toBe(0);
+    expect(await piled()).toBe(0);
+    expect((await second.boundingBox())!.x).toBeGreaterThan(400);
   });
 
   test("changes card on a drag without opening the video", async ({ page }) => {

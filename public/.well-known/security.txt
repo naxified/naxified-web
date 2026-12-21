@@ -1,0 +1,6 @@
+# How to report a security problem on naxified.com (RFC 9116). Move Expires a year ahead before it passes.
+Contact: mailto:hello@naxified.com
+Contact: https://naxified.com/contact
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: en, bn
+Canonical: https://naxified.com/.well-known/security.txt

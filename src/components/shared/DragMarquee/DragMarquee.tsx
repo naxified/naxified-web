@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type HTMLAttributes, type PointerEvent, type ReactNode } from "react";
-import { isDrag, wrapTime } from "@/lib/drag";
+import { isClickFromDrag, isDrag, wrapTime } from "@/lib/drag";
 
 type DragMarqueeProps = {
   // The marquee's own container class (its CSS animates the .trk inside it).
@@ -18,6 +18,8 @@ type Drag = { id: number; x: number; dx: number; animation: Animation; start: nu
 export function DragMarquee({ className, style, children, ...aria }: DragMarqueeProps) {
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
+  // When the last drag ended, so the click it fires is not a click on what sits under the pointer.
+  const dragEnded = useRef<number | null>(null);
   const [dragging, setDragging] = useState(false);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -55,8 +57,9 @@ export function DragMarquee({ className, style, children, ...aria }: DragMarquee
     if (!d || d.id !== event.pointerId) return;
     drag.current = null;
     if (!isDrag(d.dx)) return;
-    // A drag is not a click on whatever sits under the pointer.
-    box.current?.addEventListener("click", (click) => click.preventDefault(), { capture: true, once: true });
+    // A drag is not a click on whatever sits under the pointer: only the click fired right after it is held back (a
+    // finger's swipe fires none, and waiting for "the next click" would swallow a later real tap).
+    dragEnded.current = performance.now();
     setDragging(false);
   };
 
@@ -70,6 +73,11 @@ export function DragMarquee({ className, style, children, ...aria }: DragMarquee
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
+      onClickCapture={(event) => {
+        if (!isClickFromDrag(dragEnded.current, performance.now())) return;
+        dragEnded.current = null;
+        event.preventDefault();
+      }}
     >
       {children}
     </div>

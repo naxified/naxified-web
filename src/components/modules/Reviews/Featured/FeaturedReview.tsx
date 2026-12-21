@@ -2,6 +2,7 @@ import Image from "next/image";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import avatarsA2 from "@/assets/home/avatars/a2.webp";
 import videoReviewsV2b from "@/assets/home/video-reviews/v2b.webp";
+import { cameraReviewVideo } from "@/content/reviews/reviews";
 
 // 2 The featured review: Dwain William's video beside his words, a repeat client. Both sides animate in once
 // in view (RevealOnView; the styles in 03-animation-pass.css).
@@ -9,7 +10,7 @@ export function FeaturedReview() {
   return (
     <section className="zsec zpa rx-ft" aria-labelledby="rx-ft-h">
       <div className="zwrap rx-fg">
-        <a className="rx-fv" href="https://vimeo.com/1150359618" target="_blank" rel="noopener noreferrer">
+        <a className="rx-fv" href={cameraReviewVideo("Dwain William")} target="_blank" rel="noopener noreferrer">
           <Image src={videoReviewsV2b} alt="" sizes="(max-width: 1023px) calc(100vw - 48px), 620px" />
           <span className="rx-pl" aria-hidden="true">
             <svg>
@@ -35,7 +36,7 @@ export function FeaturedReview() {
               <b>Dwain William</b>
               <span>Tier 1 Education</span>
             </div>
-            <a className="s-link" href="https://vimeo.com/1150359618" target="_blank" rel="noopener noreferrer">
+            <a className="s-link" href={cameraReviewVideo("Dwain William")} target="_blank" rel="noopener noreferrer">
               Watch His Review
               <span className="c">
                 <svg className="x" aria-hidden="true">

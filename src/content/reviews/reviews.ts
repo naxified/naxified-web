@@ -108,6 +108,15 @@ export const CAMERA_REVIEWS: CameraReview[] = [
   },
 ];
 
+// The Vimeo link of a camera review, by the reviewer's name: the Reviews banner and the featured review link the same
+// videos, so they read them from here (where Sanity will) instead of repeating the addresses. A name not in the list
+// fails the build, never a link.
+export function cameraReviewVideo(name: string): string {
+  const review = CAMERA_REVIEWS.find((item) => item.name === name);
+  if (!review) throw new Error(`No camera review for "${name}"`);
+  return review.videoUrl;
+}
+
 export type WrittenReview = {
   name: string;
   quote: string;

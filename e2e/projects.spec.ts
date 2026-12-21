@@ -19,28 +19,35 @@ test.describe("Projects", () => {
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Projects" })).toHaveAttribute("aria-current", "page");
   });
 
-  test("shows six folders, three to a row", async ({ page }) => {
+  // nine folders since Pool Builders and Wellness joined (client), All Projects first
+  test("shows nine folders, three to a row", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await expect(page.locator(".pj-fd")).toHaveCount(6);
+    await expect(page.locator(".pj-fd")).toHaveCount(9);
     // layout positions, not on-screen ones: the folders rise into place one after another
     const tops = await page.locator(".pj-fw").evaluateAll((els) => els.map((el) => (el as HTMLElement).offsetTop));
-    expect(new Set(tops).size).toBe(2);
+    expect(new Set(tops).size).toBe(3);
   });
 
   test("opens All Projects six at a time and turns the pages", async ({ page }) => {
     await openFolder(page, "All Projects");
     const shown = page.locator(".pj-it:not([hidden])");
     await expect(shown).toHaveCount(6);
-    await expect(shown.first()).toContainText("GPA LLP");
+    // the projects' order is PROJECTS in src/content/projects/projects.ts, e-commerce first
+    await expect(shown.first()).toContainText("Morrow Coffee Roasters");
     await page.getByRole("button", { name: "Page 2" }).click();
     await expect(page.getByRole("button", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
     await expect(shown).toHaveCount(6);
-    await expect(shown.first()).toContainText("Fluffy Puppy");
+    await expect(shown.first()).toContainText("Cayman Exquisite");
     await page.getByRole("button", { name: "Next page" }).click();
+    await expect(page.getByRole("button", { name: "Page 3" })).toHaveAttribute("aria-current", "page");
     await expect(shown).toHaveCount(6);
+    // the last page holds what is left and has no next page
+    const pages = page.getByRole("navigation", { name: "Project pages" }).getByRole("button", { name: /^Page \d+$/ });
+    await pages.last().click();
     await expect(page.getByRole("button", { name: "Next page" })).toBeDisabled();
+    expect(await shown.count()).toBeLessThanOrEqual(6);
     await page.getByRole("button", { name: "Previous page" }).click();
-    await expect(page.getByRole("button", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
+    await expect(pages.nth((await pages.count()) - 2)).toHaveAttribute("aria-current", "page");
   });
 
   test("opens a folder with only its projects and goes back to the folders", async ({ page }) => {
@@ -51,7 +58,7 @@ test.describe("Projects", () => {
     // one page only, so no page buttons
     await expect(page.getByRole("navigation", { name: "Project pages" })).toHaveCount(0);
     await page.getByRole("button", { name: "All Folders" }).click();
-    await expect(page.locator(".pj-fd")).toHaveCount(6);
+    await expect(page.locator(".pj-fd")).toHaveCount(9);
     await expect(page.getByRole("button", { name: /^Healthcare/ })).toBeFocused();
   });
 

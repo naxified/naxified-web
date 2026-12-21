@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import { CONTACT_BUDGETS, CONTACT_SERVICES } from "@/content/contact/form";
 import { SITE } from "@/content/site";
-import { checkRequired, firstName, servicesLabel, type FieldErrors } from "@/lib/contactForm";
+import { checkRequired, firstName, servicesLabel, TRAP_FIELD, type FieldErrors } from "@/lib/contactForm";
 import { ROUTES } from "@/lib/routes";
 
 type Fields = { name: string; email: string; site: string; phone: string; message: string };
@@ -26,6 +26,48 @@ export function ContactForm() {
   const [failed, setFailed] = useState("");
   const [done, setDone] = useState<Done | null>(null);
   const [trap, setTrap] = useState("");
+  const svcButton = useRef<HTMLButtonElement>(null);
+  const budButton = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const thanks = useRef<HTMLHeadingElement>(null);
+
+  // An opened list takes the keyboard to its chosen (or first) option, as a listbox does.
+  useEffect(() => {
+    if (!open) return;
+    const options = [...(list.current?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])];
+    (options.find((option) => option.getAttribute("aria-selected") === "true") ?? options[0])?.focus();
+  }, [open]);
+
+  // Once sent, the thank-you replaces the form: focus goes to its heading, so keyboard and screen reader users
+  // hear it instead of landing at the top of the page.
+  useEffect(() => {
+    if (done) thanks.current?.focus();
+  }, [done]);
+
+  // Up and Down (Home and End) move between the options; Escape closes the list and goes back to its button; Tab
+  // leaves it closed.
+  const onListKey = (event: KeyboardEvent<HTMLUListElement>) => {
+    const options = [...event.currentTarget.querySelectorAll<HTMLElement>('[role="option"]')];
+    const at = options.indexOf(document.activeElement as HTMLElement);
+    const to =
+      event.key === "ArrowDown"
+        ? Math.min(at + 1, options.length - 1)
+        : event.key === "ArrowUp"
+          ? Math.max(at - 1, 0)
+          : event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? options.length - 1
+              : -1;
+    if (to >= 0) {
+      event.preventDefault();
+      options[to]?.focus();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      (open === "svc" ? svcButton : budButton).current?.focus();
+      setOpen("");
+    } else if (event.key === "Tab") setOpen("");
+  };
 
   const set = (key: keyof Fields) => (event: { target: { value: string } }) => {
     const value = event.target.value;
@@ -61,7 +103,7 @@ export function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, services: picked, budget, company: trap }),
+        body: JSON.stringify({ ...fields, services: picked, budget, [TRAP_FIELD]: trap }),
       });
       if (!response.ok) {
         const data = (await response.json().catch(() => ({}))) as { error?: string };
@@ -98,7 +140,7 @@ export function ContactForm() {
             <use href="#i-check" />
           </svg>
         </span>
-        <h2>
+        <h2 ref={thanks} tabIndex={-1}>
           Thanks, {done.name}.
           <br />
           <span className="xc-it" data-two="">
@@ -196,6 +238,7 @@ export function ContactForm() {
               Service Needed <em>Pick any</em>
             </span>
             <button
+              ref={svcButton}
               type="button"
               className={picked.length ? "tg has" : "tg"}
               aria-haspopup="listbox"
@@ -209,7 +252,7 @@ export function ContactForm() {
               </svg>
             </button>
             {open === "svc" && (
-              <ul className="pn" role="listbox" aria-multiselectable="true" aria-labelledby="c-svc-l">
+              <ul ref={list} className="pn" role="listbox" aria-multiselectable="true" aria-labelledby="c-svc-l" onKeyDown={onListKey}>
                 {CONTACT_SERVICES.map((name) => {
                   const on = picked.includes(name);
                   return (
@@ -218,13 +261,13 @@ export function ContactForm() {
                       role="option"
                       aria-selected={on}
                       className={on ? "on" : undefined}
-                      tabIndex={0}
+                      tabIndex={-1}
                       onClick={() => toggle(name)}
                       onKeyDown={(event) => {
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault();
                           toggle(name);
-                        } else if (event.key === "Escape") setOpen("");
+                        }
                       }}
                     >
                       <i className="bx">
@@ -244,6 +287,7 @@ export function ContactForm() {
               Project Budget <em>Optional</em>
             </span>
             <button
+              ref={budButton}
               type="button"
               className={budget ? "tg has" : "tg"}
               aria-haspopup="listbox"
@@ -257,7 +301,7 @@ export function ContactForm() {
               </svg>
             </button>
             {open === "bud" && (
-              <ul className="pn" role="listbox" aria-labelledby="c-bud-l">
+              <ul ref={list} className="pn" role="listbox" aria-labelledby="c-bud-l" onKeyDown={onListKey}>
                 {CONTACT_BUDGETS.map((name) => {
                   const on = budget === name;
                   const pick = () => {
@@ -270,13 +314,14 @@ export function ContactForm() {
                       role="option"
                       aria-selected={on}
                       className={on ? "on" : undefined}
-                      tabIndex={0}
+                      tabIndex={-1}
                       onClick={pick}
                       onKeyDown={(event) => {
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault();
                           pick();
-                        } else if (event.key === "Escape") setOpen("");
+                          budButton.current?.focus();
+                        }
                       }}
                     >
                       <i className="rd" />
@@ -298,10 +343,10 @@ export function ContactForm() {
               onChange={set("message")}
             />
           </div>
-          {/* left empty by people; bots fill it in */}
+          {/* left empty by people; bots fill it in. Its name and label are ones autofill never fills */}
           <div className="xc-hp" aria-hidden="true">
-            <label htmlFor="c-company">Company</label>
-            <input id="c-company" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(event) => setTrap(event.target.value)} />
+            <label htmlFor="c-nxhp">Leave this field empty</label>
+            <input id="c-nxhp" name="nx_hp" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(event) => setTrap(event.target.value)} />
           </div>
         </div>
         {failed && (

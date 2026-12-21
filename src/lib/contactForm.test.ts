@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { checkRequired, contactEmail, contactSchema, firstName, servicesLabel } from "./contactForm";
+import { checkRequired, contactEmail, contactSchema, firstName, isTrapped, servicesLabel, SPAM_NOTE } from "./contactForm";
 
 describe("checkRequired", () => {
   it("asks for a name and a valid email", () => {
     expect(checkRequired("", "nope")).toEqual({ name: "Please add your name.", email: "Please enter a valid email address." });
     expect(checkRequired("Jane", "jane@company.com")).toEqual({});
     expect(checkRequired("  ", "jane@company")).toEqual({ name: "Please add your name.", email: "Please enter a valid email address." });
+    // commas, quotes and brackets would make an address the mail service refuses as reply-to
+    expect(checkRequired("Jane", "a,b@company.com").email).toBeDefined();
+    expect(checkRequired("Jane", "<jane>@company.com").email).toBeDefined();
   });
 });
 
@@ -26,14 +29,28 @@ describe("firstName", () => {
 describe("contactSchema", () => {
   it("accepts a full message and trims it", () => {
     const m = contactSchema.parse({ name: " Jane ", email: "jane@co.com", services: ["SEO & AEO"], budget: "Under $2,000", message: " Hi " });
-    expect(m).toMatchObject({ name: "Jane", email: "jane@co.com", site: "", phone: "", message: "Hi", company: "" });
+    expect(m).toMatchObject({ name: "Jane", email: "jane@co.com", site: "", phone: "", message: "Hi", nx_hp: "" });
   });
 
-  it("refuses a missing name, a bad email, an unknown service or a filled honeypot", () => {
+  it("refuses a missing name, a bad email or an unknown service", () => {
     expect(contactSchema.safeParse({ name: "", email: "jane@co.com" }).success).toBe(false);
+    expect(contactSchema.safeParse({ name: "\n\t", email: "jane@co.com" }).success).toBe(false);
     expect(contactSchema.safeParse({ name: "Jane", email: "jane" }).success).toBe(false);
+    expect(contactSchema.safeParse({ name: "Jane", email: "a,b@co.com" }).success).toBe(false);
     expect(contactSchema.safeParse({ name: "Jane", email: "jane@co.com", services: ["Hacking"] }).success).toBe(false);
-    expect(contactSchema.safeParse({ name: "Jane", email: "jane@co.com", company: "Spam Inc" }).success).toBe(false);
+  });
+
+  it("keeps one-line fields on one line", () => {
+    const m = contactSchema.parse({ name: "Jane\r\nBcc: x@y.com", email: "jane@co.com", phone: "+1\n555" });
+    expect(m.name).toBe("Jane Bcc: x@y.com");
+    expect(m.phone).toBe("+1 555");
+  });
+
+  it("accepts a filled bot trap, so the message is marked rather than lost", () => {
+    expect(isTrapped(contactSchema.parse({ name: "Jane", email: "jane@co.com" }))).toBe(false);
+    expect(isTrapped(contactSchema.parse({ name: "Jane", email: "jane@co.com", nx_hp: "x" }))).toBe(true);
+    // the old field name, from a page opened before the rename
+    expect(isTrapped(contactSchema.parse({ name: "Jane", email: "jane@co.com", company: "Acme" }))).toBe(true);
   });
 });
 
@@ -50,6 +67,12 @@ describe("contactEmail", () => {
     expect(text).toContain("Email:    jane@co.com");
     expect(text).toContain("Budget:   Not chosen yet");
     expect(text).toContain("A new site.");
+  });
+
+  it("marks a message whose bot trap was filled", () => {
+    const { subject, text } = contactEmail(contactSchema.parse({ name: "Jane", email: "jane@co.com", nx_hp: "x" }));
+    expect(subject).toBe("[Possible spam] New project: Jane");
+    expect(text).toContain(SPAM_NOTE);
   });
 
   it("keeps the subject short when nothing was chosen", () => {
