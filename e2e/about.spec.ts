@@ -79,10 +79,11 @@ test.describe("About", () => {
     const travel = await reel.evaluate((el) => (el as HTMLElement).offsetHeight - window.innerHeight);
     const front = () => page.locator(".xp-n b.on");
     await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + travel * 0.15);
-    await expect(front()).toHaveText("Accounting");
-    await expect(page.locator(".xp-cp > div.on")).toContainText("GPA LLP");
+    // the reel's projects and their order come from src/content/about/reel.ts (four others since 15 Dec, client)
+    await expect(front()).toHaveText("Dental");
+    await expect(page.locator(".xp-cp > div.on")).toContainText("Dr. Arpin Khostegyan DDS");
     await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + travel * 0.9);
-    await expect(front()).toHaveText("Pet Care");
+    await expect(front()).toHaveText("Wellness");
     // one project at a time
     await expect.poll(() => page.locator(".xp-c").evaluateAll((cards) => cards.filter((card) => Number(card.style.opacity) > 0.5).length)).toBe(1);
     // every project in the reel links to its case study

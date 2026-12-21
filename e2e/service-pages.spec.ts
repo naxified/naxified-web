@@ -49,7 +49,7 @@ test.describe("Service pages", () => {
     await expect(page.locator("footer").getByRole("link", { name: /Answer Engine/ })).toHaveCount(0);
     await menuLink.click();
     await expect(page).toHaveURL(/\/services\/seo$/);
-    await expect(page).toHaveTitle("SEO & AEO Optimization · Naxified");
+    await expect(page).toHaveTitle("SEO & AEO Services: Rank On Google & AI · Naxified");
     const questions = page.locator(".n-fq button[data-tt]");
     await expect(questions).toHaveCount(10);
     const difference = page.getByRole("button", { name: "What is the difference between SEO and AEO?" });
@@ -489,14 +489,13 @@ test.describe("Service pages", () => {
     await expect(page.locator('[data-to="sq:3"]')).toHaveAttribute("data-off");
   });
 
-  test("passes a light across the brand signs grid once, and leaves the pointer alone", async ({ page }) => {
+  test("keeps the brand signs grid still, with no light passing or following the pointer", async ({ page }) => {
+    // the passing light and the pointer light are both off (client, 12 Dec)
     await page.goto("/services/brand-identity-design");
     const grid = page.locator(".k3-sg");
     await grid.scrollIntoViewIfNeeded();
-    // the one pass as it comes into view
-    await expect(grid).toHaveClass(/\blit\b/);
-    await expect(grid).not.toHaveClass(/\blit\b/, { timeout: 5000 });
-    // the pointer no longer lights it (asked by the client)
+    await page.waitForTimeout(600);
+    await expect(grid).not.toHaveClass(/\blit\b/);
     await grid.locator("li").nth(4).hover();
     await page.waitForTimeout(300);
     await expect(grid).not.toHaveClass(/\blit\b/);
@@ -529,18 +528,15 @@ test.describe("Service pages", () => {
     await context.close();
   });
 
-  test("spreads the related services out of a pile as they scroll in, like the services overview", async ({ page }) => {
+  // the scroll-driven pile is gone (client, 15 Dec: "paltu"): the cards push up one after another as they come into view
+  test("brings the related services in one after another as they scroll in, like the services overview", async ({ page }) => {
     await page.goto("/services/brand-identity-design");
     const row = page.locator(".n-rel");
-    const piled = () => row.evaluate((el) => Number(el.style.getPropertyValue("--s")));
-    await expect.poll(piled).toBe(1);
-    await row.scrollIntoViewIfNeeded();
-    await page.evaluate(() => window.scrollBy(0, 400));
-    await expect.poll(piled).toBe(0);
-    // once spread, it stays spread on the way back up
-    await page.evaluate(() => window.scrollBy(0, -300));
-    await page.waitForTimeout(200);
-    expect(await piled()).toBe(0);
+    await expect(row).toHaveAttribute("data-reveal-stagger", "");
+    expect(await row.evaluate((el) => el.style.getPropertyValue("--s"))).toBe("");
+    await row.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const cards = row.locator(".n-rl");
+    await expect.poll(() => cards.evaluateAll((els) => els.every((el) => getComputedStyle(el).opacity === "1"))).toBe(true);
   });
 
   test("does not scroll sideways on a phone while the cards gather", async ({ page }) => {
