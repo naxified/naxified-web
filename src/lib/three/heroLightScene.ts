@@ -105,6 +105,8 @@ export function createHeroLightScene(host: HTMLElement): HeroLightScene | null {
       geometry.dispose();
       material.dispose();
       renderer.dispose();
+      // hand the graphics context back now: browsers keep about 16, and each page change makes a new one
+      renderer.forceContextLoss();
       canvas.remove();
     },
   };

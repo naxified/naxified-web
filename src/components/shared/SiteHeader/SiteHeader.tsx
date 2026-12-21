@@ -100,7 +100,7 @@ export function SiteHeader() {
           </nav>
         </div>
         <div className="r">
-          <a className="tl" href={SITE.links.phone} aria-label="Call or WhatsApp us at +1 478 654 9481" title="+1 478 654 9481">
+          <a className="tl" href={SITE.links.phone} aria-label={`Call or WhatsApp us at ${SITE.phone}`} title={SITE.phone}>
             <svg aria-hidden="true">
               <use href="#i-phone" />
             </svg>

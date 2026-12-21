@@ -83,8 +83,9 @@ export function ScrollReveal() {
       blocks.filter((el) => !cards.has(el)).map((el) => [el, [...el.querySelectorAll<HTMLElement>(POP)].filter((pop) => !pop.closest(SKIP))]),
     );
     // the hidden start, set at once so nothing below the fold shows before its turn
-    gsap.set(blocks, { opacity: 0, translate: "0 56px" });
-    gsap.set(headings, { opacity: 0 });
+    // (an empty list is skipped: GSAP warns "target not found" for it, as on Projects)
+    if (blocks.length) gsap.set(blocks, { opacity: 0, translate: "0 56px" });
+    if (headings.length) gsap.set(headings, { opacity: 0 });
     for (const list of pops.values()) list.forEach((pop) => (pop.style.scale = "0"));
 
     // headings are split once the fonts are in, so the lines break where they will at rest
@@ -194,7 +195,7 @@ export function ScrollReveal() {
     return () => {
       seen.disconnect();
       const all = [...blocks, ...headings];
-      gsap.killTweensOf(all);
+      if (all.length) gsap.killTweensOf(all);
       for (const split of splits.values()) {
         gsap.killTweensOf(split.units);
         split.revert();
@@ -204,7 +205,7 @@ export function ScrollReveal() {
         gsap.killTweensOf(titleSplit.units);
         titleSplit.revert();
       }
-      gsap.set(all, { clearProps: "opacity,translate" });
+      if (all.length) gsap.set(all, { clearProps: "opacity,translate" });
       for (const list of pops.values()) list.forEach((part) => part.style.removeProperty("scale"));
       all.forEach((el) => el.classList.remove("rv", "txr", "in"));
     };
