@@ -506,6 +506,18 @@
     height: 180px;
   }
 }
+/* In that row of three a long title ("Website Development", "E-commerce Development") pushed the round arrow past the
+   card's right edge at 761-820px (responsive audit, 21 Dec): the text and arrow sit a little closer to the sides and
+   the title a size smaller, so the arrow keeps its place inside the card. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .svp .n-rel .n-rl .tx {
+    padding: 20px 12px 0;
+    gap: 10px;
+  }
+  .svp .n-rel .n-rl h3 {
+    font-size: 20px;
+  }
+}
 @media (max-width: 760px) {
   .svp .n-rel {
     grid-template-columns: minmax(0, 1fr);
