@@ -17,12 +17,19 @@ export const SITE = {
   social: {
     linkedin: "https://www.linkedin.com/company/naxified",
     instagram: "https://www.instagram.com/naxified_agency/",
-    facebook: "https://www.facebook.com/share/1BozuetwpQ/",
+    // the page's own address (the share link it replaced redirected here), so search engines match it (SEO audit, 21 Dec)
+    facebook: "https://www.facebook.com/profile.php?id=100076249264352",
     dribbble: "https://dribbble.com/Habibullah_Mahmud",
     // Not on the design yet: the profile links are still placeholders there.
     behance: "",
     clutch: "",
   },
-  founder: "Habib",
+  // Directory listings of Naxified that are not on the design: named only in the structured data's sameAs, so search
+  // engines and AI answers tie them to the company (SEO audit, 21 Dec).
+  listings: {
+    goodfirms: "https://www.goodfirms.co/company/naxified",
+  },
+  // the founder as About names him; "Habib" is how the pages and calls to action speak of him
+  founder: { name: "Habibullah Mahmud", alternateName: "Habib", jobTitle: "Founder & CEO" },
   areaServed: ["United States", "United Kingdom", "Canada", "Australia", "Ireland", "United Arab Emirates"],
 } as const;

@@ -38,7 +38,9 @@ export default async function ServicesPage() {
           ]),
           itemListJsonLd(
             "Naxified Services",
-            SERVICE_GROUPS.flatMap((group) => group.services.map((service) => ({ type: "Service", name: service.name, description: service.line }))),
+            SERVICE_GROUPS.flatMap((group) =>
+              group.services.map((service) => ({ type: "Service", name: service.name, description: service.line, url: `${origin}${service.href}` })),
+            ),
           ),
           faqJsonLd(faq),
         )}
