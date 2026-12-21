@@ -1,17 +1,20 @@
 import Image from "next/image";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
+import { PEEKS } from "@/content/projects/peeks";
 import { PROJECT_FOLDERS, PROJECTS } from "@/content/projects/projects";
 import { SITE } from "@/content/site";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectExplorer } from "./ProjectExplorer";
 
 // How many screens peek out of a folder.
-const PEEKS = 3;
+const PEEK_COUNT = 3;
+// Folders in the first row (three to a row on a laptop), whose peeks load with the page.
+const FIRST_ROW = 3;
 
 // 2 The portfolio: seven folders (all projects, then one per industry), each opening onto its projects, then
 // the band that points to the full case studies.
 export function ProjectLibrary() {
-  const folders = [{ id: "all", name: "All Projects", line: "Every website in the portfolio" }, ...PROJECT_FOLDERS].map((folder) => {
+  const folders = [{ id: "all", name: "All Projects", line: "Every website in the portfolio" }, ...PROJECT_FOLDERS].map((folder, i) => {
     const inside = PROJECTS.filter((p) => folder.id === "all" || p.folder === folder.id);
     // "All Projects" peeks the first project of each folder, so it never shows the same screens as the folder beside it
     const peeking = folder.id === "all" ? PROJECT_FOLDERS.map((f) => PROJECTS.find((p) => p.folder === f.id)).filter((p) => p !== undefined) : inside;
@@ -20,8 +23,13 @@ export function ProjectLibrary() {
       name: folder.name,
       line: folder.line,
       count: inside.length,
-      // small (about 200px wide) and on screen with the folders, so they load at once rather than pop in
-      peeks: peeking.slice(0, PEEKS).map((p) => <Image key={p.id} src={p.screen} alt="" sizes="(max-width: 640px) 50vw, 200px" loading="eager" />),
+      // small (about 200px wide): the top of each screen only (peeks.ts); the first row of folders is on screen at
+      // once, so its peeks load straight away rather than pop in, and the rest load as they come near
+      peeks: peeking
+        .slice(0, PEEK_COUNT)
+        .map((p) => (
+          <Image key={p.id} src={PEEKS[p.id] ?? p.screen} alt="" sizes="(max-width: 640px) 50vw, 200px" loading={i < FIRST_ROW ? "eager" : "lazy"} />
+        )),
     };
   });
 
