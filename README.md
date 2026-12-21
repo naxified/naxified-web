@@ -1,13 +1,13 @@
 # naxified-web
 
-The Naxified agency website: Next.js 16, TypeScript and Tailwind v4, built from the Naxified design canvas. Sanity will manage the content next.
+The Naxified agency website: Next.js 16, TypeScript and Tailwind v4, built from the Naxified design canvas, with the Home FAQ and video reviews in Sanity.
 
 ## Status
 
-| Page                                                                   | State                                                                                            |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Home (`/`)                                                             | Built: matches the desktop artboard, with our own tablet and phone layouts                       |
-| Services, Projects, Case Study, Reviews, About, Contact, service pages | Designed on the canvas, not built yet (links point at their future paths in `src/lib/routes.ts`) |
+| Page                                                                   | State                                                                      |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Home (`/`)                                                             | Built: matches the desktop artboard, with our own tablet and phone layouts |
+| Services, Projects, Case Study, Reviews, About, Contact, service pages | Built, live on naxified.com (the full list is in `AGENTS.md`)              |
 
 ## Run it
 
@@ -31,11 +31,18 @@ pnpm build && PORT=3200 pnpm start   # then, in another terminal:
 pnpm test:e2e
 ```
 
-CI runs the first line plus the build on every push to `main` and every pull request.
+CI runs the first line plus the build on every push to `main` and every pull request. The `image` workflow runs the
+first line again before it builds, so nothing reaches staging or production until it passes.
 
-## Deploy (VPS with Coolify)
+## Deploy (our VPS, no Coolify, no CDN)
 
-The `Dockerfile` builds the standalone server. In Coolify: new resource, this GitHub repository, build pack **Dockerfile**, port **3000**, environment `SITE_URL=https://naxified.com`, `SANITY_REVALIDATE_SECRET` and, for the contact form, `RESEND_API_KEY` (with `CONTACT_TO` and `CONTACT_FROM` if they differ from the defaults in `.env.example`). The container health check calls `/api/health`. Put Cloudflare in front for the CDN.
+The `Dockerfile` builds the standalone server. GitHub Actions builds the image and pushes it to GitHub's registry;
+the VPS (`187.127.124.251`) only pulls it and restarts the container (below). The server's settings live in
+`/opt/naxified-web/.env` (staging) and `/opt/naxified-web/production/.env` (naxified.com): `SITE_URL`,
+`SANITY_REVALIDATE_SECRET` and, for the forms, `RESEND_API_KEY`, `CONTACT_TO` and `CONTACT_FROM` (defaults in
+`.env.example`). The container's health check calls `/api/health`, which answers 503 and names the setting when one
+is missing or invalid, so a bad `.env` fails the deploy. There is no CDN in front: images come from the server's own
+optimizer, warmed after each deploy by `scripts/warm-images.sh`. Coolify is not used and must not be installed.
 
 ## Automatic redeploy (staging)
 

@@ -6,7 +6,7 @@ import Link from "next/link";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import { CONTACT_BUDGETS, CONTACT_SERVICES } from "@/content/contact/form";
 import { SITE } from "@/content/site";
-import { checkRequired, firstName, servicesLabel, type FieldErrors } from "@/lib/contactForm";
+import { checkRequired, firstName, servicesLabel, TRAP_FIELD, type FieldErrors } from "@/lib/contactForm";
 import { ROUTES } from "@/lib/routes";
 
 type Fields = { name: string; email: string; site: string; phone: string; message: string };
@@ -61,7 +61,7 @@ export function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, services: picked, budget, company: trap }),
+        body: JSON.stringify({ ...fields, services: picked, budget, [TRAP_FIELD]: trap }),
       });
       if (!response.ok) {
         const data = (await response.json().catch(() => ({}))) as { error?: string };
@@ -298,10 +298,10 @@ export function ContactForm() {
               onChange={set("message")}
             />
           </div>
-          {/* left empty by people; bots fill it in */}
+          {/* left empty by people; bots fill it in. Its name and label are ones autofill never fills */}
           <div className="xc-hp" aria-hidden="true">
-            <label htmlFor="c-company">Company</label>
-            <input id="c-company" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(event) => setTrap(event.target.value)} />
+            <label htmlFor="c-nxhp">Leave this field empty</label>
+            <input id="c-nxhp" name="nx_hp" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(event) => setTrap(event.target.value)} />
           </div>
         </div>
         {failed && (

@@ -23,20 +23,30 @@ export type Env = z.infer<typeof schema>;
 
 let cached: Env | undefined;
 
+// What the server is given, with the defaults that let a build run without runtime env.
+const input = () => ({
+  SITE_URL: process.env.SITE_URL ?? (process.env.NODE_ENV === "production" ? "https://naxified.com" : "http://localhost:3000"),
+  NODE_ENV: process.env.NODE_ENV,
+  LOG_LEVEL: process.env.LOG_LEVEL,
+  SANITY_PROJECT_ID: process.env.SANITY_PROJECT_ID ?? "bvprc5dk",
+  SANITY_DATASET: process.env.SANITY_DATASET ?? "production",
+  SANITY_REVALIDATE_SECRET: process.env.SANITY_REVALIDATE_SECRET || undefined,
+  RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
+  CONTACT_TO: process.env.CONTACT_TO || "hello@naxified.com",
+  CONTACT_FROM: process.env.CONTACT_FROM || "Naxified Website <website@naxified.com>",
+});
+
 // Validated on first use, not at import: `next build` (and the Docker build) runs without
 // runtime env, and loading a route module must not crash it. Falls back to the production
 // domain, so a build without SITE_URL still points search engines at the real site.
 export const getEnv = (): Env => {
-  cached ??= schema.parse({
-    SITE_URL: process.env.SITE_URL ?? (process.env.NODE_ENV === "production" ? "https://naxified.com" : "http://localhost:3000"),
-    NODE_ENV: process.env.NODE_ENV,
-    LOG_LEVEL: process.env.LOG_LEVEL,
-    SANITY_PROJECT_ID: process.env.SANITY_PROJECT_ID ?? "bvprc5dk",
-    SANITY_DATASET: process.env.SANITY_DATASET ?? "production",
-    SANITY_REVALIDATE_SECRET: process.env.SANITY_REVALIDATE_SECRET || undefined,
-    RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
-    CONTACT_TO: process.env.CONTACT_TO || "hello@naxified.com",
-    CONTACT_FROM: process.env.CONTACT_FROM || "Naxified Website <website@naxified.com>",
-  });
+  cached ??= schema.parse(input());
   return cached;
+};
+
+// The names of the settings that are wrong, never their values; empty when all is well. The health check and the
+// start-up log use it, so a bad .env shows up at deploy time instead of as a form that fails for visitors.
+export const envProblems = (): string[] => {
+  const result = schema.safeParse(input());
+  return result.success ? [] : [...new Set(result.error.issues.map((issue) => issue.path.join(".") || "env"))];
 };
