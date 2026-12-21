@@ -21,6 +21,7 @@ import reviewersRcsmit09 from "@/assets/home/reviewers/rcsmit09.webp";
 import svcSceneAgg from "@/assets/services/pages/scene-agg.webp";
 import svcSceneEmpowered from "@/assets/services/pages/scene-empowered.webp";
 import svcSvcSeoB from "@/assets/services/pages/svc-seo-b.webp";
+import { AUTOMATION_FAQ } from "@/content/services/automationFaq";
 
 // The "AI Automation" service page's sections, from its artboard on the design canvas (converted from the design's
 // markup; the questions carry data-t* attributes that ServiceToggles drives).
@@ -366,190 +367,26 @@ export function AutomationSections() {
               </div>
             </div>
             <div className="n-r">
-              <div className="n-fq on" data-tc="sq:0">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:0" aria-expanded="true" data-te="sq:0">
-                    What is customer journey automation?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:0">
-                  <div className="qa">
-                    It means the steps between a first inquiry and a repeat customer run on their own: replies, follow-ups, bookings, reminders, review requests
-                    and check-ins. Your team steps in for the conversations that need a person.
+              {AUTOMATION_FAQ.map((item, index) => {
+                const open = index === 0;
+                return (
+                  <div key={item.question} className={open ? "n-fq on" : "n-fq"} data-tc={`sq:${index}`}>
+                    <h3 style={{ margin: "0" }}>
+                      <button type="button" data-tt={`sq:${index}`} aria-expanded={open} data-te={`sq:${index}`}>
+                        {item.question}
+                        <span className="pm">
+                          <svg className="" aria-hidden="true">
+                            <use href="#i-plus" />
+                          </svg>
+                        </span>
+                      </button>
+                    </h3>
+                    <div className="sv-if" data-to={`sq:${index}`} data-off={open ? undefined : ""}>
+                      <div className="qa">{item.answer}</div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:1">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:1" aria-expanded="false" data-te="sq:1">
-                    Will AI send messages without our approval?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:1" data-off="">
-                  <div className="qa">
-                    No. Automated texts and emails use templates you write or approve. Your AI assistant answers only from the business brain and rules you
-                    approve, and hands anything else to your team.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:2">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:2" aria-expanded="false" data-te="sq:2">
-                    Can AI answer our chats and messages?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:2" data-off="">
-                  <div className="qa">
-                    Yes. Your AI assistant answers on your website chat, Facebook, Instagram and WhatsApp. It answers questions, collects details, offers your
-                    services and books appointments, using the brain we build for your business. Anything outside its rules goes to your team.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:3">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:3" aria-expanded="false" data-te="sq:3">
-                    What is the business brain?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:3" data-off="">
-                  <div className="qa">
-                    It is everything your assistant knows about your business: your services, prices, hours, service areas, booking rules, common questions and
-                    tone of voice. We build it when we set up, you check it before launch, and it can be updated whenever your business changes.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:4">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:4" aria-expanded="false" data-te="sq:4">
-                    Will our messages sound robotic?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:4" data-off="">
-                  <div className="qa">No. We write every message in your voice, and you approve the wording before anything goes live.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:5">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:5" aria-expanded="false" data-te="sq:5">
-                    Which tools do you work with?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:5" data-off="">
-                  <div className="qa">
-                    Common ones include n8n, Make, Zapier, GoHighLevel, HubSpot, Google Workspace, WhatsApp and Claude or ChatGPT for drafting.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:6">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:6" aria-expanded="false" data-te="sq:6">
-                    Do we need a new CRM?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:6" data-off="">
-                  <div className="qa">Not necessarily. We start with the tools you already use and only suggest changes when they help.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:7">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:7" aria-expanded="false" data-te="sq:7">
-                    Can you automate only part of the journey?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:7" data-off="">
-                  <div className="qa">
-                    Yes. Many businesses start with one or two workflows, such as missed-call text back and appointment reminders, and add more later.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:8">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:8" aria-expanded="false" data-te="sq:8">
-                    What happens if something breaks?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:8" data-off="">
-                  <div className="qa">We document every workflow, set up alerts and stay available to fix issues.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:9">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:9" aria-expanded="false" data-te="sq:9">
-                    How is the price set?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:9" data-off="">
-                  <div className="qa">
-                    One fixed price, agreed after we map your workflow. It depends on how many tools connect and how many paths need building. You see the full
-                    price before any work starts.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:10">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:10" aria-expanded="false" data-te="sq:10">
-                    Do you train our team?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:10" data-off="">
-                  <div className="qa">Yes. You get documentation for every workflow and a walkthrough, so your team knows what runs and how to step in.</div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </section>

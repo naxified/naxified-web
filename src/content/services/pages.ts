@@ -1,4 +1,9 @@
 import type { FaqItem } from "@/content/home/faq";
+import { AUTOMATION_FAQ } from "@/content/services/automationFaq";
+import { BRAND_FAQ } from "@/content/services/brandFaq";
+import { WEBSITE_DESIGN_FAQ } from "@/content/services/designFaq";
+import { DEVELOPMENT_FAQ } from "@/content/services/developmentFaq";
+import { ECOMMERCE_FAQ } from "@/content/services/ecommerceFaq";
 import { SEO_FAQ } from "@/content/services/seoFaq";
 import { ROUTES } from "@/lib/routes";
 
@@ -25,6 +30,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "Website UI/UX Design Services",
     description:
       "Strategy first, screens second. Naxified plans the structure and designs every page in Figma around what your visitors need to take the next step.",
+    faq: WEBSITE_DESIGN_FAQ,
   },
   {
     key: "brand",
@@ -33,6 +39,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "Brand Identity & Logo Design Services",
     description:
       "Logo, colors, type and voice that make your business look established, with brand guidelines anyone can follow and every file named and ready.",
+    faq: BRAND_FAQ,
   },
   {
     key: "development",
@@ -41,6 +48,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "Website Development Services",
     description:
       "Websites built on the platform that fits how you work, from WordPress and Webflow to custom Next.js, handed over fast, secure and easy to update.",
+    faq: DEVELOPMENT_FAQ,
   },
   {
     key: "seo",
@@ -58,6 +66,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "E-commerce Website Development",
     description:
       "Online stores that are easy to shop and easy to run: a new store, a redesign or a move to Shopify or WooCommerce, with checkout tested before launch.",
+    faq: ECOMMERCE_FAQ,
   },
   {
     key: "automation",
@@ -66,6 +75,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     title: "AI Automation For Customer Journeys",
     description:
       "Your customer journey automated, from the first inquiry to the repeat booking. An AI assistant trained on your business answers, books and follows up.",
+    faq: AUTOMATION_FAQ,
   },
 ];
 

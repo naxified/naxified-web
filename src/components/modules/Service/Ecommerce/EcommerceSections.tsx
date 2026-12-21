@@ -22,6 +22,7 @@ import toolsGanalytics from "@/assets/tools/ganalytics.svg";
 import toolsNextjs from "@/assets/tools/nextjs.svg";
 import toolsShopify from "@/assets/tools/shopify.svg";
 import toolsWooMark from "@/assets/tools/woo-mark.svg";
+import { ECOMMERCE_FAQ } from "@/content/services/ecommerceFaq";
 
 // The "Ecommerce" service page's sections, from its artboard on the design canvas (converted from the design's
 // markup; the toggles carry data-t* attributes that ServiceToggles drives).
@@ -854,152 +855,26 @@ export function EcommerceSections() {
               </div>
             </div>
             <div className="n-r">
-              <div className="n-fq on" data-tc="sq:0">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:0" aria-expanded="true" data-te="sq:0">
-                    Which platform is best for our store?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:0">
-                  <div className="qa">
-                    Shopify suits most stores. WooCommerce is a good fit for content-heavy brands, and a custom build for complex catalogs. We recommend one
-                    after the first call.
+              {ECOMMERCE_FAQ.map((item, index) => {
+                const open = index === 0;
+                return (
+                  <div key={item.question} className={open ? "n-fq on" : "n-fq"} data-tc={`sq:${index}`}>
+                    <h3 style={{ margin: "0" }}>
+                      <button type="button" data-tt={`sq:${index}`} aria-expanded={open} data-te={`sq:${index}`}>
+                        {item.question}
+                        <span className="pm">
+                          <svg className="" aria-hidden="true">
+                            <use href="#i-plus" />
+                          </svg>
+                        </span>
+                      </button>
+                    </h3>
+                    <div className="sv-if" data-to={`sq:${index}`} data-off={open ? undefined : ""}>
+                      <div className="qa">{item.answer}</div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:1">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:1" aria-expanded="false" data-te="sq:1">
-                    Can you move our store from another platform?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:1" data-off="">
-                  <div className="qa">
-                    Yes. We move products, customers and order history where the platform allows, and redirect every old URL to its new page.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:2">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:2" aria-expanded="false" data-te="sq:2">
-                    Can you add our products for us?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:2" data-off="">
-                  <div className="qa">Yes. We can load your catalog, or set up a few products and train you to add the rest.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:3">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:3" aria-expanded="false" data-te="sq:3">
-                    How long does a store take?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:3" data-off="">
-                  <div className="qa">It depends on the platform and the size of your catalog. You get a timeline on day one and an update every week.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:4">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:4" aria-expanded="false" data-te="sq:4">
-                    How is the price set?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:4" data-off="">
-                  <div className="qa">
-                    One fixed price, agreed after the first call. It depends on the platform, the size of your catalog and what the store needs to do. You see
-                    the full price before any work starts.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:5">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:5" aria-expanded="false" data-te="sq:5">
-                    Do we own the store and its accounts?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:5" data-off="">
-                  <div className="qa">Yes. The store, domain and hosting or Shopify plan are set up in your name, with full admin access for your team.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:6">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:6" aria-expanded="false" data-te="sq:6">
-                    Will the store be ready for Google?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:6" data-off="">
-                  <div className="qa">
-                    Yes. Product and collection pages get clear titles, descriptions and clean URLs. To grow search traffic over time, pair the store with our
-                    SEO service.
-                  </div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:7">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:7" aria-expanded="false" data-te="sq:7">
-                    Will the store work well on phones?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:7" data-off="">
-                  <div className="qa">Yes. We design mobile pages first, because that is where many shoppers browse and buy.</div>
-                </div>
-              </div>
-              <div className="n-fq" data-tc="sq:8">
-                <h3 style={{ margin: "0" }}>
-                  <button type="button" data-tt="sq:8" aria-expanded="false" data-te="sq:8">
-                    Do you help after launch?
-                    <span className="pm">
-                      <svg className="" aria-hidden="true">
-                        <use href="#i-plus" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div className="sv-if" data-to="sq:8" data-off="">
-                  <div className="qa">Yes. We stay available for fixes, updates, new products and new features whenever you need them.</div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </section>
