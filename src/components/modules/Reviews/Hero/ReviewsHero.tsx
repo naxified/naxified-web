@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { ROUTES } from "@/lib/routes";
 import clientsA2zEcomm from "@/assets/home/clients/a2z-ecomm.webp";
 import clientsCmWholesale from "@/assets/home/clients/cm-wholesale.webp";
@@ -21,6 +22,7 @@ import reviewersRcsmit09 from "@/assets/home/reviewers/rcsmit09.webp";
 import videoReviewsV3 from "@/assets/home/video-reviews/v3.webp";
 import videoReviewsV5b from "@/assets/home/video-reviews/v5b.webp";
 import videoReviewsV7 from "@/assets/home/video-reviews/v7.webp";
+import bannerSky from "@/assets/banner/sky-meadow.webp";
 
 const CLIENTS = [
   { image: clientsRamidara, alt: "ramidara logo" },
@@ -39,6 +41,9 @@ const CLIENTS = [
 // one, over the logos of businesses we have worked with. The logos stand in a row on a laptop; below 1024px they run
 // as a marquee (client request, 19 Dec), so a second set, hidden from screen readers, follows the first.
 export function ReviewsHero() {
+  // The banner's sky (drawn by .p-dawn::before in reviews/01-design.css) is this page's largest first paint on a
+  // phone: ask for it with the HTML instead of after the stylesheet is read (speed audit, 21 Dec: LCP 5.2s).
+  preload(bannerSky.src, { as: "image", fetchPriority: "high" });
   return (
     <section className="p-hero rx-hero" aria-labelledby="rx-h1">
       <div className="p-dawn" aria-hidden="true" />
