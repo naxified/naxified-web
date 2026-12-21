@@ -36,7 +36,17 @@ export function SiteHeader() {
       document.getElementById("m-tg")?.focus();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // The sheet is drawn only below 1180px: if the screen grows past that while it is open (a tablet turned, a window
+    // widened), close it, or it would stand unstyled over the page with the scroll still locked (front-end review).
+    const narrow = window.matchMedia("(max-width: 1180px)");
+    const onWiden = () => {
+      if (!narrow.matches) closeMobile();
+    };
+    narrow.addEventListener("change", onWiden);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      narrow.removeEventListener("change", onWiden);
+    };
   }, [mobileOpen, closeMobile]);
 
   const headerClass = [stuck ? (onDark ? "g-nav stuck dk" : "g-nav stuck") : "g-nav", mobileOpen && "m-open"].filter(Boolean).join(" ");
