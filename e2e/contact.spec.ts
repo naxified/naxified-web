@@ -48,7 +48,7 @@ test.describe("Contact", () => {
       email: "jane@company.com",
       services: ["Website Design", "SEO & AEO"],
       budget: "$2,000 to $5,000",
-      company: "",
+      nx_hp: "",
     });
     // and back to an empty form
     await page.getByRole("button", { name: /Send Another Message/ }).click();
