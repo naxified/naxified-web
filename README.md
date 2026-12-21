@@ -109,6 +109,12 @@ requests the `naxified.com` certificate once `naxified.com` and `www.naxified.co
 renews naxified's own certificates only (each certbot call names its certificate). To roll back, set `IMAGE`
 in `/opt/naxified-web/production/.env` to a `sha-xxxxxxx` tag and run `docker compose up -d` there.
 
+A redeploy rolls itself back: `redeploy.sh` notes the image the container runs before it pulls, and if the new one
+is not healthy within two minutes it starts the previous image again and exits 1, so the workflow shows red while
+the site stays on the last good version. To update only that script on the VPS, copy `deploy/vps/redeploy.sh` to
+`/opt/naxified-web/bin/redeploy.sh` (as root, mode 755); do not re-run `install.sh` for it, which makes a new deploy
+key.
+
 One-time setup, as root on the VPS: `deploy/vps/install-production.sh` (generated from the files next to it).
 It keeps the deploy key and staging as they are and changes nothing outside `/opt/naxified-web` and its two
 systemd timers.
