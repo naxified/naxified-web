@@ -21,6 +21,9 @@ const getClient = () => {
     // CDN read at that moment would cache the old content for another hour. Public dataset: no token.
     useCdn: false,
     perspective: "published",
+    // A slow Sanity must not hold a build or a page refresh for the client's default 5 minutes: after 5 seconds the
+    // read fails and the page keeps the content that ships with the code.
+    timeout: 5000,
   });
   return client;
 };
