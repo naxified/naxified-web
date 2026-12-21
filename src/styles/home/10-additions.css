@@ -1611,10 +1611,13 @@
 /* ---------- Banner buttons side by side on phones (asked by the client, 19 Dec: "button 2 ta ek line a") ----------
    The two buttons under each inner page's banner (PageHero on Services, Projects, Reviews; every service page;
    Partnership) were stacked on phones. They now share one line, like the Home banner's: each takes its share of the
-   row, label left and icon at the right end, a little tighter. On the smallest phones (below 375px) a size smaller. */
+   row, label left and icon at the right end, a little tighter. On small phones (below 390px) a size smaller, and below
+   360px smaller again, so both labels fit whole on one line (at 320-375px they had been cut, "Book A Free Call" and
+   "Watch The Videos" losing their last letters; responsive audit, 21 Dec). The row may wrap, as a safety net: if a
+   pair ever cannot fit, the second button goes under the first instead of cutting a label. */
 @media (max-width: 640px) {
   .hp :is(.p-acts, .n-sh .n-acts):not(#nx) {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 8px;
   }
   .hp :is(.p-acts, .n-sh .n-acts) > .btn:not(#nx) {
@@ -1625,7 +1628,7 @@
     gap: 8px;
   }
 }
-@media (max-width: 374px) {
+@media (max-width: 389px) {
   .hp :is(.p-acts, .n-sh .n-acts) > .btn:not(#nx) {
     padding-left: 13px;
     gap: 6px;
@@ -1634,6 +1637,21 @@
   .hp :is(.p-acts, .n-sh .n-acts) > .btn .ic:not(#nx) {
     width: 32px;
     height: 32px;
+  }
+}
+@media (max-width: 359px) {
+  .hp :is(.p-acts, .n-sh .n-acts):not(#nx) {
+    gap: 6px;
+  }
+  .hp :is(.p-acts, .n-sh .n-acts) > .btn:not(#nx) {
+    padding-left: 12px;
+    padding-right: 5px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .hp :is(.p-acts, .n-sh .n-acts) > .btn .ic:not(#nx) {
+    width: 28px;
+    height: 28px;
   }
 }
 
@@ -1648,6 +1666,13 @@
 }
 @media (max-width: 374px) {
   .p-band .qacts:not(#nx) { flex-wrap: wrap; gap: 6px; }
+  .p-band .qacts > .btn:not(#nx) { padding-left: 12px; gap: 4px; font-size: 12px; }
+  .p-band .qacts > .btn .ic:not(#nx) { width: 28px; height: 28px; }
+}
+/* From 375 to 413px the pair at 13px needed 315px and the band holds 295-310, so on a case study the buttons and the
+   paragraph above them ran into the band's padding, 4px from its edge at 375px (responsive audit, 21 Dec). There they
+   take the smallest phones' size and stay on one line. */
+@media (min-width: 375px) and (max-width: 413px) {
   .p-band .qacts > .btn:not(#nx) { padding-left: 12px; gap: 4px; font-size: 12px; }
   .p-band .qacts > .btn .ic:not(#nx) { width: 28px; height: 28px; }
 }
