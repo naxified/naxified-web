@@ -1,13 +1,40 @@
 import type { NextConfig } from "next";
 
-// Never framed, no plugins, no foreign <base> or form targets.
+// Where the page may load things from (security audit, 21 Dec 2026). The site loads nothing from other sites
+// except the Vimeo player in the video lightbox and Sanity images, so everything else is this origin only, and an
+// injected script could neither load code from elsewhere nor send data out. Scripts and styles keep
+// 'unsafe-inline': Next.js inlines its bootstrap scripts and the pages are prerendered, so a per-request nonce is
+// not possible without giving up static pages. `next dev` needs eval for React's debugging, the build never does.
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://cdn.sanity.io",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "media-src 'self'",
+  "frame-src https://player.vimeo.com",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
+// Never framed, no plugins, no foreign <base> or form targets, no window shared with a page opened elsewhere.
+// HSTS is sent here only: nginx must not add a second header, or the policy reads as invalid (SSL Labs).
 const SECURITY_HEADERS = [
-  { key: "Content-Security-Policy", value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+  { key: "Content-Security-Policy", value: CSP },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), midi=(), browsing-topics=()",
+  },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
 const nextConfig: NextConfig = {
