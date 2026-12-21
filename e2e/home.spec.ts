@@ -24,8 +24,12 @@ test.describe("Home", () => {
 
   test("opens the Services menu on hover and goes to the services page on click", async ({ page }) => {
     const link = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Services", exact: true });
-    await link.hover();
-    await expect(page.locator("#g-mm")).toBeVisible();
+    // a hover that lands before the header has hydrated opens nothing, so point at the link again until it opens
+    await expect(async () => {
+      await page.mouse.move(700, 800);
+      await link.hover();
+      await expect(page.locator("#g-mm")).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 15000 });
     // the pointer can move down into the menu without it closing
     await page.locator("#g-mm").hover();
     await expect(page.locator("#g-mm")).toBeVisible();
