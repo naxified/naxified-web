@@ -1,6 +1,13 @@
 /* The artboards are desktop only (1440px); the smaller layouts are ours, at the Home breakpoints: 1360 (fluid
    column), 1023 (tablet: wide grids to two columns, side-by-side heads stack, big type steps down) and 640 (phone:
    one column). Generated from 01-design.css by rule, then checked page by page. 1440 is untouched. */
+
+/* The banner's trust line: the avatar stack keeps its own width, so on narrow screens the "130+" beside it no longer
+   squeezes it and slides under the last face (it covered the "1" up to 414px; responsive audit, 21 Dec). Partnership
+   already had this. Wide screens had the room, so they look the same. */
+.svp .n-trust .n-avs {
+  flex: none;
+}
 @media (max-width: 1360px) {
   .svp .n-w {
     width: auto;
