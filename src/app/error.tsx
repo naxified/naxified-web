@@ -22,7 +22,7 @@ export default function RootError({ error, retry }: { error: Error & { digest?: 
         >
           Try Again
         </button>
-        <Link className="rounded-full border border-forest/15 bg-white px-6 py-3 text-sm font-medium text-forest" href={ROUTES.home}>
+        <Link prefetch={false} className="rounded-full border border-forest/15 bg-white px-6 py-3 text-sm font-medium text-forest" href={ROUTES.home}>
           Back To Home
         </Link>
       </div>

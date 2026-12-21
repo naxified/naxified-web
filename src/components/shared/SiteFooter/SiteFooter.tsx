@@ -68,27 +68,27 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.home}>
+                <Link prefetch={false} href={ROUTES.home}>
                   <Roll>Home</Roll>
                 </Link>
               </li>
               <li>
-                <Link href={ROUTES.services}>
+                <Link prefetch={false} href={ROUTES.services}>
                   <Roll>Our Services</Roll>
                 </Link>
               </li>
               <li>
-                <Link href={ROUTES.projects}>
+                <Link prefetch={false} href={ROUTES.projects}>
                   <Roll>Projects</Roll>
                 </Link>
               </li>
               <li>
-                <Link href={ROUTES.reviews}>
+                <Link prefetch={false} href={ROUTES.reviews}>
                   <Roll>Reviews</Roll>
                 </Link>
               </li>
               <li>
-                <Link href={ROUTES.about}>
+                <Link prefetch={false} href={ROUTES.about}>
                   <Roll>About Us</Roll>
                 </Link>
               </li>
@@ -100,12 +100,12 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.service.brand}>
+                <Link prefetch={false} href={ROUTES.service.brand}>
                   <Roll>Brand Identity Design</Roll>
                 </Link>
               </li>
               <li>
-                <Link href={ROUTES.service.uiUx}>
+                <Link prefetch={false} href={ROUTES.service.uiUx}>
                   <Roll>Website UI/UX Design</Roll>
                 </Link>
               </li>
@@ -117,12 +117,12 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.service.development}>
+                <Link prefetch={false} href={ROUTES.service.development}>
                   <Roll>Website Development</Roll>
                 </Link>
               </li>
               <li>
-                <Link href={ROUTES.service.ecommerce}>
+                <Link prefetch={false} href={ROUTES.service.ecommerce}>
                   <Roll>E-commerce Development</Roll>
                 </Link>
               </li>
@@ -134,12 +134,12 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.service.seo}>
+                <Link prefetch={false} href={ROUTES.service.seo}>
                   <Roll>SEO &amp; AEO</Roll>
                 </Link>
               </li>
               <li>
-                <Link href={ROUTES.service.automation}>
+                <Link prefetch={false} href={ROUTES.service.automation}>
                   <Roll>AI Automation</Roll>
                 </Link>
               </li>
@@ -153,7 +153,7 @@ export function SiteFooter() {
             <ul>
               {PROJECT_FOLDERS.map((f) => (
                 <li key={f.id}>
-                  <Link href={`${ROUTES.projects}?industry=${f.id}`}>
+                  <Link prefetch={false} href={`${ROUTES.projects}?industry=${f.id}`}>
                     <Roll>{f.industry}</Roll>
                   </Link>
                 </li>
@@ -166,7 +166,7 @@ export function SiteFooter() {
             </h6>
             <ul>
               <li>
-                <Link href={ROUTES.partners}>
+                <Link prefetch={false} href={ROUTES.partners}>
                   <Roll>Partnership</Roll>
                 </Link>
               </li>
@@ -176,7 +176,7 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <Link href={ROUTES.contact}>
+                <Link prefetch={false} href={ROUTES.contact}>
                   <Roll>Contact</Roll>
                 </Link>
               </li>
@@ -186,10 +186,10 @@ export function SiteFooter() {
         <div className="legal">
           <span>© 2026 Naxified LLC. All Rights Reserved.</span>
           <span>
-            <Link href={ROUTES.privacy}>
+            <Link prefetch={false} href={ROUTES.privacy}>
               <Roll>Privacy Policy</Roll>
             </Link>
-            <Link href={ROUTES.terms}>
+            <Link prefetch={false} href={ROUTES.terms}>
               <Roll>Terms Of Use</Roll>
             </Link>
           </span>

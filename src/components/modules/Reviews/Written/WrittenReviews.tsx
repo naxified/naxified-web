@@ -110,7 +110,7 @@ export function WrittenReviews() {
                 Start Your <span className="it">Project.</span>
               </h3>
               <p>Tell us what you’re building. Habib reads every message and replies with honest advice and clear next steps.</p>
-              <Link className="btn btn-forest btn-sm" href={ROUTES.contact}>
+              <Link prefetch={false} className="btn btn-forest btn-sm" href={ROUTES.contact}>
                 Start A Project
                 <span className="ic">
                   <svg aria-hidden="true">

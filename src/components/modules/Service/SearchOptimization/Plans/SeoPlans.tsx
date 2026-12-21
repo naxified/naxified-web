@@ -95,7 +95,7 @@ function PlanPanel({ plan }: { plan: SeoPlan }) {
           <small>We Start With</small>
           <p>{plan.startWith}</p>
         </div>
-        <Link className="sp-go" href={ROUTES.contact}>
+        <Link prefetch={false} className="sp-go" href={ROUTES.contact}>
           <span>
             <small>Next Step</small>
             <b>{plan.next}</b>

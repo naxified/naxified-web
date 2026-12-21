@@ -56,7 +56,7 @@ export function Team() {
               <span className="xa-it">Your Project.</span>
             </h2>
             <p>Meet the strategists, designers, developers and growth specialists who will plan, build and grow your project.</p>
-            <Link className="btn btn-forest" href={ROUTES.contact}>
+            <Link prefetch={false} className="btn btn-forest" href={ROUTES.contact}>
               Start A Project
               <span className="ic">
                 <svg aria-hidden="true">

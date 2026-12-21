@@ -30,7 +30,9 @@ export function PartnersHero() {
       <RevealOnView items=".pt-hw, .pt-ha" margin="-4%" />
       <div className="n-w">
         <nav className="n-crumb" aria-label="Breadcrumb">
-          <Link href={ROUTES.home}>Home</Link>
+          <Link prefetch={false} href={ROUTES.home}>
+            Home
+          </Link>
           <i aria-hidden="true" />
           <b aria-current="page">Partnership</b>
         </nav>

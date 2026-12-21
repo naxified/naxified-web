@@ -23,7 +23,9 @@ export function ContactHero() {
       <div className="xc-w gr">
         <div className="lt">
           <nav className="crumb" aria-label="Breadcrumb">
-            <Link href={ROUTES.home}>Home</Link>
+            <Link prefetch={false} href={ROUTES.home}>
+              Home
+            </Link>
             <svg className="ico" aria-hidden="true">
               <use href="#i-chevron-right" />
             </svg>

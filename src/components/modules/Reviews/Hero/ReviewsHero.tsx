@@ -50,7 +50,9 @@ export function ReviewsHero() {
       <div className="zwrap rx-hg">
         <div className="rx-ht">
           <nav className="p-crumb" aria-label="Breadcrumb">
-            <Link href={ROUTES.home}>Home</Link>
+            <Link prefetch={false} href={ROUTES.home}>
+              Home
+            </Link>
             <i aria-hidden="true" />
             <b aria-current="page">Reviews</b>
           </nav>
@@ -63,7 +65,7 @@ export function ReviewsHero() {
             who came back for a second website.
           </p>
           <div className="p-acts">
-            <Link className="btn btn-forest" href={ROUTES.contact}>
+            <Link prefetch={false} className="btn btn-forest" href={ROUTES.contact}>
               Start A Project
               <span className="ic">
                 <svg aria-hidden="true">

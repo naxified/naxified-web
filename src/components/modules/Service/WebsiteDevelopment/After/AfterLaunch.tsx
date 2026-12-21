@@ -121,7 +121,7 @@ export function AfterLaunch() {
             </li>
           ))}
         </ol>
-        <Link className="af-cta" href={ROUTES.contact}>
+        <Link prefetch={false} className="af-cta" href={ROUTES.contact}>
           <span>
             <small>Need a change?</small>
             <b>Talk To Us About Aftercare</b>

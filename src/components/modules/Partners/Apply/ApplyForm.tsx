@@ -362,7 +362,11 @@ export function ApplyForm() {
             <use href="#i-shield-check" />
           </svg>
           <span>
-            Your details stay private. See our <Link href={ROUTES.privacy}>Privacy Policy</Link>.
+            Your details stay private. See our{" "}
+            <Link prefetch={false} href={ROUTES.privacy}>
+              Privacy Policy
+            </Link>
+            .
           </span>
         </p>
         <button type="submit" className="btn btn-forest" disabled={sending}>

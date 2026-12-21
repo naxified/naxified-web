@@ -50,7 +50,7 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
             <ul aria-labelledby={`mm-g${index}`}>
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link className="mm-it" href={link.href} onClick={onClose} aria-current={pathname === link.href ? "page" : undefined}>
+                  <Link prefetch={false} className="mm-it" href={link.href} onClick={onClose} aria-current={pathname === link.href ? "page" : undefined}>
                     <svg className="mm-ic" aria-hidden="true">
                       <use href={`#i-${link.icon}`} />
                     </svg>
@@ -69,7 +69,7 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
         ))}
       </div>
       <div className="mm-ft">
-        <Link href={ROUTES.services} onClick={onClose}>
+        <Link prefetch={false} href={ROUTES.services} onClick={onClose}>
           View All Services
           <Arrow />
         </Link>

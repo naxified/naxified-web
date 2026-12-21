@@ -76,7 +76,7 @@ export function ServiceRows({ groups }: { groups: ServiceGroup[] }) {
                   <ul>
                     {group.services.map((service) => (
                       <li key={service.name}>
-                        <Link href={service.href}>
+                        <Link prefetch={false} href={service.href}>
                           <b>
                             {service.name}
                             {service.short && <small>{service.short}</small>}

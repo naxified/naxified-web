@@ -85,7 +85,7 @@ export function ProgramPaths() {
           </div>
           <div className="pt-sl">
             {PARTNER_SERVICES.map((service) => (
-              <Link key={service.name} href={service.href}>
+              <Link prefetch={false} key={service.name} href={service.href}>
                 <span className="n-ic sm">
                   <Icon name={service.icon} />
                 </span>
