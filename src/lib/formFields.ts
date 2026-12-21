@@ -2,7 +2,12 @@
 // imports is shipped to every visitor, and zod alone is about 90 KB gzipped. The server's full check of the same
 // fields lives in contactForm.ts and partnerForm.ts.
 
-export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// zod's own email pattern (z.email(), which the server checks), copied so the browser and the server agree without
+// shipping zod; contactForm.test.ts fails if the two ever differ.
+export const EMAIL = /^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/;
+
+// The hidden field that catches bots (see trapFields in contactForm.ts). Here so the forms can name it without zod.
+export const TRAP_FIELD = "nx_hp";
 
 export type FieldErrors = Partial<Record<"name" | "email", string>>;
 

@@ -1,7 +1,10 @@
 import { getEnv } from "@/env";
-import { contactEmail, contactSchema } from "@/lib/contactForm";
+import { isJson, isSameOrigin, readBody } from "@/lib/apiRequest";
+import { contactEmail, contactSchema, isTrapped } from "@/lib/contactForm";
 import { logger } from "@/lib/logger";
 import { isPartnerApplication, partnerEmail, partnerSchema } from "@/lib/partnerForm";
+import { clientAddress, createRateLimiter } from "@/lib/rateLimit";
+import { stagingMark } from "@/lib/siteHost";
 
 // The contact form posts here, and so does the Partnership page's application (marked kind "partner"). Either is
 // checked again on the server, then emailed to the studio through Resend, with the visitor's address as the
@@ -10,62 +13,60 @@ import { isPartnerApplication, partnerEmail, partnerSchema } from "@/lib/partner
 
 // A few messages per visitor per ten minutes, kept in memory: enough to stop a script hammering the form on
 // this single server, without a store.
-const WINDOW_MS = 10 * 60 * 1000;
-const LIMIT = 5;
-const recent = new Map<string, number[]>();
+const allowed = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
+// A full message is a few kilobytes (5,000 characters at most); anything far larger is not a message.
+const MAX_BYTES = 64 * 1024;
 
-function allowed(ip: string, now: number): boolean {
-  const times = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (times.length >= LIMIT) {
-    recent.set(ip, times);
-    return false;
-  }
-  times.push(now);
-  recent.set(ip, times);
-  if (recent.size > 5000) recent.clear();
-  return true;
-}
+const CANNOT_SEND = "The form cannot send right now.";
 
 export async function POST(request: Request) {
   const env = getEnv();
-  const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (!allowed(ip, Date.now())) return Response.json({ error: "Too many messages. Please try again in a few minutes." }, { status: 429 });
+  if (!isSameOrigin(request)) return Response.json({ error: "The message could not be read." }, { status: 403 });
+  if (!allowed(clientAddress(request.headers), Date.now())) {
+    return Response.json({ error: "Too many messages. Please try again in a few minutes." }, { status: 429 });
+  }
+  if (!isJson(request)) return Response.json({ error: "The message could not be read." }, { status: 415 });
 
+  const read = await readBody(request, MAX_BYTES);
+  if (!read.ok) return Response.json({ error: "The message could not be read." }, { status: read.status });
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(read.text);
   } catch {
     return Response.json({ error: "The message could not be read." }, { status: 400 });
   }
+
   let mail: { replyTo: string; subject: string; text: string; sent: string; details: Record<string, unknown> };
   if (isPartnerApplication(body)) {
     const parsed = partnerSchema.safeParse(body);
-    if (!parsed.success) return refuse(body);
+    if (!parsed.success) return refuse();
     const application = parsed.data;
     mail = {
       replyTo: application.email,
       ...partnerEmail(application),
       sent: "contact: partner application sent",
-      details: { program: application.program, hasRole: Boolean(application.role) },
+      details: { program: application.program, hasRole: Boolean(application.role), trapped: isTrapped(application) },
     };
   } else {
     const parsed = contactSchema.safeParse(body);
-    if (!parsed.success) return refuse(body);
+    if (!parsed.success) return refuse();
     const message = parsed.data;
     mail = {
       replyTo: message.email,
       ...contactEmail(message),
       sent: "contact: message sent",
-      details: { services: message.services.length, hasBudget: Boolean(message.budget) },
+      details: { services: message.services.length, hasBudget: Boolean(message.budget), trapped: isTrapped(message) },
     };
   }
 
   if (!env.RESEND_API_KEY) {
     logger.error("contact: RESEND_API_KEY is not set; the message was not sent");
-    return Response.json({ error: "The form cannot send right now." }, { status: 503 });
+    return Response.json({ error: CANNOT_SEND }, { status: 503 });
   }
 
-  const { replyTo, subject, text } = mail;
+  // A message sent from staging says so, so a test never reads like a real lead.
+  const subject = `${stagingMark(request.headers.get("host"))}${mail.subject}`;
+  const { replyTo, text } = mail;
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -75,22 +76,19 @@ export async function POST(request: Request) {
     });
     if (!response.ok) {
       logger.error("contact: Resend refused the message", { status: response.status });
-      return Response.json({ error: "The form cannot send right now." }, { status: 502 });
+      return Response.json({ error: CANNOT_SEND }, { status: 502 });
     }
   } catch (error) {
     logger.error("contact: could not reach Resend", { reason: error instanceof Error ? error.name : "unknown" });
-    return Response.json({ error: "The form cannot send right now." }, { status: 502 });
+    return Response.json({ error: CANNOT_SEND }, { status: 502 });
   }
 
   logger.info(mail.sent, mail.details);
   return Response.json({ ok: true });
 }
 
-// A message that fails the check. A filled honeypot looks like success to the bot, and nothing is sent.
-function refuse(body: unknown): Response {
-  if (typeof body === "object" && body !== null && "company" in body && (body as { company?: unknown }).company) {
-    logger.warn("contact: dropped a message with the honeypot filled");
-    return Response.json({ ok: true });
-  }
+// A message that fails the check. (A filled bot trap no longer fails it: such a message is sent, marked as possible
+// spam, so a real one that a browser's autofill touched is never lost.)
+function refuse(): Response {
   return Response.json({ error: "Please check your name and email." }, { status: 422 });
 }

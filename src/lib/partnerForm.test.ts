@@ -16,18 +16,24 @@ describe("isPartnerApplication", () => {
 describe("partnerSchema", () => {
   it("accepts a full application and trims it", () => {
     const a = partnerSchema.parse({ ...base, role: "Agency", services: ["SEO & AEO", "Website Design"], volume: "3 to 5", message: " Hi " });
-    expect(a).toMatchObject({ name: "Jane Carter", site: "", role: "Agency", channels: [], message: "Hi", company: "" });
+    expect(a).toMatchObject({ name: "Jane Carter", site: "", role: "Agency", channels: [], message: "Hi", nx_hp: "" });
   });
 
-  it("refuses a missing name, a bad email, an unknown program, role or choice, and a filled honeypot", () => {
+  it("refuses a missing name, a bad email, an unknown program, role or choice", () => {
     expect(partnerSchema.safeParse({ ...base, name: "" }).success).toBe(false);
     expect(partnerSchema.safeParse({ ...base, email: "jane" }).success).toBe(false);
     expect(partnerSchema.safeParse({ ...base, program: "reseller" }).success).toBe(false);
     expect(partnerSchema.safeParse({ ...base, role: "Hacker" }).success).toBe(false);
     expect(partnerSchema.safeParse({ ...base, services: ["Logos"] }).success).toBe(false);
     expect(partnerSchema.safeParse({ ...base, channels: ["Spam"] }).success).toBe(false);
-    expect(partnerSchema.safeParse({ ...base, company: "Spam Inc" }).success).toBe(false);
     expect(partnerSchema.safeParse({ ...base, kind: "contact" }).success).toBe(false);
+  });
+});
+
+describe("partnerEmail", () => {
+  it("marks an application whose bot trap was filled", () => {
+    expect(partnerEmail(partnerSchema.parse(base)).subject).toBe("Partner application: Jane Carter (White Label Partner)");
+    expect(partnerEmail(partnerSchema.parse({ ...base, nx_hp: "x" })).subject).toBe("[Possible spam] Partner application: Jane Carter (White Label Partner)");
   });
 });
 
