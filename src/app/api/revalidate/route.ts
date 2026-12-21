@@ -17,7 +17,9 @@ export async function POST(request: Request) {
     return new Response("Invalid signature", { status: 401 });
   }
 
-  revalidateTag(SANITY_TAG, "max");
+  // Expire at once, so the editor's next reload shows the change ("max" would serve the old page once more). The
+  // Next.js docs give this form for a webhook.
+  revalidateTag(SANITY_TAG, { expire: 0 });
   logger.info("revalidate: sanity content refreshed");
   return Response.json({ revalidated: [SANITY_TAG] });
 }

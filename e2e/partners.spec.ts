@@ -114,7 +114,7 @@ test.describe("Partnership", () => {
       role: "Consultant",
       services: [],
       channels: ["Social Media"],
-      company: "",
+      nx_hp: "",
     });
     await page.getByRole("button", { name: /Start A New Application/ }).click();
     await expect(form.getByLabel("Your Name")).toHaveValue("");

@@ -1,17 +1,19 @@
-import { HOME_FAQ } from "@/content/home/faq";
 import { CASE_STUDIES } from "@/content/projects/caseStudies";
 import { SERVICE_PAGES } from "@/content/services/pages";
 import { SITE } from "@/content/site";
 import { getEnv } from "@/env";
 import { llmsTxt } from "@/lib/llms";
 import { ROUTES } from "@/lib/routes";
+import { getHomeFaq } from "@/sanity/home";
 
 // /llms.txt, for AI assistants and answer engines (AEO): what Naxified does, its pages and the Home questions,
-// from the same content the pages render. Built once at build time, like the sitemap.
+// from the same content the pages render: the questions come from Sanity like the Home FAQ (falling back to the ones in
+// code), so an editor's change reaches it with the same webhook. Built at build time, refreshed with the Sanity content.
 export const dynamic = "force-static";
 
-export function GET() {
+export async function GET() {
   const origin = getEnv().SITE_URL;
+  const faq = await getHomeFaq();
   const body = llmsTxt({
     origin,
     name: SITE.name,
@@ -45,7 +47,7 @@ export function GET() {
         ],
       },
     ],
-    faq: HOME_FAQ,
+    faq,
   });
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }
