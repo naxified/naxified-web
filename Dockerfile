@@ -1,9 +1,12 @@
 # syntax=docker/dockerfile:1
-# Next.js standalone image for the VPS (Coolify builds it from this file).
+# Next.js standalone image for the VPS (GitHub Actions builds it from this file, .github/workflows/image.yml).
 #   docker build -t naxified-web .
 #   docker run -p 3000:3000 -e SITE_URL=https://naxified.com naxified-web
 
-ARG NODE_VERSION=24.20-alpine
+# Keep this on the newest 24.x security release (https://nodejs.org/en/blog/vulnerability): 24.24.0 carries the
+# fixes of 21 Oct (Brotli decoder, CVE-2026-111497), 11 Nov (HTTP/2, TLS, llhttp) and 7 Dec 2026. Dependabot
+# proposes the next one (.github/dependabot.yml).
+ARG NODE_VERSION=24.24.0-alpine
 
 FROM node:${NODE_VERSION} AS base
 # Same version as package.json#packageManager, so the lockfile is read by the pnpm that wrote it.
