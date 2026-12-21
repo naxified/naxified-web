@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import type { FaqItem } from "@/content/home/faq";
 import type { VideoReview } from "@/content/home/videoReviews";
+import { vimeoPlayerUrl } from "@/lib/vimeo";
 
 // Raw shapes returned by the queries in ./queries. Editors can leave fields empty, so every
 // field is optional here and the mappers drop anything the page cannot render.
@@ -44,8 +45,16 @@ export function mapFaq(rows: SanityFaqRow[]): FaqItem[] {
   });
 }
 
+// The poster's zoom, between 1x and 3x (anything else is a typo: the plain 1x), and its vertical focus, a percentage
+// such as "22%" (anything else is left out). Both end up in CSS variables, so only these shapes get through.
+const zoom = (value: number | null | undefined) => (typeof value === "number" && Number.isFinite(value) && value >= 1 && value <= 3 ? value : 1);
+const PERCENT = /^-?\d{1,3}(\.\d+)?%$/;
+
+// A video review whose link is not a Vimeo video page (https://vimeo.com/<id>) is dropped: the site links to it and
+// plays it in its Vimeo player, so any other address, a typo included, would be a broken or foreign link.
 export function mapVideoReview(row: SanityVideoReviewRow): VideoReview | null {
   if (!row) return null;
+  if (!row.videoUrl || !vimeoPlayerUrl(row.videoUrl)) return null;
   const avatar = toImage(row.avatar);
   const poster = toImage(row.poster);
   const highlight = row.quote?.highlight?.trim();
@@ -60,7 +69,7 @@ export function mapVideoReview(row: SanityVideoReviewRow): VideoReview | null {
     poster,
     videoUrl: row.videoUrl,
     landscape: row.landscape ?? false,
-    framing: { z: String(row.posterZoom ?? 1), ...(row.posterFocusY ? { oy: row.posterFocusY } : {}) },
+    framing: { z: String(zoom(row.posterZoom)), ...(row.posterFocusY && PERCENT.test(row.posterFocusY) ? { oy: row.posterFocusY } : {}) },
   };
 }
 

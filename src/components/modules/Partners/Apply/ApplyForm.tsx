@@ -7,7 +7,7 @@ import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import { PARTNER_CHANNELS, PARTNER_MESSAGE_PROMPT, PARTNER_OFFER_SERVICES, PARTNER_ROLES, PARTNER_VOLUMES } from "@/content/partners/form";
 import { PARTNER_PROGRAMS, programName, type ProgramKey } from "@/content/partners/programs";
 import { SITE } from "@/content/site";
-import { checkRequired, firstName, type FieldErrors } from "@/lib/contactForm";
+import { checkRequired, firstName, TRAP_FIELD, type FieldErrors } from "@/lib/contactForm";
 import { ROUTES } from "@/lib/routes";
 
 type Fields = { name: string; email: string; site: string; message: string };
@@ -117,7 +117,7 @@ export function ApplyForm() {
           services: whiteLabel ? services : [],
           volume: whiteLabel ? volume : "",
           channels: whiteLabel ? [] : channels,
-          company: trap,
+          [TRAP_FIELD]: trap,
         }),
       });
       if (!response.ok) {
@@ -259,10 +259,10 @@ export function ApplyForm() {
           </label>
           <input id="p-site" type="text" autoComplete="organization" placeholder="youragency.com" value={fields.site} onChange={set("site")} />
         </div>
-        {/* left empty by people; bots fill it in */}
+        {/* left empty by people; bots fill it in. Its name and label are ones autofill never fills */}
         <div className="pt-hp" aria-hidden="true">
-          <label htmlFor="p-company">Company</label>
-          <input id="p-company" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(event) => setTrap(event.target.value)} />
+          <label htmlFor="p-nxhp">Leave this field empty</label>
+          <input id="p-nxhp" name="nx_hp" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(event) => setTrap(event.target.value)} />
         </div>
       </div>
 

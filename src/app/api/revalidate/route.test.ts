@@ -23,7 +23,7 @@ describe("POST /api/revalidate", () => {
     const body = JSON.stringify({ _type: "faqItem" });
     const res = await call(body, await encodeSignatureHeader(body, Date.now(), SECRET));
     expect(res.status).toBe(200);
-    expect(revalidateTag).toHaveBeenCalledWith("sanity", "max");
+    expect(revalidateTag).toHaveBeenCalledWith("sanity", { expire: 0 });
   });
 
   it("rejects a call signed with another secret", async () => {
