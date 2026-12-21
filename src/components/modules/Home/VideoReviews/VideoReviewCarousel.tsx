@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Poin
 import Image from "next/image";
 import type { VideoReview } from "@/content/home/videoReviews";
 import { cycle } from "@/lib/cycle";
-import { isDrag, swipeStep } from "@/lib/drag";
+import { isClickFromDrag, isDrag, swipeStep } from "@/lib/drag";
 import { oneWayStack, pileOffset, scrollDrift, stackAmount } from "@/lib/scrollProgress";
 import { onScrollFrame } from "@/lib/scrollFrame";
 
@@ -36,6 +36,8 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
   const view = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<{ id: number; x: number; dx: number } | null>(null);
+  // When the last drag ended, so the click it fires does not open the card under the pointer.
+  const dragEnded = useRef<number | null>(null);
   // Whether the pile has opened into the row; it stays open while the visitor scrolls back up (oneWayStack).
   const opened = useRef(false);
   // Moves the visitor makes are announced to screen readers; the autoplay's are not.
@@ -152,8 +154,10 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
     drag.current = null;
     track.current?.style.removeProperty("--dx");
     if (!isDrag(d.dx)) return;
-    // A drag is not a click: keep the video link under the pointer from opening.
-    view.current?.addEventListener("click", (click) => click.preventDefault(), { capture: true, once: true });
+    // A drag is not a click: the click a mouse fires right after it must not open the video under the pointer. A
+    // finger's swipe fires no click, so only a click this soon after counts (a listener waiting for "the next click"
+    // swallowed the visitor's next real tap on a video: review, 21 Dec).
+    dragEnded.current = performance.now();
     setDragging(false);
     const step = swipeStep(d.dx);
     if (step) move(step);
@@ -191,6 +195,11 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        onClickCapture={(event) => {
+          if (!isClickFromDrag(dragEnded.current, performance.now())) return;
+          dragEnded.current = null;
+          event.preventDefault();
+        }}
       >
         <div ref={track} className={`vf-trk p${position}`}>
           {reviews.map((review, i) => (

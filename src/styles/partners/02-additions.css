@@ -61,3 +61,15 @@
 .pt-sb p a:hover {
   text-decoration-color: var(--emerald);
 }
+
+/* The thank-you heading takes focus when the application is sent (for keyboard and screen reader users); it is not
+   a control, so it draws no focus ring (front-end review, 21 Dec). */
+.ptp .pt-done h3:focus {
+  outline: none;
+}
+
+/* Firefox: the range's own outline is off (01-design), so its thumb shows the same ring as WebKit's when reached by
+   keyboard (front-end review, 21 Dec). */
+.ptp .pt-rg input[type="range"]:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 6px var(--glow);
+}

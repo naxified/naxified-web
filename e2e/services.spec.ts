@@ -18,7 +18,7 @@ test.describe("Services overview", () => {
 
   test("ships its title, canonical and breadcrumb structured data", async ({ page }) => {
     await page.goto("/services");
-    await expect(page).toHaveTitle("Services · Naxified");
+    await expect(page).toHaveTitle("Web Design, Development, SEO & AI Services · Naxified");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/services$/);
     const graph = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
     expect(graph["@graph"].map((thing: { "@type": string }) => thing["@type"])).toEqual(["BreadcrumbList", "ItemList", "FAQPage"]);
@@ -33,25 +33,16 @@ test.describe("Services overview", () => {
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
   });
 
-  test("piles each group's services and spreads them on scroll", async ({ page }) => {
+  // the scroll-driven pile is gone (client, 15 Dec: "paltu"): the rows push up one after another as they come into view
+  test("brings each group's services in one after another as they scroll in", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/services");
     const list = page.locator(".qlist").nth(2);
-    const piled = async () => Number(await list.evaluate((el) => el.style.getPropertyValue("--s")));
-    const scrollTo = async (offset: number) => {
-      for (let i = 0; i < 3; i++) {
-        const top = await list.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
-        await page.evaluate((y) => window.scrollTo(0, y), top - offset);
-        await page.waitForTimeout(150);
-      }
-    };
-    await scrollTo(850);
-    await expect.poll(piled).toBe(1);
-    await scrollTo(150);
-    await expect.poll(piled).toBe(0);
-    // scrolling back up keeps the list laid out
-    await scrollTo(600);
-    await expect.poll(piled).toBe(0);
+    await expect(list).toHaveAttribute("data-reveal-stagger", "");
+    expect(await list.evaluate((el) => el.style.getPropertyValue("--s"))).toBe("");
+    await list.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const rows = list.locator(".p-row");
+    await expect.poll(() => rows.evaluateAll((els) => els.every((el) => getComputedStyle(el).opacity === "1"))).toBe(true);
   });
 
   test("collapses each group into a dock card and lands the cards in the diagram", async ({ page }) => {

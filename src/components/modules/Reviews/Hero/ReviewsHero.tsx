@@ -21,6 +21,7 @@ import reviewersRcsmit09 from "@/assets/home/reviewers/rcsmit09.webp";
 import videoReviewsV3 from "@/assets/home/video-reviews/v3.webp";
 import videoReviewsV5b from "@/assets/home/video-reviews/v5b.webp";
 import videoReviewsV7 from "@/assets/home/video-reviews/v7.webp";
+import { cameraReviewVideo } from "@/content/reviews/reviews";
 
 const CLIENTS = [
   { image: clientsRamidara, alt: "ramidara logo" },
@@ -108,7 +109,7 @@ export function ReviewsHero() {
           </div>
         </div>
         <div className="rx-hv" aria-label="Video reviews">
-          <a className="rx-reel r1" href="https://vimeo.com/1150359567" target="_blank" rel="noopener noreferrer">
+          <a className="rx-reel r1" href={cameraReviewVideo("Cindy Placid")} target="_blank" rel="noopener noreferrer">
             <Image src={videoReviewsV5b} alt="" sizes="(max-width: 640px) 45vw, 240px" />
             <span className="rx-pl" aria-hidden="true">
               <svg>
@@ -121,7 +122,7 @@ export function ReviewsHero() {
             </span>
             <span className="sr-only">Watch Cindy Placid’s video review on Vimeo</span>
           </a>
-          <a className="rx-reel r2" href="https://vimeo.com/1150359429" target="_blank" rel="noopener noreferrer">
+          <a className="rx-reel r2" href={cameraReviewVideo("Victor")} target="_blank" rel="noopener noreferrer">
             <Image src={videoReviewsV3} alt="" sizes="(max-width: 640px) 45vw, 240px" />
             <span className="rx-pl" aria-hidden="true">
               <svg>
@@ -134,7 +135,7 @@ export function ReviewsHero() {
             </span>
             <span className="sr-only">Watch Victor’s video review on Vimeo</span>
           </a>
-          <a className="rx-reel r3" href="https://vimeo.com/1150359495" target="_blank" rel="noopener noreferrer">
+          <a className="rx-reel r3" href={cameraReviewVideo("Website Client")} target="_blank" rel="noopener noreferrer">
             <Image src={videoReviewsV7} alt="" sizes="(max-width: 640px) 45vw, 240px" />
             <span className="rx-pl" aria-hidden="true">
               <svg>

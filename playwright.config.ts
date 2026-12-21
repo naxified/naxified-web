@@ -7,7 +7,8 @@ export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
   expect: { timeout: 10_000 },
-  retries: 0,
+  // one retry on CI only: a slow runner can miss a timing window; locally a failure shows at once
+  retries: process.env.CI ? 1 : 0,
   reporter: "list",
   use: {
     baseURL: process.env.E2E_BASE_URL ?? "http://localhost:3200",

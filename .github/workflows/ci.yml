@@ -34,3 +34,33 @@ jobs:
         run: pnpm build
         env:
           SITE_URL: https://naxified.com
+
+  # The end-to-end tests against the production build, as the Dockerfile ships it. Its own job, so the checks above
+  # stay quick; one retry on CI so a timing hiccup on the runner does not turn a pull request red.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Build
+        run: pnpm build
+        env:
+          SITE_URL: https://naxified.com
+      - name: Start the build
+        run: |
+          cp -r .next/static .next/standalone/.next/static
+          cp -r public .next/standalone/public
+          (cd .next/standalone && PORT=3200 HOSTNAME=127.0.0.1 nohup node server.js > ../../server.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:3200/ && exit 0; sleep 1; done
+          cat server.log
+          exit 1
+      - run: pnpm exec playwright test --trace off
+        env:
+          E2E_BASE_URL: http://127.0.0.1:3200
