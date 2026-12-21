@@ -148,3 +148,9 @@
     display: block;
   }
 }
+
+/* The thank-you heading takes focus when the message is sent (for keyboard and screen reader users); it is not a
+   control, so it draws no focus ring (front-end review, 21 Dec). */
+.ct .xc-done h2:focus {
+  outline: none;
+}
