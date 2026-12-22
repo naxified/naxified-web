@@ -224,6 +224,10 @@
   border-radius: 14px;
   overflow: hidden;
 }
+/* a photo, while it loads */
+.hp .g-mm .mm-pic.ph {
+  background: var(--mist);
+}
 /* what the glass object stands on (client request, 22 Dec: 3D objects in place of the photos): the same ground its
    canvas draws, so nothing flashes while it loads; the canvas fades in over it */
 .hp .g-mm .mm-gl {

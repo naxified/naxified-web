@@ -136,7 +136,7 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
                   ))}
                 </ul>
               </div>
-              <Link className="mm-pic" href={service.href} onClick={onClose} data-no-zoom>
+              <Link className={glass ? "mm-pic" : "mm-pic ph"} href={service.href} onClick={onClose} data-no-zoom>
                 {!glass && (
                   <Image
                     src={service.image}
