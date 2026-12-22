@@ -184,7 +184,7 @@ export function BrandIdentitySections() {
             </ul>
           </div>
         </section>
-        <section className="n-sec mi" aria-label="What we design">
+        <section className="n-sec mi" id="brand-parts" aria-label="What we design">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>
@@ -208,7 +208,7 @@ export function BrandIdentitySections() {
           </div>
           <BrandDesk />
         </section>
-        <section className="n-sec wh" aria-label="Brand guidelines">
+        <section className="n-sec wh" id="guidelines" aria-label="Brand guidelines">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>
@@ -1399,7 +1399,7 @@ export function BrandIdentitySections() {
             </ScrollAssemble>
           </div>
         </section>
-        <section className="n-sec mi" aria-label="What you receive">
+        <section className="n-sec mi" id="launch-files" aria-label="What you receive">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>

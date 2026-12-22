@@ -514,7 +514,7 @@ export function WebsiteDesignSections() {
             </div>
           </div>
         </section>
-        <section className="n-sec fgx" aria-label="Inside Figma">
+        <section className="n-sec fgx" id="figma" aria-label="Inside Figma">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>
@@ -538,7 +538,7 @@ export function WebsiteDesignSections() {
             <FigmaBoard />
           </div>
         </section>
-        <section className="n-sec mi" aria-label="New site or redesign">
+        <section className="n-sec mi" id="project-types" aria-label="New site or redesign">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>
@@ -811,7 +811,7 @@ export function WebsiteDesignSections() {
             </div>
           </div>
         </section>
-        <section className="n-sec flt" aria-label="How it works">
+        <section className="n-sec flt" id="process" aria-label="How it works">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>

@@ -10,9 +10,10 @@ const LEAVE_MS = 220;
 
 const FOCUSABLE = "a[href], button:not([disabled])";
 
+// the links that can take focus now (the lists of the services not being shown are display: none)
 function focusables(root: HTMLElement | null): HTMLElement[] {
   if (!root) return [];
-  return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => !el.closest("[inert]") && el.tabIndex >= 0);
+  return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => !el.closest("[inert]") && el.tabIndex >= 0 && el.getClientRects().length > 0);
 }
 
 // The open/closed state of the desktop Services menu and its keyboard behaviour. The menu sits after the header

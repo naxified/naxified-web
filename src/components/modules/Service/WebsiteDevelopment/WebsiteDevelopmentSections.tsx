@@ -31,6 +31,9 @@ import toolsWebflow from "@/assets/tools/webflow.svg";
 import toolsWooMark from "@/assets/tools/woo-mark.svg";
 import toolsWordpress from "@/assets/tools/wordpress.svg";
 
+// Where the header's Services menu lands for each platform: that platform's place in the scroll-turned tabs.
+const PLATFORM_ANCHORS = ["platform-wordpress", "platform-webflow", "platform-framer", "platform-shopify", "platform-woocommerce", "platform-nextjs"];
+
 // The "WebsiteDevelopment" service page's sections, from its artboard on the design canvas (converted from the design's
 // markup; the toggles carry data-t* attributes that ServiceToggles drives).
 export function WebsiteDevelopmentSections() {
@@ -130,7 +133,7 @@ export function WebsiteDevelopmentSections() {
                 <p className="n-lead">We are not tied to one tool. Select a platform to see where it fits, what your team edits and what we take care of.</p>
               </div>
             </div>
-            <ScrollTabs group="pv" className="pv-run">
+            <ScrollTabs group="pv" className="pv-run" anchors={PLATFORM_ANCHORS}>
               <div className="n-plat">
                 <div className="tabs">
                   <div className="on" data-tc="pv:0">
@@ -404,7 +407,7 @@ export function WebsiteDevelopmentSections() {
             <CodeBuild />
           </div>
         </section>
-        <section className="n-sec mi d4" aria-label="Integrations">
+        <section className="n-sec mi d4" id="integrations" aria-label="Integrations">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>
@@ -596,7 +599,7 @@ export function WebsiteDevelopmentSections() {
             </div>
           </div>
         </section>
-        <section className="n-sec mi d4" aria-label="After launch">
+        <section className="n-sec mi d4" id="after-launch" aria-label="After launch">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>

@@ -42,7 +42,7 @@ test.describe("Service pages", () => {
   test("answers the SEO & AEO questions from the header menu, and publishes them as FAQ data", async ({ page }) => {
     await page.goto("/services");
     await page.getByRole("button", { name: "Services" }).first().click();
-    const menuLink = page.locator("#g-mm").getByRole("link", { name: /SEO & AEO/ });
+    const menuLink = page.locator("#g-mm").getByRole("link", { name: "SEO & AEO", exact: true });
     await expect(menuLink).toHaveAttribute("href", "/services/seo");
     // AEO is part of this page now: no separate item in the menu or the footer
     await expect(page.locator("#g-mm").getByRole("link", { name: /Answer Engine/ })).toHaveCount(0);

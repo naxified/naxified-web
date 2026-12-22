@@ -8,6 +8,13 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 // How far a glide to a section may end from it (px) before it is put right.
 const ANCHOR_SLACK = 2;
+// How long a page opened at one of its sections (/services/seo#layer-content) is held on it while it settles (ms).
+const LANDING_MS = 1500;
+
+// How far a section is from its place under the fixed header (the html scroll-padding-top).
+function offPlace(section: HTMLElement): number {
+  return section.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || "0");
+}
 
 // Smooth, eased wheel scrolling for the whole site (asked by the client, like outcrowd.io; made a little softer
 // on request). Lenis drives the real window scroll, so sticky sections, scroll listeners and scroll-linked CSS keep
@@ -22,9 +29,23 @@ const ANCHOR_SLACK = 2;
 // page grew or shrank under the glide (sections render as they near the screen) the landing is put right.
 // A link to another page stops any glide still running, so the new page opens where the router puts it (the top,
 // or, going back, where the visitor left it), and Lenis takes that position as its own.
+// A link to a section of another page (the Services menu's items) opens that page at the section; the page then grows
+// as its scroll-pinned sections take their room, so for a moment the section is put back in its place, until the
+// visitor scrolls. Going back or reloading keeps the place the visitor left instead.
 export function SmoothScroll() {
   const lenis = useRef<Lenis | null>(null);
   const pathname = usePathname();
+  // the page was reached by back or forward, or reloaded: its scroll position is the browser's to restore
+  const restored = useRef(false);
+  const shown = useRef(pathname);
+
+  useEffect(() => {
+    const entry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    restored.current = !!entry && entry.type !== "navigate";
+    const onPop = () => (restored.current = location.pathname !== shown.current);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -42,10 +63,9 @@ export function SmoothScroll() {
     observer.observe(document.body, { attributes: true, attributeFilter: ["style"] });
 
     const glideTo = (section: HTMLElement) => {
-      const landing = () => section.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || "0");
       instance.scrollTo(section, {
         onComplete: () => {
-          const off = landing();
+          const off = offPlace(section);
           if (Math.abs(off) > ANCHOR_SLACK) instance.scrollTo(window.scrollY + off, { immediate: true, force: true });
         },
       });
@@ -79,13 +99,34 @@ export function SmoothScroll() {
   useEffect(() => {
     const instance = lenis.current;
     if (!instance) return;
+    const hold = !restored.current && location.hash.length > 1;
+    restored.current = false;
+    shown.current = pathname;
+    const until = performance.now() + LANDING_MS;
+    let frame = 0;
+    const land = () => {
+      const section = hold ? document.getElementById(location.hash.slice(1)) : null;
+      const off = section ? offPlace(section) : 0;
+      if (Math.abs(off) > ANCHOR_SLACK) {
+        instance.resize();
+        instance.scrollTo(window.scrollY + off, { immediate: true, force: true });
+      }
+      if (section && performance.now() < until) frame = requestAnimationFrame(land);
+    };
+    const release = () => cancelAnimationFrame(frame);
     // once the router has put the new page where it belongs, take that position as Lenis's own
-    const frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame(() => {
       instance.resize();
       instance.scrollTo(window.scrollY, { immediate: true, force: true });
       ScrollTrigger.refresh();
+      land();
     });
-    return () => cancelAnimationFrame(frame);
+    const INPUTS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    INPUTS.forEach((type) => window.addEventListener(type, release, { passive: true }));
+    return () => {
+      release();
+      INPUTS.forEach((type) => window.removeEventListener(type, release));
+    };
   }, [pathname]);
 
   return null;

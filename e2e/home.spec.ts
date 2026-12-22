@@ -39,21 +39,57 @@ test.describe("Home", () => {
     await expect(page).toHaveURL(/\/services$/);
   });
 
-  test("lists the six services under the header and lights the one under the pointer", async ({ page }) => {
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Services", exact: true }).hover();
+  test("lists the six services and shows what the one under the pointer includes", async ({ page }) => {
     const menu = page.locator("#g-mm");
-    await expect(menu).toBeVisible();
+    // a hover that lands before the header has hydrated opens nothing, so point at the link again until it opens
+    await expect(async () => {
+      await page.mouse.move(700, 800);
+      await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Services", exact: true }).hover();
+      await expect(menu).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 15000 });
     await expect(menu.locator(".mm-it")).toHaveCount(6);
     // a box of its own 16px under the bar, as wide as the content column
     await expect.poll(async () => Math.round((await menu.boundingBox())!.y)).toBe(96);
     expect((await menu.boundingBox())!.width).toBe(1280);
-    const seo = menu.getByRole("link", { name: /SEO & AEO/ });
-    await expect(seo).toContainText("Found on Google and in AI answers.");
-    const name = seo.locator("b");
-    const before = await name.evaluate((el) => getComputedStyle(el).color);
-    await seo.hover();
-    await expect.poll(() => name.evaluate((el) => getComputedStyle(el).color)).not.toBe(before);
-    await expect(menu).toBeVisible();
+    // it opens on the first service
+    await expect(menu.getByRole("list", { name: "Brand Identity Design includes" }).getByRole("link")).toHaveCount(8);
+    const services = menu.locator(".mm-it");
+    for (let i = 0; i < 6; i++) {
+      await services.nth(i).hover();
+      await expect(menu.locator(".mm-list > li").nth(i)).toHaveClass("on");
+      await expect(menu.locator(".mm-sub:visible")).toHaveCount(1);
+      await expect(menu.locator(".mm-sub:visible a")).toHaveCount(8);
+    }
+    await expect(menu.getByRole("link", { name: "Speed To Lead" })).toHaveAttribute("href", "/services/ai-automation#workflows");
+  });
+
+  test("opens the platform picked in the Services menu", async ({ page }) => {
+    const menu = page.locator("#g-mm");
+    await expect(async () => {
+      await page.getByRole("button", { name: "Show the services menu" }).click();
+      await expect(menu).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 15000 });
+    await menu.locator(".mm-it", { hasText: "Website Development" }).hover();
+    await menu.getByRole("link", { name: "Shopify" }).click();
+    await expect(page).toHaveURL(/\/services\/website-development#platform-shopify$/);
+    await expect(page.locator('.pv-run button[data-tt="pv:3"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('.pv-run [data-to="pv:3"] .pn')).toBeInViewport();
+  });
+
+  test("links every item of the Services menu to a part of its page", async ({ page, request }) => {
+    const menu = page.locator("#g-mm");
+    await expect(async () => {
+      await page.getByRole("button", { name: "Show the services menu" }).click();
+      await expect(menu).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 15000 });
+    const hrefs = await menu.locator(".mm-sub a").evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
+    expect(hrefs).toHaveLength(48);
+    const pages = new Map<string, string>();
+    for (const href of hrefs) {
+      const [path = "", id = ""] = href.split("#");
+      if (!pages.has(path)) pages.set(path, await (await request.get(path)).text());
+      expect(pages.get(path), href).toContain(` id="${id}"`);
+    }
   });
 
   test("moves through the Services menu and hands focus back on Escape", async ({ page }) => {
@@ -64,11 +100,16 @@ test.describe("Home", () => {
     await expect(menu).toBeVisible();
     // Tab goes from the arrow button into the menu, with a visible focus ring
     await page.keyboard.press("Tab");
-    const brand = menu.getByRole("link", { name: /Brand Identity Design/ });
+    const brand = menu.getByRole("link", { name: "Brand Identity Design", exact: true });
     await expect(brand).toBeFocused();
     await expect(brand).toHaveCSS("outline-style", "solid");
+    // what it includes comes next; the arrow keys step to the next service, which opens
     await page.keyboard.press("Tab");
-    await expect(menu.getByRole("link", { name: /Website UI\/UX Design/ })).toBeFocused();
+    await expect(menu.getByRole("link", { name: "Brand Strategy" })).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("ArrowDown");
+    await expect(menu.getByRole("link", { name: "Website UI/UX Design", exact: true })).toBeFocused();
+    await expect(menu.getByRole("link", { name: "Wireframes" })).toBeVisible();
     await expect(menu.getByRole("link", { name: "View All Services" })).toHaveAttribute("href", "/services");
     await expect(menu.getByRole("link", { name: /Book A Free Call/ })).toHaveAttribute("href", /cal\.com/);
     // Escape closes it and hands focus back to the arrow button

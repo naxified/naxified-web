@@ -24,7 +24,7 @@ const RUN_MS: Partial<Record<AutoWorkflowId, number>> = { ai: 7400, lead: 4000 }
 // the artboard's words: its stage, its name, when it starts and what it then does.
 export function AutoWorkflows() {
   return (
-    <section className="n-sec mi sx7" aria-label="Workflows we build">
+    <section className="n-sec mi sx7" id="workflows" aria-label="Workflows we build">
       <div className="n-w">
         <div className="n-hd n-r">
           <div>
