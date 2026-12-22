@@ -73,7 +73,7 @@ test.describe("Home", () => {
     await menu.getByRole("link", { name: "Shopify" }).click();
     await expect(page).toHaveURL(/\/services\/website-development#platform-shopify$/);
     await expect(page.locator('.pv-run button[data-tt="pv:3"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator('.pv-run [data-to="pv:3"] .pn')).toBeInViewport();
+    await expect(page.locator(".pv-run").getByRole("heading", { name: "Shopify" })).toBeInViewport();
   });
 
   test("links every item of the Services menu to a part of its page", async ({ page, request }) => {
