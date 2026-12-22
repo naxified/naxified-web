@@ -11,6 +11,8 @@ const MAX_RATIO = 2;
 const SLOW_FRAME_MS = 24;
 const TOO_SLOW_FRAME_MS = 45;
 const FRAMES_TIMED = 40;
+// The first frames also carry the menu opening and the shapes going to the graphics card, so they are not counted.
+const FRAMES_SKIPPED = 20;
 const LONGEST_COUNTED_MS = 120;
 
 // The right of the Services menu (client request, 22 Dec: something 3D that moves very smoothly in place of the photo,
@@ -40,7 +42,7 @@ export function ServiceGlass({ shown, onFail }: { shown: number; onFail: () => v
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let gone = false;
     let ratio = Math.min(window.devicePixelRatio || 1, MAX_RATIO);
-    let frames = 0;
+    let frames = -FRAMES_SKIPPED;
     let spent = 0;
 
     const size = () => {
@@ -52,14 +54,16 @@ export function ServiceGlass({ shown, onFail }: { shown: number; onFail: () => v
       if (!stage) return;
       stage.frame(delta / 1000);
       if (frames === FRAMES_TIMED) return;
+      if (++frames <= 0) return;
       // a tab left and come back to is one long frame, not a slow computer
       spent += Math.min(delta, LONGEST_COUNTED_MS);
-      if (++frames < FRAMES_TIMED) return;
+      if (frames < FRAMES_TIMED) return;
       const average = spent / frames;
       if (ratio > 1 && average > SLOW_FRAME_MS) {
         // draw less, and time it again
         ratio = 1;
-        frames = spent = 0;
+        frames = -FRAMES_SKIPPED;
+        spent = 0;
         size();
       } else if (average > TOO_SLOW_FRAME_MS) {
         fail();
