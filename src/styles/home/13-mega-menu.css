@@ -1,6 +1,6 @@
 /* The Services menu, chosen by the client from five concepts (22 Dec, "2"; after kindgeek.com, so that many services
    show at once): a white box under the header bar in three parts: the six services on the left, what the service being
-   pointed at includes in the middle, its picture on the right. The service being shown is a soft black pill, as the
+   pointed at includes in the middle, a glass object for it on the right. The service being shown is a soft black pill, as the
    header marks its page. It replaces the client's earlier three-column menu. Desktop only: below 1180px the menu sheet
    takes over (end of file). Markup: src/components/shared/SiteHeader/ServicesMenu.tsx and MobileMenu.tsx. */
 
@@ -223,7 +223,24 @@
   width: var(--mm-pic);
   border-radius: 14px;
   overflow: hidden;
-  background: var(--mist);
+}
+/* what the glass object stands on (client request, 22 Dec: 3D objects in place of the photos): the same ground its
+   canvas draws, so nothing flashes while it loads; the canvas fades in over it */
+.hp .g-mm .mm-gl {
+  position: absolute;
+  inset: 16px 16px 16px auto;
+  width: var(--mm-pic);
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(86% 73% at 50% 43%, var(--white) 6%, color-mix(in srgb, var(--mint) 78%, var(--white)));
+}
+.hp .g-mm .mm-gl canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation: gmm-dim 0.3s ease both;
 }
 .hp .g-mm .mm-pic img {
   width: 100%;
@@ -288,7 +305,7 @@
   color: var(--mm-black);
 }
 
-/* a service that opens: its items rise in one after another, its picture fades in */
+/* a service that opens: its items rise in one after another, its photo (where there is no glass object) fades in */
 .hp .g-mm .mm-in {
   animation: gmm-rise 0.34s var(--ease-brand) both;
   animation-delay: calc(var(--n, 0) * 22ms);
@@ -354,7 +371,8 @@
   .hp .g-mm,
   .hp .g-mm[data-state="closed"],
   .hp .g-mm .mm-in,
-  .hp .g-mm .mm-pic img {
+  .hp .g-mm .mm-pic img,
+  .hp .g-mm .mm-gl canvas {
     animation: none;
   }
   .hp .g-mm .mm-go::after {

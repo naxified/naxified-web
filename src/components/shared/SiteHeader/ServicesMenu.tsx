@@ -17,6 +17,8 @@ import { usePathname } from "next/navigation";
 import { SERVICE_NAV } from "@/content/navigation";
 import { SITE } from "@/content/site";
 import { ROUTES } from "@/lib/routes";
+import { ServiceGlass } from "./ServiceGlass";
+import { canShowGlass } from "./glassScene";
 
 export type ServicesMenuProps = {
   ref: Ref<HTMLDivElement>;
@@ -46,7 +48,8 @@ function Arrow() {
 
 // The desktop Services menu, concept 2 of the five the client chose from (22 Dec, after kindgeek.com): the six
 // services on the left; the one being pointed at shows what it includes in the middle, each item a link to that part
-// of its page, and its picture on the right. It opens on the service whose page is being shown, else on the first.
+// of its page, and on the right a glass object that stands for it (ServiceGlass, client request; its photo instead on
+// touch screens and without a graphics card). It opens on the service whose page is being shown, else on the first.
 // Every service's list sits right after its link, so Tab reads it in order; the arrow keys step between the services.
 export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPointerLeave }: ServicesMenuProps) {
   const pathname = usePathname();
@@ -56,6 +59,8 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
       SERVICES.findIndex((service) => service.href === pathname),
     ),
   );
+  // the photos are only rendered, and so only downloaded, where the glass objects can't be shown
+  const [glass, setGlass] = useState(canShowGlass);
   const list = useRef<HTMLUListElement>(null);
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -92,6 +97,7 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
     >
+      {glass && <ServiceGlass shown={shown} onFail={() => setGlass(false)} />}
       <ul className="mm-list" ref={list} aria-label="Services">
         {SERVICES.map((service, index) => (
           <li key={service.href} className={index === shown ? "on" : undefined}>
@@ -131,13 +137,15 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
                 </ul>
               </div>
               <Link className="mm-pic" href={service.href} onClick={onClose} data-no-zoom>
-                <Image
-                  src={service.image}
-                  alt=""
-                  loading="eager"
-                  sizes={`${Math.round((PICTURE_HEIGHT * service.image.width) / service.image.height)}px`}
-                  style={{ objectPosition: `${service.focus} 50%` }}
-                />
+                {!glass && (
+                  <Image
+                    src={service.image}
+                    alt=""
+                    loading="eager"
+                    sizes={`${Math.round((PICTURE_HEIGHT * service.image.width) / service.image.height)}px`}
+                    style={{ objectPosition: `${service.focus} 50%` }}
+                  />
+                )}
                 <span className="mm-go">
                   See This Service
                   <span className="sr-only">: {service.label}</span>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Roll } from "@/components/shared/Roll/Roll";
 import { usePathname } from "next/navigation";
 import { ROUTES } from "@/lib/routes";
+import { warmGlassScene } from "./glassScene";
 import { MobileMenu } from "./MobileMenu";
 import { ServicesMenu } from "./ServicesMenu";
 import { useServicesMenu } from "./useServicesMenu";
@@ -53,7 +54,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className={headerClass}>
+      <header className={headerClass} onPointerEnter={warmGlassScene}>
         <div className="n-lk">
           <Link className="brand" href={ROUTES.home} aria-label="Naxified home">
             <Image src={brandNaxifiedHorizontalFullcolor} alt="Naxified" />

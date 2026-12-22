@@ -92,6 +92,24 @@ test.describe("Home", () => {
     }
   });
 
+  // the right of the menu is a 3D object, and the service's photo on a computer that can't draw one
+  test("shows a service's photo in the menu when there is no WebGL", async ({ page }) => {
+    await page.addInitScript(() => {
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        return type.startsWith("webgl") ? null : Reflect.apply(getContext, this, [type, ...rest]);
+      } as typeof getContext;
+    });
+    await page.goto("/");
+    const menu = page.locator("#g-mm");
+    await expect(async () => {
+      await page.locator("header .dd").hover();
+      await expect(menu).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await expect(menu.locator(".mm-pic img:visible")).toHaveCount(1);
+    await expect(menu.locator(".mm-gl")).toHaveCount(0);
+  });
+
   test("moves through the Services menu and hands focus back on Escape", async ({ page }) => {
     const toggle = page.getByRole("button", { name: "Show the services menu" });
     await toggle.focus();
