@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { bookPage, bookProgressFor, stickyProgress, tabProgress } from "@/lib/scrollProgress";
 import { onScrollFrame } from "@/lib/scrollFrame";
 
@@ -10,6 +10,9 @@ type ScrollTabsProps = {
   // the wrapper's class (it pins its first child), and an element that gets "back" while turning backwards
   className: string;
   back?: string;
+  // ids a link can name (#platform-webflow), one per tab in order: each marks its tab's place in the pinned scroll, by
+  // CSS alone (.st-at, --at), so a link from another page lands there before any script has measured the page
+  anchors?: string[];
   children: ReactNode;
 };
 
@@ -18,7 +21,7 @@ type ScrollTabsProps = {
 // moves on after the last one. It turns a tab by pressing it, so ServiceToggles keeps doing the showing and the tabs
 // stay in step; a click on a tab scrolls to that tab's place. The `back` element gets "back" while turning backwards,
 // so a page can turn the other way, and the wrapper gets how far through the open tab the scroll is (--tp, 0 to 1). Below 1024px, and with reduced motion, the tabs work as the artboard draws them.
-export function ScrollTabs({ group, className, back, children }: ScrollTabsProps) {
+export function ScrollTabs({ group, className, back, anchors, children }: ScrollTabsProps) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -71,7 +74,10 @@ export function ScrollTabs({ group, className, back, children }: ScrollTabsProps
       window.scrollTo(0, window.scrollY + top - wanted);
     };
 
-    measure();
+    run.classList.toggle("live", wide.matches);
+    // the first reading waits a frame: ServiceToggles, a parent, starts listening for presses after this runs, and a
+    // page opened further down (a link to one platform) has a tab to turn to straight away
+    schedule();
     run.addEventListener("click", onTab, true);
     const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
@@ -87,6 +93,9 @@ export function ScrollTabs({ group, className, back, children }: ScrollTabsProps
   return (
     <div className={className} ref={root}>
       <div className="st-pin">{children}</div>
+      {anchors?.map((id, index) => (
+        <span className="st-at" id={id} key={id} style={{ "--at": bookProgressFor(index, anchors.length) } as CSSProperties} />
+      ))}
     </div>
   );
 }

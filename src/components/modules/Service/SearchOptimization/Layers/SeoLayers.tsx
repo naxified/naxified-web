@@ -14,7 +14,7 @@ export function SeoLayers() {
   // drawn from the top down: the last layer laid is the one on top
   const fromTop = SEO_LAYERS.map((layer, index) => ({ layer, index })).reverse();
   return (
-    <LayerStack>
+    <LayerStack anchors={["layer-technical", "layer-content", "layer-authority"]}>
       <div className="ly">
         <div className="ly-oc">
           <ul aria-label="What the three layers add up to">

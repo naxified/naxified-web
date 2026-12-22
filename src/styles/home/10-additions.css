@@ -1382,10 +1382,10 @@
 
 /* ---------- Services menu: the service page being shown is marked (asked by the client, 15 Dec: "service er kon
    page a ami aci oita buja jay na") ----------
-   Its row sits on a mist card, in the laptop menu and the phone menu alike (the link already says
+   Its row sits on a mist card in the phone menu; the laptop menu opens on it, and keeps it on mist while another
+   service is being looked at (13-mega-menu.css, 22 Dec) (the link already says
    aria-current="page" to screen readers). The "You're Here" tag that followed its name is gone (client, 15 Dec:
    "remove text"). */
-.hp .g-mm .mm-it[aria-current]:not(#nx),
 .hp .m-nav .m-svc a[aria-current]:not(#nx) {
   margin-inline: -14px;
   padding-inline: 14px;

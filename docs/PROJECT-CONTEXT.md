@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **Services menu with everything in it (22 Dec, client: "aie rokom menu kora jay .tahole onk product ek sathe dekhano jabe", a screenshot of kindgeek.com, then "2").** From five working concepts (https://claude.ai/artifact/WSXFk5ysrphhwVmZkvG4ze) the client picked the second: the desktop menu lists the six services on the left; the one pointed at shows its eight items in the middle and its picture on the right (`ServicesMenu.tsx`, `13-mega-menu.css`). The items live in `SERVICE_NAV` (`src/content/navigation.ts`), each a link to the part of the service page that covers it, so those sections have ids now; the six platforms and the three SEO layers land on their own tab of the scroll-pinned sections (`anchors` on `ScrollTabs` and `LayerStack`, placed by CSS). `SmoothScroll` holds a page opened at a section on it while the page settles (it used to end up hundreds of pixels off). "Book A Free Call" stays in the menu's bottom row. Phone and tablet menu unchanged. Staging, main after the client checks.
+
 - **Black footer, a try (22 Dec, client: "footer color ta black kore daw dekhi kemn lage").** Every page's footer is a flat near-black (`#0a0a0a`) in place of the ink green with the green light in its bottom right corner; the wordmark's mint outline and its passing light stay (end of `10-additions.css`; delete that block to go back). Staging, main only if the client likes it.
 
 - **Staging to naxified.com, then a live audit (21 Dec, client: "main a nao", "main a neyar por abr arekta audit dio sov thik thak kaj kore kina").** PR #143 merged `feat/home-page` into main (merge commit 7a87436): the back-end (#136), security (#138), front-end (#139), responsive (#140) fixes and the redeploy rollback script (#142), with every earlier staging change. Not in it: SEO (#137) and speed (#141), still open against `feat/home-page`. Checked on naxified.com after the deploy: the same build as staging; all 52 sitemap pages answer 200 with one h1, title, description, canonical, alt on every image, JSON-LD that parses, no script error, no CSP violation, no failed request and no sideways scroll at 1440 (the 15 main pages also at 390 and 820); the API answers as designed (health ok, contact 422/403/415/413/405, revalidate 401, client-error 403); robots, sitemap, manifest, llms.txt (6 FAQs), security.txt, www and http redirects and the old AEO 308 all right; the full Playwright suite against the live site passed 183 of 184. The one failure, and the one on main's CI (`home.spec.ts` Services hover), were test timing, not the site (the About rows and the Services menu work by hand): both tests now aim again until the page is ready. Still two HSTS headers on naxified.com until the nginx file is copied on the VPS (security thread, client OK'd).
@@ -187,6 +189,7 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **Services menu (22 Dec, client picked concept 2):** services left, their items middle, picture right; on staging, main after the client checks.
 - **Black footer (22 Dec, client):** a try on every page; on staging, the client decides whether it goes to main or back to green.
 - **Live (21 Dec, client "main a nao"):** naxified.com runs everything that was on staging up to PR #142 (PR #143), so the "main after the client checks" notes below are live now; SEO (#137) and speed (#141) are not merged yet. Live audit after the deploy found no problem on the site.
 - **Redeploy rollback (21 Dec, client):** in the repo (`deploy/vps/redeploy.sh`); not on the VPS yet, copying it there waits for the client's OK.
@@ -247,7 +250,7 @@ These are the last things worked on, newest first:
   - have a lawyer review the Privacy Policy and Terms
   - provide the Behance profile link for the footer
 - **Button animation reviews:** rounds 1 and 2 (10 and 20 concepts) were rejected. The client then asked for muselinka's "See all case studies" fill, which is live. The concept branches are not merged.
-- **Rejected earlier:** three footer redesigns, Reviews banner concepts, five menu concepts. The client later chose the Musemind-style mega menu.
+- **Rejected earlier:** three footer redesigns, Reviews banner concepts, five menu concepts. The client later chose the Musemind-style mega menu, and on 22 Dec replaced it with concept 2 of five new ones (after kindgeek.com).
 
 ## 8. Sessions and links
 
@@ -256,6 +259,7 @@ These are the last things worked on, newest first:
 - **Deploy overview page:** https://claude.ai/artifact/Y4XV6gb8xzFGYQg7hE6GRu
 - **Review pages (Artifacts):**
   - Services menu: https://claude.ai/artifact/Qu4Vz5ry9T27Keh4fidqjL
+  - Services menu, five concepts (22 Dec, 2 picked): https://claude.ai/artifact/WSXFk5ysrphhwVmZkvG4ze
   - Footer: https://claude.ai/artifact/ScieCPmeW8dV57YtUwHkzj
   - Countries: https://claude.ai/artifact/1GDZDtey7jgrp2sR3ubT2F
   - Buttons round 1: https://claude.ai/artifact/5McxBXkZRD46k59wSKNi4p

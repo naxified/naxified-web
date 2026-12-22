@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { layerProgressFor, layerStack, stickyProgress } from "@/lib/scrollProgress";
 import { onScrollFrame } from "@/lib/scrollFrame";
 
@@ -10,8 +10,10 @@ import { onScrollFrame } from "@/lib/scrollFrame";
 // server-rendered markup: the run gets "live" (and how far through the open layer the page is, --tp) and "built" once
 // the stack is, each laid layer "laid" and the open one "on"; layers that land or lift together go one after another
 // (--g1, --g2… on the run). The tabs show the open layer, and a click on one scrolls to that layer's place. Below
-// 1024px, and with reduced motion, the layers stand as drawn and the tabs are not shown.
-export function LayerStack({ children }: { children: ReactNode }) {
+// 1024px, and with reduced motion, the layers stand as drawn and the tabs are not shown. `anchors` are ids a link can
+// name (the header's Services menu: #layer-content), one per layer from the base up; each marks its layer's place in
+// the pinned scroll by CSS alone (.ly-at, --at), so a link from another page lands there.
+export function LayerStack({ anchors, children }: { anchors: string[]; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -91,6 +93,9 @@ export function LayerStack({ children }: { children: ReactNode }) {
   return (
     <div className="ly-run" ref={root}>
       {children}
+      {anchors.map((id, index) => (
+        <span className="ly-at" id={id} key={id} style={{ "--at": layerProgressFor(index, anchors.length) } as CSSProperties} />
+      ))}
     </div>
   );
 }

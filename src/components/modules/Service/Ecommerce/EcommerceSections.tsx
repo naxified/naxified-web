@@ -105,7 +105,7 @@ export function EcommerceSections() {
             </div>
           </div>
         </section>
-        <section className="n-sec wh e5" aria-label="Project types">
+        <section className="n-sec wh e5" id="project-types" aria-label="Project types">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>
@@ -321,7 +321,7 @@ export function EcommerceSections() {
             </div>
           </div>
         </section>
-        <section className="n-sec mi e5" aria-label="Platforms">
+        <section className="n-sec mi e5" id="platforms" aria-label="Platforms">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>
@@ -468,7 +468,7 @@ export function EcommerceSections() {
             </div>
           </div>
         </section>
-        <section className="n-sec wh e5" aria-label="Apps and integrations">
+        <section className="n-sec wh e5" id="integrations" aria-label="Apps and integrations">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>
@@ -684,7 +684,7 @@ export function EcommerceSections() {
             <p className="e5-syn">These are examples. Tell us the apps you use, and we plan each connection before the build starts.</p>
           </div>
         </section>
-        <section className="n-sec mi e5" aria-label="How it works">
+        <section className="n-sec mi e5" id="process" aria-label="How it works">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>

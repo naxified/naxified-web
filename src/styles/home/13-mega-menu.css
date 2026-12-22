@@ -1,13 +1,15 @@
-/* The Services menu, redesigned at the client's request after a reference they chose ("clean and professional
-   like that"): a wide white panel dropped from the header bar and as wide as its row, a small "Services" label,
-   the three groups as columns split by hairlines, each service a quiet row (a grey line icon, its name and an
-   arrow, one muted line under it) and one text row at the bottom. No pictures, cards or colour blocks; the
-   accent only shows on hover and focus. Desktop only: below 1180px the menu sheet takes over (end of file).
-   Markup: src/components/shared/SiteHeader/ServicesMenu.tsx and MobileMenu.tsx. */
+/* The Services menu, chosen by the client from five concepts (22 Dec, "2"; after kindgeek.com, so that many services
+   show at once): a white box under the header bar in three parts: the six services on the left, what the service being
+   pointed at includes in the middle, its picture on the right. The service being shown is a soft black pill, as the
+   header marks its page. It replaces the client's earlier three-column menu. Desktop only: below 1180px the menu sheet
+   takes over (end of file). Markup: src/components/shared/SiteHeader/ServicesMenu.tsx and MobileMenu.tsx. */
 
 .hp .g-mm {
   --mm-hair: color-mix(in srgb, var(--forest) 9%, transparent);
-  --mm-icon: color-mix(in srgb, var(--slate) 72%, var(--white));
+  --mm-black: #1c1c1c;
+  /* the three parts: the services, the items (the rest) and the picture */
+  --mm-rail: 316px;
+  --mm-pic: 376px;
   position: absolute;
   z-index: 11;
   /* a box of its own 16px under the bar, the content column's width, every corner round (asked by the client:
@@ -15,8 +17,8 @@
   top: 96px;
   left: 50%;
   width: min(1280px, calc(100% - 80px));
+  height: 476px;
   translate: -50% 0;
-  padding: 40px 48px 0;
   border-radius: 20px;
   background: var(--white);
   color: var(--ink);
@@ -27,16 +29,17 @@
     0 10px 20px -14px color-mix(in srgb, var(--forest) 14%, transparent);
   animation: gmm-drop 0.22s var(--ease-brand) both;
 }
+@media (max-width: 1360px) {
+  .hp .g-mm {
+    --mm-rail: 288px;
+    --mm-pic: 300px;
+  }
+}
 /* under the scrolled bar (a pill the width of the content column) the same box, 16px below it */
 .hp .g-mm.fx {
   position: fixed;
   z-index: 51;
   top: 102px;
-}
-@media (max-width: 1360px) {
-  .hp .g-mm {
-    padding-inline: 40px;
-  }
 }
 /* an invisible bridge up to the Services pill over the strip of bar under it, so a pointer on its way down
    never leaves the menu */
@@ -90,124 +93,224 @@
   }
 }
 
-/* ---------- Label and columns ---------- */
-.hp .g-mm .mm-k {
-  margin-bottom: 18px;
-  font: 500 12px/1 var(--sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--slate);
-}
-.hp .g-mm .mm-cols {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.hp .g-mm .mm-col {
-  padding: 0 36px;
-}
-.hp .g-mm .mm-col:first-child {
-  padding-left: 0;
-}
-.hp .g-mm .mm-col:last-child {
-  padding-right: 0;
-}
-.hp .g-mm .mm-col + .mm-col {
-  border-left: 1px solid var(--mm-hair);
-}
-/* a narrower row: tighter gutters, so every name stays on one line down to 1181px */
-@media (max-width: 1360px) {
-  .hp .g-mm .mm-col {
-    padding-inline: 28px;
-  }
-}
+/* ---------- The services ---------- */
 .hp .g-mm ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.hp .g-mm li + li {
-  border-top: 1px solid var(--mm-hair);
-}
-
-/* ---------- A service ---------- */
-.hp .g-mm .mm-it {
+.hp .g-mm .mm-list {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  align-items: start;
-  gap: 18px;
-  padding: 24px 0 25px;
-  border-radius: 10px;
+  gap: 4px;
+  width: var(--mm-rail);
+  padding: 24px 0 0 24px;
 }
-.hp .g-mm .mm-ic {
-  width: 28px;
-  height: 28px;
-  margin-top: 1px;
-  color: var(--mm-icon);
-  /* the sprite's duotone fill, in the icon's own grey */
-  --ico-tint: currentColor;
-  --ico-o: 0.12;
-  transition: color 0.2s ease;
-}
-.hp .g-mm .mm-tx {
-  display: block;
-  min-width: 0;
-}
-.hp .g-mm .mm-it b {
+.hp .g-mm .mm-it {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font: 500 17px/1.3 var(--sans);
-  letter-spacing: -0.012em;
+  gap: 14px;
+  height: 56px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font: 500 16px/1 var(--sans);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  color: var(--slate);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.hp .g-mm .mm-ic {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  /* the sprite's duotone fill, in the icon's own colour */
+  --ico-tint: currentColor;
+  --ico-o: 0.12;
+}
+/* the page being shown, while another service is being looked at */
+.hp .g-mm .mm-it[aria-current] {
+  background: var(--mist);
+}
+.hp .g-mm li.on > .mm-it {
+  background: var(--mm-black);
+  color: var(--white);
+}
+
+/* ---------- What the service being shown includes, and its picture ---------- */
+.hp .g-mm .mm-pn {
+  display: none;
+  position: absolute;
+  inset: 0 0 0 var(--mm-rail);
+  /* only its own parts take the pointer, so the bottom row under it stays in reach */
+  pointer-events: none;
+}
+.hp .g-mm li.on > .mm-pn {
+  display: block;
+}
+.hp .g-mm .mm-pn > * {
+  pointer-events: auto;
+}
+.hp .g-mm .mm-md {
+  position: absolute;
+  inset: 0 calc(var(--mm-pic) + 16px) auto 0;
+  padding: 36px 36px 0 48px;
+}
+.hp .g-mm .mm-h {
+  font: 500 26px/1.2 var(--sans);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.hp .g-mm .mm-l {
+  margin: 6px 0 20px;
+  font: 400 16px/1.5 var(--sans);
+  color: var(--slate);
+}
+.hp .g-mm .mm-sub {
+  display: grid;
+  grid-template-rows: repeat(4, 62px);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: 32px;
+}
+.hp .g-mm .mm-sub a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 100%;
+  border-top: 1px solid var(--mm-hair);
+  font: 500 16px/1.2 var(--sans);
+  letter-spacing: -0.005em;
   white-space: nowrap;
   color: var(--ink);
   transition: color 0.2s ease;
-}
-.hp .g-mm .mm-tx > span {
-  display: block;
-  margin-top: 5px;
-  font: 400 14px/1.45 var(--sans);
-  color: var(--slate);
 }
 .hp .g-mm .mm-ar {
   width: 14px;
   height: 14px;
   flex: none;
-  color: var(--mm-icon);
   transition:
-    color 0.2s ease,
+    opacity 0.2s ease,
     translate 0.25s var(--ease-brand);
 }
-.hp .g-mm .mm-it:hover b,
-.hp .g-mm .mm-it:focus-visible b {
-  color: var(--forest);
+.hp .g-mm .mm-sub .mm-ar {
+  opacity: 0;
 }
-.hp .g-mm .mm-it:hover .mm-ic,
-.hp .g-mm .mm-it:focus-visible .mm-ic,
-.hp .g-mm .mm-it:hover .mm-ar,
-.hp .g-mm .mm-it:focus-visible .mm-ar {
+.hp .g-mm .mm-sub a:hover,
+.hp .g-mm .mm-sub a:focus-visible {
   color: var(--emerald);
 }
-.hp .g-mm .mm-it:hover .mm-ar,
-.hp .g-mm .mm-it:focus-visible .mm-ar {
+.hp .g-mm a:hover > .mm-ar,
+.hp .g-mm a:focus-visible > .mm-ar {
+  opacity: 1;
   translate: 4px 0;
 }
-/* the page being shown */
-.hp .g-mm .mm-it[aria-current] b {
-  color: var(--forest);
+@media (max-width: 1360px) {
+  .hp .g-mm .mm-md {
+    padding-inline: 32px 24px;
+  }
+  .hp .g-mm .mm-sub {
+    column-gap: 24px;
+  }
+  .hp .g-mm .mm-sub a {
+    font-size: 15px;
+  }
 }
-.hp .g-mm .mm-it[aria-current] .mm-ic {
-  color: var(--emerald);
+.hp .g-mm .mm-pic {
+  position: absolute;
+  inset: 16px 16px 16px auto;
+  width: var(--mm-pic);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--mist);
+}
+.hp .g-mm .mm-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the pill on the picture fills black from the bottom on hover, like every pill on the site */
+.hp .g-mm .mm-go {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 6px 0 20px;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--white);
+  font: 500 15px/1 var(--sans);
+  color: var(--mm-black);
+  transition: color 0.18s ease;
+}
+.hp .g-mm .mm-go::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--mm-black);
+  transform: translate3d(0, 101%, 0);
+  transition: transform 0.25s var(--ease-brand);
+}
+.hp .g-mm .mm-go i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--mm-black);
+  color: var(--white);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.hp .g-mm .mm-go svg {
+  width: 14px;
+  height: 14px;
+}
+.hp .g-mm .mm-pic:hover .mm-go,
+.hp .g-mm .mm-pic:focus-visible .mm-go {
+  color: var(--white);
+}
+.hp .g-mm .mm-pic:hover .mm-go::after,
+.hp .g-mm .mm-pic:focus-visible .mm-go::after {
+  transform: none;
+}
+.hp .g-mm .mm-pic:hover .mm-go i,
+.hp .g-mm .mm-pic:focus-visible .mm-go i {
+  background: var(--white);
+  color: var(--mm-black);
+}
+
+/* a service that opens: its items rise in one after another, its picture fades in */
+.hp .g-mm .mm-in {
+  animation: gmm-rise 0.34s var(--ease-brand) both;
+  animation-delay: calc(var(--n, 0) * 22ms);
+}
+.hp .g-mm .mm-pic img {
+  animation: gmm-dim 0.34s ease both;
+}
+@keyframes gmm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 /* ---------- The bottom row ---------- */
 .hp .g-mm .mm-ft {
+  position: absolute;
+  left: 42px;
+  right: calc(var(--mm-pic) + 52px);
+  bottom: 22px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 14px;
-  height: 76px;
-  border-top: 1px solid var(--mm-hair);
 }
 .hp .g-mm .mm-ft a {
   display: inline-flex;
@@ -216,8 +319,19 @@
   height: 40px;
   border-radius: 8px;
   font: 500 15px/1 var(--sans);
+  white-space: nowrap;
   color: var(--ink);
   transition: color 0.2s ease;
+}
+/* the free call starts where the items do */
+.hp .g-mm .mm-ft a + a {
+  position: absolute;
+  left: calc(var(--mm-rail) + 6px);
+}
+@media (max-width: 1360px) {
+  .hp .g-mm .mm-ft a + a {
+    left: calc(var(--mm-rail) - 10px);
+  }
 }
 .hp .g-mm .mm-ft .mm-q {
   font-weight: 400;
@@ -225,31 +339,29 @@
 }
 .hp .g-mm .mm-ft a:hover,
 .hp .g-mm .mm-ft a:focus-visible {
-  color: var(--forest);
-}
-.hp .g-mm .mm-ft a:hover .mm-ar,
-.hp .g-mm .mm-ft a:focus-visible .mm-ar {
   color: var(--emerald);
-  translate: 4px 0;
 }
 
 /* visible focus inside the menu */
 .hp .g-mm a:focus-visible {
   outline: 2px solid var(--emerald);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hp .g-scrim,
   .hp .g-scrim[data-state="closed"],
   .hp .g-mm,
-  .hp .g-mm[data-state="closed"] {
+  .hp .g-mm[data-state="closed"],
+  .hp .g-mm .mm-in,
+  .hp .g-mm .mm-pic img {
     animation: none;
   }
-  .hp .g-mm .mm-it:hover .mm-ar,
-  .hp .g-mm .mm-it:focus-visible .mm-ar,
-  .hp .g-mm .mm-ft a:hover .mm-ar,
-  .hp .g-mm .mm-ft a:focus-visible .mm-ar {
+  .hp .g-mm .mm-go::after {
+    transition: none;
+  }
+  .hp .g-mm a:hover > .mm-ar,
+  .hp .g-mm a:focus-visible > .mm-ar {
     translate: none;
   }
 }
