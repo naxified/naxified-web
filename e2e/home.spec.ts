@@ -92,22 +92,35 @@ test.describe("Home", () => {
     }
   });
 
-  // the right of the menu is a 3D object, and the service's photo on a computer that can't draw one
-  test("shows a service's photo in the menu when there is no WebGL", async ({ page }) => {
-    await page.addInitScript(() => {
-      const getContext = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-        return type.startsWith("webgl") ? null : Reflect.apply(getContext, this, [type, ...rest]);
-      } as typeof getContext;
-    });
+  test("plays the glass object of the service being shown", async ({ page }) => {
     await page.goto("/");
     const menu = page.locator("#g-mm");
     await expect(async () => {
+      await page.mouse.move(700, 800);
       await page.locator("header .dd").hover();
       await expect(menu).toBeVisible({ timeout: 1000 });
-    }).toPass();
-    await expect(menu.locator(".mm-pic img:visible")).toHaveCount(1);
-    await expect(menu.locator(".mm-gl")).toHaveCount(0);
+    }).toPass({ timeout: 15000 });
+    const playing = (index: number) =>
+      menu
+        .locator(".mm-ob video")
+        .evaluateAll((films, at) => films.length === 6 && films.every((film, i) => (film as HTMLVideoElement).paused === (i !== at)), index);
+    await expect.poll(() => playing(0)).toBe(true);
+    await menu.locator(".mm-it").nth(4).hover();
+    await expect(menu.locator(".mm-ob").nth(4)).toHaveClass("mm-ob on");
+    await expect.poll(() => playing(4)).toBe(true);
+  });
+
+  test("keeps the glass objects still with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const menu = page.locator("#g-mm");
+    await expect(async () => {
+      await page.mouse.move(700, 800);
+      await page.locator("header .dd").hover();
+      await expect(menu).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 15000 });
+    await expect(menu.locator(".mm-ob img")).toHaveCount(6);
+    await expect(menu.locator(".mm-ob video")).toHaveCount(0);
   });
 
   test("moves through the Services menu and hands focus back on Escape", async ({ page }) => {

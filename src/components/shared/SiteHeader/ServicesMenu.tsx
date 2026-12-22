@@ -11,14 +11,12 @@ import {
   type PointerEventHandler,
   type Ref,
 } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SERVICE_NAV } from "@/content/navigation";
 import { SITE } from "@/content/site";
 import { ROUTES } from "@/lib/routes";
-import { ServiceGlass } from "./ServiceGlass";
-import { canShowGlass } from "./glassScene";
+import { ServiceObject } from "./ServiceObject";
 
 export type ServicesMenuProps = {
   ref: Ref<HTMLDivElement>;
@@ -31,10 +29,9 @@ export type ServicesMenuProps = {
 };
 
 const SERVICES = SERVICE_NAV.flatMap((group) => group.links);
+const CLIPS = SERVICES.map((service) => service.clip);
 // The items stand in two columns of four, read down.
 const ROWS = 4;
-// The picture fills a frame this tall (13-mega-menu.css), cropped at the sides, so this is what decides its size.
-const PICTURE_HEIGHT = 444;
 // How long the mouse rests on a service before it opens, so crossing the list on the way to the items changes nothing.
 const HOVER_OPEN_MS = 90;
 
@@ -59,8 +56,6 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
       SERVICES.findIndex((service) => service.href === pathname),
     ),
   );
-  // the photos are only rendered, and so only downloaded, where the glass objects can't be shown
-  const [glass, setGlass] = useState(canShowGlass);
   const list = useRef<HTMLUListElement>(null);
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -97,7 +92,7 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
     >
-      {glass && <ServiceGlass shown={shown} onFail={() => setGlass(false)} />}
+      <ServiceObject clips={CLIPS} shown={shown} />
       <ul className="mm-list" ref={list} aria-label="Services">
         {SERVICES.map((service, index) => (
           <li key={service.href} className={index === shown ? "on" : undefined}>
@@ -136,16 +131,7 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
                   ))}
                 </ul>
               </div>
-              <Link className={glass ? "mm-pic" : "mm-pic ph"} href={service.href} onClick={onClose} data-no-zoom>
-                {!glass && (
-                  <Image
-                    src={service.image}
-                    alt=""
-                    loading="eager"
-                    sizes={`${Math.round((PICTURE_HEIGHT * service.image.width) / service.image.height)}px`}
-                    style={{ objectPosition: `${service.focus} 50%` }}
-                  />
-                )}
+              <Link className="mm-pic" href={service.href} onClick={onClose} data-no-zoom>
                 <span className="mm-go">
                   See This Service
                   <span className="sr-only">: {service.label}</span>
