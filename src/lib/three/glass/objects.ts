@@ -106,8 +106,8 @@ const uiUx: GlassObject = {
     // the cursor goes from one card to the other
     set(out, 3, { x: -0.2 + wave(t, 8) * 0.42, y: -0.32 + wave(t, 8, 0.25) * 0.12, z: 0.62, rz: wave(t, 8, 0.1) * 0.08 });
   },
-  rest: [0.38, -0.62, 0.06],
-  sway: 0.2,
+  rest: [0.36, -0.36, 0.06],
+  sway: 0.16,
   size: 1.06,
 };
 

@@ -74,11 +74,12 @@ const farFragment = /* glsl */ `
     vec3 v = normalize(vView);
     vec3 n = -normalize(vNormal);
     float facing = clamp(dot(-v, n), 0.0, 1.0);
-    vec3 through = refract(v, n, 1.28);
+    vec3 through = refract(v, n, 1.2);
     vec3 inside = reflect(v, n);
     // past the critical angle all of it is reflected back inside
     float mirror = dot(through, through) < 0.01 ? 1.0 : 0.08 + 0.92 * pow(1.0 - facing, 4.0);
-    vec3 c = mix(roomFrom(vSpot, through), mix(roomFrom(vSpot, inside), vec3(0.80, 0.97, 0.89), 0.28), mirror);
+    // a broad flat back would turn wholly dark as it swings past a flag: it keeps some of the pale room
+    vec3 c = mix(mix(roomFrom(vSpot, through), vec3(0.84, 0.97, 0.91), 0.5), mix(roomFrom(vSpot, inside), vec3(0.80, 0.97, 0.89), 0.36), mirror);
     c *= mix(vec3(0.74, 0.92, 0.84), vec3(1.0), smoothstep(0.0, 0.7, facing));
     gl_FragColor = vec4(c, uShow * 0.86);
   }
@@ -259,7 +260,7 @@ export function createGlassStage(): GlassStage | null {
     const side = index === shown ? -1 : 1;
     const [rx, ry, rz] = object.rest;
     group.position.set(0, 0.24 + Math.sin(clock * 0.9) * 0.05 - away * 0.25, -away * 1.6);
-    group.rotation.set(rx - tilt.y.value * 0.24, ry + Math.sin(clock * 0.42) * object.sway + tilt.x.value * 0.42 + side * away * 1.5, rz);
+    group.rotation.set(rx - tilt.y.value * 0.24, ry + Math.sin(clock * 0.42) * object.sway + tilt.x.value * 0.34 + side * away * 1.5, rz);
     group.scale.setScalar(object.size * (0.45 + 0.55 * at));
     materials[index]!.uShow.value = Math.min(1, at * 1.6);
   };
