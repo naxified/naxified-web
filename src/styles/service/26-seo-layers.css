@@ -288,6 +288,21 @@ section:has(> .n-w > .ly-run) {
   /* clip, never hidden, or the stage stops pinning */
   overflow: clip;
 }
+/* the places the Services menu links to (#layer-content): each layer's own point of the pinned stretch, so the page
+   lands with that layer open (112px is the html scroll-padding-top, the max() the pin's top, 180vh its travel) */
+.ly-run {
+  position: relative;
+}
+.ly-run .ly-at {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .ly-run .ly-at {
+    top: calc(112px - max(100px, calc(50vh - 240px)) + var(--at) * 180vh);
+  }
+}
 @media (min-width: 1024px) {
   /* the room the stage is pinned through; a block after it, since padding on a pin's parent does not count */
   .ly-run.live::after {

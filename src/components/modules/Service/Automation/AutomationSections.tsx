@@ -162,7 +162,7 @@ export function AutomationSections() {
             </p>
           </div>
         </section>
-        <section className="n-sec wh sx7" aria-label="Your AI assistant">
+        <section className="n-sec wh sx7" id="assistant" aria-label="Your AI assistant">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>

@@ -101,6 +101,21 @@ section:has(> .n-w > .pv-run) {
     top: max(96px, calc(50vh - 260px));
   }
 }
+/* the places the Services menu links to (#platform-webflow): each platform's own point of the pinned stretch, so the
+   page lands with that platform open. 112px is the html scroll-padding-top, the max() the pin's top, 360vh its travel. */
+.pv-run {
+  position: relative;
+}
+.pv-run .st-at {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .pv-run .st-at {
+    top: calc(112px - max(96px, calc(50vh - 260px)) + var(--at) * 360vh);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .pv-run .n-plat .sv-if:not([data-off]) .pn {
     animation: pv-fade 0.5s ease backwards;
