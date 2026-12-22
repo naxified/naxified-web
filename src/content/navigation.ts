@@ -1,25 +1,18 @@
-import type { StaticImageData } from "next/image";
-import servicesAutomation from "@/assets/services/automation.webp";
-import servicesBrand from "@/assets/services/brand.webp";
-import servicesDevelopment from "@/assets/services/development.webp";
-import servicesEcommerce from "@/assets/services/ecommerce.webp";
-import servicesSeo from "@/assets/services/seo.webp";
-import servicesUx from "@/assets/services/ux.webp";
 import { ROUTES } from "@/lib/routes";
+import { SERVICE_CLIPS, type ServiceClip } from "./serviceClips";
 
 // Site navigation, shared by the desktop Services menu and the phone and tablet menu. The header follows
 // the same order.
 export type NavLink = { label: string; href: string };
 
 // A service as the menus show it: its sprite icon (#i-...) and the one line under its name. The desktop menu also
-// shows what the service includes (`items`, each opening the part of the service page that covers it) and its picture;
-// `focus` is where the picture's subject sits from left to right, as the menu crops it to a tall frame.
+// shows what the service includes (`items`, each opening the part of the service page that covers it) and the glass object
+// that stands for it (`clip`).
 export type ServiceNavLink = NavLink & {
   icon: string;
   line: string;
   items: NavLink[];
-  image: StaticImageData;
-  focus: string;
+  clip: ServiceClip;
 };
 
 export type ServiceGroup = {
@@ -38,15 +31,15 @@ export const MAIN_NAV: NavLink[] = [
 // [label, the id of the section or tab on the service page]
 type Item = [label: string, section: string];
 
-function service(label: string, href: string, icon: string, line: string, picture: { image: StaticImageData; focus: string }, items: Item[]): ServiceNavLink {
-  return { label, href, icon, line, ...picture, items: items.map(([name, section]) => ({ label: name, href: `${href}#${section}` })) };
+function service(label: string, href: string, icon: string, line: string, clip: ServiceClip, items: Item[]): ServiceNavLink {
+  return { label, href, icon, line, clip, items: items.map(([name, section]) => ({ label: name, href: `${href}#${section}` })) };
 }
 
 export const SERVICE_NAV: ServiceGroup[] = [
   {
     title: "Design",
     links: [
-      service("Brand Identity Design", ROUTES.service.brand, "palette", "Logos and brand systems people remember.", { image: servicesBrand, focus: "50%" }, [
+      service("Brand Identity Design", ROUTES.service.brand, "palette", "Logos and brand systems people remember.", SERVICE_CLIPS.brand, [
         ["Brand Strategy", "brand-parts"],
         ["Logo Suite", "brand-parts"],
         ["Color System", "brand-parts"],
@@ -56,7 +49,7 @@ export const SERVICE_NAV: ServiceGroup[] = [
         ["Brand Guidelines", "guidelines"],
         ["Launch Files", "launch-files"],
       ]),
-      service("Website UI/UX Design", ROUTES.service.uiUx, "pen-tool", "Websites people understand at a glance.", { image: servicesUx, focus: "35%" }, [
+      service("Website UI/UX Design", ROUTES.service.uiUx, "pen-tool", "Websites people understand at a glance.", SERVICE_CLIPS.uiUx, [
         ["New Website Design", "project-types"],
         ["Website Redesign", "project-types"],
         ["Sitemap And User Flows", "process"],
@@ -71,7 +64,7 @@ export const SERVICE_NAV: ServiceGroup[] = [
   {
     title: "Development",
     links: [
-      service("Website Development", ROUTES.service.development, "code-xml", "Fast sites your team can edit.", { image: servicesDevelopment, focus: "35%" }, [
+      service("Website Development", ROUTES.service.development, "code-xml", "Fast sites your team can edit.", SERVICE_CLIPS.development, [
         ["WordPress", "platform-wordpress"],
         ["Webflow", "platform-webflow"],
         ["Framer", "platform-framer"],
@@ -81,7 +74,7 @@ export const SERVICE_NAV: ServiceGroup[] = [
         ["Tool Integrations", "integrations"],
         ["Support After Launch", "after-launch"],
       ]),
-      service("E-commerce Development", ROUTES.service.ecommerce, "cart", "Online stores built to sell.", { image: servicesEcommerce, focus: "78%" }, [
+      service("E-commerce Development", ROUTES.service.ecommerce, "cart", "Online stores built to sell.", SERVICE_CLIPS.ecommerce, [
         ["New Online Store", "project-types"],
         ["Store Redesign", "project-types"],
         ["Store Migration", "project-types"],
@@ -96,7 +89,7 @@ export const SERVICE_NAV: ServiceGroup[] = [
   {
     title: "Growth & Optimization",
     links: [
-      service("SEO & AEO", ROUTES.service.seo, "search", "Found on Google and in AI answers.", { image: servicesSeo, focus: "17%" }, [
+      service("SEO & AEO", ROUTES.service.seo, "search", "Found on Google and in AI answers.", SERVICE_CLIPS.seo, [
         ["Technical Audit", "layer-technical"],
         ["Schema And Entities", "layer-technical"],
         ["Keyword Research", "layer-content"],
@@ -106,7 +99,7 @@ export const SERVICE_NAV: ServiceGroup[] = [
         ["Consistent Profiles", "layer-authority"],
         ["Trusted Mentions", "layer-authority"],
       ]),
-      service("AI Automation", ROUTES.service.automation, "bot", "Every lead answered, day and night.", { image: servicesAutomation, focus: "82%" }, [
+      service("AI Automation", ROUTES.service.automation, "bot", "Every lead answered, day and night.", SERVICE_CLIPS.automation, [
         ["Speed To Lead", "workflows"],
         ["Missed-Call Text Back", "workflows"],
         ["AI Assistant", "assistant"],

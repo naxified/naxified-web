@@ -224,32 +224,59 @@
   border-radius: 14px;
   overflow: hidden;
 }
-/* a photo, while it loads */
-.hp .g-mm .mm-pic.ph {
-  background: var(--mist);
-}
-/* what the glass object stands on (client request, 22 Dec: 3D objects in place of the photos): the same ground its
-   canvas draws, so nothing flashes while it loads; the canvas fades in over it */
+/* the glass object of the service being shown (client request, 22 Dec: sky blue 3D objects in place of the photos): a
+   film with its first frame under it. The next one fades in over the last, growing the last few percent into place. */
 .hp .g-mm .mm-gl {
   position: absolute;
   inset: 16px 16px 16px auto;
   width: var(--mm-pic);
   border-radius: 14px;
   overflow: hidden;
-  background: radial-gradient(86% 73% at 50% 43%, var(--white) 6%, color-mix(in srgb, var(--mint) 78%, var(--white)));
+  /* the films' own ground, for the moment before the still is there */
+  background: radial-gradient(80% 75% at 50% 45%, #fff, #cbe8fa);
 }
-.hp .g-mm .mm-gl canvas {
+/* 4% larger than the frame, for the few pixels it drifts with the pointer */
+.hp .g-mm .mm-gs {
+  position: absolute;
+  inset: -2%;
+}
+.hp .g-mm .mm-ob {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  scale: 1.05;
+  /* the one being left stays under the next until that has faded in */
+  transition:
+    opacity 0s 0.5s,
+    scale 0s 0.5s;
+}
+.hp .g-mm .mm-ob.on {
+  z-index: 1;
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 0.5s ease,
+    scale 0.9s var(--ease-brand);
+}
+.hp .g-mm .mm-ob > * {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
-  animation: gmm-dim 0.3s ease both;
-}
-.hp .g-mm .mm-pic img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
+}
+/* the narrower frame would cut the objects at the sides: the film is drawn whole, its ground fading into the frame's */
+@media (max-width: 1360px) {
+  .hp .g-mm .mm-ob > * {
+    inset: auto;
+    top: 47%;
+    left: 50%;
+    width: 106%;
+    height: auto;
+    aspect-ratio: 470 / 554;
+    translate: -50% -50%;
+    mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  }
 }
 /* the pill on the picture fills black from the bottom on hover, like every pill on the site */
 .hp .g-mm .mm-go {
@@ -309,13 +336,10 @@
   color: var(--mm-black);
 }
 
-/* a service that opens: its items rise in one after another, its photo (where there is no glass object) fades in */
+/* a service that opens: its items rise in one after another */
 .hp .g-mm .mm-in {
   animation: gmm-rise 0.34s var(--ease-brand) both;
   animation-delay: calc(var(--n, 0) * 22ms);
-}
-.hp .g-mm .mm-pic img {
-  animation: gmm-dim 0.34s ease both;
 }
 @keyframes gmm-rise {
   from {
@@ -374,11 +398,10 @@
   .hp .g-scrim[data-state="closed"],
   .hp .g-mm,
   .hp .g-mm[data-state="closed"],
-  .hp .g-mm .mm-in,
-  .hp .g-mm .mm-pic img,
-  .hp .g-mm .mm-gl canvas {
+  .hp .g-mm .mm-in {
     animation: none;
   }
+  .hp .g-mm .mm-ob,
   .hp .g-mm .mm-go::after {
     transition: none;
   }
