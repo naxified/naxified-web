@@ -1732,3 +1732,15 @@
 .g-tool.g-more {
   display: none;
 }
+
+/* ---------- The footer is black (asked by the client, 22 Dec: "footer color ta black kore daw") ----------
+   Every page's footer is a flat near-black: no ink green ground, no green light rising from its corner. The fine
+   grain and the wordmark's mint outline with its passing light stay as the canvas draws them. */
+.hp .g-foot.hz:not(#nx) {
+  background: #0a0a0a !important;
+}
+.hp .g-foot.hz:not(#nx)::after,
+.hp .g-foot.hz:not(#nx) .hz-fx::before,
+.hp .g-foot.hz:not(#nx) .hz-fx::after {
+  display: none !important;
+}

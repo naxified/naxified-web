@@ -58,10 +58,14 @@ test.describe("About", () => {
     // the page scrolling under a still mouse opens nothing; the mouse resting on the second row opens it and
     // closes the first
     await settle(heads.nth(1));
-    const box = (await heads.nth(1).boundingBox())!;
-    await page.mouse.move(box.x + 200, box.y + box.height / 2);
-    await page.mouse.move(box.x + 220, box.y + box.height / 2);
-    await expect(heads.nth(1)).toHaveAttribute("aria-expanded", "true");
+    // measure the row again on each try: on a slow or remote copy the page can still move after settling, and a
+    // pointer aimed at the old place rests on another row
+    await expect(async () => {
+      const box = (await heads.nth(1).boundingBox())!;
+      await page.mouse.move(box.x + 200, box.y + box.height / 2);
+      await page.mouse.move(box.x + 220, box.y + box.height / 2);
+      await expect(heads.nth(1)).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+    }).toPass({ timeout: 15000 });
     await expect(heads.nth(0)).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("#xr-p1").getByRole("link", { name: /Website Development/ })).toBeVisible();
     // and the keyboard opens a row too
