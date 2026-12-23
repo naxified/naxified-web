@@ -1,0 +1,280 @@
+/* The footer: green hills (client's pick of five concepts, 23 Dec: "Footer. Rakho: 1") ----------
+   In place of the canvas's dark footer and the flat black one that followed it, every page ends in the meadow of the
+   Home banner: its pale sky behind the links, the wordmark standing behind the hills, the legal line on the grass.
+   The hills and the name scale with the page; HillsMotion raises them as the footer scrolls in. */
+.hp .g-foot {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 0;
+  background: linear-gradient(var(--foot-top, var(--color-mist)), #e9efee 40%, #dfe6e6);
+  color: var(--color-ink);
+}
+/* the sky starts in the colour of the section above it: white on the pages that end on white, mist on the rest */
+:is(.svp, .ptp, .cs, .pj-site, .lg) > .g-foot {
+  --foot-top: #fff;
+}
+.g-foot .fsky {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -5%;
+  opacity: 0.75;
+  -webkit-mask-image: linear-gradient(transparent 4%, #000 45%);
+  mask-image: linear-gradient(transparent 4%, #000 45%);
+}
+.g-foot .fsky img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.g-foot .wrap {
+  z-index: 3;
+}
+.g-foot .fsky + .wrap {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 48px 100px;
+  padding-top: 72px;
+}
+.g-foot .bd img {
+  display: block;
+  width: auto;
+  height: 36px;
+}
+.g-foot .bd p {
+  max-width: 37ch;
+  margin-top: 20px;
+  color: var(--color-slate);
+  font: 400 18px/1.5 var(--sans);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.g-foot .soc {
+  display: flex;
+  gap: 8px;
+  margin-top: 32px;
+}
+.g-foot .soc a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--color-ink);
+  transition:
+    background 0.25s,
+    color 0.25s,
+    box-shadow 0.25s,
+    transform 0.35s var(--ease-brand);
+}
+.g-foot .soc a:is(:hover, :focus-visible) {
+  transform: translateY(-3px);
+}
+.g-foot .soc .ico {
+  width: 18px;
+  height: 18px;
+}
+.g-foot .lk {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+.g-foot .lk h6 {
+  color: var(--color-ink);
+  font: 500 15px/1.5 var(--sans);
+}
+.g-foot .lk ul {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+  list-style: none;
+}
+.g-foot .lk a {
+  display: inline-flex;
+  color: var(--color-slate);
+  font: 400 15.5px/1.2 var(--sans);
+  transition: color 0.25s;
+}
+.g-foot .lk a:hover {
+  color: var(--color-emerald);
+}
+
+/* the landscape */
+.g-foot .fscene {
+  position: relative;
+  margin-top: 48px;
+}
+.g-foot .fname {
+  width: 90%;
+  max-width: 1500px;
+  margin: 0 auto;
+  -webkit-mask-image: linear-gradient(#000 45%, rgba(0, 0, 0, 0.55) 85%);
+  mask-image: linear-gradient(#000 45%, rgba(0, 0, 0, 0.55) 85%);
+}
+.g-foot .fname svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.g-foot .fhill {
+  position: relative;
+  width: 108%;
+  margin: -7.4% -4% -5.4%;
+}
+.g-foot .fhill img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* the Home banner's own light on the same photo */
+  filter: saturate(0.95) hue-rotate(6deg) brightness(1.05);
+}
+/* the banner's morning mist over the grass, thicker towards the foot of the page (client, 23 Dec: "ektu halka kore daw
+   hero er moto..besi na"), and under it the cloud shadows; the hills' outline keeps both off the sky */
+.g-foot .fhill i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: url("/images/home/hills-mask.webp") 0 0 / 100% 100% no-repeat;
+  mask: url("/images/home/hills-mask.webp") 0 0 / 100% 100% no-repeat;
+}
+.g-foot .fhill i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(242, 247, 244, 0.14), rgba(242, 247, 244, 0.2) 30%, rgba(242, 247, 244, 0.42) 58%, rgba(242, 247, 244, 0.66) 84%);
+}
+.g-foot .fhill i::before {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  background:
+    radial-gradient(26% 40% at 22% 40%, rgba(4, 35, 25, 0.3), transparent), radial-gradient(20% 34% at 58% 62%, rgba(4, 35, 25, 0.26), transparent),
+    radial-gradient(24% 40% at 84% 34%, rgba(4, 35, 25, 0.3), transparent);
+}
+.g-foot .fscene + .wrap {
+  position: absolute;
+  right: 0;
+  bottom: 28px;
+  left: 0;
+}
+.g-foot .legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 28px;
+  color: var(--color-ink);
+  font: 400 14px/1.2 var(--sans);
+}
+.g-foot .legal span {
+  display: flex;
+  gap: 26px;
+}
+.g-foot .legal a {
+  color: var(--color-ink);
+}
+.g-foot .legal a:hover {
+  color: var(--color-forest);
+}
+
+/* the clouds and their shadows drift on laptops only: phones keep their memory and battery */
+@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .g-foot .fsky {
+    animation: foot-sky 36s ease-in-out infinite alternate;
+  }
+  .g-foot .fhill i::before {
+    animation: foot-shade 26s linear infinite alternate;
+  }
+}
+@keyframes foot-sky {
+  from {
+    transform: translateX(-3%);
+  }
+  to {
+    transform: translateX(3%);
+  }
+}
+@keyframes foot-shade {
+  from {
+    transform: translateX(-22%);
+  }
+  to {
+    transform: translateX(22%);
+  }
+}
+
+@media (max-width: 1360px) {
+  .g-foot .fsky + .wrap {
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 48px 64px;
+  }
+}
+@media (max-width: 1180px) {
+  .g-foot .fsky + .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .g-foot .top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+  }
+}
+@media (max-width: 1023px) {
+  .g-foot .fhill {
+    width: 170%;
+    margin: -8% -35% -4%;
+  }
+  /* Privacy Policy and Terms Of Use, alone on their line, get a 40px tall target; the line stays put */
+  .g-foot .legal a {
+    padding-block: 13px !important;
+    margin-block: -13px !important;
+  }
+}
+@media (max-width: 640px) {
+  .g-foot .fsky + .wrap {
+    gap: 40px;
+    padding-top: 48px;
+  }
+  .g-foot .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .g-foot .bd img {
+    height: 30px;
+  }
+  .g-foot .bd p {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+  .g-foot .soc {
+    margin-top: 0;
+  }
+  .g-foot .lk {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 32px 20px;
+  }
+  .g-foot .lk a {
+    font-size: min(15.5px, 4.3vw);
+    white-space: nowrap;
+  }
+  .g-foot .fscene {
+    margin-top: 32px;
+  }
+  .g-foot .fhill {
+    width: 300%;
+    margin: -9% -95% -2% -105%;
+  }
+  .g-foot .fscene + .wrap {
+    bottom: 22px;
+  }
+  .g-foot .legal {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+}
