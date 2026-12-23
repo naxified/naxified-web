@@ -11,12 +11,12 @@ import {
   type PointerEventHandler,
   type Ref,
 } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SERVICE_NAV } from "@/content/navigation";
 import { SITE } from "@/content/site";
 import { ROUTES } from "@/lib/routes";
+import { ServiceObject } from "./ServiceObject";
 
 export type ServicesMenuProps = {
   ref: Ref<HTMLDivElement>;
@@ -29,10 +29,9 @@ export type ServicesMenuProps = {
 };
 
 const SERVICES = SERVICE_NAV.flatMap((group) => group.links);
+const CLIPS = SERVICES.map((service) => service.clip);
 // The items stand in two columns of four, read down.
 const ROWS = 4;
-// The picture fills a frame this tall (13-mega-menu.css), cropped at the sides, so this is what decides its size.
-const PICTURE_HEIGHT = 444;
 // How long the mouse rests on a service before it opens, so crossing the list on the way to the items changes nothing.
 const HOVER_OPEN_MS = 90;
 
@@ -46,7 +45,8 @@ function Arrow() {
 
 // The desktop Services menu, concept 2 of the five the client chose from (22 Dec, after kindgeek.com): the six
 // services on the left; the one being pointed at shows what it includes in the middle, each item a link to that part
-// of its page, and its picture on the right. It opens on the service whose page is being shown, else on the first.
+// of its page, and on the right a glass object that stands for it (ServiceGlass, client request; its photo instead on
+// touch screens and without a graphics card). It opens on the service whose page is being shown, else on the first.
 // Every service's list sits right after its link, so Tab reads it in order; the arrow keys step between the services.
 export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPointerLeave }: ServicesMenuProps) {
   const pathname = usePathname();
@@ -92,6 +92,7 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
     >
+      <ServiceObject clips={CLIPS} shown={shown} />
       <ul className="mm-list" ref={list} aria-label="Services">
         {SERVICES.map((service, index) => (
           <li key={service.href} className={index === shown ? "on" : undefined}>
@@ -131,13 +132,6 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
                 </ul>
               </div>
               <Link className="mm-pic" href={service.href} onClick={onClose} data-no-zoom>
-                <Image
-                  src={service.image}
-                  alt=""
-                  loading="eager"
-                  sizes={`${Math.round((PICTURE_HEIGHT * service.image.width) / service.image.height)}px`}
-                  style={{ objectPosition: `${service.focus} 50%` }}
-                />
                 <span className="mm-go">
                   See This Service
                   <span className="sr-only">: {service.label}</span>

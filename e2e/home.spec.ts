@@ -92,6 +92,37 @@ test.describe("Home", () => {
     }
   });
 
+  test("plays the glass object of the service being shown", async ({ page }) => {
+    await page.goto("/");
+    const menu = page.locator("#g-mm");
+    await expect(async () => {
+      await page.mouse.move(700, 800);
+      await page.locator("header .dd").hover();
+      await expect(menu).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 15000 });
+    const playing = (index: number) =>
+      menu
+        .locator(".mm-ob video")
+        .evaluateAll((films, at) => films.length === 6 && films.every((film, i) => (film as HTMLVideoElement).paused === (i !== at)), index);
+    await expect.poll(() => playing(0)).toBe(true);
+    await menu.locator(".mm-it").nth(4).hover();
+    await expect(menu.locator(".mm-ob").nth(4)).toHaveClass("mm-ob on");
+    await expect.poll(() => playing(4)).toBe(true);
+  });
+
+  test("keeps the glass objects still with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const menu = page.locator("#g-mm");
+    await expect(async () => {
+      await page.mouse.move(700, 800);
+      await page.locator("header .dd").hover();
+      await expect(menu).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 15000 });
+    await expect(menu.locator(".mm-ob img")).toHaveCount(6);
+    await expect(menu.locator(".mm-ob video")).toHaveCount(0);
+  });
+
   test("moves through the Services menu and hands focus back on Escape", async ({ page }) => {
     const toggle = page.getByRole("button", { name: "Show the services menu" });
     await toggle.focus();
