@@ -14,6 +14,10 @@
 :is(.svp, .ptp, .cs, .pj-site, .lg) > .g-foot {
   --foot-top: #fff;
 }
+/* AI Automation is the one service page that ends on mist */
+.svp[data-svc="automation"] > .g-foot {
+  --foot-top: var(--color-mist);
+}
 .g-foot .fsky {
   position: absolute;
   z-index: -1;
