@@ -324,3 +324,10 @@ export function scrollDrift(top: number, height: number, viewportHeight: number,
   const progress = Math.min(1, Math.max(0, (viewportHeight - top) / travel));
   return (0.5 - progress) * 2 * range;
 }
+
+// The footer's landscape: how much of its rise is left, 1 as its top enters the screen and 0 from the moment its
+// bottom meets the bottom of the screen (the end of the page). Eased, so the wordmark settles instead of stopping.
+export function riseOffset(top: number, height: number, viewportHeight: number): number {
+  const left = 1 - clamp((viewportHeight - top) / Math.max(1, height));
+  return left * left;
+}
