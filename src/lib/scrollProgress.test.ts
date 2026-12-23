@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   layerStack,
+  riseOffset,
   marqueeRate,
   scrollDrift,
   layerProgressFor,
@@ -562,5 +563,17 @@ describe("scrollDrift", () => {
   it("holds at the ends", () => {
     expect(scrollDrift(2000, 500, 900, 140)).toBe(140);
     expect(scrollDrift(-3000, 500, 900, 140)).toBe(-140);
+  });
+});
+
+describe("riseOffset", () => {
+  it("is whole as the footer's landscape enters and gone at the end of the page", () => {
+    expect(riseOffset(900, 600, 900)).toBe(1);
+    expect(riseOffset(600, 600, 900)).toBe(0.25);
+    expect(riseOffset(300, 600, 900)).toBe(0);
+  });
+  it("holds at both ends", () => {
+    expect(riseOffset(2000, 600, 900)).toBe(1);
+    expect(riseOffset(0, 600, 900)).toBe(0);
   });
 });

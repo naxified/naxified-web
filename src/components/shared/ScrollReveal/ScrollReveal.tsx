@@ -16,7 +16,6 @@ const BLOCKS = [
   ".p-grp .qside",
   ".g-cta2 .pn",
   ".g-foot .top",
-  ".g-foot .legal",
   ".p-band",
   ".p-show",
   ".p-wide",
