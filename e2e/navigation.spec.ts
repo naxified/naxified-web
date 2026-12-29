@@ -87,7 +87,8 @@ test.describe("In-page links", () => {
     await page.goto("/");
     await expect(page.locator('a[href="#"]')).toHaveCount(0);
     // without an address yet, the mark stays and is not a link
-    await expect(page.locator("a.n-plt.cl")).toBeVisible();
+    await expect(page.locator("a.n-plt.be")).toBeVisible();
+    await expect(page.locator("a.n-plt.cl")).toHaveAttribute("href", "https://clutch.co/profile/naxified");
   });
 });
 
