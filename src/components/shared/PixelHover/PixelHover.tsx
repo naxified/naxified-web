@@ -4,10 +4,11 @@ import { useEffect } from "react";
 import { easeShare, limitPull, pixelGrid, shownPart } from "@/lib/pixelHover";
 import { createPixelScene, drawRatio, type PixelScene } from "@/lib/pixelScene";
 
-// Photos only: the team, About's mission, the video reviews' covers and the brand photos, plus anything marked
-// data-pixel. Never a project's website screenshot or a mock-up with words in it (client, 29 Dec: "agulate dio na",
-// of the Home showcase): the squares tear the text apart.
-const PHOTOS = ".xt-c, .xm-pc, .vf, .rx-reel, .rx-fv, .rx-vc, .k3-us, [data-pixel]";
+// Only photos that stand alone, with nothing to click or read on them: the team's portraits and the brand photos, plus
+// anything marked data-pixel (client, 29 Dec: "single image jekhane dile ata vlo dekhabe oi sov jaygay rekhe jegula
+// ui ux nosto kore oi sov jayga theke ... sorai dio"). Not the video covers (the squares ran round their play
+// button), nor a project's website screenshot, whose words they tear apart.
+const PHOTOS = ".xt-c, .k3-us, [data-pixel]";
 // Smaller pictures are logos, faces and icons.
 const MIN_WIDTH = 140;
 const MIN_HEIGHT = 100;
