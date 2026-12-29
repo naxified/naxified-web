@@ -1,6 +1,6 @@
 /* ---------- Trusted By Clients In Six Countries: the live map (asked by the client, in place of the globe) ----------
    LiveMap draws a dotted world straight on the section, with no panel, bar or country cards around it (asked by the
-   client): the studio in Dhaka as the hub, the office in Decatur, a flight (.fl) from the studio to each country and
+   client): the studio in Noakhali as the hub, the office in Decatur, a flight (.fl) from the studio to each country and
    its pin with a card (flag, country, local time), each placed by --x and --y (shares of the map) and standing on the
    side its class names (.t, .b, .l, .r). As the
    map comes into view (.in) the flights leave one after another, nearest first (--i), each pin lighting and its

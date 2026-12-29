@@ -25,7 +25,7 @@ const at = (p: { lat: number; lon: number }, extra: Record<string, string | numb
 };
 
 // The client countries on a live map (asked by the client, in place of the globe): a dotted world with the studio
-// in Dhaka as its hub. As the map comes into view a flight leaves the studio for each country in turn, nearest
+// in Noakhali as its hub. As the map comes into view a flight leaves the studio for each country in turn, nearest
 // first, and each country's pin lights with a card that carries its local time; then a light keeps running along
 // every flight. A country lights its flight and card under the pointer, and the map shows them one after another
 // by itself until the visitor points at one (MapLive). Only the map stands on the section, with no panel, bar or
