@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import Image from "next/image";
+import { stopInlineVideo } from "@/components/shared/VideoLightbox/VideoLightbox";
 import type { VideoReview } from "@/content/home/videoReviews";
 import { cycle } from "@/lib/cycle";
 import { isClickFromDrag, isDrag, swipeStep } from "@/lib/drag";
@@ -22,8 +23,8 @@ const AUTOPLAY_MS = 6000;
 // The track slides by one card per click (CSS class p0..pN) and wraps at the ends.
 // The cards stay laid out as a row: the pile that spread out with the scroll is off (client request, 14 Dec); the
 // pile code is kept so it can come back by passing the scroll amount again.
-// It also plays on its own while it is on screen (paused on hover, keyboard focus or a drag, and never
-// with reduced motion), and the cards can be dragged with a mouse or swiped on a touch screen.
+// It also plays on its own while it is on screen (paused on hover, keyboard focus, a drag or a video playing in
+// one of its cards, and never with reduced motion), and the cards can be dragged with a mouse or swiped on a touch screen.
 // The scroll pile is off (client request, 14 Dec: "aie section er scroll animation bad daw").
 const NO_PILE = true;
 // How far the row drifts either way of its place as the section crosses the screen (px).
@@ -46,6 +47,8 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
   const move = useCallback(
     (step: number, byVisitor = true) => {
       setAnnounce(byVisitor);
+      // a video never plays on in a card that has left the screen
+      stopInlineVideo();
       setPosition((current) => cycle(current, step, count));
     },
     [count],
@@ -59,7 +62,7 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
     let timer: number | undefined;
     const arm = () => {
       window.clearTimeout(timer);
-      if (visible && !document.hidden && !el.matches(":has(:focus-visible)"))
+      if (visible && !document.hidden && !el.matches(":has(:focus-visible, [data-video-playing])"))
         // while the cards are still piled up, wait for them to spread before moving on
         timer = window.setTimeout(() => (el.dataset.piled === "true" ? arm() : move(1, false)), AUTOPLAY_MS);
     };
@@ -68,12 +71,16 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
       arm();
     });
     observer.observe(el);
+    // a review that starts playing in its card holds the row still; once it is stopped, the row moves on again
+    const playing = new MutationObserver(arm);
+    playing.observe(el, { subtree: true, attributes: true, attributeFilter: ["data-video-playing"] });
     document.addEventListener("visibilitychange", arm);
     el.addEventListener("focusin", arm);
     el.addEventListener("focusout", arm);
     return () => {
       window.clearTimeout(timer);
       observer.disconnect();
+      playing.disconnect();
       document.removeEventListener("visibilitychange", arm);
       el.removeEventListener("focusin", arm);
       el.removeEventListener("focusout", arm);
@@ -207,6 +214,13 @@ export function VideoReviewCarousel({ heading, intro, reviews }: VideoReviewCaro
               key={review.videoUrl}
               className={["vf", review.landscape && "wide", i < position && "past"].filter(Boolean).join(" ")}
               aria-label={`Video review ${i + 1} of ${count}`}
+              onFocus={(event) => {
+                // reached with Tab, a card outside the row's window is brought into it (the browser used to push the
+                // whole section sideways to show it)
+                if (i === position || !event.target.matches(":focus-visible")) return;
+                stopInlineVideo();
+                setPosition(i);
+              }}
             >
               <div className="tx">
                 <div className="top">
