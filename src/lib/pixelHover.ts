@@ -25,11 +25,6 @@ export function limitPull(x: number, y: number, width: number, height: number): 
   return { x: x * share, y: y * share };
 }
 
-// The top of the part of a very tall picture (a full page screenshot) the effect draws, following the pointer.
-export function windowTop(pointerY: number, height: number, windowHeight: number): number {
-  return clamp(Math.round(pointerY - windowHeight / 2), 0, Math.max(0, height - windowHeight));
-}
-
 // Which part of a file (natural size) an <img> shows: all of it, or what object-fit: cover leaves. `position` is
 // the computed object-position ("50% 0%"); lengths other than percentages count as centred.
 export function shownPart(naturalWidth: number, naturalHeight: number, width: number, height: number, fit: string, position: string) {
