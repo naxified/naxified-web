@@ -1,0 +1,288 @@
+"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { easeShare, pixelGrid, shownPart, windowTop } from "@/lib/pixelHover";
+import { createPixelScene, type PixelScene } from "@/lib/pixelScene";
+
+// Left as they are: the banner's meadow and the footer's hills (the page's ground, not pictures), the header and its
+// menus, the demos that play on their own, and anything marked data-no-pixel.
+const SKIP = "header, footer, .g-hero .bg, .fg-win, .cb-view, .dk-pin, .gd-st, .sj-live, [data-no-pixel]";
+// Smaller pictures are logos, faces and icons.
+const MIN_WIDTH = 140;
+const MIN_HEIGHT = 100;
+// A full page screenshot taller than this is only drawn around the pointer.
+const MAX_CANVAS = 1000;
+
+// How it moves, from noman.design: the squares are pulled by two fifths of the gap between the pointer and a point
+// that trails it slowly, a touch slower still on the way in, and let go quickly when the pointer leaves.
+const PULL = 0.4;
+const FOLLOW = 0.035;
+const FADE_IN = 0.25;
+const LET_GO = 0.12;
+
+type Point = { x: number; y: number };
+type Slot = {
+  scene: PixelScene;
+  img: HTMLImageElement | null;
+  src: string; // the file it was read from
+  ready: boolean; // the picture is on the graphics card
+  client: Point; // the pointer on screen
+  trail: Point; // the slow point, in the picture's own px
+  ahead: Point; // where the pointer was one move ago
+  movedAt: number;
+  strength: number;
+  over: boolean;
+  usedAt: number;
+};
+
+// Pictures break into small squares that slide along with the mouse (client request, 29 Dec, after the portrait on
+// noman.design). One component serves every picture on the site: a canvas is laid over the picture under the mouse,
+// for as long as its squares move, and only the moved squares are painted, so at rest every picture is exactly as
+// drawn. Mouse and trackpad only, never with reduced motion. Two canvases in all, so moving to the next picture lets
+// the last one settle.
+export function PixelHover() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof createImageBitmap !== "function") return;
+
+    const slots: Slot[] = [];
+    let current: Slot | null = null;
+    let lastTarget: EventTarget | null = null;
+    let frame = 0;
+    let lastTime = 0;
+    let stopped = false;
+
+    const eligible = (el: Element): el is HTMLImageElement =>
+      el instanceof HTMLImageElement &&
+      el.complete &&
+      el.naturalWidth > 0 &&
+      !el.currentSrc.includes(".svg") &&
+      el.offsetWidth >= MIN_WIDTH &&
+      el.offsetHeight >= MIN_HEIGHT &&
+      !el.closest(SKIP);
+
+    // The picture under the mouse, also when a caption or a shade of the same card lies over it.
+    const pictureAt = (target: Element, x: number, y: number): HTMLImageElement | null => {
+      if (target.closest(SKIP)) return null;
+      for (const el of document.elementsFromPoint(x, y)) {
+        if (!eligible(el)) continue;
+        let card: Element | null = el;
+        for (let up = 0; card && up < 5; up++, card = card.parentElement) if (card.contains(target)) return el;
+        return null;
+      }
+      return null;
+    };
+
+    const inPicture = (img: HTMLImageElement, client: Point): Point & { inside: boolean } => {
+      const box = img.getBoundingClientRect();
+      const x = ((client.x - box.left) / Math.max(1, box.width)) * img.offsetWidth;
+      const y = ((client.y - box.top) / Math.max(1, box.height)) * img.offsetHeight;
+      return { x, y, inside: x >= 0 && y >= 0 && x <= img.offsetWidth && y <= img.offsetHeight };
+    };
+
+    const release = (slot: Slot) => {
+      slot.scene.canvas.remove();
+      slot.img = null;
+      slot.ready = false;
+      slot.strength = 0;
+      slot.over = false;
+      if (current === slot) current = null;
+    };
+
+    const freeSlot = (): Slot | null => {
+      for (let i = slots.length - 1; i >= 0; i--) {
+        const slot = slots[i];
+        if (slot?.scene.lost()) {
+          release(slot);
+          slots.splice(i, 1);
+        }
+      }
+      const idle = slots.find((slot) => !slot.img);
+      if (idle) return idle;
+      if (slots.length < 2) {
+        const scene = createPixelScene();
+        if (!scene) return null;
+        const origin = { x: 0, y: 0 };
+        const slot: Slot = {
+          scene,
+          img: null,
+          src: "",
+          ready: false,
+          client: origin,
+          trail: origin,
+          ahead: origin,
+          movedAt: 0,
+          strength: 0,
+          over: false,
+          usedAt: 0,
+        };
+        slots.push(slot);
+        return slot;
+      }
+      const oldest = slots.reduce((a, b) => (a.usedAt <= b.usedAt ? a : b));
+      release(oldest);
+      return oldest;
+    };
+
+    // Reads the shown part of the picture off the main thread, no bigger than it is drawn, and hands it to the
+    // graphics card.
+    const load = async (slot: Slot, img: HTMLImageElement) => {
+      const width = img.offsetWidth;
+      const height = img.offsetHeight;
+      const style = getComputedStyle(img);
+      const part = shownPart(img.naturalWidth, img.naturalHeight, width, height, style.objectFit, style.objectPosition);
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const scale = Math.min(1, (width * ratio) / part.w, slot.scene.maxTexture / part.w, slot.scene.maxTexture / part.h);
+      try {
+        const bitmap = await createImageBitmap(img, part.x, part.y, part.w, part.h, {
+          resizeWidth: Math.max(1, Math.round(part.w * scale)),
+          resizeHeight: Math.max(1, Math.round(part.h * scale)),
+          resizeQuality: "high",
+        });
+        if (!stopped && slot.img === img) {
+          slot.scene.picture(bitmap);
+          slot.ready = true;
+          wake();
+        }
+        bitmap.close();
+      } catch {
+        if (slot.img === img) release(slot); // the picture stays as it is
+      }
+    };
+
+    const enter = (img: HTMLImageElement, client: Point) => {
+      const known = slots.find((slot) => slot.img === img && slot.src === img.currentSrc);
+      const slot = known ?? freeSlot();
+      if (!slot) return;
+      const at = inPicture(img, client);
+      Object.assign(slot, { img, src: img.currentSrc, client, trail: at, ahead: at, over: true, usedAt: performance.now(), movedAt: performance.now() });
+      current = slot;
+      if (!known) void load(slot, img);
+      wake();
+    };
+
+    const leave = () => {
+      if (current) current.over = false;
+      current = null;
+      wake();
+    };
+
+    // One frame of one picture. True while it still moves.
+    const step = (slot: Slot, now: number, ms: number): boolean => {
+      const { img, scene } = slot;
+      if (!img) return false;
+      if (!img.isConnected || !img.offsetWidth || img.currentSrc !== slot.src) {
+        release(slot);
+        return false;
+      }
+      const at = inPicture(img, slot.client);
+      if (slot.over && !at.inside) {
+        slot.over = false;
+        if (current === slot) current = null;
+      }
+      if (slot.over) {
+        const share = easeShare(FOLLOW, ms);
+        slot.trail = { x: slot.trail.x + (at.x - slot.trail.x) * share, y: slot.trail.y + (at.y - slot.trail.y) * share };
+        slot.strength += (1 - slot.strength) * easeShare(FADE_IN, ms);
+        if (now - slot.movedAt > 80) slot.ahead = at;
+      } else {
+        slot.strength -= slot.strength * easeShare(LET_GO, ms);
+      }
+      const pull = { x: (slot.trail.x - slot.ahead.x) * PULL * slot.strength, y: (slot.trail.y - slot.ahead.y) * PULL * slot.strength };
+      const still = Math.hypot(pull.x, pull.y) < 0.2;
+      const { canvas } = scene;
+      if (still && (!slot.over || now - slot.movedAt > 80)) {
+        canvas.remove();
+        if (!slot.over) release(slot);
+        return false;
+      }
+      if (!slot.ready) return slot.over;
+
+      const width = img.offsetWidth;
+      const height = img.offsetHeight;
+      const canvasHeight = Math.min(height, MAX_CANVAS);
+      const top = windowTop(slot.trail.y, height, canvasHeight);
+      const style = getComputedStyle(img);
+      const look: Partial<CSSStyleDeclaration> = {
+        position: "absolute",
+        inset: "auto",
+        left: `${img.offsetLeft}px`,
+        top: `${img.offsetTop}px`,
+        width: `${width}px`,
+        height: `${canvasHeight}px`,
+        maxWidth: "none",
+        maxHeight: "none",
+        margin: "0",
+        pointerEvents: "none",
+        zIndex: style.zIndex,
+        opacity: style.opacity,
+        filter: style.filter,
+        borderRadius: height > canvasHeight ? "0" : style.borderRadius,
+        // the picture's own place and zoom (hover zoom, the scroll's MediaZoom, a page scrolling in its frame)
+        transformOrigin: style.transformOrigin,
+        scale: style.scale,
+        rotate: style.rotate,
+        translate: style.translate,
+        transform: `${style.transform === "none" ? "" : style.transform} translateY(${top}px)`,
+        transition: "none",
+        animation: "none",
+      };
+      Object.assign(canvas.style, look);
+      if (canvas.previousSibling !== img) img.after(canvas);
+      scene.draw({ width, height, canvasHeight, top, ...pixelGrid(width, height), pointer: slot.trail, pull });
+      return true;
+    };
+
+    const run = (now: number) => {
+      const ms = lastTime ? Math.min(50, now - lastTime) : 1000 / 60;
+      lastTime = now;
+      let moving = false;
+      for (const slot of slots) if (step(slot, now, ms)) moving = true;
+      frame = moving ? requestAnimationFrame(run) : 0;
+      if (!moving) lastTime = 0;
+    };
+    const wake = () => {
+      if (!frame && !stopped) frame = requestAnimationFrame(run);
+    };
+
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
+      const client = { x: event.clientX, y: event.clientY };
+      if (current?.img && event.target === lastTarget && current.img.isConnected) {
+        const at = inPicture(current.img, client);
+        if (at.inside) {
+          current.ahead = inPicture(current.img, current.client);
+          current.client = client;
+          current.movedAt = performance.now();
+          wake();
+          return;
+        }
+      }
+      lastTarget = event.target;
+      const img = pictureAt(event.target, client.x, client.y);
+      if (img && img === current?.img) {
+        current.client = client;
+        current.movedAt = performance.now();
+        wake();
+        return;
+      }
+      if (current) leave();
+      if (img) enter(img, client);
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", leave);
+    return () => {
+      stopped = true;
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", leave);
+      slots.forEach((slot) => slot.scene.dispose());
+    };
+  }, [pathname]);
+
+  return null;
+}

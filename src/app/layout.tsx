@@ -4,6 +4,7 @@ import { PageCurtain } from "@/components/shared/PageCurtain/PageCurtain";
 import { ScrollMarquee } from "@/components/shared/ScrollMarquee/ScrollMarquee";
 import { MediaZoom } from "@/components/shared/MediaZoom/MediaZoom";
 import { OffscreenMotion } from "@/components/shared/OffscreenMotion/OffscreenMotion";
+import { PixelHover } from "@/components/shared/PixelHover/PixelHover";
 import { ScrollTriggerRefresh } from "@/components/shared/ScrollTriggerRefresh/ScrollTriggerRefresh";
 import { ScrollReveal } from "@/components/shared/ScrollReveal/ScrollReveal";
 import { SmoothScroll } from "@/components/shared/SmoothScroll/SmoothScroll";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <OffscreenMotion />
         <MediaZoom />
         <CursorBubble />
+        <PixelHover />
         <PageCurtain />
         <ScrollMarquee />
         <VideoLightbox />
