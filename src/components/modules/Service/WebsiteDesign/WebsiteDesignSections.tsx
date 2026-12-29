@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { contactFor } from "@/lib/contactLink";
 import { ROUTES } from "@/lib/routes";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { StepStack } from "@/components/modules/Service/StepStack/StepStack";
@@ -530,8 +531,8 @@ export function WebsiteDesignSections() {
               </div>
               <div className="rt">
                 <p className="n-lead">
-                  Every website we design starts as an empty frame in Figma. Here is the Kordal homepage, built the way we build yours: wireframe, grid, type,
-                  color, components, photos, mobile and a clickable prototype.
+                  Every website we design starts as an empty frame in Figma. Here is Kordal, a sample brand of ours: wireframe, grid, type, color, components,
+                  photos, mobile and a clickable prototype.
                 </p>
               </div>
             </div>
@@ -831,7 +832,7 @@ export function WebsiteDesignSections() {
                 <p className="n-lead">
                   Each step ends with files you review and approve before the next one starts. All of it is listed in your proposal under one fixed price.
                 </p>
-                <Link className="btn btn-forest" href={ROUTES.contact}>
+                <Link className="btn btn-forest" href={contactFor("design")}>
                   Get A Fixed Quote
                   <span className="ic">
                     <svg aria-hidden="true">

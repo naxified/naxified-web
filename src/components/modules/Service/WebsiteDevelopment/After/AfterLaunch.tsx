@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { AutoStory } from "@/components/shared/AutoStory/AutoStory";
 import { AFTERCARE_FEED, AFTERCARE_KINDS, HANDOVER } from "@/content/services/aftercare";
-import { ROUTES } from "@/lib/routes";
+import { contactFor } from "@/lib/contactLink";
 
 // When something happens: during step `step`, from `from` to `to` of that step.
 const k = (step: number, from: number, to: number) => `${step}:${from}:${to}`;
@@ -121,7 +121,7 @@ export function AfterLaunch() {
             </li>
           ))}
         </ol>
-        <Link className="af-cta" href={ROUTES.contact}>
+        <Link className="af-cta" href={contactFor("development")}>
           <span>
             <small>Need a change?</small>
             <b>Talk To Us About Aftercare</b>

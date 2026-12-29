@@ -15,7 +15,7 @@ export const TERMS_OF_USE: LegalDocument = {
   title: "The Rules For",
   accent: "Using This Website.",
   lead: "What you can expect from this website, what we ask of you, and where a real project agreement takes over. Short sentences, no traps.",
-  updated: { iso: "2026-11-23", label: "23 November 2026" },
+  updated: { iso: "2026-12-29", label: "29 December 2026" },
   highlights: [
     { icon: "globe", title: "Free To Browse", text: "Read, share and link to any page. Just do not misuse the site." },
     { icon: "file-text", title: "Projects Are Separate", text: "Client work is governed by its own written proposal or agreement." },
@@ -84,11 +84,11 @@ export const TERMS_OF_USE: LegalDocument = {
       body: [
         {
           type: "p",
-          text: "The projects and case studies on this site show real work we did for real clients. We show their names, logos, screenshots and results with their permission. Their names, logos, products and trademarks belong to them, and showing them here does not mean they endorse anything beyond what they said themselves.",
+          text: "The projects and case studies on this site show design work by Naxified. Some of it was made for clients. Some of it is concept work for brands we made up, and the pages of those projects say so. Names, logos, products and trademarks belong to their owners, and showing them here does not mean they endorse anything beyond what they said themselves.",
         },
         {
           type: "p",
-          text: "Some project links open the client's live website, which they run and may have changed since we worked on it. Results described in a case study were achieved for that client, at that time, in that market. Your results will depend on your own business.",
+          text: "Where a project's website is online, its owner runs it and may have changed it since we worked on it. Results described in a case study were achieved for that client, at that time, in that market. Your results will depend on your own business.",
         },
         {
           type: "p",
@@ -172,7 +172,7 @@ export const TERMS_OF_USE: LegalDocument = {
       body: [
         {
           type: "p",
-          text: "The site links to other websites and services, such as WhatsApp, Cal.com, Vimeo, Google Maps, our social media profiles, and websites we built for clients. We do not control those sites and are not responsible for their content, availability or privacy practices. Their own terms apply when you use them.",
+          text: "The site links to other websites and services, such as WhatsApp, Cal.com, Vimeo, Google Maps, and our social media profiles. We do not control those sites and are not responsible for their content, availability or privacy practices. Their own terms apply when you use them.",
         },
       ],
     },

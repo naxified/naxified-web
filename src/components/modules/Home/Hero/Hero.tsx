@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { profileLink } from "@/lib/profileLink";
 import { ROUTES } from "@/lib/routes";
 import { SiteHeader } from "@/components/shared/SiteHeader/SiteHeader";
 import avatarsA1 from "@/assets/home/avatars/a1.webp";
@@ -125,7 +126,7 @@ export function Hero() {
           </Link>{" "}
           <span className="sep" aria-hidden="true" />
           <div className="n-pl" aria-label="Find Naxified on">
-            <a className="n-plt be" href="#" target="_blank" rel="noopener" aria-label="Naxified on Behance">
+            <a className="n-plt be" {...profileLink(SITE.social.behance)} aria-label="Naxified on Behance">
               <svg className="lr" viewBox="0 0 16 40" aria-hidden="true">
                 <path d="M12.5 37Q0.5 25 7.5 2.5" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
                 <ellipse rx="4.1" ry="1.55" fill="currentColor" transform="translate(9.89 33.97) rotate(-162.2) translate(3.7 0)" />
@@ -193,7 +194,7 @@ export function Hero() {
                 <ellipse rx="3.4" ry="1.4" fill="currentColor" transform="translate(7.5 2.5) rotate(-62) translate(2.4 0)" />
               </svg>
             </a>{" "}
-            <a className="n-plt cl" href="#" target="_blank" rel="noopener" aria-label="Naxified on Clutch">
+            <a className="n-plt cl" {...profileLink(SITE.social.clutch)} aria-label="Naxified on Clutch">
               <svg className="lr" viewBox="0 0 16 40" aria-hidden="true">
                 <path d="M12.5 37Q0.5 25 7.5 2.5" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
                 <ellipse rx="4.1" ry="1.55" fill="currentColor" transform="translate(9.89 33.97) rotate(-162.2) translate(3.7 0)" />

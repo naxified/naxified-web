@@ -249,7 +249,7 @@ export function InsidePlayer({ title, canvas, log, parts, note }: InsidePlayerPr
               </button>
             ))}
           </div>
-          <button type="button" className="ai-play" aria-pressed={paused} onClick={togglePause}>
+          <button type="button" className="ai-play" data-paused={paused} onClick={togglePause}>
             <span className="ic" aria-hidden="true" />
             <span className="lb">{paused ? "Play" : "Pause"}</span>
             <span className="sr-only"> the example run</span>
@@ -265,7 +265,7 @@ export function InsidePlayer({ title, canvas, log, parts, note }: InsidePlayerPr
             </svg>
           </div>
           <div className="ai-side">
-            <div className="ai-insp" aria-live="polite">
+            <div className="ai-insp" aria-live={paused ? "polite" : "off"}>
               <div className="hd">
                 <span className={`ti k-${node.kind}`} aria-hidden="true">
                   <svg>

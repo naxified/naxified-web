@@ -411,6 +411,7 @@
 }
 .xa-rv .sm .av {
   display: flex;
+  flex: none;
 }
 .xa-rv .sm .av img {
   width: 38px;

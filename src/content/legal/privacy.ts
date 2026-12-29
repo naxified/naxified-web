@@ -17,7 +17,7 @@ export const PRIVACY_POLICY: LegalDocument = {
   title: "How We Handle",
   accent: "Your Information.",
   lead: "What this website collects, why, who sees it and how long we keep it, in plain words. The short version: only what you choose to send us, used only to reply.",
-  updated: { iso: "2026-11-23", label: "23 November 2026" },
+  updated: { iso: "2026-12-29", label: "29 December 2026" },
   highlights: [
     { icon: "eye-off", title: "No Tracking", text: "No analytics, advertising or tracking cookies, and no pixels." },
     { icon: "send", title: "Only What You Send", text: "We collect what you type into a form or send us yourself." },
@@ -105,7 +105,7 @@ export const PRIVACY_POLICY: LegalDocument = {
         },
         {
           type: "p",
-          text: "The video reviews open on Vimeo, the booking link opens Cal.com, the chat links open WhatsApp and the office addresses open Google Maps. Those sites may set their own cookies once you visit them (see section 13). If we ever add analytics or another tool that uses cookies, we will update this policy first and ask for your consent where the law requires it.",
+          text: "When you press play on a video review, the Vimeo player loads inside our page. The booking link opens Cal.com, the chat links open WhatsApp and the office addresses open Google Maps. Vimeo and those sites may set their own cookies then (see section 13). If we ever add analytics or another tool that uses cookies, we will update this policy first and ask for your consent where the law requires it.",
         },
       ],
     },
@@ -291,7 +291,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       body: [
         {
           type: "p",
-          text: "This site links to other websites and services, such as WhatsApp, Cal.com, Vimeo, Google Maps, LinkedIn, Instagram, Facebook and Dribbble, and to websites we built for our clients. Once you follow a link, that site's own privacy policy applies, not this one. We only pass on the address of our website when you click, never your details.",
+          text: "This site links to other websites and services, such as WhatsApp, Cal.com, Vimeo, Google Maps, LinkedIn, Instagram, Facebook and Dribbble. Once you follow a link, that site's own privacy policy applies, not this one. We only pass on the address of our website when you click, never your details.",
         },
       ],
     },

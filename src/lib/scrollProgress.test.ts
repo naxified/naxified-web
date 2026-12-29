@@ -37,9 +37,11 @@ import {
   pinProgress,
   readProgress,
   reelProgress,
+  reelProgressFor,
   screenOpacity,
   stackAmount,
   stagePosition,
+  stageProgressFor,
   stickyProgress,
   storyProgress,
   tabAtScroll,
@@ -575,5 +577,15 @@ describe("riseOffset", () => {
   it("holds at both ends", () => {
     expect(riseOffset(2000, 600, 900)).toBe(1);
     expect(riseOffset(0, 600, 900)).toBe(0);
+  });
+});
+
+describe("the place of one project in a pinned stage", () => {
+  it("puts that project in front", () => {
+    for (let i = 0; i < 5; i++) {
+      expect(stagePosition(stageProgressFor(i, 5), 5)).toBeCloseTo(i);
+      expect(reelProgress(reelProgressFor(i, 5), 5).position).toBeCloseTo(i);
+    }
+    expect(stagePosition(stageProgressFor(0, 1), 1)).toBe(0);
   });
 });

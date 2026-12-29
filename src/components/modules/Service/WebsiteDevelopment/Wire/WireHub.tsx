@@ -86,7 +86,7 @@ export function WireHub() {
             <i />
             <i />
             <i />
-            <em>kordal.com</em>
+            <em>kordal.example</em>
           </span>
           <span className="nav">
             <svg viewBox="-4 -78 344 82">

@@ -46,7 +46,7 @@ test.describe("AI Automation, Your AI Assistant", () => {
 
     const pause = section.getByRole("button", { name: /Pause the example conversations/ });
     await pause.click();
-    await expect(section.getByRole("button", { name: /Play the example conversations/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(section.getByRole("button", { name: /Play the example conversations/ })).toBeVisible();
   });
 
   test("ends a conversation with its booking, or its handover", async ({ page }) => {
@@ -104,7 +104,7 @@ test.describe("AI Automation, Inside A Workflow", () => {
     // a node on the other branch switches to the run that passes through it, and holds there
     await section.locator('[data-node="call"]').click();
     await expect(section.getByRole("button", { name: /Run 2/ })).toHaveAttribute("aria-pressed", "true");
-    await expect(section.getByRole("button", { name: /Play the example run/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(section.getByRole("button", { name: /Play the example run/ })).toBeVisible();
     const inspector = section.locator(".ai-insp");
     await expect(inspector).toContainText("Ask your team to call");
     await expect(inspector).toContainText("Call task for Alex, due today");

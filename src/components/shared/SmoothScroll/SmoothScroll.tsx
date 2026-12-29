@@ -16,6 +16,25 @@ function offPlace(section: HTMLElement): number {
   return section.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || "0");
 }
 
+// Moves the keyboard to a section the page has just gone to, as the browser does for its own jumps, so the next Tab goes
+// on from there. A section that takes no focus of its own is made to for as long as it holds it, without a ring
+// (06-page-extra.css).
+function landOn(section: HTMLElement) {
+  if (section.tabIndex < 0 && !section.hasAttribute("tabindex")) {
+    section.setAttribute("tabindex", "-1");
+    section.dataset.landed = "";
+    section.addEventListener(
+      "blur",
+      () => {
+        section.removeAttribute("tabindex");
+        delete section.dataset.landed;
+      },
+      { once: true },
+    );
+  }
+  section.focus({ preventScroll: true });
+}
+
 // Smooth, eased wheel scrolling for the whole site (asked by the client, like outcrowd.io; made a little softer
 // on request). Lenis drives the real window scroll, so sticky sections, scroll listeners and scroll-linked CSS keep
 // working. Lenis runs on GSAP's ticker (client request: the site's motion runs on GSAP), the one clock every
@@ -62,31 +81,7 @@ export function SmoothScroll() {
     const observer = new MutationObserver(sync);
     observer.observe(document.body, { attributes: true, attributeFilter: ["style"] });
 
-    const glideTo = (section: HTMLElement) => {
-      instance.scrollTo(section, {
-        onComplete: () => {
-          const off = offPlace(section);
-          if (Math.abs(off) > ANCHOR_SLACK) instance.scrollTo(window.scrollY + off, { immediate: true, force: true });
-        },
-      });
-    };
-    const onClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = (event.target as Element | null)?.closest?.("a[href*='#']");
-      if (!(link instanceof HTMLAnchorElement) || link.target === "_blank") return;
-      const url = new URL(link.href);
-      if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
-      const section = document.getElementById(decodeURIComponent(url.hash.slice(1)));
-      if (!section) return;
-      event.preventDefault();
-      if (url.hash !== location.hash) history.pushState(history.state, "", url.hash);
-      glideTo(section);
-    };
-    // after the page's own handlers (a menu closing first), before nothing else needs it
-    document.addEventListener("click", onClick);
-
     return () => {
-      document.removeEventListener("click", onClick);
       observer.disconnect();
       gsap.ticker.remove(raf);
       gsap.ticker.lagSmoothing(500, 33);
@@ -94,6 +89,59 @@ export function SmoothScroll() {
       instance.destroy();
       lenis.current = null;
     };
+  }, []);
+
+  // Links to the page the visitor is already on. Caught before the page's own handlers, so the router leaves them alone;
+  // the move itself waits for the next frame, when a menu the link closed has given the scroll back.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (!(link instanceof HTMLAnchorElement) || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
+      // a finger's first tap on a service in the desktop menu only shows it (ServicesMenu)
+      if (link.matches("[data-tap-first]") && (event as PointerEvent).pointerType === "touch") return;
+      const url = new URL(link.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+      const instance = lenis.current;
+      if (!url.hash) {
+        // the page itself: up to its top, or to what it is there for (the contact form). It used to do nothing (audit, 29 Dec)
+        const same = url.search === location.search;
+        // another view of the page is the router's to open; its plain address also goes back to the top
+        if (!same && url.search) return;
+        if (same) {
+          event.preventDefault();
+          if (location.hash) history.replaceState(history.state, "", url.pathname + url.search);
+        }
+        // "search": only for a link to the very view that is open (a folder on Projects)
+        const goal = document.querySelector<HTMLElement>(same && url.search ? "[data-page-goal]" : "[data-page-goal='']");
+        requestAnimationFrame(() => {
+          if (instance) instance.scrollTo(goal ?? 0, { force: true });
+          else if (goal) goal.scrollIntoView();
+          else window.scrollTo(0, 0);
+          if (goal) landOn(goal);
+        });
+        return;
+      }
+      const section = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      // without Lenis (reduced motion) the browser jumps there and moves the focus point itself
+      if (!section || !instance) return;
+      event.preventDefault();
+      if (url.hash !== location.hash) history.pushState(history.state, "", url.hash);
+      const straight = link.matches(".skip");
+      requestAnimationFrame(() => {
+        instance.scrollTo(section, {
+          immediate: straight,
+          force: true,
+          onComplete: () => {
+            const off = offPlace(section);
+            if (Math.abs(off) > ANCHOR_SLACK) instance.scrollTo(window.scrollY + off, { immediate: true, force: true });
+          },
+        });
+        landOn(section);
+      });
+    };
+    window.addEventListener("click", onClick, true);
+    return () => window.removeEventListener("click", onClick, true);
   }, []);
 
   useEffect(() => {

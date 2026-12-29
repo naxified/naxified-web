@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { pinProgress, reelProgress } from "@/lib/scrollProgress";
+import { pinProgress, reelProgress, reelProgressFor } from "@/lib/scrollProgress";
 import { onScrollFrame } from "@/lib/scrollFrame";
 
 // The reel's motion: pins the stretch and, as the page scrolls, shows the projects one at a time: each screen
@@ -48,11 +48,20 @@ export function ReelMotion({ count, children }: { count: number; children: React
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure);
     };
+    // the screens share one place, so a link reached with Tab may not be the one in front: the page goes to its turn
+    const onFocus = (event: FocusEvent) => {
+      const index = cards.findIndex((card) => card.contains(event.target as Node));
+      if (index < 0 || !(event.target as Element).matches(":focus-visible")) return;
+      const box = reel.getBoundingClientRect();
+      window.scrollTo(0, window.scrollY + box.top + reelProgressFor(index, count) * (box.height - window.innerHeight));
+    };
     measure();
+    reel.addEventListener("focusin", onFocus);
     const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
       offScroll();
+      reel.removeEventListener("focusin", onFocus);
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
       reel.classList.remove("live");

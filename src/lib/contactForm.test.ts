@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { checkRequired, contactEmail, contactSchema, firstName, isTrapped, servicesLabel, SPAM_NOTE } from "./contactForm";
+import { z } from "@/lib/zod";
+import { checkRequired, firstName, isEmail, servicesLabel } from "./contactFields";
+import { contactEmail, contactSchema, isTrapped, refusal, SPAM_NOTE } from "./contactForm";
 
 describe("checkRequired", () => {
   it("asks for a name and a valid email", () => {
@@ -9,6 +11,29 @@ describe("checkRequired", () => {
     // commas, quotes and brackets would make an address the mail service refuses as reply-to
     expect(checkRequired("Jane", "a,b@company.com").email).toBeDefined();
     expect(checkRequired("Jane", "<jane>@company.com").email).toBeDefined();
+  });
+});
+
+describe("isEmail", () => {
+  it("agrees with zod's email check", () => {
+    const tries = [
+      "jane@co.com",
+      "j.a+b@x-y.co.uk",
+      "o'neil@co.com",
+      ".jane@co.com",
+      "ja..ne@co.com",
+      "jane.@co.com",
+      "jane@co",
+      "jane@-co.com",
+      "a,b@co.com",
+      "<j>@co.com",
+      "jane@@co.com",
+      " jane@co.com",
+      "",
+      "jané@co.com",
+      "jane@co.c",
+    ];
+    for (const value of tries) expect([value, isEmail(value)]).toEqual([value, z.email().safeParse(value).success]);
   });
 });
 
@@ -23,6 +48,31 @@ describe("servicesLabel", () => {
 describe("firstName", () => {
   it("takes the first word of the name", () => {
     expect(firstName("  Jane   Carter ")).toBe("Jane");
+  });
+  it("skips a title in front of it", () => {
+    expect(firstName("Dr. Jane Carter")).toBe("Jane");
+    expect(firstName("MR Smith")).toBe("Smith");
+    expect(firstName("Dr.")).toBe("");
+  });
+});
+
+describe("a message that is too long", () => {
+  const long = "a".repeat(5001);
+  it("is caught in the browser, with its length", () => {
+    expect(checkRequired("Jane", "jane@co.com", long)).toEqual({ message: "Your message is 5,001 characters long. Please keep it under 5,000." });
+    expect(checkRequired("Jane", "jane@co.com", `${"a".repeat(5000)}\n`)).toEqual({});
+  });
+  it("is named by the server, as is every other field it refuses", () => {
+    const why = (body: Record<string, unknown>) => {
+      const parsed = contactSchema.safeParse({ name: "Jane", email: "jane@co.com", ...body });
+      return parsed.success ? "" : refusal(parsed.error.issues);
+    };
+    expect(why({ message: long })).toBe("Please shorten your message (5,000 characters at most).");
+    expect(why({ phone: "1".repeat(61) })).toContain("phone number");
+    expect(why({ site: "x".repeat(500) })).toContain("company or website");
+    expect(why({ name: "" })).toContain("name");
+    expect(why({ email: "nope" })).toBe("Please enter a valid email address.");
+    expect(why({ services: ["Hacking"] })).toBe("Please check your answers and try again.");
   });
 });
 

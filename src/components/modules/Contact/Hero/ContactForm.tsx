@@ -1,21 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import { CONTACT_BUDGETS, CONTACT_SERVICES } from "@/content/contact/form";
 import { SITE } from "@/content/site";
-import { checkRequired, firstName, servicesLabel, TRAP_FIELD, type FieldErrors } from "@/lib/contactForm";
+import { checkRequired, FIELD_MAX, firstName, servicesLabel, TRAP_FIELD, type FieldErrors } from "@/lib/contactFields";
+import { servicesAsked } from "@/lib/contactLink";
+import { keptChoice, keptChoices, openingFields, readDraft, saveDraft } from "@/lib/formDraft";
 import { ROUTES } from "@/lib/routes";
 
 type Fields = { name: string; email: string; site: string; phone: string; message: string };
 const EMPTY: Fields = { name: "", email: "", site: "", phone: "", message: "" };
 type Done = { name: string; email: string; services: string; budget: string };
+const INPUTS = { name: "c-name", email: "c-email", site: "c-site", phone: "c-phone", message: "c-msg" } as const;
+const DRAFT = "nx-draft-contact";
 
 // The project form from the artboard: name and email required, everything else optional; the services and
 // budget pickers drop down. On send it posts to /api/contact, which emails the studio, and turns into the
-// thank-you. If the email cannot go out, it says so and offers the same message on WhatsApp.
+// thank-you. If the email cannot go out, it says so and offers the same message on WhatsApp. What is typed is kept for
+// the tab until it is sent (src/lib/formDraft.ts), and a link that names a service opens the form with it chosen.
 export function ContactForm() {
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [picked, setPicked] = useState<string[]>([]);
@@ -30,6 +35,29 @@ export function ContactForm() {
   const budButton = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const thanks = useRef<HTMLHeadingElement>(null);
+  const alert = useRef<HTMLParagraphElement>(null);
+  const [ready, setReady] = useState(false);
+  const opened = useRef(false);
+
+  // The form opens with what the visitor already has: typed before the scripts were in, or left when they went to look
+  // at another page.
+  const start = useEffectEvent(() => {
+    setReady(true);
+    opened.current = true;
+    const draft = readDraft(DRAFT);
+    const inPage = Object.fromEntries(Object.entries(INPUTS).map(([key, id]) => [key, (document.getElementById(id) as HTMLInputElement | null)?.value ?? ""]));
+    setFields(openingFields(EMPTY, inPage, draft));
+    const asked = [...keptChoices(CONTACT_SERVICES, draft.picked), ...servicesAsked(window.location.search)];
+    setPicked(CONTACT_SERVICES.filter((name) => asked.includes(name)));
+    setBudget(keptChoice(CONTACT_BUDGETS, draft.budget));
+  });
+  useEffect(() => {
+    const timer = window.setTimeout(start, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    if (opened.current) saveDraft(DRAFT, done ? null : { ...fields, picked, budget });
+  }, [fields, picked, budget, done]);
 
   // An opened list takes the keyboard to its chosen (or first) option, as a listbox does.
   useEffect(() => {
@@ -43,6 +71,11 @@ export function ContactForm() {
   useEffect(() => {
     if (done) thanks.current?.focus();
   }, [done]);
+
+  // When it could not be sent, focus goes to the line that says so, right before its WhatsApp and email links.
+  useEffect(() => {
+    if (failed) alert.current?.focus();
+  }, [failed]);
 
   // Up and Down (Home and End) move between the options; Escape closes the list and goes back to its button; Tab
   // leaves it closed.
@@ -72,7 +105,7 @@ export function ContactForm() {
   const set = (key: keyof Fields) => (event: { target: { value: string } }) => {
     const value = event.target.value;
     setFields((f) => ({ ...f, [key]: value }));
-    if (key === "name" || key === "email") setErrors((e) => ({ ...e, [key]: undefined }));
+    if (key === "name" || key === "email" || key === "message") setErrors((e) => ({ ...e, [key]: undefined }));
   };
   const toggle = (name: string) => setPicked((p) => (p.includes(name) ? p.filter((x) => x !== name) : [...p, name]));
 
@@ -91,10 +124,12 @@ export function ContactForm() {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    const found = checkRequired(fields.name, fields.email);
+    if (sending) return;
+    const found = checkRequired(fields.name, fields.email, fields.message);
     setErrors(found);
-    if (found.name || found.email) {
-      document.getElementById(found.name ? "c-name" : "c-email")?.focus();
+    const wrong = (["name", "email", "message"] as const).find((key) => found[key]);
+    if (wrong) {
+      document.getElementById(INPUTS[wrong])?.focus();
       return;
     }
     setSending(true);
@@ -141,7 +176,7 @@ export function ContactForm() {
           </svg>
         </span>
         <h2 ref={thanks} tabIndex={-1}>
-          Thanks, {done.name}.
+          {done.name ? `Thanks, ${done.name}.` : "Thanks."}
           <br />
           <span className="xc-it" data-two="">
             Your Message Is In.
@@ -194,6 +229,7 @@ export function ContactForm() {
               type="text"
               autoComplete="name"
               placeholder="Jane Carter"
+              maxLength={FIELD_MAX.name}
               value={fields.name}
               onChange={set("name")}
               aria-invalid={Boolean(errors.name)}
@@ -211,6 +247,7 @@ export function ContactForm() {
               type="email"
               autoComplete="email"
               placeholder="jane@company.com"
+              maxLength={FIELD_MAX.email}
               value={fields.email}
               onChange={set("email")}
               aria-invalid={Boolean(errors.email)}
@@ -225,13 +262,29 @@ export function ContactForm() {
             <label htmlFor="c-site">
               Company Or Website <em>Optional</em>
             </label>
-            <input id="c-site" type="text" autoComplete="organization" placeholder="yourbusiness.com" value={fields.site} onChange={set("site")} />
+            <input
+              id="c-site"
+              type="text"
+              autoComplete="organization"
+              placeholder="yourbusiness.com"
+              maxLength={FIELD_MAX.site}
+              value={fields.site}
+              onChange={set("site")}
+            />
           </div>
           <div className="xc-f">
             <label htmlFor="c-phone">
               Phone Or WhatsApp <em>Optional</em>
             </label>
-            <input id="c-phone" type="tel" autoComplete="tel" placeholder="+1 555 123 4567" value={fields.phone} onChange={set("phone")} />
+            <input
+              id="c-phone"
+              type="tel"
+              autoComplete="tel"
+              placeholder="+1 555 123 4567"
+              maxLength={FIELD_MAX.phone}
+              value={fields.phone}
+              onChange={set("phone")}
+            />
           </div>
           <div className={open === "svc" ? "xc-f xc-dd open" : "xc-f xc-dd"}>
             <span className="lbl" id="c-svc-l">
@@ -332,7 +385,7 @@ export function ContactForm() {
               </ul>
             )}
           </div>
-          <div className="xc-f wide">
+          <div className={errors.message ? "xc-f wide err" : "xc-f wide"}>
             <label htmlFor="c-msg">
               About Your Project <em>Optional</em>
             </label>
@@ -341,7 +394,14 @@ export function ContactForm() {
               placeholder="What are you building, who is it for, and when do you need it?"
               value={fields.message}
               onChange={set("message")}
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? "c-msg-e" : undefined}
             />
+            {errors.message && (
+              <span className="em" id="c-msg-e">
+                {errors.message}
+              </span>
+            )}
           </div>
           {/* left empty by people; bots fill it in. Its name and label are ones autofill never fills */}
           <div className="xc-hp" aria-hidden="true">
@@ -350,7 +410,7 @@ export function ContactForm() {
           </div>
         </div>
         {failed && (
-          <p className="xc-fail" role="alert">
+          <p className="xc-fail" role="alert" ref={alert} tabIndex={-1}>
             {failed} You can send the same message on{" "}
             <a href={whatsapp()} target="_blank" rel="noopener noreferrer">
               WhatsApp
@@ -367,7 +427,8 @@ export function ContactForm() {
               Your details stay private. See our <Link href={ROUTES.privacy}>Privacy Policy</Link>.
             </span>
           </p>
-          <button type="submit" className="btn btn-forest" disabled={sending}>
+          {/* a plain button until the scripts are in: pressed earlier, the browser would send the form itself and empty it */}
+          <button type={ready ? "submit" : "button"} className="btn btn-forest" aria-disabled={sending || undefined}>
             {sending ? "Sending…" : "Send Your Message"}
             <span className="ic">
               <svg aria-hidden="true">
