@@ -37,6 +37,18 @@ describe("POST /api/revalidate", () => {
     expect((await call("{}")).status).toBe(401);
   });
 
+  it("rejects a copy of an old call", async () => {
+    const body = JSON.stringify({ _type: "faqItem" });
+    const res = await call(body, await encodeSignatureHeader(body, Date.now() - 2 * 60 * 60 * 1000, SECRET));
+    expect(res.status).toBe(401);
+    expect(revalidateTag).not.toHaveBeenCalled();
+  });
+
+  it("refuses a body far larger than a webhook's", async () => {
+    const body = "a".repeat(1024 * 1024 + 1);
+    expect((await call(body, await encodeSignatureHeader(body, Date.now(), SECRET))).status).toBe(413);
+  });
+
   it("refuses every call when no secret is configured", async () => {
     vi.stubEnv("SANITY_REVALIDATE_SECRET", "");
     expect((await call("{}")).status).toBe(503);
