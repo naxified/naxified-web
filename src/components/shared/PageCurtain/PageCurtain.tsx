@@ -67,6 +67,8 @@ export function PageCurtain() {
       const link = (event.target as Element | null)?.closest?.("a[href]");
       if (!(link instanceof HTMLAnchorElement) || link.hasAttribute("download") || link.closest("[data-no-curtain]")) return;
       if (link.target && link.target !== "_self") return;
+      // a finger's first tap on a service in the desktop menu only shows it: the menu decides (ServicesMenu)
+      if (link.matches("[data-tap-first]") && (event as PointerEvent).pointerType === "touch") return;
       const url = new URL(link.href, location.href);
       if (url.origin !== location.origin || url.pathname === location.pathname) return;
       if (/\.[a-z0-9]{2,5}$/i.test(url.pathname) || url.pathname.startsWith("/api/")) return;

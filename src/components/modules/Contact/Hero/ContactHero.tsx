@@ -72,7 +72,7 @@ export function ContactHero() {
             </span>
           </div>
         </div>
-        <div className="xc-form" id="form">
+        <div className="xc-form" id="form" data-page-goal="">
           <ContactForm />
         </div>
       </div>

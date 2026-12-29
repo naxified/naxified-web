@@ -15,6 +15,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SERVICE_NAV } from "@/content/navigation";
 import { SITE } from "@/content/site";
+import { headsFor, type Point } from "@/lib/menuAim";
 import { ROUTES } from "@/lib/routes";
 import { ServiceObject } from "./ServiceObject";
 
@@ -34,6 +35,9 @@ const CLIPS = SERVICES.map((service) => service.clip);
 const ROWS = 4;
 // How long the mouse rests on a service before it opens, so crossing the list on the way to the items changes nothing.
 const HOVER_OPEN_MS = 90;
+// The same while the mouse is on its way across the list to the shown service's items (headsFor), so a diagonal move
+// no longer swaps the panel under it.
+const AIM_OPEN_MS = 320;
 
 function Arrow() {
   return (
@@ -58,14 +62,35 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
   );
   const list = useRef<HTMLUListElement>(null);
   const timer = useRef(0);
+  const last = useRef<Point | null>(null);
+  // the service waiting to open, and whether it waits the longer time
+  const waiting = useRef<{ index: number; aim: boolean } | null>(null);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  const leave = () => {
+    window.clearTimeout(timer.current);
+    waiting.current = null;
+  };
   const rest = (event: PointerEvent, index: number) => {
     if (event.pointerType !== "mouse") return;
+    const from = last.current;
+    const to = { x: event.clientX, y: event.clientY };
+    last.current = to;
+    if (index === shown) return leave();
+    const panel = list.current?.querySelector("li.on > .mm-pn")?.getBoundingClientRect();
+    const aim = Boolean(from && panel && headsFor(from, to, panel));
+    // a mouse still on its way keeps the service waiting; one that has settled on a row lets its wait run out
+    if (!aim && waiting.current?.index === index && !waiting.current.aim) return;
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setShown(index), HOVER_OPEN_MS);
+    waiting.current = { index, aim };
+    timer.current = window.setTimeout(
+      () => {
+        waiting.current = null;
+        setShown(index);
+      },
+      aim ? AIM_OPEN_MS : HOVER_OPEN_MS,
+    );
   };
-  const leave = () => window.clearTimeout(timer.current);
   // a finger has no hover: its first tap on a service shows it, the next one opens its page
   const pick = (event: MouseEvent, index: number) => {
     if ((event.nativeEvent as globalThis.PointerEvent).pointerType === "touch" && index !== shown) {
@@ -100,7 +125,10 @@ export function ServicesMenu({ ref, open, fixed, onClose, onPointerEnter, onPoin
               className="mm-it"
               href={service.href}
               aria-current={pathname === service.href ? "page" : undefined}
+              // a finger's first tap shows the service instead of opening it (pick below)
+              data-tap-first={index === shown ? undefined : ""}
               onPointerEnter={(event) => rest(event, index)}
+              onPointerMove={(event) => rest(event, index)}
               onPointerLeave={leave}
               onFocus={(event) => {
                 // a finger's tap focuses the link before it clicks it: leave that one to the click
