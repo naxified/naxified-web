@@ -130,7 +130,7 @@
     linear-gradient(currentColor, currentColor) 1px 0 / 3.5px 100% no-repeat,
     linear-gradient(currentColor, currentColor) 7.5px 0 / 3.5px 100% no-repeat;
 }
-.ai-play[aria-pressed="true"] .ic {
+.ai-play[data-paused="true"] .ic {
   background: currentColor;
   clip-path: polygon(10% 0, 100% 50%, 10% 100%);
 }

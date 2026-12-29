@@ -34,7 +34,7 @@ export const scrubbyCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Scrubby Dubby Doo homepage promises grooming at the door, puts booking in two places and answers the practical questions. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Scrubby Dubby Doo homepage promises grooming at the door, puts booking in two places and answers the practical questions.",
     path: ["Scrubby Dubby Doo", "Homepage", "Desktop"],
     screen: scrubbyHero,
     screenAlt: "The Scrubby Dubby Doo homepage hero, with three design decisions highlighted",

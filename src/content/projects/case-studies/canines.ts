@@ -34,7 +34,7 @@ export const caninesCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Cleaning Canines homepage says where it goes, offers one way to book and answers a nervous owner’s worries. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Cleaning Canines homepage says where it goes, offers one way to book and answers a nervous owner’s worries.",
     path: ["Cleaning Canines", "Homepage", "Desktop"],
     screen: caninesHero,
     screenAlt: "The Cleaning Canines homepage hero, with three design decisions highlighted",

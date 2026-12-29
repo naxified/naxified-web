@@ -355,7 +355,7 @@ export function Process() {
               <Image sizes="64px" src={founderHabibFace} alt="" />
             </span>
           </a>
-          <p>A 30 minute call. No pitch deck, no obligation.</p>
+          <p>A 30-minute call. No pitch deck, no obligation.</p>
         </div>
       </div>
     </section>

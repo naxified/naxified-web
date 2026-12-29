@@ -13,7 +13,7 @@ import "@/styles/home/index.css";
 import "@/styles/legal/index.css";
 
 const description =
-  "The rules for using the Naxified website: acceptable use, our content and portfolio, enquiries that commit nobody, partner programs, liability and the law.";
+  "The rules for using the Naxified website: acceptable use, our content and portfolio, inquiries that commit nobody, partner programs, liability and the law.";
 
 export const metadata: Metadata = pageMetadata({ title: TERMS_OF_USE.name, description, path: ROUTES.terms });
 

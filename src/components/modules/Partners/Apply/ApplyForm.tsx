@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import founderHabibFace from "@/assets/home/founder/habib-face.webp";
 import { PARTNER_CHANNELS, PARTNER_MESSAGE_PROMPT, PARTNER_OFFER_SERVICES, PARTNER_ROLES, PARTNER_VOLUMES } from "@/content/partners/form";
 import { PARTNER_PROGRAMS, programName, type ProgramKey } from "@/content/partners/programs";
 import { SITE } from "@/content/site";
-import { checkRequired, firstName, TRAP_FIELD, type FieldErrors } from "@/lib/contactForm";
+import { checkRequired, FIELD_MAX, firstName, TRAP_FIELD, type FieldErrors } from "@/lib/contactFields";
+import { hasContent, keptChoice, keptChoices, openingFields, readDraft, saveDraft } from "@/lib/formDraft";
 import { ROUTES } from "@/lib/routes";
 
 type Fields = { name: string; email: string; site: string; message: string };
 const EMPTY: Fields = { name: "", email: "", site: "", message: "" };
 type Done = { name: string; email: string; program: string; role: string };
+const INPUTS = { name: "p-name", email: "p-email", site: "p-site", message: "p-msg" } as const;
+const DRAFT = "nx-draft-partner";
 
 function Send() {
   return (
@@ -33,6 +36,7 @@ function Check() {
 // The partner application from the artboard: the program, name and email (required), then the questions for
 // that program as chips. On send it posts to /api/contact as a partner application, which emails the studio,
 // and turns into the thank-you. If the email cannot go out, it says so and offers the same message on WhatsApp.
+// What is typed is kept for the tab until it is sent (src/lib/formDraft.ts), as on the contact form.
 // The program cards' buttons (a[data-program]) choose the program before scrolling here.
 export function ApplyForm() {
   const [program, setProgramState] = useState<ProgramKey>("white-label");
@@ -57,6 +61,36 @@ export function ApplyForm() {
     if (done) thanks.current?.focus();
   }, [done]);
   const [trap, setTrap] = useState("");
+  const alert = useRef<HTMLParagraphElement>(null);
+  const [ready, setReady] = useState(false);
+  const opened = useRef(false);
+
+  // as on the contact form: what was typed before the scripts were in, or left when going to another page
+  const start = useEffectEvent(() => {
+    setReady(true);
+    opened.current = true;
+    const draft = readDraft(DRAFT);
+    const inPage = Object.fromEntries(Object.entries(INPUTS).map(([key, id]) => [key, (document.getElementById(id) as HTMLInputElement | null)?.value ?? ""]));
+    setFields(openingFields(EMPTY, inPage, draft));
+    if (draft.program === "affiliate") setProgramState("affiliate");
+    setRole(keptChoice(PARTNER_ROLES, draft.role));
+    setServices(keptChoices(PARTNER_OFFER_SERVICES, draft.services));
+    setVolume(keptChoice(PARTNER_VOLUMES, draft.volume));
+    setChannels(keptChoices(PARTNER_CHANNELS, draft.channels));
+  });
+  useEffect(() => {
+    const timer = window.setTimeout(start, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    const answers = { ...fields, role, services, volume, channels };
+    // the program alone is no draft: it always has a value
+    if (opened.current) saveDraft(DRAFT, done || !hasContent(answers) ? null : { ...answers, program });
+  }, [fields, program, role, services, volume, channels, done]);
+  // when it could not be sent, focus goes to the line that says so, right before its WhatsApp and email links
+  useEffect(() => {
+    if (failed) alert.current?.focus();
+  }, [failed]);
 
   useEffect(() => {
     const pick = (event: MouseEvent) => {
@@ -74,7 +108,7 @@ export function ApplyForm() {
   const set = (key: keyof Fields) => (event: { target: { value: string } }) => {
     const value = event.target.value;
     setFields((f) => ({ ...f, [key]: value }));
-    if (key === "name" || key === "email") setErrors((e) => ({ ...e, [key]: undefined }));
+    if (key === "name" || key === "email" || key === "message") setErrors((e) => ({ ...e, [key]: undefined }));
   };
   const toggle = (list: string[], name: string) => (list.includes(name) ? list.filter((x) => x !== name) : [...list, name]);
 
@@ -101,10 +135,12 @@ export function ApplyForm() {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    const found = checkRequired(fields.name, fields.email);
+    if (sending) return;
+    const found = checkRequired(fields.name, fields.email, fields.message);
     setErrors(found);
-    if (found.name || found.email) {
-      document.getElementById(found.name ? "p-name" : "p-email")?.focus();
+    const wrong = (["name", "email", "message"] as const).find((key) => found[key]);
+    if (wrong) {
+      document.getElementById(INPUTS[wrong])?.focus();
       return;
     }
     setSending(true);
@@ -160,7 +196,7 @@ export function ApplyForm() {
           <Check />
         </span>
         <h3 ref={thanks} tabIndex={-1}>
-          Thanks, {done.name}.
+          {done.name ? `Thanks, ${done.name}.` : "Thanks."}
           <br />
           <span className="g2">Your Application Is In.</span>
         </h3>
@@ -231,6 +267,7 @@ export function ApplyForm() {
             type="text"
             autoComplete="name"
             placeholder="Jane Carter"
+            maxLength={FIELD_MAX.name}
             value={fields.name}
             onChange={set("name")}
             aria-invalid={Boolean(errors.name)}
@@ -248,6 +285,7 @@ export function ApplyForm() {
             type="email"
             autoComplete="email"
             placeholder="jane@agency.com"
+            maxLength={FIELD_MAX.email}
             value={fields.email}
             onChange={set("email")}
             aria-invalid={Boolean(errors.email)}
@@ -262,7 +300,15 @@ export function ApplyForm() {
           <label htmlFor="p-site">
             Company Or Website <em>Optional</em>
           </label>
-          <input id="p-site" type="text" autoComplete="organization" placeholder="youragency.com" value={fields.site} onChange={set("site")} />
+          <input
+            id="p-site"
+            type="text"
+            autoComplete="organization"
+            placeholder="youragency.com"
+            maxLength={FIELD_MAX.site}
+            value={fields.site}
+            onChange={set("site")}
+          />
         </div>
         {/* left empty by people; bots fill it in. Its name and label are ones autofill never fills */}
         <div className="pt-hp" aria-hidden="true">
@@ -346,14 +392,26 @@ export function ApplyForm() {
         </>
       )}
 
-      <div className="pt-in wide">
+      <div className={errors.message ? "pt-in wide err" : "pt-in wide"}>
         <label htmlFor="p-msg">
           Anything Else <em>Optional</em>
         </label>
-        <textarea id="p-msg" placeholder={PARTNER_MESSAGE_PROMPT[program]} value={fields.message} onChange={set("message")} />
+        <textarea
+          id="p-msg"
+          placeholder={PARTNER_MESSAGE_PROMPT[program]}
+          value={fields.message}
+          onChange={set("message")}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? "p-msg-e" : undefined}
+        />
+        {errors.message && (
+          <span className="em" id="p-msg-e">
+            {errors.message}
+          </span>
+        )}
       </div>
       {failed && (
-        <p className="pt-fail" role="alert">
+        <p className="pt-fail" role="alert" ref={alert} tabIndex={-1}>
           {failed} You can send the same application on{" "}
           <a href={whatsapp()} target="_blank" rel="noopener noreferrer">
             WhatsApp
@@ -370,7 +428,8 @@ export function ApplyForm() {
             Your details stay private. See our <Link href={ROUTES.privacy}>Privacy Policy</Link>.
           </span>
         </p>
-        <button type="submit" className="btn btn-forest" disabled={sending}>
+        {/* a plain button until the scripts are in: pressed earlier, the browser would send the form itself and empty it */}
+        <button type={ready ? "submit" : "button"} className="btn btn-forest" aria-disabled={sending || undefined}>
           {sending ? "Sending…" : "Send Application"}
           <span className="ic">
             <svg aria-hidden="true">

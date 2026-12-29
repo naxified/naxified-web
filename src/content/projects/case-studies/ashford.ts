@@ -33,7 +33,7 @@ export const ashfordCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Ashford homepage makes a gentle promise, answers two worries and shows its reviews. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Ashford homepage makes a gentle promise, answers two worries and shows its reviews.",
     path: ["Ashford Whole Life Clinic", "Homepage", "Desktop"],
     screen: ashfordHero,
     screenAlt: "The Ashford Whole Life Clinic homepage hero, with three design decisions highlighted",

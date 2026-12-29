@@ -14,7 +14,7 @@ export const tolliverCaseStudy: CaseStudy = {
     "A concept homepage Naxified designed for Tolliver Pools, a fictional North Texas pool builder, with reviews first and a showroom one click away.",
   title: "Texas Backyards",
   accent: "Sold On Trust First.",
-  lead: "Tolliver Pools is a fictional pool and outdoor living builder in Plano, Texas, made up for this concept. We designed a homepage that leads with what neighbours say and invites buyers into the showroom.",
+  lead: "Tolliver Pools is a fictional pool and outdoor living builder in Plano, Texas, made up for this concept. We designed a homepage that leads with what neighbors say and invites buyers into the showroom.",
   facts: [
     { label: "Client", value: "Tolliver Pools (Fictional)" },
     { label: "Industry", value: "Pool Builder Concept" },
@@ -34,7 +34,7 @@ export const tolliverCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Tolliver homepage shows its reviews, makes the promise and opens the showroom door. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Tolliver homepage shows its reviews, makes the promise and opens the showroom door.",
     path: ["Tolliver Pools", "Homepage", "Desktop"],
     screen: tolliverHero,
     screenAlt: "The Tolliver Pools homepage hero, with three design decisions highlighted",
@@ -98,7 +98,7 @@ export const tolliverCaseStudy: CaseStudy = {
   },
   fullPage: { screen: tolliverPage, screenAlt: "Full Tolliver Pools concept homepage" },
   result: {
-    title: ["A Builder Neighbours", "Already Vouch For."],
+    title: ["A Builder Neighbors", "Already Vouch For."],
     text: "The concept gives a busy market a first screen led by proof, with a real place to visit when buyers are ready.",
     scene: tolliverSceneIso,
     sceneAlt: "Tolliver Pools concept pages shown in a perspective layout",

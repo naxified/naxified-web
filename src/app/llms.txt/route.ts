@@ -44,6 +44,8 @@ export async function GET() {
           { name: "Reviews", path: ROUTES.reviews, note: "Client reviews, on camera and in writing." },
           { name: "Partnership", path: ROUTES.partners, note: "White label and affiliate programs for agencies and referrers." },
           { name: "Contact", path: ROUTES.contact, note: "The project form, email, phone, WhatsApp and the offices." },
+          { name: "Privacy Policy", path: ROUTES.privacy, note: "What the site collects and how it is used." },
+          { name: "Terms Of Use", path: ROUTES.terms, note: "The terms for using the site." },
         ],
       },
     ],

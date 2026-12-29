@@ -198,6 +198,13 @@ export function ToolsArrival({ count }: { count: number }) {
     const sized = new ResizeObserver(resize);
     sized.observe(block);
     choose();
+    // reached with Tab, a card still on its way comes in at once: its filter must not take the focus unseen
+    const onFocus = (event: FocusEvent) => {
+      if (!cards.some((card) => card.el.contains(event.target as Node))) return;
+      cards.forEach((card) => land(card, true));
+      queue();
+    };
+    block.addEventListener("focusin", onFocus);
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", resize);
     wide.addEventListener("change", choose);
@@ -206,6 +213,7 @@ export function ToolsArrival({ count }: { count: number }) {
       cancelAnimationFrame(frame);
       rise.disconnect();
       sized.disconnect();
+      block.removeEventListener("focusin", onFocus);
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", resize);
       wide.removeEventListener("change", choose);

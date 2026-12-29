@@ -246,6 +246,35 @@
     flex-wrap: wrap;
     gap: 22px 28px;
   }
+  /* The reviews line and the profile badges are white over the dark meadow on the artboard. In these layouts they fall on
+     the pale sky, where white could hardly be read (audit, 29 Dec): dark here, like the client logos below them. */
+  .hp .n-pf:not(#nx) {
+    color: var(--forest);
+  }
+  .n-pf::before {
+    display: none;
+  }
+  .n-rv .t2:not(#nx),
+  .hp a.n-rv:hover .t2:not(#nx) {
+    color: var(--forest);
+    text-shadow: none;
+  }
+  .n-rv .t2 b:not(#nx) {
+    color: var(--ink);
+  }
+  .n-pf .sep:not(#nx) {
+    background: linear-gradient(180deg, transparent, rgba(6, 36, 26, 0.3), transparent);
+  }
+  .hp a.n-plt:not(#nx),
+  .n-plt .st:not(#nx) {
+    color: var(--forest);
+  }
+  .n-plt .c:not(#nx) {
+    filter: none;
+  }
+  .n-plt .nm:not(#nx) {
+    color: rgba(6, 36, 26, 0.8);
+  }
 }
 
 @media (max-width: 640px) {

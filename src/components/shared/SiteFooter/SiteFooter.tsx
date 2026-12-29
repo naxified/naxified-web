@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Roll } from "@/components/shared/Roll/Roll";
+import { profileLink } from "@/lib/profileLink";
 import { ROUTES } from "@/lib/routes";
 import brandNaxifiedHorizontal from "@/assets/brand/naxified-horizontal-fullcolor.svg";
 import footerHills from "@/assets/footer/hills.webp";
@@ -48,7 +49,7 @@ export function SiteFooter() {
                 <use href="#si-dribbble" />
               </svg>
             </a>
-            <a href="#" aria-label="Naxified on Behance">
+            <a {...profileLink(SITE.social.behance)} aria-label="Naxified on Behance">
               <svg className="ico" aria-hidden="true">
                 <use href="#si-behance" />
               </svg>
@@ -183,7 +184,7 @@ export function SiteFooter() {
       </HillsMotion>
       <div className="wrap">
         <div className="legal">
-          <span>© 2026 Naxified LLC. All Rights Reserved.</span>
+          <span>{`© ${new Date().getFullYear()} Naxified LLC. All Rights Reserved.`}</span>
           <span>
             <Link href={ROUTES.privacy}>
               <Roll>Privacy Policy</Roll>

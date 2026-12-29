@@ -38,8 +38,10 @@ function Sheet({ onClose }: { onClose: () => void }) {
     // The page behind the sheet is out of reach while it is open (inert): Tab and screen readers stay on the header
     // and the menu instead of walking into the hidden page (front-end review, 21 Dec).
     const sheet = panel.current;
-    const behind = [...(sheet?.parentElement?.children ?? [])].filter(
-      (el): el is HTMLElement => el instanceof HTMLElement && el !== sheet && el.tagName !== "HEADER" && !el.inert,
+    // On Home the header and the sheet stand inside the banner, so the rest of the page is not beside them.
+    const page = document.querySelectorAll("main, footer, a.skip");
+    const behind = [...new Set([...(sheet?.parentElement?.children ?? []), ...page])].filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && !el.contains(sheet) && el.tagName !== "HEADER" && !el.inert,
     );
     behind.forEach((el) => (el.inert = true));
     return () => {

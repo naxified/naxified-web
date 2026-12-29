@@ -11,15 +11,15 @@ export const altoCaseStudy: CaseStudy = {
   slug: "alto-coffee",
   name: "Alto Coffee",
   description:
-    "How Naxified designed and built an online store for Alto Coffee, a Denver roaster of high-grown single origins, that turns altitude into the reason to buy.",
+    "A concept online store Naxified designed and built for Alto Coffee, a Denver roaster of high-grown single origins, that turns altitude into the reason to buy.",
   title: "Rare Coffee,",
   accent: "Clearly Sold.",
-  lead: "Alto Coffee roasts rare single-origin lots grown above 1,800 meters, in small batches in Denver. We designed and built an online store that makes the altitude the story and the membership the easy next step.",
+  lead: "Alto Coffee is our concept for a Denver roaster of rare, high-grown coffee. We designed and built an online store that makes the altitude the story and the membership the easy next step.",
   facts: [
-    { label: "Client", value: "Alto Coffee" },
-    { label: "Industry", value: "Coffee E-commerce" },
+    { label: "Client", value: "Alto Coffee (Concept)" },
+    { label: "Industry", value: "Coffee Store Concept" },
     { label: "Location", value: "Denver, Colorado" },
-    { label: "Services", value: "E-commerce Website" },
+    { label: "Services", value: "Concept E-commerce Website" },
   ],
   scene: altoSceneFramed,
   sceneAlt: "Alto Coffee homepage design on a desktop screen",
@@ -34,7 +34,7 @@ export const altoCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Alto homepage names what makes it rare, shows the bag that proves it and gives a reason to trust and buy. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Alto homepage names what makes it rare, shows the bag that proves it and gives a reason to trust and buy.",
     path: ["Alto Coffee", "Homepage", "Desktop"],
     screen: altoHero,
     screenAlt: "The Alto Coffee homepage hero, with three design decisions highlighted",
@@ -110,6 +110,6 @@ export const altoCaseStudy: CaseStudy = {
     slug: "tempo-cold-brew",
     name: "Tempo Cold Brew",
     line: "Slow Coffee, Fast Checkout.",
-    text: "A bold, can-first store where every flavour carries a tempo for its caffeine, and the bestseller box adds in one tap.",
+    text: "A bold, can-first store where every flavor carries a tempo for its caffeine, and the bestseller box adds in one tap.",
   },
 };

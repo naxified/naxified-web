@@ -1,13 +1,16 @@
 /* ---------- E-commerce, "One Order Placed, Every App Updated": the order runs through the apps (asked by the client) ----------
    AutoStory plays it while on screen (data-step and --step on .e5-sy): step 0, an order ticket arrives in the dark
    card and is paid; steps 1 to 5, each app card in turn syncs (Waiting → Syncing → Synced), lights up and is
-   counted, the progress bar filling. Then it rests and runs again. Every value defaults to rest: without JavaScript,
+   counted, the progress bar filling; step 6, all five stand Synced. Then it rests and runs again. Every value defaults to rest: without JavaScript,
    and with reduced motion, the order is paid and every app stands Synced. */
 .e5-sy {
   --st: 5;
+  /* the apps that have synced: a card counts once it turns to Synced, not while it is syncing */
+  --dn: 5;
 }
 .e5-sy.live {
   --st: var(--step, 0);
+  --dn: clamp(0, var(--st) - 1, 5);
 }
 
 /* the order ticket and the progress in the dark card */
@@ -91,11 +94,12 @@
 }
 .e5-sy:not(.live) .or .pl .c5,
 .e5-sy.live[data-step="0"] .or .pl .c0,
-.e5-sy.live[data-step="1"] .or .pl .c1,
-.e5-sy.live[data-step="2"] .or .pl .c2,
-.e5-sy.live[data-step="3"] .or .pl .c3,
-.e5-sy.live[data-step="4"] .or .pl .c4,
-.e5-sy.live[data-step="5"] .or .pl .c5 {
+.e5-sy.live[data-step="1"] .or .pl .c0,
+.e5-sy.live[data-step="2"] .or .pl .c1,
+.e5-sy.live[data-step="3"] .or .pl .c2,
+.e5-sy.live[data-step="4"] .or .pl .c3,
+.e5-sy.live[data-step="5"] .or .pl .c4,
+.e5-sy.live[data-step="6"] .or .pl .c5 {
   opacity: 1;
 }
 .e5-sy .or .bar {
@@ -107,7 +111,7 @@
 .e5-sy .or .bar i {
   display: block;
   height: 100%;
-  width: calc(var(--st) / 5 * 100%);
+  width: calc(var(--dn) / 5 * 100%);
   border-radius: inherit;
   background: linear-gradient(90deg, #1f7a5a, #5fd99e);
   box-shadow: 0 0 10px rgba(95, 217, 158, 0.7);

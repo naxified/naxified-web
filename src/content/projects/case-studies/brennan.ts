@@ -34,7 +34,7 @@ export const brennanCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Brennan homepage names the goal, offers an evaluation and shows progress like a coach would. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Brennan homepage names the goal, offers an evaluation and shows progress like a coach would.",
     path: ["Brennan Physical Therapy", "Homepage", "Desktop"],
     screen: brennanHero,
     screenAlt: "The Brennan Physical Therapy homepage hero, with three design decisions highlighted",
@@ -79,7 +79,7 @@ export const brennanCaseStudy: CaseStudy = {
     items: [
       {
         where: "The Headline",
-        title: "The Goal, In Four Words",
+        title: "The Goal, In Five Words",
         text: "“Back To Sport. Built Stronger.” runs in bold type across the top, so an injured athlete knows at once this clinic is about getting back.",
       },
       {

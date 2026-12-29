@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { SEO_PLANS, type SeoPlan, type SeoPlanLogo } from "@/content/services/seoPlans";
-import { ROUTES } from "@/lib/routes";
+import { contactFor } from "@/lib/contactLink";
 import { AnswerMock } from "./AnswerMock";
 import { PLAN_LOGOS } from "./logos";
 import { PlanPicker } from "./PlanPicker";
@@ -95,7 +95,7 @@ function PlanPanel({ plan }: { plan: SeoPlan }) {
           <small>We Start With</small>
           <p>{plan.startWith}</p>
         </div>
-        <Link className="sp-go" href={ROUTES.contact}>
+        <Link className="sp-go" href={contactFor("seo")}>
           <span>
             <small>Next Step</small>
             <b>{plan.next}</b>

@@ -14,19 +14,41 @@ const SKIP = ".trk, .btn, .n-roll, header, .pg-cur";
 export function ServiceTempo() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const quicken = (target: EventTarget | null) => {
-      if (!(target instanceof Element) || target.closest(SKIP)) return;
-      for (const animation of target.getAnimations({ subtree: true })) {
-        if (animation.playbackRate === 1 && (animation instanceof CSSAnimation || animation instanceof CSSTransition)) {
-          animation.playbackRate = RATE;
-        }
-      }
+    // Asking the browser for the running animations makes it bring the page's styles up to date, and hundreds start as a
+    // page opens: asked once per animation, that froze AI Automation on a phone for seconds (audit, 29 Dec). So a frame's
+    // starts are gathered and asked about once.
+    const started = new Set<Element>();
+    const known = new WeakSet<Animation>();
+    let frame = 0;
+    const within = (target: Element) => {
+      for (let el: Element | null = target; el; el = el.parentElement) if (started.has(el)) return true;
+      return false;
     };
-    const onStart = (event: Event) => quicken(event.target);
-    for (const animation of document.getAnimations()) quicken((animation.effect as KeyframeEffect | null)?.target ?? null);
+    const quicken = () => {
+      frame = 0;
+      for (const animation of document.getAnimations()) {
+        if (known.has(animation) || !(animation instanceof CSSAnimation || animation instanceof CSSTransition)) continue;
+        const target = (animation.effect as KeyframeEffect | null)?.target;
+        if (!target || !within(target)) continue;
+        known.add(animation);
+        if (animation.playbackRate === 1) animation.playbackRate = RATE;
+      }
+      started.clear();
+    };
+    const note = (target: EventTarget | null | undefined) => {
+      if (target instanceof Element && !target.closest(SKIP)) started.add(target);
+    };
+    const onStart = (event: Event) => {
+      note(event.target);
+      if (!frame && started.size) frame = requestAnimationFrame(quicken);
+    };
+    // what already runs as the page opens
+    for (const animation of document.getAnimations()) note((animation.effect as KeyframeEffect | null)?.target);
+    quicken();
     document.addEventListener("animationstart", onStart, true);
     document.addEventListener("transitionrun", onStart, true);
     return () => {
+      cancelAnimationFrame(frame);
       document.removeEventListener("animationstart", onStart, true);
       document.removeEventListener("transitionrun", onStart, true);
     };

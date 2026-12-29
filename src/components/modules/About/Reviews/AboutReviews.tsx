@@ -181,8 +181,8 @@ export function AboutReviews() {
                 <b>5.0</b>
               </div>
               <blockquote>
-                “Naxified is a true gem in the world of website design, delivering work that’s not just visually appealing but meticulous in detail. His
-                proactive communication and punctuality in delivery are unparalleled.”
+                “Naxified is a true gem in the world of website design, delivering work that’s not just visually appealing but meticulous in detail … His
+                proactive communication … and punctuality in delivery are unparalleled.”
               </blockquote>
               <figcaption>
                 <Image sizes="44px" src={reviewersRcsmit09} alt="" />
@@ -243,7 +243,7 @@ export function AboutReviews() {
                 <b>5.0</b>
               </div>
               <blockquote>
-                “Really like the design provided, it’s exactly what I was looking for. The site is exactly what I was looking for design-wise and quite
+                “Really like the design provided, it’s exactly what I was looking for. … The site is exactly what I was looking for design-wise and quite
                 functional! Would certainly work with him again.”
               </blockquote>
               <figcaption>
@@ -341,7 +341,7 @@ export function AboutReviews() {
                 <b>5.0</b>
               </div>
               <blockquote>
-                “Habib has been amazing!!! Highly recommend his services. Thank you for listening to my requirements. Cannot wait to work with you again.”
+                “Habib has been amazing!!! Highly recommend his services. … Thank you for listening to my requirements … Cannot wait to work with you again.”
               </blockquote>
               <figcaption>
                 <Image sizes="44px" src={reviewersAnamariasavin} alt="" />

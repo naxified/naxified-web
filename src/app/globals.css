@@ -17,10 +17,8 @@
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+/* No scroll-behavior: smooth here: Lenis glides the page and its anchors, and with it the browser's jump back to where
+   a visitor left a page became a glide that ScrollTrigger's refresh cancelled, so Back opened the top (audit, 29 Dec). */
 body {
   margin: 0;
   background: var(--color-mist);
@@ -218,5 +216,31 @@ a:is(:hover, :focus-visible) .n-roll > span {
   60% {
     opacity: 1;
     translate: 0 0;
+  }
+}
+
+/* ---------- Printing, or saving as a PDF (audit, 29 Dec) ----------
+   What the scroll had not brought in yet printed as blank, and the green lines, a gradient seen through the letters,
+   vanish when a printer leaves backgrounds out. On paper everything stands in place, in plain colours. */
+@media print {
+  .skip,
+  .pg-cur,
+  .cur-b,
+  header.g-nav {
+    display: none !important;
+  }
+  main [style*="opacity"],
+  main [style*="translate"],
+  main :is(.nxw-mask, .nxc-mask, .nxl-mask) > * {
+    opacity: 1 !important;
+    translate: none !important;
+    transform: none !important;
+    filter: none !important;
+    visibility: visible !important;
+  }
+  :is(h1, h2, h3) :is(.it, .n-ac, .n-mu, .xa-it, .xc-it) {
+    background: none !important;
+    color: #1f7a5a !important;
+    -webkit-text-fill-color: #1f7a5a !important;
   }
 }

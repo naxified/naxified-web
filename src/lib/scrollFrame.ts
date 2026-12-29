@@ -46,3 +46,9 @@ export function onScrollFrame(listener: Listener): () => void {
     }
   };
 }
+
+// How the page moves when a control sends it somewhere (a tab of a pinned section): it glides, or jumps for a visitor who
+// asks for less motion. Said each time, because the page itself has no scroll-behavior (globals.css).
+export function glide(): ScrollBehavior {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}

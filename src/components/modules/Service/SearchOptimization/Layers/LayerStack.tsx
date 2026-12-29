@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { layerProgressFor, layerStack, stickyProgress } from "@/lib/scrollProgress";
-import { onScrollFrame } from "@/lib/scrollFrame";
+import { glide, onScrollFrame } from "@/lib/scrollFrame";
 
 // The SEO & AEO layer stack built with the scroll (asked by the client): on a laptop or larger the stack pins while
 // the page scrolls and the layers are laid from the base up, each one landing on the one before; beside the stack,
@@ -73,7 +73,7 @@ export function LayerStack({ anchors, children }: { anchors: string[]; children:
       const box = run.getBoundingClientRect();
       const stickyTop = parseFloat(getComputedStyle(pin).top) || 0;
       const travel = box.height - pin.offsetHeight;
-      window.scrollTo(0, window.scrollY + box.top - stickyTop + layerProgressFor(Number(tab.dataset.l), count) * travel);
+      window.scrollTo({ top: window.scrollY + box.top - stickyTop + layerProgressFor(Number(tab.dataset.l), count) * travel, behavior: glide() });
     };
 
     measure();

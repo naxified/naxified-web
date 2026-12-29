@@ -25,7 +25,7 @@ export const tempoCaseStudy: CaseStudy = {
   sceneAlt: "Tempo Cold Brew homepage design on a desktop screen",
   brief: {
     title: ["Six Cans,", "One Easy Choice."],
-    text: "Six flavours at three strengths can stall a shopper. The store had to make the caffeine easy to compare, show why cold brew tastes smoother and get a box into the cart before the visitor drifts away.",
+    text: "Six flavors at three strengths can stall a shopper. The store had to make the caffeine easy to compare, show why cold brew tastes smoother and get a box into the cart before the visitor drifts away.",
   },
   approach: {
     title: ["Name Every Can", "For Its Pace."],
@@ -34,7 +34,7 @@ export const tempoCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Tempo homepage says what it is in five words, offers two ways to buy and puts a bestseller box one tap away. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Tempo homepage says what it is in five words, offers two ways to buy and puts a bestseller box one tap away.",
     path: ["Tempo Cold Brew", "Homepage", "Desktop"],
     screen: tempoHero,
     screenAlt: "The Tempo Cold Brew homepage hero, with three design decisions highlighted",

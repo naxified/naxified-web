@@ -86,7 +86,7 @@ export function WireHub() {
             <i />
             <i />
             <i />
-            <em>kordal.com</em>
+            <em>kordal.example</em>
           </span>
           <span className="nav">
             <svg viewBox="-4 -78 344 82">
@@ -117,7 +117,7 @@ export function WireHub() {
             Do you do wholesale orders?
           </Typed>
           <Box x={60} y={410} w={170} h={42} className="go" on={k(0, 0.38, 0.48)}>
-            Send Enquiry
+            Send Inquiry
           </Box>
         </span>
 

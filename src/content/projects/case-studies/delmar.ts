@@ -33,7 +33,7 @@ export const delmarCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Delmar homepage names the feeling, shows client results and offers a free call. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Delmar homepage names the feeling, shows client results and offers a free call.",
     path: ["Delmar Nutrition Co.", "Homepage", "Desktop"],
     screen: delmarHero,
     screenAlt: "The Delmar Nutrition Co. homepage hero, with three design decisions highlighted",

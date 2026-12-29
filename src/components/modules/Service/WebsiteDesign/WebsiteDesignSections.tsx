@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { contactFor } from "@/lib/contactLink";
 import { ROUTES } from "@/lib/routes";
 import { RevealOnView } from "@/components/shared/RevealOnView/RevealOnView";
 import { StepStack } from "@/components/modules/Service/StepStack/StepStack";
@@ -139,7 +140,7 @@ export function WebsiteDesignSections() {
             <RevealOnView items=".n-acc" margin="-15%" />
             <div className="n-stg n-acc">
               <div className="ac on" data-tc="px:0">
-                <button type="button" className="hb" data-tt="px:0">
+                <button type="button" className="hb" data-tt="px:0" data-te="px:0" aria-expanded={true}>
                   <span className="nm">01</span>
                   <span className="ti">
                     <span className="ik">
@@ -225,7 +226,7 @@ export function WebsiteDesignSections() {
                 </div>
               </div>
               <div className="ac" data-tc="px:1">
-                <button type="button" className="hb" data-tt="px:1">
+                <button type="button" className="hb" data-tt="px:1" data-te="px:1" aria-expanded={false}>
                   <span className="nm">02</span>
                   <span className="ti">
                     <span className="ik">
@@ -317,7 +318,7 @@ export function WebsiteDesignSections() {
                 </div>
               </div>
               <div className="ac" data-tc="px:2">
-                <button type="button" className="hb" data-tt="px:2">
+                <button type="button" className="hb" data-tt="px:2" data-te="px:2" aria-expanded={false}>
                   <span className="nm">03</span>
                   <span className="ti">
                     <span className="ik">
@@ -400,7 +401,7 @@ export function WebsiteDesignSections() {
                 </div>
               </div>
               <div className="ac" data-tc="px:3">
-                <button type="button" className="hb" data-tt="px:3">
+                <button type="button" className="hb" data-tt="px:3" data-te="px:3" aria-expanded={false}>
                   <span className="nm">04</span>
                   <span className="ti">
                     <span className="ik">
@@ -530,8 +531,8 @@ export function WebsiteDesignSections() {
               </div>
               <div className="rt">
                 <p className="n-lead">
-                  Every website we design starts as an empty frame in Figma. Here is the Kordal homepage, built the way we build yours: wireframe, grid, type,
-                  color, components, photos, mobile and a clickable prototype.
+                  Every website we design starts as an empty frame in Figma. Here is Kordal, a sample brand of ours: wireframe, grid, type, color, components,
+                  photos, mobile and a clickable prototype.
                 </p>
               </div>
             </div>
@@ -831,7 +832,7 @@ export function WebsiteDesignSections() {
                 <p className="n-lead">
                   Each step ends with files you review and approve before the next one starts. All of it is listed in your proposal under one fixed price.
                 </p>
-                <Link className="btn btn-forest" href={ROUTES.contact}>
+                <Link className="btn btn-forest" href={contactFor("design")}>
                   Get A Fixed Quote
                   <span className="ic">
                     <svg aria-hidden="true">
@@ -1103,7 +1104,7 @@ export function WebsiteDesignSections() {
                 </span>
                 <div className="cl dk">
                   <span className="n-k">02 / Design In</span>
-                  <div className="hub" role="img" aria-label="Figma in the centre, with Claude, ChatGPT, Photoshop and Illustrator around it">
+                  <div className="hub" role="img" aria-label="Figma in the center, with Claude, ChatGPT, Photoshop and Illustrator around it">
                     <span className="cr">
                       <Image src={toolsFigma} alt="" />
                     </span>
@@ -1402,7 +1403,7 @@ export function WebsiteDesignSections() {
               </h2>
               <div className="n-c wh">
                 <span className="n-avs">
-                  <Image src={founderHabibFace} sizes="48px" alt="" style={{ width: "52px", height: "52px" }} />
+                  <Image src={founderHabibFace} sizes="48px" alt="" style={{ width: "52px", height: "52px", flex: "none" }} />
                 </span>
                 <p>
                   Still have a question?<small>Ask Habib on a free 30-minute call.</small>

@@ -20,6 +20,11 @@ export function stagePosition(progress: number, count: number): number {
   return clamp(progress * 1.12 - 0.06) * Math.max(0, count - 1);
 }
 
+// The other way round: how far through the stage project `index` is the one in front.
+export function stageProgressFor(index: number, count: number): number {
+  return clamp((clamp(index / Math.max(1, count - 1)) + 0.06) / 1.12);
+}
+
 // A screen is fully lit at its own turn and fades out two thirds of a turn either side.
 export function screenOpacity(position: number, index: number): number {
   return Math.max(0, 1 - Math.abs(position - index) * 1.5);
@@ -150,6 +155,11 @@ export function reelProgress(progress: number, count: number): { enter: number; 
   const enter = clamp(p / 0.12);
   const eased = 1 - (1 - enter) ** 3;
   return { enter: eased, position: clamp((p - 0.12) / 0.78) * Math.max(0, count - 1) };
+}
+
+// The other way round: how far through the reel project `index` is the one in front.
+export function reelProgressFor(index: number, count: number): number {
+  return clamp(0.12 + 0.78 * clamp(index / Math.max(1, count - 1)));
 }
 
 // Brand Identity design desk, playing on its own: where the story is (0 to `steps`) after `elapsed` ms of play. Each

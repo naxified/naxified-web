@@ -252,7 +252,7 @@ export function AssistantPlayer({ ids, tabs, brain, panels }: AssistantPlayerPro
             );
           })}
         </div>
-        <button type="button" className="aa-pause" aria-pressed={paused} onClick={togglePause}>
+        <button type="button" className="aa-pause" data-paused={paused} onClick={togglePause}>
           <span className="ic" aria-hidden="true" />
           <span className="lb">{paused ? "Play" : "Pause"}</span>
           <span className="sr-only"> the example conversations</span>

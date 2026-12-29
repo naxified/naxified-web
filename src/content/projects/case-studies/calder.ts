@@ -34,7 +34,7 @@ export const calderCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Calder homepage states who builds the pool, asks for the quote and offers a site visit with proof beside it. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Calder homepage states who builds the pool, asks for the quote and offers a site visit with proof beside it.",
     path: ["Calder Pools", "Homepage", "Desktop"],
     screen: calderHero,
     screenAlt: "The Calder Pools homepage hero, with three design decisions highlighted",

@@ -34,7 +34,7 @@ export const hollisCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Hollis homepage shows its reviews, sets a calm mood and lets a guest book on the photo. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Hollis homepage shows its reviews, sets a calm mood and lets a guest book on the photo.",
     path: ["Hollis House Wellness", "Homepage", "Desktop"],
     screen: hollisHero,
     screenAlt: "The Hollis House Wellness homepage hero, with three design decisions highlighted",
@@ -92,7 +92,7 @@ export const hollisCaseStudy: CaseStudy = {
       {
         where: "The Header",
         title: "Almost Nothing On Top",
-        text: "A menu button, the name in the centre and “Get In Touch” are all the header holds, so the photo and the mood lead.",
+        text: "A menu button, the name in the center and “Get In Touch” are all the header holds, so the photo and the mood lead.",
       },
     ],
   },

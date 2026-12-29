@@ -1,6 +1,5 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
-import avatarJess from "@/assets/home/avatars/a2.webp";
 import toolsFacebook from "@/assets/tools/facebook.svg";
 import toolsWhatsapp from "@/assets/tools/whatsapp.svg";
 import {
@@ -125,7 +124,7 @@ function Outcome({ chat }: { chat: AssistantChat }) {
   return (
     <div className="aa-out ho">
       <span className="av" aria-hidden="true">
-        <Image src={avatarJess} alt="" sizes="44px" />
+        {outcome.person.charAt(0)}
       </span>
       <span className="tx">
         <small>{outcome.title}</small>

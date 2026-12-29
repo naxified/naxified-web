@@ -208,7 +208,7 @@ export function AutomationSections() {
               </div>
               <div className="rt">
                 <p className="n-lead">
-                  Every workflow above is built from four parts. Here they are, with one real example: what happens when a new lead does not reply.
+                  Every workflow above is built from four parts. Here they are, with one example: what happens after a new lead writes in.
                 </p>
               </div>
             </div>
@@ -351,7 +351,7 @@ export function AutomationSections() {
               </h2>
               <div className="n-c mt">
                 <span className="n-avs">
-                  <Image src={founderHabibFace} sizes="48px" alt="" style={{ width: "52px", height: "52px" }} />
+                  <Image src={founderHabibFace} sizes="48px" alt="" style={{ width: "52px", height: "52px", flex: "none" }} />
                 </span>
                 <p>
                   Still have a question?<small>Ask Habib on a free 30-minute call.</small>

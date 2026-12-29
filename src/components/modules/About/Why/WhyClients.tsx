@@ -27,7 +27,7 @@ export function WhyClients() {
           <li>
             <i>02</i>
             <h3>Patience With Every Revision</h3>
-            <p>We refine the work until it feels right to you. Two clients chose the same word for it in their reviews: patient.</p>
+            <p>We refine the work until it feels right to you. Two clients said the same thing about it in their reviews: patience.</p>
           </li>
           <li>
             <i>03</i>

@@ -1375,6 +1375,14 @@
     animation: h2-settle 0.8s var(--ease) 0.1s backwards;
   }
 }
+/* The inner pages' banners the same (audit, 29 Dec): their lead waited invisible for up to a second and a half. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+  .hp:is(.ab, .svo, .pj-site) .p-hero .s-lead:not(#nx),
+  .hp .n-sh[data-a2] .rw .n-lead:not(#nx),
+  .hp:is([data-svc="ecommerce"], [data-svc="seo"]) .n-shx .rw .n-lead:not(#nx) {
+    animation: h2-settle 0.8s var(--ease) 0.1s backwards;
+  }
+}
 @keyframes h2-settle {
   from {
     translate: 0 14px;
@@ -1764,4 +1772,18 @@
 /* ---------- What We Do: the "+N more" tools chip shows on phones only (08-responsive.css, client, 19 Dec) ---------- */
 .g-tool.g-more {
   display: none;
+}
+
+/* ---------- A profile without an address yet (Behance, Clutch; audit, 29 Dec) ----------
+   Its mark stays as designed but is not a link (src/lib/profileLink.ts), so it does not light up or lift under the
+   mouse as if it could be clicked. */
+.hp a:is(.n-plt, .g-foot .soc a):not([href]) {
+  pointer-events: none;
+}
+
+/* ---------- "Hover …" lines only where there is a mouse (audit, 29 Dec): a finger has nothing to hover with ---------- */
+@media (hover: none) {
+  .only-hover {
+    display: none;
+  }
 }

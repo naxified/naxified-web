@@ -67,6 +67,16 @@ describe("POST /api/contact", () => {
     expect((await post(message, { "x-real-ip": "203.0.113.2" })).status).toBe(200);
   });
 
+  it("stops at forty messages an hour from everyone together, and at five with the bot trap filled", async () => {
+    const from = (i: number) => ({ "x-real-ip": `198.51.100.${i}` });
+    const trapped = [];
+    for (let i = 0; i < 6; i++) trapped.push((await post({ ...message, nx_hp: "x" }, from(i))).status);
+    expect(trapped).toEqual([200, 200, 200, 200, 200, 503]);
+    for (let i = 10; i < 45; i++) expect((await post(message, from(i))).status).toBe(200);
+    expect((await post(message, from(60))).status).toBe(503);
+    expect(send).toHaveBeenCalledTimes(40);
+  });
+
   it("answers 503 without a mail key and 502 when the mail service refuses", async () => {
     vi.stubEnv("RESEND_API_KEY", "");
     expect((await post(message)).status).toBe(503);

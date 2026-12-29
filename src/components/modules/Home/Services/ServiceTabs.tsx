@@ -19,28 +19,31 @@ type ServiceTabsProps = {
 // Arrow keys move between tabs (WAI-ARIA tabs pattern).
 // Autoplay: once the section is in view it gets "n-play"; the CSS then scrolls the selected preview and fills the
 // progress line under its tab, and when the line is full the next service is selected (05 loops back to 01).
-// Hover or keyboard focus pauses it (CSS); with reduced motion there is no animation, so nothing advances.
+// Hover or keyboard focus pauses it (CSS), a service the visitor picked stays until the page scrolls on to another; with reduced motion there is no animation, so nothing advances.
 export function ServiceTabs({ panels }: ServiceTabsProps) {
   const [selected, setSelected] = useState(0);
   const [scale, setScale] = useState<number>();
   const stage = useRef<HTMLDivElement>(null);
   const count = HOME_SERVICE_TABS.length;
+  // the visitor picked a service: it stays, the autoplay no longer moves on from it (audit, 29 Dec)
+  const held = useRef(false);
   // On a phone the showcase opens under the tapped service (CSS order), so the rows below it move. The tapped
   // row's place on screen before the change, to keep it there once the other showcase has closed above it.
   const anchor = useRef<{ index: number; top: number } | null>(null);
 
   useLayoutEffect(() => {
-    const held = anchor.current;
+    const kept = anchor.current;
     anchor.current = null;
-    if (!held || held.index !== selected) return;
-    const row = document.getElementById(`svc-tab-${held.index}`);
+    if (!kept || kept.index !== selected) return;
+    const row = document.getElementById(`svc-tab-${kept.index}`);
     if (!row) return;
-    const moved = row.getBoundingClientRect().top - held.top;
+    const moved = row.getBoundingClientRect().top - kept.top;
     // phones scroll natively (Lenis leaves touch alone), so a plain instant scroll keeps the row still
     if (Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: "instant" });
   }, [selected]);
 
   const choose = (i: number, row: HTMLElement) => {
+    held.current = true;
     if (i === selected) return;
     if (window.matchMedia(PHONE).matches) anchor.current = { index: i, top: row.getBoundingClientRect().top };
     setSelected(i);
@@ -99,14 +102,19 @@ export function ServiceTabs({ panels }: ServiceTabsProps) {
       const pinned = parseFloat(css.top) + body.offsetHeight - space.getBoundingClientRect().top;
       const tab = tabAtScroll(pinned, travel, count);
       if (tab !== last) {
-        if (last !== -1) setSelected(tab);
+        // the first look only notes the place, unless the page opened part way through (Back, or a quick scroll
+        // before the scripts had loaded): then the service of that place shows, not the first
+        if (last !== -1 || pinned > 0) {
+          held.current = false;
+          setSelected(tab);
+        }
         last = tab;
       }
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure);
     };
-    measure();
+    schedule();
     const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     return () => {
@@ -121,6 +129,7 @@ export function ServiceTabs({ panels }: ServiceTabsProps) {
     if (!step) return;
     event.preventDefault();
     const next = cycle(selected, step, count);
+    held.current = true;
     setSelected(next);
     document.getElementById(`svc-tab-${next}`)?.focus();
   };
@@ -146,7 +155,11 @@ export function ServiceTabs({ panels }: ServiceTabsProps) {
                 onClick={(event) => choose(i, event.currentTarget)}
               >
                 {/* Fills while this service plays; when it is full the next one is selected. */}
-                <span className="n-pr" aria-hidden="true" onAnimationEnd={() => setSelected((current) => (current === i ? cycle(i, 1, count) : current))} />
+                <span
+                  className="n-pr"
+                  aria-hidden="true"
+                  onAnimationEnd={() => !held.current && setSelected((current) => (current === i ? cycle(i, 1, count) : current))}
+                />
                 <span className="ix" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>

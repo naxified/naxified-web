@@ -20,7 +20,7 @@ for (const legal of PAGES) {
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
       await expect(page.getByRole("heading", { level: 1 })).toContainText(legal.heading);
       await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText(legal.name);
-      await expect(page.locator(".lg-meta time")).toHaveAttribute("datetime", "2026-11-23");
+      await expect(page.locator(".lg-meta time")).toHaveAttribute("datetime", "2026-12-29");
       const contents = page.getByRole("navigation", { name: "On this page" });
       const sections = page.locator(".lg-sec");
       await expect(contents.getByRole("listitem")).toHaveCount(await sections.count());

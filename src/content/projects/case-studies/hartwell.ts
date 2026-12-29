@@ -34,7 +34,7 @@ export const hartwellCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Hartwell homepage makes a calm promise, lists who it helps and offers a free call with reviews beside it. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Hartwell homepage makes a calm promise, lists who it helps and offers a free call with reviews beside it.",
     path: ["Hartwell Counseling Group", "Homepage", "Desktop"],
     screen: hartwellHero,
     screenAlt: "The Hartwell Counseling Group homepage hero, with three design decisions highlighted",

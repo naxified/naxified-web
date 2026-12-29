@@ -28,6 +28,25 @@ test.describe("Video reviews", () => {
     await expect(page).toHaveURL(/\/reviews$/);
   });
 
+  test("holds the Home row still while a review plays, and Escape stops it", async ({ page }) => {
+    test.setTimeout(45_000);
+    await page.goto("/");
+    const row = page.locator(".vf-trk");
+    await row.scrollIntoViewIfNeeded();
+    const card = row.locator("article").nth(Number((await row.getAttribute("class"))!.match(/p(\d)/)![1]));
+    await card.locator("a.vd").click();
+    await expect(card.locator("iframe")).toHaveCount(1);
+    const place = await row.getAttribute("class");
+    // off the row, so the mouse resting on it is not what holds it
+    await page.mouse.move(5, 5);
+    await page.waitForTimeout(8000);
+    expect(await row.getAttribute("class")).toBe(place);
+    await expect(card.locator("iframe")).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(card.locator("iframe")).toHaveCount(0);
+    await expect(card.locator("a.vd")).toBeFocused();
+  });
+
   test("plays one video at a time", async ({ page }) => {
     await page.goto("/reviews");
     const cards = page.locator('.rx-vc[href^="https://vimeo.com/"]');

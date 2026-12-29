@@ -19,9 +19,10 @@ export const SITE = {
     instagram: "https://www.instagram.com/naxified_agency/",
     facebook: "https://www.facebook.com/share/1BozuetwpQ/",
     dribbble: "https://dribbble.com/Habibullah_Mahmud",
-    // Not on the design yet: the profile links are still placeholders there.
-    behance: "",
-    clutch: "",
+    // Waiting on the client for these two addresses. Until one is filled in here, its mark stands on the page as a
+    // plain mark (profileLink in src/lib/profileLink.ts), never as a link that goes nowhere.
+    behance: "" as string,
+    clutch: "" as string,
   },
   founder: "Habib",
   areaServed: ["United States", "United Kingdom", "Canada", "Australia", "Ireland", "United Arab Emirates"],

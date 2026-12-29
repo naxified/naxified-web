@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { bandOpacity, pinProgress, screenOpacity, stagePosition } from "@/lib/scrollProgress";
+import { bandOpacity, pinProgress, screenOpacity, stagePosition, stageProgressFor } from "@/lib/scrollProgress";
 import { onScrollFrame } from "@/lib/scrollFrame";
 
 type WorkStagePinProps = { children: ReactNode };
@@ -64,13 +64,22 @@ export function WorkStagePin({ children }: WorkStagePinProps) {
       links[lit]?.click();
     };
     const screens = root.querySelector<HTMLElement>(".nw-r");
+    // The stage holds still, so a link reached with Tab may not be the project in front: the page goes to its place.
+    const onFocus = (event: FocusEvent) => {
+      const index = links.indexOf(event.target as HTMLAnchorElement);
+      if (index < 0 || still.matches || !links[index]?.matches(":focus-visible")) return;
+      const travel = root.offsetHeight - stage.offsetHeight;
+      window.scrollTo(0, window.scrollY + root.getBoundingClientRect().top + stageProgressFor(index, cards.length) * travel);
+    };
 
     measure();
     const offScroll = onScrollFrame(measure);
     window.addEventListener("resize", schedule);
     screens?.addEventListener("click", open);
+    root.addEventListener("focusin", onFocus);
     return () => {
       offScroll();
+      root.removeEventListener("focusin", onFocus);
       screens?.removeEventListener("click", open);
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);

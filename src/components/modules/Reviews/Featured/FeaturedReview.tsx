@@ -11,7 +11,7 @@ export function FeaturedReview() {
     <section className="zsec zpa rx-ft" aria-labelledby="rx-ft-h">
       <div className="zwrap rx-fg">
         <a className="rx-fv" href={cameraReviewVideo("Dwain William")} target="_blank" rel="noopener noreferrer">
-          <Image src={videoReviewsV2b} alt="" sizes="(max-width: 1023px) calc(100vw - 48px), 620px" />
+          <Image src={videoReviewsV2b} alt="" sizes="(max-width: 1180px) calc(100vw - 48px), 620px" />
           <span className="rx-pl" aria-hidden="true">
             <svg>
               <use href="#i-play-f" />

@@ -23,15 +23,25 @@ function posterBox(link: HTMLAnchorElement): HTMLElement | null {
   return box;
 }
 
-function stopInline() {
+// The link a video was started from: where the keyboard goes back to when the visitor stops it.
+let startedFrom: HTMLElement | null = null;
+
+export function stopInlineVideo() {
   for (const el of document.querySelectorAll(`[${PLAYING}]`)) {
     el.removeAttribute(PLAYING);
     el.querySelector(":scope > .nx-vp")?.remove();
   }
 }
 
+// Stopped by the visitor (its button, or Escape): the focus the button held goes back to the link.
+function stopByVisitor() {
+  const link = startedFrom;
+  stopInlineVideo();
+  link?.focus({ preventScroll: true });
+}
+
 function playInline(box: HTMLElement, src: string, title: string) {
-  stopInline();
+  stopInlineVideo();
   const holder = document.createElement("span");
   holder.className = "nx-vp absolute inset-0 z-30 block overflow-hidden rounded-[inherit] bg-night";
   const frame = document.createElement("iframe");
@@ -45,14 +55,14 @@ function playInline(box: HTMLElement, src: string, title: string) {
   stop.type = "button";
   stop.setAttribute("aria-label", "Stop the video");
   stop.className =
-    "absolute top-2.5 right-2.5 z-10 flex size-8 pointer-coarse:size-10 items-center justify-center rounded-full bg-white/90 text-forest shadow-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow";
+    "absolute top-2.5 right-2.5 z-10 flex size-8 pointer-coarse:size-10 items-center justify-center rounded-full bg-white/90! text-forest! shadow-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow";
   stop.innerHTML =
     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   stop.addEventListener("click", (event) => {
     // the button sits inside the video's link: it must not follow it
     event.preventDefault();
     event.stopPropagation();
-    stopInline();
+    stopByVisitor();
   });
   holder.append(frame, stop);
   box.setAttribute(PLAYING, "");
@@ -84,14 +94,23 @@ export function VideoLightbox() {
         box = twin ? posterBox(twin) : null;
         twin?.scrollIntoView({ block: "center", behavior: "smooth" });
       }
-      if (box) return playInline(box, src, title);
+      if (box) {
+        playInline(box, src, title);
+        startedFrom = link;
+        return;
+      }
       opener.current = link;
       setVideo({ src, title });
     };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented && document.querySelector(`[${PLAYING}]`)) stopByVisitor();
+    };
     document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("click", onClick);
-      stopInline();
+      document.removeEventListener("keydown", onKey);
+      stopInlineVideo();
     };
   }, []);
 

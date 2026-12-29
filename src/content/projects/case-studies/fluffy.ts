@@ -34,7 +34,7 @@ export const fluffyCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Fluffy Puppy homepage makes a promise, shows the van that keeps it and puts proof and booking right under it. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Fluffy Puppy homepage makes a promise, shows the van that keeps it and puts proof and booking right under it.",
     path: ["Fluffy Puppy Mobile Salon", "Homepage", "Desktop"],
     screen: fluffyHero,
     screenAlt: "The Fluffy Puppy Mobile Salon homepage hero, with three design decisions highlighted",

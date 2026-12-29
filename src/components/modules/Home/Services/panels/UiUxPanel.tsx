@@ -34,7 +34,7 @@ export function UiUxPanel() {
           <svg aria-hidden="true">
             <use href="#i-pen-tool" />
           </svg>
-          Designed By Naxified · Hover To Explore
+          Designed By Naxified<span className="only-hover"> · Hover To Explore</span>
         </span>
         <div className="sv-card">
           <svg className="edge" viewBox="0 0 522 80" aria-hidden="true">
