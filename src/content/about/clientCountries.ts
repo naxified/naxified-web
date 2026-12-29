@@ -31,8 +31,9 @@ export const CLIENT_COUNTRIES: ClientCountry[] = [
   { code: "au", name: "Australia", region: "Oceania", flag: flagsAu, lat: -25, lon: 134, zone: "Australia/Sydney", city: "Sydney" },
 ];
 
-// The studio in Dhaka, Bangladesh, where the lines fly from, and the office in Decatur, Georgia (USA).
-export const STUDIO = { name: "Naxified Studio", place: "Dhaka, Bangladesh", lat: 23.8, lon: 90.4, zone: "Asia/Dhaka", city: "Dhaka" };
+// The studio in Noakhali, Bangladesh (client, 29 Dec: not Dhaka; only the time zone's name says so), where the lines fly
+// from, and the office in Decatur, Georgia (USA).
+export const STUDIO = { name: "Naxified Studio", place: "Noakhali, Bangladesh", lat: 22.9, lon: 91.1, zone: "Asia/Dhaka", city: "Noakhali" };
 export const OFFICE = { name: "Naxified Office", place: "Decatur, Georgia", lat: 33.8, lon: -84.3, zone: "America/New_York", city: "Decatur" };
 
 // Business hours, in each country's own time: when calls are booked.
