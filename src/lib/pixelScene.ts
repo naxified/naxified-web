@@ -11,15 +11,13 @@ const fragment = `
 precision highp float;
 uniform sampler2D uPicture;
 uniform vec2 uSize;    // the picture as drawn, css px
-uniform vec2 uCanvas;  // the canvas, css px
-uniform float uTop;    // where the canvas starts down the picture, css px
 uniform float uRatio;  // canvas px per css px
 uniform float uCell;
 uniform float uRadius;
 uniform vec2 uPointer; // css px
 uniform vec2 uPull;    // css px
 void main() {
-  vec2 at = vec2(gl_FragCoord.x / uRatio, uCanvas.y - gl_FragCoord.y / uRatio + uTop);
+  vec2 at = vec2(gl_FragCoord.x / uRatio, uSize.y - gl_FragCoord.y / uRatio);
   vec2 middle = (floor(at / uCell) + 0.5) * uCell;
   float near = 1.0 - smoothstep(0.0, uRadius, distance(middle, uPointer));
   vec2 shift = near * uPull;
@@ -27,11 +25,12 @@ void main() {
   gl_FragColor = vec4(texture2D(uPicture, clamp((at + shift) / uSize, 0.0, 1.0)).rgb, 1.0);
 }`;
 
+// Canvas px per css px. The squares are only seen moving, so a sharp screen gets one and a half, not its full two.
+export const drawRatio = () => Math.min(window.devicePixelRatio || 1, 1.5);
+
 export type PixelFrame = {
   width: number;
   height: number;
-  canvasHeight: number;
-  top: number;
   cell: number;
   radius: number;
   pointer: { x: number; y: number };
@@ -40,7 +39,6 @@ export type PixelFrame = {
 
 export type PixelScene = {
   canvas: HTMLCanvasElement;
-  maxTexture: number;
   picture: (bitmap: ImageBitmap) => void;
   draw: (frame: PixelFrame) => void;
   lost: () => boolean;
@@ -83,8 +81,6 @@ export function createPixelScene(): PixelScene | null {
   const at = (name: string) => gl.getUniformLocation(program, name);
   const uniforms = {
     size: at("uSize"),
-    canvas: at("uCanvas"),
-    top: at("uTop"),
     ratio: at("uRatio"),
     cell: at("uCell"),
     radius: at("uRadius"),
@@ -94,20 +90,17 @@ export function createPixelScene(): PixelScene | null {
 
   return {
     canvas,
-    maxTexture: gl.getParameter(gl.MAX_TEXTURE_SIZE) as number,
     picture: (bitmap) => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, bitmap),
-    draw: ({ width, height, canvasHeight, top, cell, radius, pointer, pull }) => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    draw: ({ width, height, cell, radius, pointer, pull }) => {
+      const ratio = drawRatio();
       const w = Math.max(1, Math.round(width * ratio));
-      const h = Math.max(1, Math.round(canvasHeight * ratio));
+      const h = Math.max(1, Math.round(height * ratio));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
         gl.viewport(0, 0, w, h);
       }
-      gl.uniform2f(uniforms.size, width, height);
-      gl.uniform2f(uniforms.canvas, width, h / ratio);
-      gl.uniform1f(uniforms.top, top);
+      gl.uniform2f(uniforms.size, width, h / ratio);
       gl.uniform1f(uniforms.ratio, ratio);
       gl.uniform1f(uniforms.cell, cell);
       gl.uniform1f(uniforms.radius, radius);

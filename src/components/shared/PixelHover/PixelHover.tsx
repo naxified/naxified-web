@@ -1,18 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
-import { easeShare, pixelGrid, shownPart, windowTop } from "@/lib/pixelHover";
-import { createPixelScene, type PixelScene } from "@/lib/pixelScene";
+import { easeShare, limitPull, pixelGrid, shownPart } from "@/lib/pixelHover";
+import { createPixelScene, drawRatio, type PixelScene } from "@/lib/pixelScene";
 
-// Left as they are: the banner's meadow and the footer's hills (the page's ground, not pictures), the header and its
-// menus, the demos that play on their own, and anything marked data-no-pixel.
-const SKIP = "header, footer, .g-hero .bg, .fg-win, .cb-view, .dk-pin, .gd-st, .sj-live, [data-no-pixel]";
+// Photos only: the team, About's mission, the video reviews' covers and the brand photos, plus anything marked
+// data-pixel. Never a project's website screenshot or a mock-up with words in it (client, 29 Dec: "agulate dio na",
+// of the Home showcase): the squares tear the text apart.
+const PHOTOS = ".xt-c, .xm-pc, .vf, .rx-reel, .rx-fv, .rx-vc, .k3-us, [data-pixel]";
 // Smaller pictures are logos, faces and icons.
 const MIN_WIDTH = 140;
 const MIN_HEIGHT = 100;
-// A full page screenshot taller than this is only drawn around the pointer.
-const MAX_CANVAS = 1000;
 
 // How it moves, from noman.design: the squares are pulled by two fifths of the gap between the pointer and a point
 // that trails it slowly, a touch slower still on the way in, and let go quickly when the pointer leaves.
@@ -26,7 +24,9 @@ type Slot = {
   scene: PixelScene;
   img: HTMLImageElement | null;
   src: string; // the file it was read from
-  ready: boolean; // the picture is on the graphics card
+  width: number; // the picture as drawn when it was read
+  height: number;
+  ready: boolean; // it is on the graphics card
   client: Point; // the pointer on screen
   trail: Point; // the slow point, in the picture's own px
   ahead: Point; // where the pointer was one move ago
@@ -36,14 +36,12 @@ type Slot = {
   usedAt: number;
 };
 
-// Pictures break into small squares that slide along with the mouse (client request, 29 Dec, after the portrait on
-// noman.design). One component serves every picture on the site: a canvas is laid over the picture under the mouse,
+// Photos break into small squares that slide along with the mouse (client request, 29 Dec, after the portrait on
+// noman.design). One component serves every photo on the site: a canvas is laid over the picture under the mouse,
 // for as long as its squares move, and only the moved squares are painted, so at rest every picture is exactly as
 // drawn. Mouse and trackpad only, never with reduced motion. Two canvases in all, so moving to the next picture lets
-// the last one settle.
+// the last one settle; they are made once, in a quiet moment, and kept from page to page.
 export function PixelHover() {
-  const pathname = usePathname();
-
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (typeof createImageBitmap !== "function") return;
@@ -61,17 +59,14 @@ export function PixelHover() {
       el.naturalWidth > 0 &&
       !el.currentSrc.includes(".svg") &&
       el.offsetWidth >= MIN_WIDTH &&
-      el.offsetHeight >= MIN_HEIGHT &&
-      !el.closest(SKIP);
+      el.offsetHeight >= MIN_HEIGHT;
 
     // The picture under the mouse, also when a caption or a shade of the same card lies over it.
     const pictureAt = (target: Element, x: number, y: number): HTMLImageElement | null => {
-      if (target.closest(SKIP)) return null;
+      const block = target.closest(PHOTOS);
+      if (!block) return null;
       for (const el of document.elementsFromPoint(x, y)) {
-        if (!eligible(el)) continue;
-        let card: Element | null = el;
-        for (let up = 0; card && up < 5; up++, card = card.parentElement) if (card.contains(target)) return el;
-        return null;
+        if (block.contains(el) && eligible(el)) return el;
       }
       return null;
     };
@@ -92,6 +87,29 @@ export function PixelHover() {
       if (current === slot) current = null;
     };
 
+    const addSlot = (): Slot | null => {
+      const scene = createPixelScene();
+      if (!scene) return null;
+      const origin = { x: 0, y: 0 };
+      const slot: Slot = {
+        scene,
+        img: null,
+        src: "",
+        width: 0,
+        height: 0,
+        ready: false,
+        client: origin,
+        trail: origin,
+        ahead: origin,
+        movedAt: 0,
+        strength: 0,
+        over: false,
+        usedAt: 0,
+      };
+      slots.push(slot);
+      return slot;
+    };
+
     const freeSlot = (): Slot | null => {
       for (let i = slots.length - 1; i >= 0; i--) {
         const slot = slots[i];
@@ -102,47 +120,25 @@ export function PixelHover() {
       }
       const idle = slots.find((slot) => !slot.img);
       if (idle) return idle;
-      if (slots.length < 2) {
-        const scene = createPixelScene();
-        if (!scene) return null;
-        const origin = { x: 0, y: 0 };
-        const slot: Slot = {
-          scene,
-          img: null,
-          src: "",
-          ready: false,
-          client: origin,
-          trail: origin,
-          ahead: origin,
-          movedAt: 0,
-          strength: 0,
-          over: false,
-          usedAt: 0,
-        };
-        slots.push(slot);
-        return slot;
-      }
+      if (slots.length < 2) return addSlot();
       const oldest = slots.reduce((a, b) => (a.usedAt <= b.usedAt ? a : b));
       release(oldest);
       return oldest;
     };
 
-    // Reads the shown part of the picture off the main thread, no bigger than it is drawn, and hands it to the
-    // graphics card.
+    // Reads the shown part of the picture, no bigger than it is drawn, and hands it to the graphics card.
     const load = async (slot: Slot, img: HTMLImageElement) => {
-      const width = img.offsetWidth;
-      const height = img.offsetHeight;
-      const style = getComputedStyle(img);
-      const part = shownPart(img.naturalWidth, img.naturalHeight, width, height, style.objectFit, style.objectPosition);
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      const scale = Math.min(1, (width * ratio) / part.w, slot.scene.maxTexture / part.w, slot.scene.maxTexture / part.h);
+      const { width, height, src } = slot;
+      const { objectFit, objectPosition } = getComputedStyle(img);
+      const part = shownPart(img.naturalWidth, img.naturalHeight, width, height, objectFit, objectPosition);
+      const scale = Math.min(1, (width * drawRatio()) / part.w);
       try {
         const bitmap = await createImageBitmap(img, part.x, part.y, part.w, part.h, {
           resizeWidth: Math.max(1, Math.round(part.w * scale)),
           resizeHeight: Math.max(1, Math.round(part.h * scale)),
-          resizeQuality: "high",
+          resizeQuality: "medium",
         });
-        if (!stopped && slot.img === img) {
+        if (!stopped && slot.img === img && slot.src === src) {
           slot.scene.picture(bitmap);
           slot.ready = true;
           wake();
@@ -158,7 +154,8 @@ export function PixelHover() {
       const slot = known ?? freeSlot();
       if (!slot) return;
       const at = inPicture(img, client);
-      Object.assign(slot, { img, src: img.currentSrc, client, trail: at, ahead: at, over: true, usedAt: performance.now(), movedAt: performance.now() });
+      if (!known) Object.assign(slot, { img, src: img.currentSrc, width: img.offsetWidth, height: img.offsetHeight });
+      Object.assign(slot, { client, trail: at, ahead: at, over: true, usedAt: performance.now(), movedAt: performance.now() });
       current = slot;
       if (!known) void load(slot, img);
       wake();
@@ -174,7 +171,8 @@ export function PixelHover() {
     const step = (slot: Slot, now: number, ms: number): boolean => {
       const { img, scene } = slot;
       if (!img) return false;
-      if (!img.isConnected || !img.offsetWidth || img.currentSrc !== slot.src) {
+      // gone, swapped for another file or resized: the next move of the mouse starts afresh
+      if (!img.isConnected || img.currentSrc !== slot.src || img.offsetWidth !== slot.width || img.offsetHeight !== slot.height) {
         release(slot);
         return false;
       }
@@ -191,7 +189,8 @@ export function PixelHover() {
       } else {
         slot.strength -= slot.strength * easeShare(LET_GO, ms);
       }
-      const pull = { x: (slot.trail.x - slot.ahead.x) * PULL * slot.strength, y: (slot.trail.y - slot.ahead.y) * PULL * slot.strength };
+      const force = PULL * slot.strength;
+      const pull = limitPull((slot.trail.x - slot.ahead.x) * force, (slot.trail.y - slot.ahead.y) * force, slot.width, slot.height);
       const still = Math.hypot(pull.x, pull.y) < 0.2;
       const { canvas } = scene;
       if (still && (!slot.over || now - slot.movedAt > 80)) {
@@ -201,10 +200,7 @@ export function PixelHover() {
       }
       if (!slot.ready) return slot.over;
 
-      const width = img.offsetWidth;
-      const height = img.offsetHeight;
-      const canvasHeight = Math.min(height, MAX_CANVAS);
-      const top = windowTop(slot.trail.y, height, canvasHeight);
+      const { width, height } = slot;
       const style = getComputedStyle(img);
       const look: Partial<CSSStyleDeclaration> = {
         position: "absolute",
@@ -212,7 +208,7 @@ export function PixelHover() {
         left: `${img.offsetLeft}px`,
         top: `${img.offsetTop}px`,
         width: `${width}px`,
-        height: `${canvasHeight}px`,
+        height: `${height}px`,
         maxWidth: "none",
         maxHeight: "none",
         margin: "0",
@@ -220,19 +216,19 @@ export function PixelHover() {
         zIndex: style.zIndex,
         opacity: style.opacity,
         filter: style.filter,
-        borderRadius: height > canvasHeight ? "0" : style.borderRadius,
-        // the picture's own place and zoom (hover zoom, the scroll's MediaZoom, a page scrolling in its frame)
+        borderRadius: style.borderRadius,
+        // the picture's own place and zoom (hover zoom, the scroll's MediaZoom)
         transformOrigin: style.transformOrigin,
         scale: style.scale,
         rotate: style.rotate,
         translate: style.translate,
-        transform: `${style.transform === "none" ? "" : style.transform} translateY(${top}px)`,
+        transform: style.transform,
         transition: "none",
         animation: "none",
       };
       Object.assign(canvas.style, look);
       if (canvas.previousSibling !== img) img.after(canvas);
-      scene.draw({ width, height, canvasHeight, top, ...pixelGrid(width, height), pointer: slot.trail, pull });
+      scene.draw({ width, height, ...pixelGrid(width, height), pointer: slot.trail, pull });
       return true;
     };
 
@@ -273,16 +269,20 @@ export function PixelHover() {
       if (img) enter(img, client);
     };
 
+    // The first canvas is made while nothing else runs, so the first picture under the mouse does not wait for it.
+    const quiet = typeof requestIdleCallback === "function" ? requestIdleCallback(() => slots.length || addSlot(), { timeout: 4000 }) : 0;
+
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", leave);
     return () => {
       stopped = true;
       cancelAnimationFrame(frame);
+      if (quiet) cancelIdleCallback(quiet);
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", leave);
       slots.forEach((slot) => slot.scene.dispose());
     };
-  }, [pathname]);
+  }, []);
 
   return null;
 }

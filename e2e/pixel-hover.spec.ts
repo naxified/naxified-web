@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// The squares that slide with the mouse over pictures (client request, after noman.design): a canvas lies over the
-// picture only while they move, and at rest the page is as it was.
+// The squares that slide with the mouse over photos (client request, after noman.design): a canvas lies over the
+// photo only while they move, and at rest the page is as it was.
 const canvas = "main img + canvas[aria-hidden='true']";
 
 async function sweep(page: Page, selector: string) {
@@ -24,10 +24,9 @@ test("a picture's squares follow the mouse and settle when it leaves", async ({ 
   await expect(page.locator(canvas)).toHaveCount(0);
 });
 
-test("the banner's meadow stays still", async ({ page }) => {
-  await page.goto("/");
-  for (let i = 0; i <= 12; i++) await page.mouse.move(200 + i * 60, 500);
-  await expect(page.locator(".g-hero .bg canvas")).toHaveCount(0);
+test("project screenshots stay still", async ({ page }) => {
+  await page.goto("/projects/gpa-llp");
+  await expect(sweep(page, ".p-tall img")).rejects.toThrow();
 });
 
 test("nothing moves with reduced motion", async ({ page }) => {
