@@ -138,6 +138,7 @@ section:has(> .n-w > .sk-stack) {
 }
 .sk-stack .gt .ic {
   display: grid;
+  flex: none;
   place-items: center;
   width: 34px;
   height: 34px;

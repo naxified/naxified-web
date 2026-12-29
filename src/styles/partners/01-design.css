@@ -84,7 +84,9 @@
   align-items: end;
   margin-bottom: 64px;
 }
-.n-hd .s-tag {
+.n-hd .s-tag,
+.pt-team .s-tag,
+.pt-ap .lf > .s-tag {
   margin-bottom: 26px;
 }
 .n-hd .rt {

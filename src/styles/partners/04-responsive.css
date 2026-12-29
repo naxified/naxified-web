@@ -458,3 +458,16 @@
     flex-wrap: wrap;
   }
 }
+
+/* ---------- The two switches on the smallest phones: whole labels (audit, 29 Dec) ---------- */
+@media (max-width: 374px) {
+  .ptp .pt-seg button {
+    gap: 5px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .ptp .pt-seg button svg {
+    width: 14px;
+    height: 14px;
+  }
+}
