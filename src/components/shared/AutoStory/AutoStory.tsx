@@ -132,22 +132,34 @@ export function AutoStory({
       draw(clock.position);
       frame = requestAnimationFrame(tick);
     };
-    const seen = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting && !frame) {
-          lastNow = 0;
-          frame = requestAnimationFrame(tick);
-        } else if (!entry?.isIntersecting && frame) {
-          cancelAnimationFrame(frame);
-          frame = 0;
-        }
-      },
-      { threshold: 0.35 },
-    );
-    seen.observe(seenEl);
+    let seen: IntersectionObserver | undefined;
+    let share = 0;
+    const onSeen: IntersectionObserverCallback = (entries) => {
+      const entry = entries.at(-1);
+      if (entry?.isIntersecting && !frame) {
+        lastNow = 0;
+        frame = requestAnimationFrame(tick);
+      } else if (!entry?.isIntersecting && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
+    // It starts once 35% of it shows, or as much as a low screen can show of it: on a phone held sideways a tall story
+    // never reached 35% and stayed on its empty first frame (audit, 29 Dec).
+    const watchScreen = () => {
+      const next = Math.min(0.35, (window.innerHeight * 0.6) / Math.max(1, seenEl.offsetHeight));
+      if (Math.abs(next - share) < 0.01) return;
+      share = next;
+      seen?.disconnect();
+      seen = new IntersectionObserver(onSeen, { threshold: share });
+      seen.observe(seenEl);
+    };
+    watchScreen();
+    window.addEventListener("resize", watchScreen);
 
     return () => {
-      seen.disconnect();
+      window.removeEventListener("resize", watchScreen);
+      seen?.disconnect();
       cancelAnimationFrame(frame);
       story.classList.remove("live", "wipe");
     };

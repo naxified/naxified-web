@@ -76,7 +76,7 @@ test.describe("Service pages", () => {
     const aeo = page.locator("#sp-pn-aeo");
     await expect(aeo).toBeVisible();
     await expect(aeo.getByRole("heading", { level: 3 })).toHaveText("Named In AI Answers.");
-    await expect(aeo.getByRole("link", { name: /Ask For Your AI Visibility Check/ })).toHaveAttribute("href", "/contact");
+    await expect(aeo.getByRole("link", { name: /Ask For Your AI Visibility Check/ })).toHaveAttribute("href", "/contact?service=seo");
     await expect(page.locator("#sp-pn-seo")).toBeHidden();
     // the visitor's pick stops the play
     await expect(picker).toHaveAttribute("data-picked", "true");
@@ -699,7 +699,7 @@ test.describe("Service pages", () => {
     await expect(handover.locator(".af-rows > li.done")).toHaveCount(2);
     // the feed has moved on from its first request (it keeps playing, so on a slow machine it may be further on)
     await expect.poll(async () => Number(await care.getAttribute("data-step")), { timeout: 8000 }).toBeGreaterThanOrEqual(1);
-    await expect(page.locator(".af-cta")).toHaveAttribute("href", "/contact");
+    await expect(page.locator(".af-cta")).toHaveAttribute("href", "/contact?service=development");
   });
 
   test("stacks the store-build stages, marking each covered one Done", async ({ page }) => {
