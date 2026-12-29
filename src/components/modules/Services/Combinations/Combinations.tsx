@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ScrollPile } from "@/components/shared/ScrollPile/ScrollPile";
-import { ROUTES } from "@/lib/routes";
+import { contactFor } from "@/lib/contactLink";
 
 // 3 Combine them: the three combinations clients ask for most, each card with its own small moving picture
 // (a launch track, rows of brand deliverables, a business with its three outcomes in orbit).
@@ -81,7 +81,7 @@ export function Combinations() {
                 <span className="s-chip">SEO Setup</span>
               </div>
               <div className="qft">
-                <Link href={ROUTES.contact}>
+                <Link href={contactFor("design", "development")}>
                   Ask About This{" "}
                   <svg className="x" aria-hidden="true">
                     <use href="#i-arrow-up-right" />
@@ -147,7 +147,7 @@ export function Combinations() {
                 <span className="s-chip">Development</span>
               </div>
               <div className="qft">
-                <Link href={ROUTES.contact}>
+                <Link href={contactFor("brand", "design", "development")}>
                   Ask About This{" "}
                   <svg className="x" aria-hidden="true">
                     <use href="#i-arrow-up-right" />
@@ -200,7 +200,7 @@ export function Combinations() {
                 <span className="s-chip">AI Automation</span>
               </div>
               <div className="qft">
-                <Link href={ROUTES.contact}>
+                <Link href={contactFor("seo", "automation")}>
                   Ask About This{" "}
                   <svg className="x" aria-hidden="true">
                     <use href="#i-arrow-up-right" />

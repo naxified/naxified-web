@@ -1,6 +1,7 @@
 import { z } from "@/lib/zod";
 import { PARTNER_CHANNELS, PARTNER_OFFER_SERVICES, PARTNER_ROLES, PARTNER_VOLUMES } from "@/content/partners/form";
 import { PARTNER_PROGRAMS, programName, type ProgramKey } from "@/content/partners/programs";
+import { FIELD_MAX } from "@/lib/contactFields";
 import { emailField, isTrapped, oneLine, SPAM_MARK, SPAM_NOTE, trapFields } from "@/lib/contactForm";
 
 // The partner application: what the Partnership page's form sends to /api/contact (marked kind "partner"), what
@@ -12,14 +13,14 @@ const PROGRAM_KEYS = PARTNER_PROGRAMS.map((program) => program.key) as [ProgramK
 export const partnerSchema = z.object({
   kind: z.literal("partner"),
   program: z.enum(PROGRAM_KEYS),
-  name: oneLine(120).pipe(z.string().min(1, "Please add your name.")),
+  name: oneLine(FIELD_MAX.name).pipe(z.string().min(1, "Please add your name.")),
   email: emailField,
-  site: oneLine(200).default(""),
+  site: oneLine(FIELD_MAX.site).default(""),
   role: z.union([z.enum(PARTNER_ROLES), z.literal("")]).default(""),
   services: z.array(z.enum(PARTNER_OFFER_SERVICES)).max(PARTNER_OFFER_SERVICES.length).default([]),
   volume: z.union([z.enum(PARTNER_VOLUMES), z.literal("")]).default(""),
   channels: z.array(z.enum(PARTNER_CHANNELS)).max(PARTNER_CHANNELS.length).default([]),
-  message: z.string().trim().max(5000).default(""),
+  message: z.string().trim().max(FIELD_MAX.message).default(""),
   // the hidden field that catches bots, as on the contact form
   ...trapFields,
 });
