@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { bookPage, bookProgressFor, stickyProgress, tabProgress } from "@/lib/scrollProgress";
-import { onScrollFrame } from "@/lib/scrollFrame";
+import { glide, onScrollFrame } from "@/lib/scrollFrame";
 
 type ScrollTabsProps = {
   // the toggle group whose tabs the scroll turns (the tabs carry data-tt="<group>:<index>")
@@ -71,7 +71,7 @@ export function ScrollTabs({ group, className, back, anchors, children }: Scroll
       open = index;
       const { top, stickyTop, travel } = place();
       const wanted = stickyTop - bookProgressFor(index, count) * travel;
-      window.scrollTo(0, window.scrollY + top - wanted);
+      window.scrollTo({ top: window.scrollY + top - wanted, behavior: glide() });
     };
 
     run.classList.toggle("live", wide.matches);

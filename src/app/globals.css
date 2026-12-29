@@ -17,10 +17,8 @@
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+/* No scroll-behavior: smooth here: Lenis glides the page and its anchors, and with it the browser's jump back to where
+   a visitor left a page became a glide that ScrollTrigger's refresh cancelled, so Back opened the top (audit, 29 Dec). */
 body {
   margin: 0;
   background: var(--color-mist);
