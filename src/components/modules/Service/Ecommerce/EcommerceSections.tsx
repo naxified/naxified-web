@@ -490,7 +490,7 @@ export function EcommerceSections() {
                 </p>
               </div>
             </div>
-            <AutoStory className="e5-sy" steps={6} stepMs={1500} holdStart={500} holdEnd={3500}>
+            <AutoStory className="e5-sy" steps={7} stepMs={1500} holdStart={500} holdEnd={2600}>
               <article className="or">
                 <span className="ti" aria-hidden="true">
                   <svg className="" aria-hidden="true">
@@ -839,7 +839,7 @@ export function EcommerceSections() {
               </h2>
               <div className="n-c wh">
                 <span className="n-avs">
-                  <Image src={founderHabibFace} sizes="48px" alt="" style={{ width: "52px", height: "52px" }} />
+                  <Image src={founderHabibFace} sizes="48px" alt="" style={{ width: "52px", height: "52px", flex: "none" }} />
                 </span>
                 <p>
                   Still have a question?<small>Ask Habib on a free 30-minute call.</small>

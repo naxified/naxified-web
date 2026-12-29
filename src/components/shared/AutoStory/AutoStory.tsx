@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { cursorAt, deskClock, deskStep, deskStroke, stepPhase } from "@/lib/scrollProgress";
+import { unlessMedia } from "@/lib/unlessMedia";
 
 type Waypoint = { at: number; x: number; y: number };
 type Drawn = { el: HTMLElement | SVGElement; step: number; from: number; to: number; prop: "--u" | "--o" | "on" };
@@ -63,8 +64,8 @@ export function AutoStory({
   useEffect(() => {
     const story = root.current;
     const seenEl = watch ? story?.querySelector<HTMLElement>(watch) : story;
-    if (!story || !seenEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (stillOn && window.matchMedia(stillOn).matches) return;
+    if (!story || !seenEl) return;
+    const still = ["(prefers-reduced-motion: reduce)", stillOn].filter(Boolean).join(", ");
     const marked = [...story.querySelectorAll<HTMLElement>("[data-steps] > li")].map((el) => ({ el, list: el.parentElement! }));
     const lists = [...new Set(marked.map((item) => item.list))].map((list) => [...list.children] as HTMLElement[]);
     const captions = [...story.querySelectorAll<HTMLElement>("[data-caps] > li")];
@@ -78,7 +79,7 @@ export function AutoStory({
     // Each frame only what changed is written: a custom property set on the story, even to the value it already
     // had, restyles everything inside it, and a story rests most of the time (the AI Automation and service pages
     // filled the RAM and froze, client, 15 Dec).
-    const written = new WeakMap<Element, Map<string, string>>();
+    let written = new Map<HTMLElement | SVGElement, Map<string, string>>();
     const put = (el: HTMLElement | SVGElement, name: string, value: string) => {
       let props = written.get(el);
       if (!props) written.set(el, (props = new Map()));
@@ -113,56 +114,68 @@ export function AutoStory({
       }
     };
 
-    story.classList.add("live");
-    draw(0);
-
-    // the clock only runs while it is on screen
-    let elapsed = 0;
-    let lastNow = 0;
-    let cycle = 0;
-    let wipeUntil = 0;
-    let frame = 0;
-    const tick = (now: number) => {
-      elapsed += lastNow ? Math.min(100, now - lastNow) : 0;
-      lastNow = now;
-      const clock = deskClock(elapsed * PACE, steps, stepMs, holdStart, holdEnd);
-      if (clock.cycle !== cycle) wipeUntil = elapsed + 600;
-      story.classList.toggle("wipe", elapsed < wipeUntil);
-      cycle = clock.cycle;
-      draw(clock.position);
-      frame = requestAnimationFrame(tick);
+    // back as the server sent it: the story finished
+    const rest = () => {
+      written.forEach((props, el) => props.forEach((_, name) => el.style.removeProperty(name)));
+      written = new Map();
+      for (const item of drawn) if (item.prop === "on") item.el.classList.remove("on");
+      for (const item of [...lists.flat(), ...captions]) item.classList.remove("cur", "done");
+      story.dataset.step = String(last);
     };
-    let seen: IntersectionObserver | undefined;
-    let share = 0;
-    const onSeen: IntersectionObserverCallback = (entries) => {
-      const entry = entries.at(-1);
-      if (entry?.isIntersecting && !frame) {
-        lastNow = 0;
+
+    return unlessMedia(still, () => {
+      story.classList.add("live");
+      draw(0);
+
+      // the clock only runs while it is on screen
+      let elapsed = 0;
+      let lastNow = 0;
+      let cycle = 0;
+      let wipeUntil = 0;
+      let frame = 0;
+      const tick = (now: number) => {
+        elapsed += lastNow ? Math.min(100, now - lastNow) : 0;
+        lastNow = now;
+        const clock = deskClock(elapsed * PACE, steps, stepMs, holdStart, holdEnd);
+        if (clock.cycle !== cycle) wipeUntil = elapsed + 600;
+        story.classList.toggle("wipe", elapsed < wipeUntil);
+        cycle = clock.cycle;
+        draw(clock.position);
         frame = requestAnimationFrame(tick);
-      } else if (!entry?.isIntersecting && frame) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-      }
-    };
-    // It starts once 35% of it shows, or as much as a low screen can show of it: on a phone held sideways a tall story
-    // never reached 35% and stayed on its empty first frame (audit, 29 Dec).
-    const watchScreen = () => {
-      const next = Math.min(0.35, (window.innerHeight * 0.6) / Math.max(1, seenEl.offsetHeight));
-      if (Math.abs(next - share) < 0.01) return;
-      share = next;
-      seen?.disconnect();
-      seen = new IntersectionObserver(onSeen, { threshold: share });
-      seen.observe(seenEl);
-    };
-    watchScreen();
-    window.addEventListener("resize", watchScreen);
+      };
+      let seen: IntersectionObserver | undefined;
+      let share = 0;
+      const onSeen: IntersectionObserverCallback = (entries) => {
+        const entry = entries.at(-1);
+        if (entry?.isIntersecting && !frame) {
+          lastNow = 0;
+          frame = requestAnimationFrame(tick);
+        } else if (!entry?.isIntersecting && frame) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+      };
+      // It starts once 35% of it shows, or as much as a low screen can show of it: on a phone held sideways a tall story
+      // never reached 35% and stayed on its empty first frame (audit, 29 Dec).
+      const watchScreen = () => {
+        const next = Math.min(0.35, (window.innerHeight * 0.6) / Math.max(1, seenEl.offsetHeight));
+        if (Math.abs(next - share) < 0.01) return;
+        share = next;
+        seen?.disconnect();
+        seen = new IntersectionObserver(onSeen, { threshold: share });
+        seen.observe(seenEl);
+      };
+      watchScreen();
+      window.addEventListener("resize", watchScreen);
 
-    return () => {
-      window.removeEventListener("resize", watchScreen);
-      seen?.disconnect();
-      cancelAnimationFrame(frame);
-      story.classList.remove("live", "wipe");
-    };
+      return () => {
+        window.removeEventListener("resize", watchScreen);
+        seen?.disconnect();
+        cancelAnimationFrame(frame);
+        story.classList.remove("live", "wipe");
+        rest();
+      };
+    });
   }, [steps, stepMs, holdStart, holdEnd, watch, path, pointer, phase, stillOn]);
 
   return (
