@@ -15,6 +15,16 @@ export function pixelGrid(width: number, height: number): { cell: number; radius
   return { cell: Math.max(8, short / 20), radius: short * 0.3 };
 }
 
+// How far the squares are really pulled: nearly all of a small pull, and never more than 15% of the picture's short
+// side. The gap to the pointer is in px, so without this a quick mouse wiped a small portrait's whole face away.
+export function limitPull(x: number, y: number, width: number, height: number): { x: number; y: number } {
+  const length = Math.hypot(x, y);
+  if (!length) return { x: 0, y: 0 };
+  const most = clamp(Math.min(width, height), 1, 800) * 0.15;
+  const share = (most * Math.tanh(length / most)) / length;
+  return { x: x * share, y: y * share };
+}
+
 // The top of the part of a very tall picture (a full page screenshot) the effect draws, following the pointer.
 export function windowTop(pointerY: number, height: number, windowHeight: number): number {
   return clamp(Math.round(pointerY - windowHeight / 2), 0, Math.max(0, height - windowHeight));

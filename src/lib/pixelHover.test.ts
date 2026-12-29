@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { easeShare, pixelGrid, shownPart, windowTop } from "./pixelHover";
+import { easeShare, limitPull, pixelGrid, shownPart, windowTop } from "./pixelHover";
 
 describe("easeShare", () => {
   it("is the share itself for one 60Hz frame and nothing for no time", () => {
@@ -19,6 +19,20 @@ describe("pixelGrid", () => {
   });
   it("keeps the squares visible on a small picture", () => {
     expect(pixelGrid(140, 100).cell).toBe(8);
+  });
+});
+
+describe("limitPull", () => {
+  it("leaves a small pull nearly alone and keeps its direction", () => {
+    const pull = limitPull(6, 8, 800, 800);
+    expect(pull.x).toBeCloseTo(6, 1);
+    expect(pull.y / pull.x).toBeCloseTo(8 / 6);
+    expect(limitPull(0, 0, 300, 300)).toEqual({ x: 0, y: 0 });
+  });
+  it("never goes past 15% of the short side", () => {
+    const pull = limitPull(-900, 0, 330, 420);
+    expect(pull.x).toBeLessThan(-45);
+    expect(pull.x).toBeGreaterThanOrEqual(-49.5);
   });
 });
 

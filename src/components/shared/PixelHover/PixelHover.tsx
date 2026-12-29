@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { easeShare, pixelGrid, shownPart, windowTop } from "@/lib/pixelHover";
+import { easeShare, limitPull, pixelGrid, shownPart, windowTop } from "@/lib/pixelHover";
 import { createPixelScene, drawRatio, type PixelScene } from "@/lib/pixelScene";
 
 // Left as they are: the banner's meadow and the footer's hills (the page's ground, not pictures), the header and its
@@ -222,7 +222,8 @@ export function PixelHover() {
       } else {
         slot.strength -= slot.strength * easeShare(LET_GO, ms);
       }
-      const pull = { x: (slot.trail.x - slot.ahead.x) * PULL * slot.strength, y: (slot.trail.y - slot.ahead.y) * PULL * slot.strength };
+      const force = PULL * slot.strength;
+      const pull = limitPull((slot.trail.x - slot.ahead.x) * force, (slot.trail.y - slot.ahead.y) * force, slot.width, slot.height);
       const still = Math.hypot(pull.x, pull.y) < 0.2;
       const { canvas } = scene;
       if (still && (!slot.over || now - slot.movedAt > 80)) {
