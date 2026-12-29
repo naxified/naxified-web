@@ -399,7 +399,7 @@ export function WebsiteDevelopmentSections() {
               </div>
               <div className="rt">
                 <p className="n-lead">
-                  Every site we build is written by hand, page by page. Here is the Kordal homepage going from an empty project to a live site: the code, the
+                  Our custom sites are written by hand. Here is Kordal, a sample brand of ours, going from an empty project to a live site: the code, the
                   content from your CMS, the checks on every screen and the launch.
                 </p>
               </div>
@@ -426,7 +426,7 @@ export function WebsiteDevelopmentSections() {
               </div>
             </div>
             <WireHub />
-            <p className="wh-note">Examples shown. Tell us the tools you use and we plan each connection into the build.</p>
+            <p className="wh-note">Shown on Kordal, a sample brand of ours. Tell us the tools you use and we plan each connection into the build.</p>
           </div>
         </section>
         <section className="n-sec wh d4" aria-label="How it works">
@@ -479,22 +479,22 @@ export function WebsiteDevelopmentSections() {
             <LaunchControl />
           </div>
         </section>
-        <section className="n-sec wh d4" aria-label="Built and live">
+        <section className="n-sec wh d4" aria-label="Selected website designs">
           <div className="n-w">
             <div className="n-hd n-r">
               <div>
                 <span className="s-tag">
                   <i />
-                  Built And Live
+                  Selected Work
                 </span>
                 <h2 className="n-h2">
                   Sites We Designed
                   <br />
-                  <span className="n-mu">And Developed.</span>
+                  <span className="n-mu">Top To Bottom.</span>
                 </h2>
               </div>
               <div className="rt">
-                <p className="n-lead">Three client websites we designed, built and launched.</p>
+                <p className="n-lead">Three website designs from our studio, shown in full.</p>
                 <Link className="n-link" href={ROUTES.projects}>
                   See All Projects
                   <svg className="" aria-hidden="true">
@@ -511,10 +511,10 @@ export function WebsiteDevelopmentSections() {
                   <span className="tg">Accounting</span>
                 </span>
                 <span className="fr">
-                  <Image src={projectCohen} sizes="(max-width: 1023px) 100vw, 620px" alt="Full Cohen & Co homepage, designed and developed by Naxified" />
+                  <Image src={projectCohen} sizes="(max-width: 1023px) 100vw, 620px" alt="Full Cohen & Co homepage, designed by Naxified" />
                   <span className="lb">
                     <i />
-                    Live Site
+                    Full Design
                   </span>
                 </span>
                 <span className="cp">
@@ -540,10 +540,10 @@ export function WebsiteDevelopmentSections() {
                   <span className="tg">Dental Practice</span>
                 </span>
                 <span className="fr">
-                  <Image src={projectNoble} sizes="(max-width: 1023px) 100vw, 620px" alt="Full Noble Smile homepage, designed and developed by Naxified" />
+                  <Image src={projectNoble} sizes="(max-width: 1023px) 100vw, 620px" alt="Full Noble Smile homepage, designed by Naxified" />
                   <span className="lb">
                     <i />
-                    Live Site
+                    Full Design
                   </span>
                 </span>
                 <span className="cp">
@@ -569,14 +569,10 @@ export function WebsiteDevelopmentSections() {
                   <span className="tg">Mobile Pet Grooming</span>
                 </span>
                 <span className="fr">
-                  <Image
-                    src={projectScrubby}
-                    sizes="(max-width: 1023px) 100vw, 620px"
-                    alt="Full Scrubby Dubby Doo homepage, designed and developed by Naxified"
-                  />
+                  <Image src={projectScrubby} sizes="(max-width: 1023px) 100vw, 620px" alt="Full Scrubby Dubby Doo homepage, designed by Naxified" />
                   <span className="lb">
                     <i />
-                    Live Site
+                    Full Design
                   </span>
                 </span>
                 <span className="cp">

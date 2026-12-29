@@ -49,7 +49,7 @@ function Picture({ index }: { index: number }) {
   if (index === 1)
     return (
       <span className="ms-stg">
-        <span className="url">staging.kordal.com</span>
+        <span className="url">staging.kordal.example</span>
         <In at={k(1, 0.06, 0.16)} className="blk b1" />
         <In at={k(1, 0.12, 0.22)} className="blk b2" />
         <In at={k(1, 0.18, 0.3)} className="blk b3" />
@@ -82,7 +82,7 @@ function Picture({ index }: { index: number }) {
     <span className="ms-live">
       <In at={k(3, 0.05, 0.16)} className="hd">
         <i />
-        kordal.com is live
+        kordal.example is live
       </In>
       {["Domain", "Hosting", "CMS", "Analytics"].map((item, row) => (
         <In key={item} at={k(3, 0.14 + row * 0.07, 0.24 + row * 0.07)} className="acc">

@@ -119,7 +119,7 @@ export function PartnersHero() {
                 <div className="pt-shot">
                   <Image
                     src={projectCohen}
-                    alt="A client website built by Naxified and delivered under a partner's brand"
+                    alt="Example website in a review window, with a partner's logo above it"
                     sizes="(max-width: 1100px) calc(100vw - 72px), 700px"
                   />
                 </div>

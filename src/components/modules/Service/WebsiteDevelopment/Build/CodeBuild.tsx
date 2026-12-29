@@ -78,7 +78,7 @@ const TERMINAL: [number, number, number, string, string][] = [
   [6, 0.3, 0.4, "✓ Compiled successfully in 8.2s", "ok"],
   [6, 0.42, 0.5, "○ /  ·  1.4 kB  ·  static", "dim"],
   [7, 0.05, 0.22, "git push origin main", "in"],
-  [7, 0.35, 0.45, "▲ Deployed to kordal.com in 41s", "ok"],
+  [7, 0.35, 0.45, "▲ Deployed to kordal.example in 41s", "ok"],
 ];
 
 const FILES: [number, string, string][] = [
@@ -110,7 +110,7 @@ const STATUS = [
   "Fetching from Sanity",
   "Testing 390 · 768 · 1440",
   "Building · Lighthouse 100",
-  "Live on kordal.com",
+  "Live on kordal.example",
 ];
 
 // The code lines of one file, each typed over its share of its step, with line numbers.
@@ -160,7 +160,7 @@ function In({ at, className = "", children }: { at: string; className?: string; 
 // Design's Figma board): a code editor that builds the Kordal homepage on its own while it is on screen. The code types
 // itself into page.tsx, the terminal runs the commands, and the browser beside it shows the site growing: the frame,
 // the hero, the products, the CMS behind them, a phone-width check, a Lighthouse score and finally the launch on
-// kordal.com. Then it starts again. A caption says what each step is; the editor itself is decoration. Without
+// kordal.example. Then it starts again. A caption says what each step is; the editor itself is decoration. Without
 // JavaScript, or with reduced motion, it shows the finished build.
 export function CodeBuild() {
   return (
@@ -236,7 +236,7 @@ export function CodeBuild() {
                   <rect x="5" y="11" width="14" height="9" rx="2" />
                   <path d="M8 11V8a4 4 0 0 1 8 0v3" />
                 </svg>
-                kordal.com
+                kordal.example
               </span>
             </span>
           </div>
@@ -303,7 +303,7 @@ export function CodeBuild() {
 
             <In at={k(7, 0.45, 0.6)} className="cb-toast">
               <i />
-              Live on kordal.com
+              Live on kordal.example
             </In>
           </div>
         </div>
