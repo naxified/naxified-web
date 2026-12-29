@@ -130,14 +130,18 @@ export function PixelHover() {
     const load = async (slot: Slot, img: HTMLImageElement) => {
       const { width, height, src } = slot;
       const { objectFit, objectPosition } = getComputedStyle(img);
-      const part = shownPart(img.naturalWidth, img.naturalHeight, width, height, objectFit, objectPosition);
-      const scale = Math.min(1, (width * drawRatio()) / part.w);
       try {
-        const bitmap = await createImageBitmap(img, part.x, part.y, part.w, part.h, {
+        // the file's own size, not naturalWidth: on a sharp screen that is halved to fit the page, and a crop
+        // measured with it zoomed in on the picture's corner
+        const whole = await createImageBitmap(img);
+        const part = shownPart(whole.width, whole.height, width, height, objectFit, objectPosition);
+        const scale = Math.min(1, (width * drawRatio()) / part.w);
+        const bitmap = await createImageBitmap(whole, part.x, part.y, part.w, part.h, {
           resizeWidth: Math.max(1, Math.round(part.w * scale)),
           resizeHeight: Math.max(1, Math.round(part.h * scale)),
           resizeQuality: "medium",
         });
+        whole.close();
         if (!stopped && slot.img === img && slot.src === src) {
           slot.scene.picture(bitmap);
           slot.ready = true;

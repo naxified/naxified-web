@@ -24,6 +24,33 @@ test("a picture's squares follow the mouse and settle when it leaves", async ({ 
   await expect(page.locator(canvas)).toHaveCount(0);
 });
 
+test("the squares show the same picture on a sharp screen", async ({ browser }) => {
+  const context = await browser.newContext({ deviceScaleFactor: 2, viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  // every crop the effect reads: a covered picture always keeps the file's full width or its full height
+  await page.addInitScript(() => {
+    const read = window.createImageBitmap.bind(window) as (...args: unknown[]) => Promise<ImageBitmap>;
+    const crops: boolean[] = [];
+    Object.assign(window, {
+      crops,
+      createImageBitmap: async (...args: unknown[]) => {
+        if (args.length > 2) {
+          const file = await read(args[0]);
+          const [, , , w, h] = args as number[];
+          crops.push(Math.abs((w ?? 0) - file.width) < 1 || Math.abs((h ?? 0) - file.height) < 1);
+        }
+        return read(...args);
+      },
+    });
+  });
+  await page.goto("/about");
+  await sweep(page, ".xt-c .in img");
+  const crops = await page.evaluate(() => (window as unknown as { crops: boolean[] }).crops);
+  expect(crops.length).toBeGreaterThan(0);
+  expect(crops).not.toContain(false);
+  await context.close();
+});
+
 test("project screenshots stay still", async ({ page }) => {
   await page.goto("/projects/gpa-llp");
   await expect(sweep(page, ".p-tall img")).rejects.toThrow();
