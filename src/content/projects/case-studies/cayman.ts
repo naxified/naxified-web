@@ -34,7 +34,7 @@ export const caymanCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Cayman Exquisite Excursions homepage sells a local guide, opens the booking and settles the cruise visitor’s worry. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Cayman Exquisite Excursions homepage sells a local guide, opens the booking and settles the cruise visitor’s worry.",
     path: ["Cayman Exquisite Excursions", "Homepage", "Desktop"],
     screen: caymanHero,
     screenAlt: "The Cayman Exquisite Excursions homepage hero, with three design decisions highlighted",

@@ -34,7 +34,7 @@ export const petsloungeCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Pets Lounge homepage names both sides of the business, gives each its own button and works like a store from the very top. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Pets Lounge homepage names both sides of the business, gives each its own button and works like a store from the very top.",
     path: ["Pets Lounge", "Homepage", "Desktop"],
     screen: petsloungeHero,
     screenAlt: "The Pets Lounge homepage hero, with three design decisions highlighted",

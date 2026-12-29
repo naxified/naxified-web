@@ -34,7 +34,7 @@ export const baylineCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Bayline homepage sets the mood, shows its reviews and puts booking on the photo. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Bayline homepage sets the mood, shows its reviews and puts booking on the photo.",
     path: ["Bayline Massage & Bodywork", "Homepage", "Desktop"],
     screen: baylineHero,
     screenAlt: "The Bayline Massage & Bodywork homepage hero, with three design decisions highlighted",

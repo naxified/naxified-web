@@ -10,7 +10,7 @@ import { ContactForm } from "./ContactForm";
 
 const NEXT = [
   { title: "We Reply", text: "With a few questions or times to talk." },
-  { title: "A Free 30 Minute Call", text: "Your goals, pages, platform and timeline." },
+  { title: "A Free 30-Minute Call", text: "Your goals, pages, platform and timeline." },
   { title: "A Clear Proposal", text: "A written scope, timeline and fixed quote." },
 ];
 

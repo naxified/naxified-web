@@ -73,7 +73,7 @@ export const AUTO_TOOL_ORBIT: AutoToolId[] = ["whatsapp", "hubspot", "claude", "
 export type AutoToolFlow = { from: AutoToolId; to: AutoToolId; text: string };
 
 export const AUTO_TOOL_FLOWS: AutoToolFlow[] = [
-  { from: "whatsapp", to: "hubspot", text: "A WhatsApp enquiry is saved as a lead in HubSpot." },
+  { from: "whatsapp", to: "hubspot", text: "A WhatsApp inquiry is saved as a lead in HubSpot." },
   { from: "facebook", to: "claude", text: "A Facebook message is answered by your assistant, on Claude." },
   { from: "claude", to: "google", text: "Your assistant books the visit in Google Calendar." },
   { from: "google", to: "text", text: "A reminder text goes out the day before the visit." },

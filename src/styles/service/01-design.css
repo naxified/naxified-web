@@ -3012,6 +3012,8 @@ a.n-c:hover .n-go,
 }
 .k3-hw p {
   margin-top: 10px;
+  /* the approval chip under it never touches the words (phones, tablets) */
+  margin-bottom: 16px;
   font: 400 15.5px/1.55 var(--sans);
   color: var(--slate);
 }

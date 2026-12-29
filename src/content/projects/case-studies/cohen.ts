@@ -34,7 +34,7 @@ export const cohenCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Cohen & Co homepage makes a personal promise, backs it with credentials and offers two ways to start. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Cohen & Co homepage makes a personal promise, backs it with credentials and offers two ways to start.",
     path: ["Cohen & Co", "Homepage", "Desktop"],
     screen: cohenHero,
     screenAlt: "The Cohen & Co homepage hero, with three design decisions highlighted",

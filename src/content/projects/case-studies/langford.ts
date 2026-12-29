@@ -34,7 +34,7 @@ export const langfordCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Langford homepage sets its name like a masthead, makes the promise and shows a finished project. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Langford homepage sets its name like a masthead, makes the promise and shows a finished project.",
     path: ["Langford Pools", "Homepage", "Desktop"],
     screen: langfordHero,
     screenAlt: "The Langford Pools homepage hero, with three design decisions highlighted",

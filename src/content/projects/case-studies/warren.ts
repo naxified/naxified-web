@@ -34,7 +34,7 @@ export const warrenCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Warren Averett homepage makes a promise, opens a door for each kind of client and backs it with the firm’s size. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Warren Averett homepage makes a promise, opens a door for each kind of client and backs it with the firm’s size.",
     path: ["Warren Averett", "Homepage", "Desktop"],
     screen: warrenHero,
     screenAlt: "The Warren Averett homepage hero, with three design decisions highlighted",

@@ -97,7 +97,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       body: [
         {
           type: "p",
-          text: "This website does not set cookies of its own. It uses no analytics service, no advertising or social media pixels, and no session recording. It does not store anything in your browser to recognise you on a later visit, so there is no cookie banner to accept.",
+          text: "This website does not set cookies of its own. It uses no analytics service, no advertising or social media pixels, and no session recording. It does not store anything in your browser to recognize you on a later visit, so there is no cookie banner to accept.",
         },
         {
           type: "p",
@@ -138,7 +138,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           type: "list",
           items: [
             "steps you ask us to take before a contract, such as preparing a proposal (Article 6(1)(b) GDPR)",
-            "our legitimate interests in answering enquiries, running our business and keeping the site secure, which we balance against your rights (Article 6(1)(f))",
+            "our legitimate interests in answering inquiries, running our business and keeping the site secure, which we balance against your rights (Article 6(1)(f))",
             "a legal obligation, for records we must keep by law (Article 6(1)(c))",
             "your consent, where we ask for it, which you can withdraw at any time (Article 6(1)(a))",
           ],
@@ -202,12 +202,12 @@ export const PRIVACY_POLICY: LegalDocument = {
     {
       id: "how-long-we-keep-it",
       title: "How Long We Keep It",
-      summary: "No longer than we need it. Enquiries that do not become projects are deleted after two years.",
+      summary: "No longer than we need it. Inquiries that do not become projects are deleted after two years.",
       body: [
         {
           type: "list",
           items: [
-            "Enquiries and partner applications that do not lead to work: up to two years after our last contact, so we can pick up the conversation if you come back, then deleted.",
+            "Inquiries and partner applications that do not lead to work: up to two years after our last contact, so we can pick up the conversation if you come back, then deleted.",
             "Client and partner records: for as long as we work together, then as long as tax, accounting and contract law require.",
             "The web server's technical logs: usually no more than 30 days, unless we need them longer to look into a security problem.",
             "The form's spam check: your IP address is held in the server's memory for ten minutes to limit how many messages one visitor can send, and never written to disk.",
@@ -257,7 +257,7 @@ export const PRIVACY_POLICY: LegalDocument = {
         },
         {
           type: "p",
-          text: "We may ask you to confirm your identity first, usually by replying from the email address you used with us. We answer within one month, or within 45 days where US state law sets that time. Someone you authorise can also ask on your behalf, with your written permission.",
+          text: "We may ask you to confirm your identity first, usually by replying from the email address you used with us. We answer within one month, or within 45 days where US state law sets that time. Someone you authorize can also ask on your behalf, with your written permission.",
         },
       ],
     },

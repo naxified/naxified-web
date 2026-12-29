@@ -131,7 +131,7 @@ export const TERMS_OF_USE: LegalDocument = {
     },
     {
       id: "enquiries",
-      title: "Enquiries, Calls And Proposals",
+      title: "Inquiries, Calls And Proposals",
       summary: "Sending a message or booking a call is free and commits you to nothing. Work starts only once we both agree in writing.",
       body: [
         {
@@ -162,7 +162,7 @@ export const TERMS_OF_USE: LegalDocument = {
         },
         {
           type: "p",
-          text: "The commission, when it is earned, the credit window, payouts and everything else about a partnership are set in the partner agreement you sign. The page summarises them, and the earnings calculator is only an estimate. If the page and your partner agreement differ, the agreement wins.",
+          text: "The commission, when it is earned, the credit window, payouts and everything else about a partnership are set in the partner agreement you sign. The page summarizes them, and the earnings calculator is only an estimate. If the page and your partner agreement differ, the agreement wins.",
         },
       ],
     },

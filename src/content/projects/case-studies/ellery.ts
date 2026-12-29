@@ -28,12 +28,12 @@ export const elleryCaseStudy: CaseStudy = {
   },
   approach: {
     title: ["Ask For An Address,", "Give Back A Design."],
-    text: "We centred the hero on one field. An address is easy to give and the free 3D design is a clear reason to give it, so the first step feels like a gift, not a sales call.",
+    text: "We centered the hero on one field. An address is easy to give and the free 3D design is a clear reason to give it, so the first step feels like a gift, not a sales call.",
   },
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Ellery homepage paints the summer, asks for one address and shows how many families already said yes. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Ellery homepage paints the summer, asks for one address and shows how many families already said yes.",
     path: ["Ellery Pools", "Homepage", "Desktop"],
     screen: elleryHero,
     screenAlt: "The Ellery Pools homepage hero, with three design decisions highlighted",
@@ -82,7 +82,7 @@ export const elleryCaseStudy: CaseStudy = {
       {
         where: "The Headline",
         title: "Summer, Not A Sales Pitch",
-        text: "“Summer Starts in Your Own Backyard” sits centred over a finished pool, with “Backyard” in Ellery blue and the free, no-obligation 3D design promised beneath it.",
+        text: "“Summer Starts in Your Own Backyard” sits centered over a finished pool, with “Backyard” in Ellery blue and the free, no-obligation 3D design promised beneath it.",
       },
       {
         where: "The Address Bar",

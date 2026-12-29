@@ -27,6 +27,7 @@
   }
   .svp .n-hd {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
   }
   .svp .n-num {
     font-size: 77px;
@@ -36,6 +37,14 @@
   }
   .svp .n-plat .pn dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* the third fact starts a row of its own: no line and no room at its left */
+  .svp .n-plat .pn dl > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .svp .n-plat .pn .bf {
+    margin-bottom: 20px;
   }
   .svp .n-faq {
     grid-template-columns: minmax(0, 1fr);
@@ -91,6 +100,17 @@
   }
   .svp .k3-sg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* the lines between the cells follow the two columns */
+  .svp .k3-sg li {
+    border-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .svp .k3-sg li:nth-child(2n + 1) {
+    border-left: 0;
+  }
+  .svp .k3-sg li:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
   .svp .k3-hw > li {
     grid-template-columns: minmax(0, 1fr);
@@ -153,6 +173,10 @@
   }
   .svp .n-plat .pn dl {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .n-plat .pn dl > div + div {
+    padding-left: 0;
+    border-left: 0;
   }
   .svp .n-work2 {
     grid-template-columns: minmax(0, 1fr);
@@ -252,6 +276,12 @@
   }
   .svp .k3-sg {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .svp .k3-sg li:nth-child(n) {
+    border-left: 0;
+  }
+  .svp .k3-sg li:nth-child(n + 2) {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
   .svp .k3-hw {
     grid-template-columns: minmax(0, 1fr);
@@ -625,5 +655,16 @@
   .svp .s6-sc .nb {
     margin-bottom: 0;
     padding-bottom: 20px;
+  }
+}
+
+/* ---------- Client quotes whole on narrow screens (audit, 29 Dec) ----------
+   On a laptop a quote stops after seven lines to keep the row of cards even. Below 1181px the cards can grow, so the
+   words show to the end: there is nowhere else to read the rest. */
+@media (max-width: 1180px) {
+  .svp .n-q blockquote {
+    display: block;
+    -webkit-line-clamp: none;
+    overflow: visible;
   }
 }

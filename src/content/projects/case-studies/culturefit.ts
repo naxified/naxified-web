@@ -34,7 +34,7 @@ export const culturefitCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the CultureFit homepage circles its promise, splits employers from candidates and closes with proof. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the CultureFit homepage circles its promise, splits employers from candidates and closes with proof.",
     path: ["CultureFit Talent Partners", "Homepage", "Desktop"],
     screen: culturefitHero,
     screenAlt: "The CultureFit Talent Partners homepage hero, with three design decisions highlighted",

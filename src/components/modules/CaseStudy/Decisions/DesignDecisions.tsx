@@ -25,7 +25,11 @@ export function DesignDecisions({ study }: { study: CaseStudy }) {
             </h2>
           </div>
           <div className="zr">
-            <p className="s-lead">{decisions.lead}</p>
+            <p className="s-lead">
+              {decisions.lead}
+              {/* a finger cannot hover: only where there is a mouse */}
+              <span className="only-hover"> Hover a decision to find it on the page.</span>
+            </p>
           </div>
         </div>
         <div className="gd-st hz">

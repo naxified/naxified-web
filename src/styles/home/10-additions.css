@@ -1780,3 +1780,10 @@
 .hp a:is(.n-plt, .g-foot .soc a):not([href]) {
   pointer-events: none;
 }
+
+/* ---------- "Hover …" lines only where there is a mouse (audit, 29 Dec): a finger has nothing to hover with ---------- */
+@media (hover: none) {
+  .only-hover {
+    display: none;
+  }
+}

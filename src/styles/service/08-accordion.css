@@ -259,6 +259,7 @@
     grid-column: 3;
     grid-row: 1;
     align-self: start;
+    align-items: center;
     height: 26px;
     padding: 0 10px;
   }

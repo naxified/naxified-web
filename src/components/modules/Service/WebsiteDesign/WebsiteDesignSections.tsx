@@ -140,7 +140,7 @@ export function WebsiteDesignSections() {
             <RevealOnView items=".n-acc" margin="-15%" />
             <div className="n-stg n-acc">
               <div className="ac on" data-tc="px:0">
-                <button type="button" className="hb" data-tt="px:0">
+                <button type="button" className="hb" data-tt="px:0" data-te="px:0" aria-expanded={true}>
                   <span className="nm">01</span>
                   <span className="ti">
                     <span className="ik">
@@ -226,7 +226,7 @@ export function WebsiteDesignSections() {
                 </div>
               </div>
               <div className="ac" data-tc="px:1">
-                <button type="button" className="hb" data-tt="px:1">
+                <button type="button" className="hb" data-tt="px:1" data-te="px:1" aria-expanded={false}>
                   <span className="nm">02</span>
                   <span className="ti">
                     <span className="ik">
@@ -318,7 +318,7 @@ export function WebsiteDesignSections() {
                 </div>
               </div>
               <div className="ac" data-tc="px:2">
-                <button type="button" className="hb" data-tt="px:2">
+                <button type="button" className="hb" data-tt="px:2" data-te="px:2" aria-expanded={false}>
                   <span className="nm">03</span>
                   <span className="ti">
                     <span className="ik">
@@ -401,7 +401,7 @@ export function WebsiteDesignSections() {
                 </div>
               </div>
               <div className="ac" data-tc="px:3">
-                <button type="button" className="hb" data-tt="px:3">
+                <button type="button" className="hb" data-tt="px:3" data-te="px:3" aria-expanded={false}>
                   <span className="nm">04</span>
                   <span className="ti">
                     <span className="ik">
@@ -1104,7 +1104,7 @@ export function WebsiteDesignSections() {
                 </span>
                 <div className="cl dk">
                   <span className="n-k">02 / Design In</span>
-                  <div className="hub" role="img" aria-label="Figma in the centre, with Claude, ChatGPT, Photoshop and Illustrator around it">
+                  <div className="hub" role="img" aria-label="Figma in the center, with Claude, ChatGPT, Photoshop and Illustrator around it">
                     <span className="cr">
                       <Image src={toolsFigma} alt="" />
                     </span>
@@ -1403,7 +1403,7 @@ export function WebsiteDesignSections() {
               </h2>
               <div className="n-c wh">
                 <span className="n-avs">
-                  <Image src={founderHabibFace} sizes="48px" alt="" style={{ width: "52px", height: "52px" }} />
+                  <Image src={founderHabibFace} sizes="48px" alt="" style={{ width: "52px", height: "52px", flex: "none" }} />
                 </span>
                 <p>
                   Still have a question?<small>Ask Habib on a free 30-minute call.</small>

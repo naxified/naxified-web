@@ -24,12 +24,12 @@ export const PARTNER_STATS: { value: number; from: number; plus?: boolean; label
   { value: 2020, from: 2000, label: "Building brands and websites since" },
   { value: 130, from: 0, plus: true, label: "Five-star reviews from clients" },
   { value: 6, from: 0, label: "Countries our clients work from" },
-  { value: 7, from: 0, label: "Services under one roof" },
+  { value: 6, from: 0, label: "Services under one roof" },
 ];
 
 export const PARTNER_REVIEW: { quote: string; name: string; photo: StaticImageData } = {
   quote:
-    "“Naxified is a true gem in the world of website design, delivering work that’s not just visually appealing but meticulous in detail. His proactive communication and punctuality in delivery are unparalleled.”",
+    "“Naxified is a true gem in the world of website design, delivering work that’s not just visually appealing but meticulous in detail … His proactive communication … and punctuality in delivery are unparalleled.”",
   name: "rcsmit09",
   photo: reviewersRcsmit09,
 };

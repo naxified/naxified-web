@@ -34,7 +34,7 @@ export const aggCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the AGG homepage makes a bold promise, asks visitors who they are and puts a real team behind the agency. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the AGG homepage makes a bold promise, asks visitors who they are and puts a real team behind the agency.",
     path: ["AGG Legal Staffing", "Homepage", "Desktop"],
     screen: aggHero,
     screenAlt: "The AGG Legal Staffing homepage hero, with three design decisions highlighted",

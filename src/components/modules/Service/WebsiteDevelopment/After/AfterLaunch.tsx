@@ -43,7 +43,7 @@ export function AfterLaunch() {
             <Icon name="badge-check" />
           </span>
           <span className="ot">
-            <small>Registered to</small>
+            <small>Managed by</small>
             <span className="who">
               <b className="was" aria-hidden="true">
                 Naxified

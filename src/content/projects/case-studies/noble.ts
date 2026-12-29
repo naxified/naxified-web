@@ -34,7 +34,7 @@ export const nobleCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Noble Smile homepage makes a promise, introduces the dentist behind it and puts booking, calling and the review score in one line. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Noble Smile homepage makes a promise, introduces the dentist behind it and puts booking, calling and the review score in one line.",
     path: ["Noble Smile", "Homepage", "Desktop"],
     screen: nobleHero,
     screenAlt: "The Noble Smile homepage hero, with three design decisions highlighted",

@@ -308,6 +308,8 @@ p {
 }
 .p-fc .p-chips {
   margin-top: 24px;
+  /* never on the line below it */
+  margin-bottom: 20px;
 }
 .p-fc .qft {
   margin-top: auto;

@@ -36,7 +36,13 @@ export function StartProject() {
                 Let&apos;s build a business people <b>recognize</b>, <b>trust</b> and <b>choose</b>.
               </p>
               <div className="bt">
-                <a className="btn btn-glow" href={SITE.links.bookCall} aria-label="Book a free 30 minute call with Habib" target="_blank" rel="noopener">
+                <a
+                  className="btn btn-glow"
+                  href={SITE.links.bookCall}
+                  aria-label="Book A Free Call, 30 minutes with Habib (opens in a new tab)"
+                  target="_blank"
+                  rel="noopener"
+                >
                   Book A Free Call
                   <span className="ic ph">
                     <Image sizes="64px" src={founderHabibFace} alt="" />
@@ -47,7 +53,7 @@ export function StartProject() {
                   href={SITE.links.whatsapp}
                   target="_blank"
                   rel="noopener"
-                  aria-label="Chat with Habib on WhatsApp (opens in a new tab)"
+                  aria-label="Chat On WhatsApp with Habib (opens in a new tab)"
                 >
                   Chat On WhatsApp
                   <span className="ic lg">

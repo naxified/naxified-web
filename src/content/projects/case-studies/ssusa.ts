@@ -34,7 +34,7 @@ export const ssusaCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Staffing Service USA homepage makes a promise, splits its visitors in two and backs both paths with proof. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Staffing Service USA homepage makes a promise, splits its visitors in two and backs both paths with proof.",
     path: ["Staffing Service USA", "Homepage", "Desktop"],
     screen: ssusaHero,
     screenAlt: "The Staffing Service USA homepage hero, with three design decisions highlighted",

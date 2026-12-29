@@ -34,7 +34,7 @@ export const thayerCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Thayer homepage names the weather, asks for a site visit and shows how fast spring is filling. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Thayer homepage names the weather, asks for a site visit and shows how fast spring is filling.",
     path: ["Thayer Gunite Pools", "Homepage", "Desktop"],
     screen: thayerHero,
     screenAlt: "The Thayer Gunite Pools homepage hero, with three design decisions highlighted",
@@ -82,7 +82,7 @@ export const thayerCaseStudy: CaseStudy = {
       {
         where: "The Headline",
         title: "Built For The Weather",
-        text: "“Pools Built For New England Winters.” is centred over the yard, with “New England Winters.” in Thayer violet and a line about gunite, their own crews and 1975 beneath it.",
+        text: "“Pools Built For New England Winters.” is centered over the yard, with “New England Winters.” in Thayer violet and a line about gunite, their own crews and 1975 beneath it.",
       },
       {
         where: "The Buttons",

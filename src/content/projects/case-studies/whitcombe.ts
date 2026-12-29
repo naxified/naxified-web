@@ -34,7 +34,7 @@ export const whitcombeCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Whitcombe homepage promises direct billing, shows the next opening and names the insurers. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Whitcombe homepage promises direct billing, shows the next opening and names the insurers.",
     path: ["Whitcombe Massage Clinic", "Homepage", "Desktop"],
     screen: whitcombeHero,
     screenAlt: "The Whitcombe Massage Clinic homepage hero, with three design decisions highlighted",
