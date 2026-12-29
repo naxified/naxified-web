@@ -51,10 +51,15 @@ test("the squares show the same picture on a sharp screen", async ({ browser }) 
   await context.close();
 });
 
-test("project screenshots stay still", async ({ page }) => {
-  await page.goto("/projects/gpa-llp");
-  await expect(sweep(page, ".p-tall img")).rejects.toThrow();
-});
+for (const [name, path, picture] of [
+  ["project screenshots", "/projects/gpa-llp", ".p-tall img"],
+  ["video covers", "/reviews", ".rx-fv img"],
+] as const) {
+  test(`${name} stay still`, async ({ page }) => {
+    await page.goto(path);
+    await expect(sweep(page, picture)).rejects.toThrow();
+  });
+}
 
 test("nothing moves with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
