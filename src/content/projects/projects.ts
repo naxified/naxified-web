@@ -100,7 +100,7 @@ export const PROJECTS: Project[] = [
     folder: "ecommerce",
     name: "Tempo Cold Brew",
     kicker: "Cold Brew E-commerce · Austin, Texas",
-    text: "A bold, can-first store where every flavour carries a tempo for its caffeine, and the bestseller box adds in one tap.",
+    text: "A bold, can-first store where every flavor carries a tempo for its caffeine, and the bestseller box adds in one tap.",
     href: `${ROUTES.projects}/tempo-cold-brew`,
     screen: projectTempo,
   },

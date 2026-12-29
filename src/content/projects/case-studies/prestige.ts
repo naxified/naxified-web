@@ -34,7 +34,7 @@ export const prestigeCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Prestige Staffing homepage states its experience, lets job seekers and employers split at the search bar and backs it all with an award. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Prestige Staffing homepage states its experience, lets job seekers and employers split at the search bar and backs it all with an award.",
     path: ["Prestige Staffing", "Homepage", "Desktop"],
     screen: prestigeHero,
     screenAlt: "The Prestige Staffing homepage hero, with three design decisions highlighted",

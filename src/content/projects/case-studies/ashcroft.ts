@@ -34,7 +34,7 @@ export const ashcroftCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Ashcroft homepage shows its age, asks for the fixed price and makes the promise in writing. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Ashcroft homepage shows its age, asks for the fixed price and makes the promise in writing.",
     path: ["Ashcroft Pools", "Homepage", "Desktop"],
     screen: ashcroftHero,
     screenAlt: "The Ashcroft Pools homepage hero, with three design decisions highlighted",

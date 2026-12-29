@@ -33,7 +33,7 @@ export const marlowCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Marlow homepage welcomes every family, offers a free call and asks who you are here for. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Marlow homepage welcomes every family, offers a free call and asks who you are here for.",
     path: ["Marlow Family Counseling", "Homepage", "Desktop"],
     screen: marlowHero,
     screenAlt: "The Marlow Family Counseling homepage hero, with three design decisions highlighted",

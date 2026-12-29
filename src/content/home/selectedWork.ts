@@ -54,7 +54,7 @@ export const HOME_SELECTED_WORK: SelectedWork[] = [
   {
     category: "Cold Brew Store",
     name: "Tempo Cold Brew",
-    why: "A bold, can-first store: every flavour carries a tempo for its caffeine, and the bestseller box adds in one tap.",
+    why: "A bold, can-first store: every flavor carries a tempo for its caffeine, and the bestseller box adds in one tap.",
     where: "Austin, Texas.",
     services: "E-commerce design and development for desktop and mobile.",
     href: `${ROUTES.projects}/tempo-cold-brew`,

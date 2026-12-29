@@ -205,7 +205,7 @@ export function BrandDesk() {
 
             {/* step 7: the smallest size it may be used at */}
             <p className="dk-chip dk-min" data-k={k(6, 0.7, 1)}>
-              <b>24 px</b> smallest use
+              <b>16 px</b> smallest use
             </p>
 
             {/* step 8: done */}

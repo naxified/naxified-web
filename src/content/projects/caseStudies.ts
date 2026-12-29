@@ -139,7 +139,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     decisions: {
       title: "Three Decisions",
       accent: "On The First Screen.",
-      lead: "Before anyone scrolls, the GPA homepage makes a promise, shows one next step and backs it with proof. Hover a decision to find it on the page.",
+      lead: "Before anyone scrolls, the GPA homepage makes a promise, shows one next step and backs it with proof.",
       path: ["GPA LLP", "Homepage", "Desktop"],
       screen: gpaHero,
       screenAlt: "The GPA LLP homepage hero, with three design decisions highlighted",

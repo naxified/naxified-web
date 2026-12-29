@@ -34,7 +34,7 @@ export const empoweredCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Empowered Staffing homepage asks who you are, makes one promise to employers and backs it with a client’s own words. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Empowered Staffing homepage asks who you are, makes one promise to employers and backs it with a client’s own words.",
     path: ["Empowered Staffing", "Homepage", "Desktop"],
     screen: empoweredHero,
     screenAlt: "The Empowered Staffing homepage hero, with three design decisions highlighted",

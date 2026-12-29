@@ -34,7 +34,7 @@ export const graceCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Grace Dental homepage makes a two-part promise, backs it with proof and keeps the phone number close. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Grace Dental homepage makes a two-part promise, backs it with proof and keeps the phone number close.",
     path: ["Grace Dental", "Homepage", "Desktop"],
     screen: graceHero,
     screenAlt: "The Grace Dental homepage hero, with three design decisions highlighted",

@@ -34,7 +34,7 @@ export const zeifmansCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Zeifmans homepage ends its promise on the firm’s name, keeps one green next step and frames the photo with proof. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Zeifmans homepage ends its promise on the firm’s name, keeps one green next step and frames the photo with proof.",
     path: ["Zeifmans", "Homepage", "Desktop"],
     screen: zeifmansHero,
     screenAlt: "The Zeifmans homepage hero, with three design decisions highlighted",

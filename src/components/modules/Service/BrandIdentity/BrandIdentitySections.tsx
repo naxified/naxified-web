@@ -1450,7 +1450,7 @@ export function BrandIdentitySections() {
                   <span className="nm">01_Logo</span>
                   <ul>
                     <li>Kordal_Primary_FullColor.svg</li>
-                    <li>Kordal_Wordmark_Cream.png</li>
+                    <li>Kordal_Stacked_Cream.png</li>
                     <li>Kordal_Symbol_Roast.svg</li>
                     <li>Kordal_OneColor_Black.eps</li>
                   </ul>
@@ -1779,7 +1779,7 @@ export function BrandIdentitySections() {
               </h2>
               <div className="n-c wh">
                 <span className="n-avs">
-                  <Image src={founderHabibFace} sizes="48px" alt="" style={{ width: "52px", height: "52px" }} />
+                  <Image src={founderHabibFace} sizes="48px" alt="" style={{ width: "52px", height: "52px", flex: "none" }} />
                 </span>
                 <p>
                   Still have a question?<small>Ask Habib on a free 30-minute call.</small>

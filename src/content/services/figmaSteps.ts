@@ -4,7 +4,7 @@
 export type FigmaStep = { page: string; title: string; text: string };
 
 export const FIGMA_STEPS: FigmaStep[] = [
-  { page: "Wireframe", title: "Wireframe First", text: "Grey boxes for every block on the page, so the order is agreed before anything looks finished." },
+  { page: "Wireframe", title: "Wireframe First", text: "Gray boxes for every block on the page, so the order is agreed before anything looks finished." },
   { page: "Layout Grid", title: "On A Twelve-Column Grid", text: "Every block snaps to the same columns and spacing, so the page feels calm and lines up." },
   { page: "Typography", title: "The Words, Set In Type", text: "Real headlines and copy, in a type scale that reads clearly from a phone to a big screen." },
   { page: "Color", title: "Your Brand Colors", text: "Fills come from the brand palette as saved styles, so every page uses the same colors." },

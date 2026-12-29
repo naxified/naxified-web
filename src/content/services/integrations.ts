@@ -13,7 +13,7 @@ export type Integration = {
 export const INTEGRATIONS: Integration[] = [
   {
     event: "Contact Form",
-    eventText: "A visitor sends an enquiry",
+    eventText: "A visitor sends an inquiry",
     tool: "hubspot",
     toolName: "HubSpot",
     toolText: "Saved as a new contact in your CRM",

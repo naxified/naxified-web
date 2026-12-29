@@ -37,7 +37,7 @@ export function DevelopmentPanel() {
           <svg aria-hidden="true">
             <use href="#i-code-xml" />
           </svg>
-          Built By Naxified · Hover To Explore
+          Built By Naxified<span className="only-hover"> · Hover To Explore</span>
         </span>
         <div className="sv-card">
           <svg className="edge" viewBox="0 0 522 80" aria-hidden="true">

@@ -33,7 +33,7 @@ export const lindenCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Linden homepage invites beginners in, shows the kinds of class and puts its reviews beside them. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Linden homepage invites beginners in, shows the kinds of class and puts its reviews beside them.",
     path: ["Linden Yoga Studio", "Homepage", "Desktop"],
     screen: lindenHero,
     screenAlt: "The Linden Yoga Studio homepage hero, with three design decisions highlighted",

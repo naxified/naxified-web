@@ -20,7 +20,8 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     question: "Can you improve what we already have?",
-    answer: "Yes. We audit your brand, website, search visibility and lead handling, keep what works and fix the rest, without losing your search rankings.",
+    answer:
+      "Yes. We audit your brand, website, search visibility and lead handling, keep what works and fix the rest. Every old address is redirected, to protect your search rankings.",
   },
   {
     question: "Do you work with clients outside the US?",

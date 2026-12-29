@@ -59,9 +59,9 @@ export function ProjectLibrary() {
           <div>
             <span className="s-tag dk">More Work</span>
             <h3>
-              Full Case Studies On<span className="it"> Behance And Dribbble.</span>
+              More Of Our Work<span className="it"> On Dribbble.</span>
             </h3>
-            <p>Every project above has a full presentation with desktop, tablet and mobile screens.</p>
+            <p>See more shots and new designs from the studio on our Dribbble profile.</p>
           </div>
           <div className="qacts">
             <a className="btn btn-white" href={SITE.social.dribbble} target="_blank" rel="noopener noreferrer">

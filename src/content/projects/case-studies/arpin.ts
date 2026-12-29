@@ -34,7 +34,7 @@ export const arpinCaseStudy: CaseStudy = {
   decisions: {
     title: "Three Decisions",
     accent: "On The First Screen.",
-    lead: "Before anyone scrolls, the Dr. Arpin homepage makes a promise, introduces the doctor and offers two ways to book. Hover a decision to find it on the page.",
+    lead: "Before anyone scrolls, the Dr. Arpin homepage makes a promise, introduces the doctor and offers two ways to book.",
     path: ["Dr. Arpin Khostegyan DDS", "Homepage", "Desktop"],
     screen: arpinHero,
     screenAlt: "The Dr. Arpin Khostegyan DDS homepage hero, with three design decisions highlighted",
