@@ -4,6 +4,8 @@ import { expect, test } from "@playwright/test";
 // nothing is left hidden at the end of the page.
 for (const path of ["/", "/services"]) {
   test(`reveals everything on ${path} as it is scrolled into view`, async ({ page }) => {
+    // Home is a long walk: 28 of the usual 30 seconds on GitHub's runner
+    test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
     await expect.poll(() => page.locator(".rv").count()).toBeGreaterThan(5);
