@@ -62,6 +62,48 @@ test.describe("Projects", () => {
     await expect(page.getByRole("button", { name: /^Healthcare/ })).toBeFocused();
   });
 
+  test("keeps the open folder and page in the address, and Back returns to them from a case study", async ({ page }) => {
+    await openFolder(page, "Wellness");
+    await expect(page).toHaveURL(/\?industry=wellness$/);
+    await page.getByRole("button", { name: "Page 2" }).click();
+    await expect(page).toHaveURL(/\?industry=wellness&page=2$/);
+    const first = page.locator(".pj-it:not([hidden]) a").first();
+    const name = await first.locator("h3").innerText();
+    await page.waitForTimeout(700);
+    await first.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    const left = await page.evaluate(() => window.scrollY);
+    await first.click();
+    await expect(page).toHaveURL(/\/projects\/[a-z-]+$/);
+    await page.waitForTimeout(800);
+    await page.goBack();
+    await expect(page).toHaveURL(/\?industry=wellness&page=2$/);
+    await expect(page.locator(".pj-it:not([hidden]) h3").first()).toHaveText(name);
+    await expect.poll(() => page.evaluate((y) => Math.abs(window.scrollY - y), left)).toBeLessThan(80);
+    await page.goBack();
+    await expect(page.getByRole("button", { name: "Page 1" })).toHaveAttribute("aria-current", "page");
+    await page.goBack();
+    await expect(page.locator(".pj-fd")).toHaveCount(9);
+    await expect(page).toHaveURL(/\/projects$/);
+  });
+
+  test("opens a folder from the footer every time", async ({ page }) => {
+    const pools = page.getByRole("contentinfo").getByRole("link", { name: "Pool Builders" });
+    await pools.click();
+    await expect(page.locator(".pj-path")).toContainText("Pool Builders");
+    await page.getByRole("button", { name: "All Folders" }).click();
+    await expect(page.locator(".pj-fd")).toHaveCount(9);
+    await pools.click();
+    await expect(page.locator(".pj-path")).toContainText("Pool Builders");
+    await expect(page.locator(".pj-x")).toBeInViewport();
+  });
+
+  test("links every case study in the page the server sends", async ({ request }) => {
+    const html = await (await request.get("/projects")).text();
+    const links = new Set(html.match(/href="\/projects\/[a-z-]+"/g));
+    expect(links.size).toBeGreaterThanOrEqual(37);
+  });
+
   test("does not scroll sideways on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
