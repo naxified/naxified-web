@@ -128,6 +128,8 @@ export function SmoothScroll() {
       event.preventDefault();
       if (url.hash !== location.hash) history.pushState(history.state, "", url.hash);
       const straight = link.matches(".skip");
+      // the skip link moves the keyboard at once: the next Tab may come before the next frame
+      if (straight) landOn(section);
       requestAnimationFrame(() => {
         instance.scrollTo(section, {
           immediate: straight,
@@ -137,7 +139,7 @@ export function SmoothScroll() {
             if (Math.abs(off) > ANCHOR_SLACK) instance.scrollTo(window.scrollY + off, { immediate: true, force: true });
           },
         });
-        landOn(section);
+        if (!straight) landOn(section);
       });
     };
     window.addEventListener("click", onClick, true);

@@ -54,7 +54,7 @@ export function Faq({ items }: FaqProps) {
               Prefer To <span className="it">Talk?</span>
             </h3>
             <p>Skip the form. Message Habib on WhatsApp, or email the studio.</p>
-            <a className="btn btn-glow" href={SITE.links.whatsapp} target="_blank" rel="noopener" aria-label="Chat with Habib on WhatsApp (opens in a new tab)">
+            <a className="btn btn-glow" href={SITE.links.whatsapp} target="_blank" rel="noopener" aria-label="Chat On WhatsApp with Habib (opens in a new tab)">
               Chat On WhatsApp
               <span className="ic lg">
                 <Image src={toolsWhatsapp} alt="" />

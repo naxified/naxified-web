@@ -143,3 +143,31 @@ test.describe("The phone menu on Home", () => {
     await expect.poll(() => page.evaluate(() => document.querySelector("main")!.inert)).toBe(false);
   });
 });
+
+test.describe("The four decisions on Website Design", () => {
+  test("say which one is open, and Next takes the keyboard and the page to the card it opens", async ({ page }) => {
+    await page.setViewportSize({ width: 834, height: 1000 });
+    await page.goto("/services/website-ui-ux-design");
+    await page.waitForLoadState("networkidle");
+    const heads = page.locator('.n-acc .hb[data-tt^="px:"]');
+    await expect(heads.nth(0)).toHaveAttribute("aria-expanded", "true");
+    await expect(heads.nth(1)).toHaveAttribute("aria-expanded", "false");
+    await page.locator('.n-acc .nx[data-tt="px:1"]').click();
+    await expect(heads.nth(0)).toHaveAttribute("aria-expanded", "false");
+    await expect(heads.nth(1)).toHaveAttribute("aria-expanded", "true");
+    await expect(heads.nth(1)).toBeFocused();
+    await expect.poll(() => heads.nth(1).evaluate((el) => Math.abs(el.getBoundingClientRect().top - 96))).toBeLessThan(40);
+  });
+});
+
+test("About changes its layout when a tablet is turned, without a reload", async ({ page }) => {
+  await page.setViewportSize({ width: 1180, height: 820 });
+  await page.goto("/about");
+  await page.waitForLoadState("networkidle");
+  const story = page.locator(".xm-row").first().locator("xpath=ancestor::*[contains(@class,'live')][1]");
+  await expect(story).toHaveCount(1);
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await expect(story).toHaveCount(0);
+  await page.setViewportSize({ width: 1180, height: 820 });
+  await expect(story).toHaveCount(1);
+});
