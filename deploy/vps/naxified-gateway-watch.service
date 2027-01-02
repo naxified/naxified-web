@@ -1,0 +1,13 @@
+[Unit]
+Description=Put naxified back the moment the shared gateway starts
+After=docker.service
+Wants=docker.service
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/opt/naxified-web/bin/naxified-gateway-watch.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
