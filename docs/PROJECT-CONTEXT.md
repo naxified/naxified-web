@@ -8,6 +8,8 @@ First written on 12 Dec 2026 from the cloud session "naxified (dev)" (session_01
 
 These are the last things worked on, newest first:
 
+- **"Your connection is not private" on naxified.com (2 Jan 2027, client: "next time amn hole tmr khobor ace").** On and off between about 9:07 and 9:10 PM Dhaka the server answered naxified.com and staging with the furnify.softech.agency certificate and page (also seen 15 Dec). The certificate was fine (valid to 24 Feb 2027). When the shared gateway (hatim's nginx) is recreated it loses naxified's blocks, and the guard only looked once a minute; who recreated it needs the VPS log (`journalctl -t naxified-gateway`). Now in the repo: `naxified-gateway-watch` puts the blocks back as soon as the gateway starts (tested with Docker: about half a second of the wrong certificate), and the guard checks the certificate really served and retries a failed reload. `scripts/check-live.sh` and `.github/workflows/uptime.yml` check the site hourly and open an issue when it is wrong (`/api/health` cannot tell: furnify answers the same). **Waiting on the client's OK:** running `deploy/vps/update-gateway-guard.sh` on the VPS, and the merge to main that starts the hourly check.
+
 - **The client's answers after the audit (29 Dec), on both sites ("agula main site a o update korba").** The Clutch badge links to https://clutch.co/profile/naxified. "studio noakhalite": the studio is in Noakhali, so About's map and its hub say Noakhali, not Dhaka. "live project link dibo na": no links to clients' live websites, neither asked for nor shown; the site has none. The 130+ reviews are "sov platform miliye", the total of all platforms, "so ullek korte cai na": never name a platform beside that number; the site does not.
 
 - **Master audit fixes (29 Dec, client: "fix koro design thik rekhe").** From the fresh full audit of naxified.com (107 findings, none critical: https://claude.ai/artifact/2bpmKhASHWfSJ93ndUH5wn; every finding with its steps and proof in `/mnt/project-files/audit-2026-12-29/all-findings.md`), the four High ones and the Medium bugs, with the design as it was (every page compared before and after at 1440 and 390):
@@ -211,6 +213,7 @@ These are the last things worked on, newest first:
 
 ## 7. Current state (15 Dec 2026)
 
+- **Gateway guard and hourly check (2 Jan, client):** in the repo; not on the VPS and not on main yet, both wait for the client's OK (section 0).
 - **Master audit fixes (29 Dec, client: "fix koro design thik rekhe"):** the four High, the Medium bugs and the Low ones that leave the design alone; live on naxified.com since 29 Dec (PRs #165, #166, #167). The Clutch link and the Noakhali studio: on staging, then on main the same day, as the client asked. What waits for the client: section 0.
 - **Pixel hover on photos (29 Dec, client, after noman.design; team portraits and Brand Identity photos only):** live (PR #164).
 - **3D glass objects in the Services menu (22 Dec, client):** a sky blue glass film per service (rendered in Blender), second version after the Three.js one was turned down; live (PR #154).

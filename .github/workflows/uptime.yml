@@ -1,0 +1,44 @@
+name: uptime
+
+# Looks at naxified.com from outside once an hour. When the certificate or the page is wrong it opens an issue
+# assigned to the owner, which GitHub emails, and closes it once the site is right again. Asked by the client on
+# 2 Jan 2027, when visitors got "Your connection is not private". Scheduled runs only happen from main.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: "naxified.com is not answering properly"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          sparse-checkout: scripts
+      - id: live
+        run: |
+          set -o pipefail
+          bash scripts/check-live.sh 2>&1 | tee result.txt
+      - name: Open or close the alert
+        if: always() && (steps.live.outcome == 'success' || steps.live.outcome == 'failure')
+        env:
+          OUTCOME: ${{ steps.live.outcome }}
+        run: |
+          open="$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')"
+          if [ "$OUTCOME" = failure ] && [ -z "$open" ]; then
+            gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file result.txt
+          elif [ "$OUTCOME" = success ] && [ -n "$open" ]; then
+            gh issue close "$open" --comment "The site answers properly again."
+          fi
